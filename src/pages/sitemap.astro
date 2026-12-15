@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DiscoverUniverse from '../components/DiscoverUniverse.astro';
 import zodiacSigns from '../data/zodiac-signs.json';
 import archetypes from '../data/archetypes.json';
 import tarotCards from '../data/tarot-cards.json';
@@ -42,6 +43,8 @@ import angelNumbers from '../data/angel-numbers.json';
             <li><a href="/archetype-quiz" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Archetype Quiz</a></li>
             <li><a href="/daily-tarot" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Daily 3-Card Tarot</a></li>
             <li><a href="/yes-no-tarot" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Yes / No Tarot</a></li>
+            <li><a href="/past-lover-tarot-reading" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Past Lover Tarot Reading</a></li>
+            <li><a href="/mysterious-lover-tarot-reading" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Mysterious Lover Tarot Reading</a></li>
             <li><a href="/love-compatibility" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Love Compatibility</a></li>
             <li><a href="/work-compatibility" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Work Compatibility</a></li>
             <li><a href="/archetype-guide" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Archetype Guide</a></li>
@@ -164,4 +167,6 @@ import angelNumbers from '../data/angel-numbers.json';
       </div>
     </div>
   </section>
+
+  <DiscoverUniverse />
 </BaseLayout>

@@ -2,93 +2,220 @@
 export interface Props {
   sign: string;
   class?: string;
+  colored?: boolean;
 }
 
-const { sign, class: className = 'w-8 h-8' } = Astro.props;
+const { sign, class: className = 'w-9 h-9', colored = true } = Astro.props;
 const key = sign.toLowerCase();
+
+const palette: Record<string, { main: string; shadow: string }> = {
+  aries: { main: '#e24949', shadow: '#f8b4b4' },
+  taurus: { main: '#64a89d', shadow: '#b9ded8' },
+  gemini: { main: '#d84550', shadow: '#f4b5ba' },
+  cancer: { main: '#eba81c', shadow: '#fae0a2' },
+  leo: { main: '#334d9b', shadow: '#b4c1ea' },
+  virgo: { main: '#e5a916', shadow: '#f8df9c' },
+  libra: { main: '#e08e6d', shadow: '#f6cfbf' },
+  scorpio: { main: '#5bb48b', shadow: '#b7e5cf' },
+  sagittarius: { main: '#df4a42', shadow: '#f6b8b4' },
+  capricorn: { main: '#253b7a', shadow: '#aebbe0' },
+  aquarius: { main: '#53aea4', shadow: '#b3e0db' },
+  pisces: { main: '#db8c63', shadow: '#f4ccb7' },
+};
+
+const colors = palette[key] ?? { main: '#5c31f6', shadow: '#d5c9ff' };
+const strokeMain = colored ? colors.main : 'currentColor';
+const strokeShadow = colored ? colors.shadow : 'none';
 ---
 
 <svg
-  viewBox="0 0 32 32"
+  viewBox="0 0 36 36"
   fill="none"
-  stroke="currentColor"
-  stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
   class={className}
   aria-hidden="true"
 >
   {key === 'aries' && (
-    <path d="M16 26V13M16 13C16 8.5 12.8 6 9.5 6C6.8 6 5.5 7.8 5.5 9.8C5.5 11.4 6.6 12.6 8 13M16 13C16 8.5 19.2 6 22.5 6C25.2 6 26.5 7.8 26.5 9.8C26.5 11.4 25.4 12.6 24 13" />
+    <>
+      {colored && (
+        <path
+          d="M19.5 29V15.5M19.5 15.5C19.5 10.5 16 7.5 12.2 7.5C9.2 7.5 7.5 9.6 7.5 12C7.5 13.8 8.7 15.1 10.3 15.5M19.5 15.5C19.5 10.5 23 7.5 26.8 7.5C29.8 7.5 31.5 9.6 31.5 12C31.5 13.8 30.3 15.1 28.7 15.5"
+          stroke={strokeShadow}
+          stroke-width="3.4"
+        />
+      )}
+      <path
+        d="M18 28.5V15M18 15C18 10 14.5 7 10.7 7C7.7 7 6 9.1 6 11.5C6 13.3 7.2 14.6 8.8 15M18 15C18 10 21.5 7 25.3 7C28.3 7 30 9.1 30 11.5C30 13.3 28.8 14.6 27.2 15"
+        stroke={strokeMain}
+        stroke-width="3.2"
+      />
+    </>
   )}
   {key === 'taurus' && (
     <>
-      <circle cx="16" cy="19" r="7" />
-      <path d="M9 6.5C9 10 12 12 16 12C20 12 23 10 23 6.5" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.4">
+          <circle cx="19.5" cy="22" r="7.5" />
+          <path d="M11.5 7.5C11.5 11.8 14.8 14.5 19.5 14.5C24.2 14.5 27.5 11.8 27.5 7.5" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.2">
+        <circle cx="18" cy="21.5" r="7.5" />
+        <path d="M10 7C10 11.3 13.3 14 18 14C22.7 14 26 11.3 26 7" />
+      </g>
     </>
   )}
   {key === 'gemini' && (
     <>
-      <path d="M8 7C11.5 9 20.5 9 24 7" />
-      <path d="M8 25C11.5 23 20.5 23 24 25" />
-      <path d="M12.5 8.5V23.5M19.5 8.5V23.5" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.4">
+          <path d="M10 8.5C14 10.5 25 10.5 29 8.5" />
+          <path d="M10 28.5C14 26.5 25 26.5 29 28.5" />
+          <path d="M15 10V27M24 10V27" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.2">
+        <path d="M8.5 8C12.5 10 23.5 10 27.5 8" />
+        <path d="M8.5 28C12.5 26 23.5 26 27.5 28" />
+        <path d="M13.5 9.5V26.5M22.5 9.5V26.5" />
+      </g>
     </>
   )}
   {key === 'cancer' && (
     <>
-      <circle cx="10.5" cy="12" r="3.5" />
-      <path d="M10.5 8.5C15.5 7.5 21 9 24.5 13" />
-      <circle cx="21.5" cy="20" r="3.5" />
-      <path d="M21.5 23.5C16.5 24.5 11 23 7.5 19" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.4">
+          <circle cx="13" cy="14" r="4" />
+          <path d="M13 10C19 8.8 25.5 10.5 29.5 15" />
+          <circle cx="25.5" cy="23" r="4" />
+          <path d="M25.5 27C19.5 28.2 13 26.5 9 22" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.2">
+        <circle cx="11.5" cy="13.5" r="4" />
+        <path d="M11.5 9.5C17.5 8.3 24 10 28 14.5" />
+        <circle cx="24" cy="22.5" r="4" />
+        <path d="M24 26.5C18 27.7 11.5 26 7.5 21.5" />
+      </g>
     </>
   )}
   {key === 'leo' && (
     <>
-      <circle cx="10.5" cy="20.5" r="3.5" />
-      <path d="M13 18C14.5 13.5 15 9 18.5 8.5C21.5 8 23.5 10.5 22.5 14C21.5 17.5 19.5 20.5 21.5 23C22.8 24.5 24.8 24 25.5 22.5" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.4">
+          <circle cx="13" cy="23.5" r="4" />
+          <path d="M16 20.5C17.6 15.2 18.2 10 22 9.2C25.5 8.5 27.8 11.5 26.5 15.5C25.3 19.5 23 23 25.2 26C26.7 27.8 29 27.2 29.8 25.4" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.2">
+        <circle cx="11.5" cy="23" r="4" />
+        <path d="M14.5 20C16.1 14.7 16.7 9.5 20.5 8.7C24 8 26.3 11 25 15C23.8 19 21.5 22.5 23.7 25.5C25.2 27.3 27.5 26.7 28.3 24.9" />
+      </g>
     </>
   )}
   {key === 'virgo' && (
     <>
-      <path d="M7 9V22M7 13C7 10 9.2 9 10.8 9C12.5 9 13.5 10.5 13.5 13V22M13.5 13C13.5 10 15.7 9 17.3 9C19 9 20 10.5 20 13V21.5C20 23.8 21.8 25 23.8 25" />
-      <path d="M20 13.5C22.2 12 25 13 25 16C25 19.5 21 22.5 17 24.5" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.3">
+          <path d="M9.5 10V24.5M9.5 14.5C9.5 11.2 11.8 10 13.7 10C15.6 10 16.8 11.7 16.8 14.5V24.5M16.8 14.5C16.8 11.2 19.2 10 21 10C23 10 24.2 11.7 24.2 14.5V24C24.2 26.6 26.2 28 28.5 28" />
+          <path d="M24.2 15C26.8 13.4 29.8 14.5 29.8 17.8C29.8 21.8 25.4 25.2 20.8 27.5" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.1">
+        <path d="M8 9.5V24M8 14C8 10.7 10.3 9.5 12.2 9.5C14.1 9.5 15.3 11.2 15.3 14V24M15.3 14C15.3 10.7 17.7 9.5 19.5 9.5C21.5 9.5 22.7 11.2 22.7 14V23.5C22.7 26.1 24.7 27.5 27 27.5" />
+        <path d="M22.7 14.5C25.3 12.9 28.3 14 28.3 17.3C28.3 21.3 23.9 24.7 19.3 27" />
+      </g>
     </>
   )}
   {key === 'libra' && (
     <>
-      <path d="M6 23.5H26" />
-      <path d="M6 19H11.2C10.5 17.8 10.2 16.5 10.5 15C11 12.2 13.4 10.5 16 10.5C18.6 10.5 21 12.2 21.5 15C21.8 16.5 21.5 17.8 20.8 19H26" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.4">
+          <path d="M8 26.5H31" />
+          <path d="M8 21.5H13.8C13 20.1 12.6 18.6 13 16.8C13.6 13.7 16.3 11.8 19.5 11.8C22.7 11.8 25.4 13.7 26 16.8C26.4 18.6 26 20.1 25.2 21.5H31" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.2">
+        <path d="M6.5 26H29.5" />
+        <path d="M6.5 21H12.3C11.5 19.6 11.1 18.1 11.5 16.3C12.1 13.2 14.8 11.3 18 11.3C21.2 11.3 23.9 13.2 24.5 16.3C24.9 18.1 24.5 19.6 23.7 21H29.5" />
+      </g>
     </>
   )}
   {key === 'scorpio' && (
     <>
-      <path d="M6.5 9V21M6.5 12.5C6.5 10 8.5 9 10.2 9C12 9 13 10.5 13 12.5V21M13 12.5C13 10 15 9 16.8 9C18.5 9 19.5 10.5 19.5 12.5V20.5C19.5 22.8 21.3 23.8 23.5 22.5L26 20.5" />
-      <path d="M22.5 20L26 20.5L25 24" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.3">
+          <path d="M9 10V23.5M9 14C9 11.2 11.2 10 13 10C15 10 16.2 11.7 16.2 14V23.5M16.2 14C16.2 11.2 18.4 10 20.2 10C22.2 10 23.4 11.7 23.4 14V23C23.4 25.5 25.4 26.6 27.8 25.2L30.5 23" />
+          <path d="M26.8 22.5L30.5 23L29.5 26.8" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.1">
+        <path d="M7.5 9.5V23M7.5 13.5C7.5 10.7 9.7 9.5 11.5 9.5C13.5 9.5 14.7 11.2 14.7 13.5V23M14.7 13.5C14.7 10.7 16.9 9.5 18.7 9.5C20.7 9.5 21.9 11.2 21.9 13.5V22.5C21.9 25 23.9 26.1 26.3 24.7L29 22.5" />
+        <path d="M25.3 22L29 22.5L28 26.3" />
+      </g>
     </>
   )}
   {key === 'sagittarius' && (
     <>
-      <path d="M8 24L24 8" />
-      <path d="M16 8H24V16" />
-      <path d="M10.5 14.5L17.5 21.5" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.4">
+          <path d="M19.5 29V9.5" />
+          <path d="M14.5 14.5L19.5 9.5L24.5 14.5" />
+          <path d="M14.5 23.5H24.5" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.2">
+        <path d="M18 28.5V9" />
+        <path d="M13 14L18 9L23 14" />
+        <path d="M13 23H23" />
+      </g>
     </>
   )}
   {key === 'capricorn' && (
     <>
-      <path d="M7 9L11.5 21L16 11.5C16.8 9.8 19 9.5 20 11.2C20.6 12.2 20.4 14 19.5 16.5C18.8 18.5 19.6 21.2 21.8 21.5C24 21.8 25.5 20 25.2 18C24.8 16 22.8 15.5 21.2 16.8C19.4 18.2 18.8 22.5 15.5 25" />
+      {colored && (
+        <path
+          d="M9.5 10L14.5 23.5L19.5 13C20.4 11 22.8 10.7 23.9 12.6C24.6 13.8 24.3 15.8 23.3 18.6C22.5 20.9 23.4 24 25.9 24.3C28.4 24.6 30.1 22.6 29.7 20.3C29.3 18 27 17.5 25.2 19C23.2 20.6 22.5 25.4 18.8 28.2"
+          stroke={strokeShadow}
+          stroke-width="3.3"
+        />
+      )}
+      <path
+        d="M8 9.5L13 23L18 12.5C18.9 10.5 21.3 10.2 22.4 12.1C23.1 13.3 22.8 15.3 21.8 18.1C21 20.4 21.9 23.5 24.4 23.8C26.9 24.1 28.6 22.1 28.2 19.8C27.8 17.5 25.5 17 23.7 18.5C21.7 20.1 21 24.9 17.3 27.7"
+        stroke={strokeMain}
+        stroke-width="3.1"
+      />
     </>
   )}
   {key === 'aquarius' && (
     <>
-      <path d="M5.5 13L9.5 9.5L13.5 13L17.5 9.5L21.5 13L26.5 9.5" />
-      <path d="M5.5 21.5L9.5 18L13.5 21.5L17.5 18L21.5 21.5L26.5 18" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.4">
+          <path d="M7.5 15L12 11L16.5 15L21 11L25.5 15L31 11" />
+          <path d="M7.5 24.5L12 20.5L16.5 24.5L21 20.5L25.5 24.5L31 20.5" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.2">
+        <path d="M6 14.5L10.5 10.5L15 14.5L19.5 10.5L24 14.5L29.5 10.5" />
+        <path d="M6 24L10.5 20L15 24L19.5 20L24 24L29.5 20" />
+      </g>
     </>
   )}
   {key === 'pisces' && (
     <>
-      <path d="M8.5 7C12.5 11.5 12.5 20.5 8.5 25" />
-      <path d="M23.5 7C19.5 11.5 19.5 20.5 23.5 25" />
-      <path d="M6.5 16H25.5" />
+      {colored && (
+        <g stroke={strokeShadow} stroke-width="3.4">
+          <path d="M11 8.5C15.5 13.5 15.5 23.5 11 28.5" />
+          <path d="M28 8.5C23.5 13.5 23.5 23.5 28 28.5" />
+          <path d="M8.5 18.5H30.5" />
+        </g>
+      )}
+      <g stroke={strokeMain} stroke-width="3.2">
+        <path d="M9.5 8C14 13 14 23 9.5 28" />
+        <path d="M26.5 8C22 13 22 23 26.5 28" />
+        <path d="M7 18H29" />
+      </g>
     </>
   )}
 </svg>

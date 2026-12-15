@@ -1,0 +1,158 @@
+---
+const cards = [
+  {
+    category: 'TAROT',
+    title: 'Daily Tarot Spread',
+    description:
+      "Today's spread reveals what the universe wants you to know. Pull a card and let the meaning unfold.",
+    href: '/daily-tarot',
+    cta: 'Pull Your Cards →',
+    motif: 'daily-spread',
+  },
+  {
+    category: 'LOVE TAROT',
+    title: 'Past Lover Tarot Reading',
+    description:
+      'Curious what your past lover is thinking right now? Choose a Major Arcana card and uncover their lingering thoughts.',
+    href: '/past-lover-tarot-reading',
+    cta: 'Uncover Their Thoughts →',
+    motif: 'past-lover',
+  },
+  {
+    category: 'LOVE TAROT',
+    title: 'Mysterious Lover Tarot Reading',
+    description:
+      'Someone is thinking of you — but who, and why? Reveal what a mysterious admirer feels about you.',
+    href: '/mysterious-lover-tarot-reading',
+    cta: 'Reveal the Admirer →',
+    motif: 'mysterious-lover',
+  },
+];
+---
+
+<section class="py-16 sm:py-22 bg-discover-ice">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="eyebrow-label block mb-2">Cosmic Spotlight</span>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#20174d]">
+        Discover what's happening in the Universe now
+      </h2>
+      <p class="text-[#51596b] mt-3 text-base">
+        Explore our most beloved interactive tarot readings for daily clarity, emotional closure, and hidden romantic energy.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      {cards.map((card) => (
+        <a
+          href={card.href}
+          class="surface-card surface-card-hover overflow-hidden flex flex-col group"
+        >
+          <!-- Bespoke 200px Mystical SVG Cover Illustration -->
+          <div class="relative h-[200px] w-full overflow-hidden">
+            {card.motif === 'daily-spread' && (
+              <svg viewBox="0 0 400 200" class="w-full h-full object-cover block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="du-sky-1" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#141038" />
+                    <stop offset="50%" stop-color="#2e2172" />
+                    <stop offset="100%" stop-color="#5c31f6" />
+                  </linearGradient>
+                  <linearGradient id="du-gold-1" x1="120" y1="20" x2="280" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fce59f" />
+                    <stop offset="100%" stop-color="#d49b38" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#du-sky-1)" />
+                <circle cx="200" cy="100" r="88" stroke="#bf8cfe" stroke-opacity="0.28" stroke-dasharray="4 5" />
+                <circle cx="200" cy="100" r="62" stroke="#fce59f" stroke-opacity="0.32" />
+                <!-- Three fanned golden tarot cards -->
+                <g transform="translate(200 106)">
+                  <rect x="-78" y="-44" width="54" height="86" rx="7" transform="rotate(-14 -51 -1)" fill="#161b45" stroke="url(#du-gold-1)" stroke-width="1.6" />
+                  <rect x="24" y="-44" width="54" height="86" rx="7" transform="rotate(14 51 -1)" fill="#161b45" stroke="url(#du-gold-1)" stroke-width="1.6" />
+                  <rect x="-30" y="-52" width="60" height="96" rx="8" fill="#1e1854" stroke="url(#du-gold-1)" stroke-width="2" />
+                  <circle cx="0" cy="-4" r="14" fill="url(#du-gold-1)" fill-opacity="0.2" stroke="url(#du-gold-1)" stroke-width="1.2" />
+                  <path d="M0 -18l2.5 11.5L14 -4 2.5 -1.5 0 10 -2.5 -1.5 -14 -4 -2.5 -6.5 0 -18Z" fill="url(#du-gold-1)" />
+                </g>
+                <circle cx="58" cy="42" r="2.5" fill="#fce59f" />
+                <circle cx="342" cy="48" r="2.2" fill="#fce59f" />
+                <circle cx="322" cy="162" r="3" fill="#bf8cfe" />
+                <circle cx="72" cy="158" r="2" fill="#bf8cfe" />
+              </svg>
+            )}
+
+            {card.motif === 'past-lover' && (
+              <svg viewBox="0 0 400 200" class="w-full h-full object-cover block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="du-sky-2" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1b0f3e" />
+                    <stop offset="50%" stop-color="#4e1e86" />
+                    <stop offset="100%" stop-color="#8b45f4" />
+                  </linearGradient>
+                  <linearGradient id="du-gold-2" x1="140" y1="30" x2="260" y2="170" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffe7b2" />
+                    <stop offset="100%" stop-color="#e39c58" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#du-sky-2)" />
+                <!-- Constellation Halo & Twin Moons -->
+                <circle cx="200" cy="100" r="82" stroke="#f5b8ff" stroke-opacity="0.26" stroke-dasharray="3 5" />
+                <path d="M112 72a18 18 0 1 0 0 34 14 14 0 1 1 0-34Z" fill="url(#du-gold-2)" opacity="0.85" />
+                <path d="M288 72a18 18 0 1 1 0 34 14 14 0 1 0 0-34Z" fill="url(#du-gold-2)" opacity="0.85" />
+                <!-- Glowing Heart + Golden Tarot Arch -->
+                <path d="M164 156V84c0-22 16-38 36-38s36 16 36 38v72" stroke="url(#du-gold-2)" stroke-width="1.8" fill="#1b0f3e" fill-opacity="0.55" />
+                <path d="M200 132S172 114 172 95c0-9 7-15 15-15 5.5 0 10 3 13 7.5 3-4.5 7.5-7.5 13-7.5 8 0 15 6 15 15 0 19-28 37-28 37Z" fill="#f0b8ff" fill-opacity="0.3" stroke="url(#du-gold-2)" stroke-width="2" />
+                <path d="M200 92l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2 2.2-6.8Z" fill="#ffffff" />
+                <circle cx="64" cy="46" r="2.2" fill="#ffe7b2" />
+                <circle cx="336" cy="54" r="2.5" fill="#ffe7b2" />
+                <circle cx="88" cy="160" r="2" fill="#f0b8ff" />
+              </svg>
+            )}
+
+            {card.motif === 'mysterious-lover' && (
+              <svg viewBox="0 0 400 200" class="w-full h-full object-cover block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="du-sky-3" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#081a44" />
+                    <stop offset="52%" stop-color="#222575" />
+                    <stop offset="100%" stop-color="#6169f6" />
+                  </linearGradient>
+                  <linearGradient id="du-gold-3" x1="150" y1="20" x2="250" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f7e3a1" />
+                    <stop offset="100%" stop-color="#bf8cfe" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#du-sky-3)" />
+                <path d="M56 144L126 84L200 112L274 70L344 132" stroke="#a5b4fc" stroke-opacity="0.35" stroke-width="1.2" />
+                <circle cx="200" cy="100" r="72" stroke="#a5b4fc" stroke-opacity="0.3" stroke-dasharray="4 4" />
+                <circle cx="200" cy="100" r="46" fill="#081a44" fill-opacity="0.55" stroke="url(#du-gold-3)" stroke-width="1.8" />
+                <!-- Mystic Eye / Crescent Veil -->
+                <path d="M162 100C172 82 186 74 200 74C214 74 228 82 238 100C228 118 214 126 200 126C186 126 172 118 162 100Z" stroke="url(#du-gold-3)" stroke-width="2" fill="#6169f6" fill-opacity="0.22" />
+                <circle cx="200" cy="100" r="11" fill="url(#du-gold-3)" />
+                <circle cx="200" cy="100" r="4.5" fill="#081a44" />
+                <path d="M200 34l2.4 7.6 7.6 2.4-7.6 2.4-2.4 7.6-2.4-7.6-7.6-2.4 7.6-2.4 2.4-7.6Z" fill="#ffffff" />
+                <circle cx="126" cy="84" r="3" fill="#f7e3a1" />
+                <circle cx="274" cy="70" r="3" fill="#f7e3a1" />
+              </svg>
+            )}
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <span class="eyebrow-label block mb-2">{card.category}</span>
+              <h3 class="font-editorial text-2xl font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors leading-snug">
+                {card.title}
+              </h3>
+              <p class="text-sm text-[#51596b] mt-2.5 leading-relaxed">
+                {card.description}
+              </p>
+            </div>
+            <span class="mt-5 inline-flex items-center text-sm font-bold text-[#5c31f6] group-hover:translate-x-1 transition-transform">
+              {card.cta}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

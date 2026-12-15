@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LoveTarotOracle from '../components/LoveTarotOracle.astro';
+import DiscoverUniverse from '../components/DiscoverUniverse.astro';
+---
+
+<BaseLayout
+  title="Past Lover Tarot Reading — What Are They Thinking Right Now?"
+  description="Draw a free Major Arcana tarot card to uncover what your past lover is thinking right now, unfinished emotional chords, and whether closure or renewal serves you best."
+  canonicalPath="/past-lover-tarot-reading"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Past Lover Tarot Reading', path: '/past-lover-tarot-reading' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Free Love Tarot Reading</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Past Lover Tarot Reading
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        Curious what your past lover is thinking right now? Choose a Major Arcana card below to uncover their lingering energy and your clearest path forward.
+      </p>
+    </div>
+  </section>
+
+  <LoveTarotOracle mode="past-lover" />
+  <DiscoverUniverse />
+</BaseLayout>

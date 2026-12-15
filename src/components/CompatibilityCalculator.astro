@@ -238,6 +238,16 @@ const isLove = mode === 'love';
     if (fricEl) fricEl.innerHTML = friction.map((t) => `<li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>${t}</span></li>`).join('');
   }
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const q1 = urlParams.get('s1');
+  const q2 = urlParams.get('s2');
+  if (q1 && selectOne && 'value' in selectOne && zodiacSigns.some((s) => s.slug === q1)) {
+    selectOne.value = q1;
+  }
+  if (q2 && selectTwo && 'value' in selectTwo && zodiacSigns.some((s) => s.slug === q2)) {
+    selectTwo.value = q2;
+  }
+
   selectOne?.addEventListener('change', renderCompatibility);
   selectTwo?.addEventListener('change', renderCompatibility);
   renderCompatibility();

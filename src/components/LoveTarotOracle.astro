@@ -1,0 +1,169 @@
+---
+import tarotCards from '../data/tarot-cards.json';
+
+export interface Props {
+  mode: 'past-lover' | 'mysterious-lover';
+}
+
+const { mode } = Astro.props;
+const majorArcana = tarotCards.filter((c) => c.arcana === 'Major Arcana');
+const isPast = mode === 'past-lover';
+---
+
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+  <div class="surface-card p-6 sm:p-10">
+    <!-- Mystery Gold-Foil Major Arcana Fan Picker -->
+    <div id="love-tarot-picker">
+      <p class="text-center text-sm sm:text-base font-semibold text-[#20174d] mb-6">
+        {isPast
+          ? 'Bring your past lover to mind, breathe calmly, and choose the Major Arcana card calling to you:'
+          : 'Quiet your thoughts, imagine the person admiring you from afar, and choose one Major Arcana card:'}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-5">
+        {[0, 1, 2, 3, 4].map((idx) => (
+          <button
+            type="button"
+            data-love-pick={idx}
+            aria-label={`Choose Major Arcana card ${idx + 1}`}
+            class="love-tarot-pick w-24 sm:w-32 h-38 sm:h-48 rounded-[14px] bg-gradient-to-br from-[#0c1534] via-[#1c2357] to-[#34237a] border-2 border-[#d8b15a]/65 shadow-[0_12px_28px_rgba(8,26,68,0.22)] hover:-translate-y-2.5 hover:border-[#f5d57d] transition-all cursor-pointer flex items-center justify-center p-2.5"
+          >
+            <div class="w-full h-full rounded-lg border border-[#d8b15a]/40 flex flex-col items-center justify-center">
+              <svg class="w-11 h-11 text-[#f3d485]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" />
+                <path d="M24 9l3 12 12 3-12 3-3 12-3-12-12-3 12-3 3-12Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="24" cy="24" r="3" fill="#ffffff" />
+              </svg>
+              <span class="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#f7df99]">
+                Card {idx + 1}
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- 3D Flip Result -->
+    <div id="love-tarot-result" class="hidden">
+      <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 items-center">
+        <div class="tarot-perspective w-[236px] h-[350px] mx-auto">
+          <div id="love-card-inner" class="tarot-card-inner">
+            <div class="tarot-card-face bg-[#0d1735] border-2 border-[#d8b15a]/70 flex items-center justify-center">
+              <span class="text-[#f7df99] text-xs font-bold uppercase tracking-widest">Revealing...</span>
+            </div>
+            <div
+              id="love-card-front"
+              class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_16px_38px_rgba(92,49,246,0.16)] p-5 flex flex-col justify-between text-center"
+            ></div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="eyebrow-label">{isPast ? 'Past Lover Energy' : 'Mysterious Admirer Energy'}</span>
+            <span id="love-card-orient" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6]"></span>
+          </div>
+
+          <h2 id="love-card-name" class="font-editorial text-3xl font-bold text-[#081a44]"></h2>
+
+          <div class="rounded-xl bg-[#f7f6ff] border border-[#dcd6ff] p-4 sm:p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">
+              {isPast ? 'What They Are Thinking Right Now' : 'Who Is Thinking of You & Why'}
+            </h3>
+            <p id="love-card-core" class="text-sm sm:text-base text-[#20174d] font-medium leading-relaxed"></p>
+          </div>
+
+          <p id="love-card-detail" class="text-sm text-[#51596b] leading-relaxed"></p>
+
+          <div class="rounded-xl bg-[#20174d] text-white p-4 sm:p-5 text-sm">
+            <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1">
+              {isPast ? 'Guidance for Your Heart' : 'How to Welcome This Connection'}
+            </span>
+            <p id="love-card-advice" class="text-white/90 leading-relaxed"></p>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <button id="love-tarot-reset" type="button" class="btn-cta-gradient px-6 py-3 text-sm cursor-pointer">
+              Draw Another Card ↻
+            </button>
+            <a id="love-card-link" href="/tarot-card-meanings" class="text-sm font-bold text-[#5c31f6] hover:underline">
+              Explore Full Card Meaning →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ majorArcana, isPast }}>
+  const picker = document.getElementById('love-tarot-picker');
+  const result = document.getElementById('love-tarot-result');
+  const cardInner = document.getElementById('love-card-inner');
+  const cardFront = document.getElementById('love-card-front');
+  const resetBtn = document.getElementById('love-tarot-reset');
+
+  function revealLoveCard() {
+    const card = majorArcana[Math.floor(Math.random() * majorArcana.length)];
+    const isReversed = Math.random() < 0.25;
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText('love-card-name', `${card.name} (${card.number})`);
+    const orientEl = document.getElementById('love-card-orient');
+    if (orientEl) {
+      orientEl.textContent = isReversed ? 'Reversed' : 'Upright';
+      orientEl.className = isReversed
+        ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800'
+        : 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6]';
+    }
+
+    const coreText = isPast
+      ? `${card.love} ${isReversed ? 'Because this card appeared reversed, unspoken feelings or unresolved pride may still be clouding their clarity.' : 'Their thoughts linger around the emotional lessons and genuine spark you shared.'}`
+      : `${card.love} ${isReversed ? 'This admirer feels drawn to your aura yet hesitates to reveal their true intentions until the timing feels safe.' : 'Someone in your orbit feels quietly magnetized by your presence, authenticity, and emotional depth.'}`;
+
+    setText('love-card-core', coreText);
+    setText('love-card-detail', isReversed ? card.reversed : card.upright);
+    setText('love-card-advice', card.advice);
+
+    const linkEl = document.getElementById('love-card-link');
+    if (linkEl) linkEl.setAttribute('href', `/tarot-card-meanings/${card.slug}`);
+
+    if (cardFront) {
+      cardFront.innerHTML = `
+        <div class="text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6]">${card.number} · ${card.element}</div>
+        <div class="my-auto py-2">
+          <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#efedff] text-[#5c31f6] flex items-center justify-center ${isReversed ? 'rotate-180' : ''}">
+            <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="18" cy="18" r="13" stroke-dasharray="3 3" />
+              <path d="M18 6l2.6 9.4L30 18l-9.4 2.6L18 30l-2.6-9.4L6 18l9.4-2.6L18 6Z" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+          </div>
+          <h3 class="font-editorial text-xl font-bold text-[#081a44]">${card.name}</h3>
+          <p class="text-xs text-[#6b748a] mt-1">Major Arcana · ${card.astrology}</p>
+        </div>
+        <div class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">${isReversed ? 'Reversed' : 'Upright'}</div>
+      `;
+    }
+
+    picker?.classList.add('hidden');
+    result?.classList.remove('hidden');
+    cardInner?.classList.remove('is-flipped');
+    requestAnimationFrame(() => {
+      setTimeout(() => cardInner?.classList.add('is-flipped'), 60);
+    });
+  }
+
+  document.querySelectorAll('.love-tarot-pick').forEach((btn) => {
+    btn.addEventListener('click', revealLoveCard);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    cardInner?.classList.remove('is-flipped');
+    result?.classList.add('hidden');
+    picker?.classList.remove('hidden');
+  });
+</script>

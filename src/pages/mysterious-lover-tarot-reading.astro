@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LoveTarotOracle from '../components/LoveTarotOracle.astro';
+import DiscoverUniverse from '../components/DiscoverUniverse.astro';
+---
+
+<BaseLayout
+  title="Mysterious Lover Tarot Reading — Who Is Secretly Thinking of You?"
+  description="Reveal what a mysterious admirer feels about you with a free interactive Major Arcana tarot card reading."
+  canonicalPath="/mysterious-lover-tarot-reading"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Mysterious Lover Tarot Reading', path: '/mysterious-lover-tarot-reading' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Free Love Tarot Reading</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Mysterious Lover Tarot Reading
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        Someone is thinking of you — but who, and why? Select a Major Arcana card below to uncover the hidden feelings and romantic energy gravitating toward you.
+      </p>
+    </div>
+  </section>
+
+  <LoveTarotOracle mode="mysterious-lover" />
+  <DiscoverUniverse />
+</BaseLayout>

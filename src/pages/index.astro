@@ -1,191 +1,128 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ZodiacIcon from '../components/ZodiacIcon.astro';
 import ArchetypeEmblem from '../components/ArchetypeEmblem.astro';
+import HomeHoroscopeWidget from '../components/HomeHoroscopeWidget.astro';
+import HomeTarotReveal from '../components/HomeTarotReveal.astro';
+import DiscoverUniverse from '../components/DiscoverUniverse.astro';
 import NewsletterModal from '../components/NewsletterModal.astro';
-import zodiacSigns from '../data/zodiac-signs.json';
 import archetypes from '../data/archetypes.json';
-import { getDailyItem, getFormattedUtcDate } from '../utils/dailyRotation';
-
-const todayDate = getFormattedUtcDate();
-const signsWithDaily = zodiacSigns.map((sign) => ({
-  ...sign,
-  today: getDailyItem(sign.dailyHoroscopes, `horoscope-${sign.slug}`),
-}));
-
-const discoverReadings = [
-  {
-    category: 'TAROT READING',
-    title: 'Daily Tarot Spread',
-    description:
-      'Draw a three-card Past, Present, and Future spread to uncover hidden patterns, clarify today’s energy, and align your next decision.',
-    href: '/daily-tarot',
-    cta: 'Draw 3 Cards →',
-    theme: 'from-[#20174d] via-[#34237a] to-[#5c31f6]',
-    accent: '#bf8cfe',
-    motif: 'sun-moon',
-  },
-  {
-    category: 'LOVE TAROT',
-    title: 'Past Lover Tarot Reading',
-    description:
-      'Reflect on unfinished emotional chords, lessons carried from a former bond, and whether closure or renewal serves your heart best.',
-    href: '/daily-tarot?spread=past-lover',
-    cta: 'Begin Love Spread →',
-    theme: 'from-[#1c1347] via-[#4a218c] to-[#874cf8]',
-    accent: '#f0b8ff',
-    motif: 'twin-hearts',
-  },
-  {
-    category: 'DESTINY TAROT',
-    title: 'Mysterious Lover Tarot Reading',
-    description:
-      'Explore the unseen chemistry, unspoken intentions, and archetype energy of someone entering—or quietly circling—your romantic orbit.',
-    href: '/daily-tarot?spread=mysterious-lover',
-    cta: 'Reveal the Mystery →',
-    theme: 'from-[#081a44] via-[#262575] to-[#6169f6]',
-    accent: '#a5b4fc',
-    motif: 'celestial-veil',
-  },
-];
 ---
 
 <BaseLayout
   title="Indivitualzodiologist — Archetypes, Daily Horoscopes, Tarot & Self-Discovery"
-  description="Uncover your psychological archetype, read your free daily zodiac horoscope, draw interactive tarot spreads, and explore love & work compatibility."
+  description="Uncover your psychological archetype, read your free daily zodiac horoscope, reveal your Tarot Card of the Day, and explore love & work compatibility."
   canonicalPath="/"
   schemaType="WebSite"
 >
-  <!-- 1. HERO SECTION -->
-  <section class="relative overflow-hidden bg-hero-lavender pt-14 pb-20 sm:pt-20 sm:pb-24">
-    <!-- Refined Celestial SVG Accents -->
+  <!-- 1. HERO SECTION WITH LAYERED CELESTIAL BACKDROP & 12 COLORFUL ARCHETYPE BADGES -->
+  <section class="relative overflow-hidden bg-hero-lavender pt-12 pb-16 sm:pt-16 sm:pb-22 border-b border-[#20174d]/6">
+    <!-- Layered Celestial Radial Glows & Constellation SVG Accents -->
+    <div
+      class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full opacity-55 blur-3xl"
+      style="background: radial-gradient(circle, rgba(191,140,254,0.34) 0%, rgba(247,223,153,0.16) 50%, rgba(255,255,255,0) 75%);"
+      aria-hidden="true"
+    ></div>
+
     <svg
-      class="pointer-events-none absolute -top-12 right-0 w-[440px] h-[440px] text-[#5c31f6]/12"
-      viewBox="0 0 400 400"
+      class="pointer-events-none absolute top-0 right-0 w-[440px] h-[440px] text-[#5c31f6]/14"
+      viewBox="0 0 420 420"
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="240" cy="170" r="140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-      <circle cx="240" cy="170" r="95" stroke="currentColor" stroke-width="1" />
-      <path d="M125 90L195 140L275 110L320 190L245 245" stroke="currentColor" stroke-width="1.2" />
-      <circle cx="125" cy="90" r="3.5" fill="currentColor" />
-      <circle cx="195" cy="140" r="4.5" fill="currentColor" />
-      <circle cx="275" cy="110" r="3.5" fill="currentColor" />
-      <circle cx="320" cy="190" r="4" fill="currentColor" />
-      <circle cx="245" cy="245" r="3" fill="currentColor" />
+      <circle cx="270" cy="150" r="142" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+      <circle cx="270" cy="150" r="96" stroke="#d8b15a" stroke-opacity="0.38" stroke-width="1" />
+      <path d="M148 80L215 128L298 98L348 182L272 246" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="148" cy="80" r="3.5" fill="currentColor" />
+      <circle cx="215" cy="128" r="4.5" fill="#d8b15a" />
+      <circle cx="298" cy="98" r="3.5" fill="currentColor" />
+      <circle cx="348" cy="182" r="4" fill="#d8b15a" />
+      <circle cx="272" cy="246" r="3" fill="currentColor" />
+      <path d="M332 64a16 16 0 1 0 14 26 12 12 0 1 1-14-26Z" fill="#d8b15a" fill-opacity="0.35" />
     </svg>
+
     <svg
-      class="pointer-events-none absolute bottom-0 -left-16 w-[300px] h-[300px] text-[#5c31f6]/10"
-      viewBox="0 0 300 300"
+      class="pointer-events-none absolute bottom-0 -left-12 w-[320px] h-[320px] text-[#5c31f6]/12"
+      viewBox="0 0 320 320"
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="120" cy="180" r="105" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />
-      <path d="M120 120L128 172L180 180L128 188L120 240L112 188L60 180L112 172L120 120Z" fill="currentColor" opacity="0.35" />
+      <circle cx="120" cy="200" r="110" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />
+      <path d="M120 132L129 191L188 200L129 209L120 268L111 209L52 200L111 191L120 132Z" fill="#d8b15a" fill-opacity="0.22" />
+      <path d="M62 96a14 14 0 1 1 18 20 11 11 0 1 0-18-20Z" fill="currentColor" fill-opacity="0.25" />
     </svg>
 
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-[#5c31f6]/15 shadow-xs mb-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#5c31f6]/15 shadow-xs mb-5">
         <span class="eyebrow-label tracking-[0.14em]">Archetypes · Astrology · Tarot</span>
       </div>
 
-      <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-[#20174d] leading-[1.12] max-w-4xl mx-auto">
-        Decode Your Inner Blueprint Through Archetypes, Astrology &amp; Tarot
+      <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-[#081a44] leading-[1.12] max-w-3xl mx-auto">
+        Welcome to Indivitualzodiologist
       </h1>
 
-      <p class="mt-6 text-base sm:text-lg text-[#51596b] max-w-2xl mx-auto leading-relaxed">
-        Step beyond surface-level predictions. Explore the 12 Jungian psychological archetypes, UTC-updated daily horoscopes, interactive tarot spreads, and cosmic compatibility designed for authentic self-discovery.
+      <p class="mt-3 text-base sm:text-lg text-[#51596b] max-w-2xl mx-auto leading-relaxed">
+        Choose your psychological archetype below, or take our free 3-minute quiz to decode who you are and who you can become.
       </p>
 
-      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a
-          href="/archetype-quiz"
-          class="btn-cta-gradient px-8 py-4 text-base inline-flex items-center gap-2"
-        >
-          Take the Free Archetype Quiz →
-        </a>
-        <a
-          href="/horoscope"
-          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#20174d] font-semibold text-base border border-[#20174d]/14 hover:border-[#5c31f6] hover:text-[#5c31f6] shadow-xs transition-all"
-        >
-          Read Today's Horoscope
-        </a>
-      </div>
-
-      <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto text-left">
-        <div class="bg-white/80 backdrop-blur-xs rounded-xl px-4 py-3 border border-[#20174d]/6">
-          <p class="font-editorial font-bold text-xl text-[#20174d]">12 Signs</p>
-          <p class="text-xs text-[#6b748a] mt-0.5">Daily UTC Horoscopes</p>
-        </div>
-        <div class="bg-white/80 backdrop-blur-xs rounded-xl px-4 py-3 border border-[#20174d]/6">
-          <p class="font-editorial font-bold text-xl text-[#20174d]">12 Archetypes</p>
-          <p class="text-xs text-[#6b748a] mt-0.5">Jungian Psychology</p>
-        </div>
-        <div class="bg-white/80 backdrop-blur-xs rounded-xl px-4 py-3 border border-[#20174d]/6">
-          <p class="font-editorial font-bold text-xl text-[#20174d]">144 Pairs</p>
-          <p class="text-xs text-[#6b748a] mt-0.5">Love &amp; Work Synastry</p>
-        </div>
-        <div class="bg-white/80 backdrop-blur-xs rounded-xl px-4 py-3 border border-[#20174d]/6">
-          <p class="font-editorial font-bold text-xl text-[#20174d]">100% Free</p>
-          <p class="text-xs text-[#6b748a] mt-0.5">Instant Client Readings</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. TODAY'S HOROSCOPE QUICK SELECTOR (12 ZODIAC SIGNS) -->
-  <section class="py-16 sm:py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="eyebrow-label block mb-2">Daily Celestial Guidance · {todayDate}</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-[#20174d]">
-            Today's Horoscope by Zodiac Sign
-          </h2>
-          <p class="text-[#51596b] mt-2 max-w-2xl">
-            Select your Sun or Rising sign to unlock today’s rotating cosmic forecast, love outlook, career focus, and energy score.
-          </p>
-        </div>
-        <a href="/horoscope" class="text-sm font-bold text-[#5c31f6] hover:underline whitespace-nowrap">
-          View Full Daily Forecast →
-        </a>
-      </div>
-
-      <!-- 6x2 Desktop / 3x4 Mobile Responsive Grid -->
-      <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-5">
-        {signsWithDaily.map((sign) => (
+      <!-- 12 Colorful Circular Archetype Emblems (6x2 Desktop / 4x3 Mobile — Matched to image_3.png) -->
+      <div class="mt-8 grid grid-cols-4 sm:grid-cols-6 gap-y-5 gap-x-3 max-w-3xl mx-auto">
+        {archetypes.map((arch) => (
           <a
-            href={`/horoscope/${sign.slug}`}
-            class="surface-card surface-card-hover p-4 sm:p-5 flex flex-col items-center text-center group"
+            href={`/12-archetypes/${arch.slug}`}
+            class="group flex flex-col items-center text-center"
           >
-            <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center mb-3 group-hover:bg-[#5c31f6] group-hover:text-white transition-colors">
-              <ZodiacIcon sign={sign.slug} class="w-7 h-7" />
+            <div class="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_6px_20px_rgba(8,26,68,0.08)] border border-[#20174d]/6 flex items-center justify-center group-hover:-translate-y-1 group-hover:shadow-[0_12px_26px_rgba(92,49,246,0.16)] group-hover:border-[#dcd6ff] transition-all duration-200">
+              <ArchetypeEmblem slug={arch.slug} colored={true} class="w-8 h-8" />
             </div>
-            <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
-              {sign.name}
-            </h3>
-            <p class="text-[0.7rem] sm:text-xs font-medium text-[#6b748a] mt-0.5">
-              {sign.dateRange}
-            </p>
-            <p class="hidden sm:line-clamp-2 text-xs text-[#51596b] mt-2.5 leading-relaxed">
-              {sign.today.snippet}
-            </p>
+            <span class="mt-2 text-xs font-semibold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+              {arch.name}
+            </span>
           </a>
         ))}
       </div>
+
+      <!-- Editorial Sub-Callout & Primary CTAs -->
+      <div class="mt-10 max-w-xl mx-auto">
+        <p class="font-editorial text-xl sm:text-2xl font-bold text-[#081a44]">
+          It’s so great that you get me
+        </p>
+        <p class="text-sm sm:text-base text-[#51596b] mt-1.5">
+          Take Indivitualzodiologist's free archetype quiz and uncover your core strengths, shadow patterns, and daily cosmic guidance.
+        </p>
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="/archetype-quiz"
+            class="btn-cta-gradient px-8 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"
+          >
+            Discover Archetype Quiz →
+          </a>
+          <a
+            href="/horoscope"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#20174d] font-semibold text-sm sm:text-base border border-[#20174d]/14 hover:border-[#5c31f6] hover:text-[#5c31f6] shadow-xs transition-all"
+          >
+            Read Today's Horoscope
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 3. EXPLORE THE 12 PSYCHOLOGICAL ARCHETYPES -->
+  <!-- 2. UPGRADED 2-COLUMN INTERACTIVE HOROSCOPE WIDGET -->
+  <HomeHoroscopeWidget />
+
+  <!-- 3. INTERACTIVE "CARD OF THE DAY" TAROT SECTION -->
+  <HomeTarotReveal />
+
+  <!-- 4. EXPLORE THE 12 PSYCHOLOGICAL ARCHETYPES SECTION -->
   <section class="py-16 sm:py-20 bg-[#f9f9ff] border-y border-[#20174d]/6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="eyebrow-label block mb-2">Jungian Personality Architecture</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#20174d]">
           Explore the 12 Psychological Archetypes
         </h2>
         <p class="text-[#51596b] mt-3 leading-relaxed">
-          Rooted in Carl Jung's depth psychology, your dominant archetype reveals the core desire driving your choices, your hidden gifts, and the shadow patterns holding you back.
+          Rooted in Carl Jung's depth psychology, your dominant archetype illuminates the core desire shaping your choices, gifts, and growth edge.
         </p>
       </div>
 
@@ -197,10 +134,10 @@ const discoverReadings = [
           >
             <div>
               <div class="flex items-center justify-between mb-3.5">
-                <div class="w-11 h-11 rounded-xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center group-hover:bg-[#5c31f6] group-hover:text-white transition-colors">
-                  <ArchetypeEmblem slug={arch.slug} class="w-6 h-6" />
+                <div class="w-12 h-12 rounded-2xl bg-[#f7f6ff] border border-[#e6e2ff] flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <ArchetypeEmblem slug={arch.slug} colored={true} class="w-7 h-7" />
                 </div>
-                <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a] bg-[#ebeff5] px-2.5 py-1 rounded-full">
+                <span class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a] bg-[#efedff]/70 px-2.5 py-1 rounded-full">
                   {arch.group}
                 </span>
               </div>
@@ -221,7 +158,7 @@ const discoverReadings = [
         ))}
       </div>
 
-      <!-- Highlighted Archetype Quiz Callout Banner -->
+      <!-- Highlighted Archetype Quiz Banner -->
       <div class="mt-10 rounded-2xl bg-[#20174d] text-white p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-[0_14px_36px_rgba(8,26,68,0.18)]">
         <div class="max-w-2xl">
           <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#bf8cfe] block mb-2">
@@ -249,162 +186,107 @@ const discoverReadings = [
     </div>
   </section>
 
-  <!-- 4. INTERACTIVE READINGS & SPIRITUAL TOOLS STRIP -->
+  <!-- 5. INTERACTIVE SPIRITUAL TOOLS STRIP WITH BESPOKE MYSTICAL ARTWORK -->
   <section class="py-16 sm:py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="eyebrow-label block mb-2">Interactive Self-Discovery Tools</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#20174d]">
           Free Instant Readings &amp; Cosmic Calculators
         </h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <a href="/daily-tarot" class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+        <a href="/love-compatibility" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <rect x="4" y="3" width="10" height="16" rx="2" />
-                <path d="M14 7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2" />
+            <div class="h-28 bg-gradient-to-br from-[#35135e] via-[#6b21a8] to-[#ec4899] flex items-center justify-center relative overflow-hidden">
+              <svg class="w-24 h-24 text-white/90" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <circle cx="48" cy="48" r="34" stroke="#f9a8d4" stroke-opacity="0.4" stroke-dasharray="3 4" />
+                <path d="M48 67S27 54 27 39c0-6.8 5.2-11.5 11.5-11.5 4.2 0 7.6 2.2 9.5 5.6 1.9-3.4 5.3-5.6 9.5-5.6 6.3 0 11.5 4.7 11.5 11.5 0 15-21 28-21 28Z" fill="#fbcfe8" fill-opacity="0.28" stroke="#fde68a" stroke-width="2" />
               </svg>
             </div>
-            <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
-              Daily 3-Card Tarot
-            </h3>
-            <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
-              Shuffle the deck and reveal your Past, Present, and Future cards with smooth 3D card-flip insights.
-            </p>
+            <div class="p-6">
+              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+                Love Compatibility
+              </h3>
+              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+                Compare any two zodiac signs across all 144 pairings for romantic chemistry and emotional harmony.
+              </p>
+              <span class="mt-4 inline-block text-sm font-bold text-[#5c31f6]">Check Love Score →</span>
+            </div>
           </div>
-          <span class="mt-5 text-sm font-bold text-[#5c31f6]">Draw Your Spread →</span>
         </a>
 
-        <a href="/yes-no-tarot" class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+        <a href="/work-compatibility" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2-2.3 3.4" stroke-linecap="round" />
-                <circle cx="12" cy="17.2" r="0.8" fill="currentColor" />
+            <div class="h-28 bg-gradient-to-br from-[#081a44] via-[#1d3b8a] to-[#5c31f6] flex items-center justify-center relative overflow-hidden">
+              <svg class="w-24 h-24 text-white/90" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <circle cx="38" cy="48" r="20" stroke="#93c5fd" stroke-width="1.8" fill="#60a5fa" fill-opacity="0.18" />
+                <circle cx="58" cy="48" r="20" stroke="#fde68a" stroke-width="1.8" fill="#bf8cfe" fill-opacity="0.22" />
+                <path d="M48 36l2 9 9 2-9 2-2 9-2-9-9-2 9-2 2-9Z" fill="#ffffff" />
               </svg>
             </div>
-            <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
-              Yes / No Tarot
-            </h3>
-            <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
-              Focus on a pressing decision and draw a single intuitive card for a clear Yes, No, or Maybe verdict.
-            </p>
+            <div class="p-6">
+              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+                Work Compatibility
+              </h3>
+              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+                Discover co-founder, colleague, and leadership synergy scores with practical communication insights.
+              </p>
+              <span class="mt-4 inline-block text-sm font-bold text-[#5c31f6]">Check Work Synergy →</span>
+            </div>
           </div>
-          <span class="mt-5 text-sm font-bold text-[#5c31f6]">Ask a Question →</span>
         </a>
 
-        <a href="/love-compatibility" class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+        <a href="/angel-number" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <path d="M12 20.5S4.5 15.6 4.5 9.8C4.5 7 6.7 5 9.3 5c1.5 0 2.7.8 2.7 2 0-1.2 1.2-2 2.7-2 2.6 0 4.8 2 4.8 4.8 0 5.8-7.5 10.7-7.5 10.7Z" />
+            <div class="h-28 bg-gradient-to-br from-[#191246] via-[#43239d] to-[#818cf8] flex items-center justify-center relative overflow-hidden">
+              <svg class="w-32 h-24 text-white/90" viewBox="0 0 128 96" fill="none" aria-hidden="true">
+                <circle cx="64" cy="48" r="34" stroke="#fde68a" stroke-opacity="0.45" stroke-dasharray="3 4" />
+                <text x="64" y="56" text-anchor="middle" fill="#fef3c7" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="2">1111</text>
               </svg>
             </div>
-            <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
-              Love &amp; Work Compatibility
-            </h3>
-            <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
-              Compare any two zodiac signs across all 144 combinations for romantic chemistry and workplace synergy.
-            </p>
+            <div class="p-6">
+              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+                Angel Numbers
+              </h3>
+              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+                Spotting 111, 444, 777, or 1111 everywhere? Decode recurring synchronicities for love and purpose.
+              </p>
+              <span class="mt-4 inline-block text-sm font-bold text-[#5c31f6]">Decode Numbers →</span>
+            </div>
           </div>
-          <span class="mt-5 text-sm font-bold text-[#5c31f6]">Check Compatibility →</span>
         </a>
 
-        <a href="/angel-number" class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+        <a href="/tarot-card-meanings" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z" />
+            <div class="h-28 bg-gradient-to-br from-[#0d1735] via-[#271b68] to-[#6169f6] flex items-center justify-center relative overflow-hidden">
+              <svg class="w-24 h-24 text-white/90" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <rect x="28" y="16" width="40" height="64" rx="6" fill="#131f47" stroke="#f3d485" stroke-width="1.8" />
+                <circle cx="48" cy="42" r="10" stroke="#f3d485" stroke-width="1.4" />
+                <path d="M48 30l2 9 9 2-9 2-2 9-2-9-9-2 9-2 2-9Z" fill="#f3d485" />
+                <line x1="36" y1="68" x2="60" y2="68" stroke="#bf8cfe" stroke-width="1.6" stroke-linecap="round" />
               </svg>
             </div>
-            <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
-              Angel Numbers
-            </h3>
-            <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
-              Spotting 111, 444, or 1111 everywhere? Decode recurring numerical synchronicities for love and purpose.
-            </p>
+            <div class="p-6">
+              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+                Tarot Card Meanings
+              </h3>
+              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+                Browse upright, reversed, love, wealth, and Yes/No interpretations across the Major &amp; Minor Arcana.
+              </p>
+              <span class="mt-4 inline-block text-sm font-bold text-[#5c31f6]">Explore Library →</span>
+            </div>
           </div>
-          <span class="mt-5 text-sm font-bold text-[#5c31f6]">Decode Numbers →</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. "DISCOVER WHAT'S HAPPENING IN THE UNIVERSE NOW" SECTION -->
-  <section class="py-16 sm:py-22 bg-discover-ice">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="eyebrow-label block mb-2">Featured Readings &amp; Spreads</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-[#20174d]">
-          Discover what's happening in the Universe now
-        </h2>
-        <p class="text-[#51596b] mt-3">
-          Tap into curated tarot readings crafted for clarity in love, destiny, and everyday alignment.
-        </p>
-      </div>
+  <!-- 6. REUSABLE "DISCOVER WHAT'S HAPPENING IN THE UNIVERSE NOW" -->
+  <DiscoverUniverse />
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        {discoverReadings.map((card) => (
-          <a
-            href={card.href}
-            class="surface-card surface-card-hover overflow-hidden flex flex-col group"
-          >
-            <!-- Mystical Inline SVG + Gradient Cover Banner -->
-            <div class={`relative h-48 bg-gradient-to-br ${card.theme} p-6 flex items-center justify-center overflow-hidden`}>
-              <svg class="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 360 200" fill="none" aria-hidden="true">
-                <circle cx="180" cy="100" r="78" stroke={card.accent} stroke-width="1" stroke-dasharray="4 5" />
-                <circle cx="180" cy="100" r="52" stroke={card.accent} stroke-width="1" />
-                <circle cx="62" cy="44" r="2.5" fill={card.accent} />
-                <circle cx="305" cy="56" r="2" fill={card.accent} />
-                <circle cx="290" cy="158" r="3" fill={card.accent} />
-                <circle cx="78" cy="152" r="2" fill={card.accent} />
-              </svg>
-              {card.motif === 'sun-moon' && (
-                <svg class="relative w-20 h-20 text-white" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                  <circle cx="40" cy="40" r="16" stroke="#bf8cfe" stroke-width="2" />
-                  <path d="M40 12v8M40 60v8M12 40h8M60 40h8M20 20l6 6M54 54l6 6M60 20l-6 6M26 54l-6 6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-                  <circle cx="40" cy="40" r="7" fill="#bf8cfe" />
-                </svg>
-              )}
-              {card.motif === 'twin-hearts' && (
-                <svg class="relative w-20 h-20 text-white" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                  <path d="M40 58S20 45 20 31c0-6.5 5-11 11-11 4 0 7.2 2 9 5.2C41.8 22 45 20 49 20c6 0 11 4.5 11 11 0 14-20 27-20 27Z" stroke="#f0b8ff" stroke-width="2.2" fill="#bf8cfe" fill-opacity="0.22" />
-                  <path d="M40 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#ffffff" />
-                </svg>
-              )}
-              {card.motif === 'celestial-veil' && (
-                <svg class="relative w-20 h-20 text-white" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                  <path d="M46 18a22 22 0 1 0 16 36 18 18 0 1 1-16-36Z" stroke="#a5b4fc" stroke-width="2.2" fill="#a5b4fc" fill-opacity="0.25" />
-                  <path d="M52 24l1.8 4.8 4.8 1.8-4.8 1.8-1.8 4.8-1.8-4.8-4.8-1.8 4.8-1.8L52 24Z" fill="#ffffff" />
-                </svg>
-              )}
-            </div>
-
-            <div class="p-6 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="eyebrow-label block mb-2">{card.category}</span>
-                <h3 class="font-editorial text-2xl font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors leading-snug">
-                  {card.title}
-                </h3>
-                <p class="text-sm text-[#51596b] mt-2.5 leading-relaxed">
-                  {card.description}
-                </p>
-              </div>
-              <span class="mt-5 inline-flex items-center text-sm font-bold text-[#5c31f6] group-hover:translate-x-1 transition-transform">
-                {card.cta}
-              </span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. NEWSLETTER BANNER & ACCESSIBLE MODAL -->
+  <!-- 7. NEWSLETTER BANNER & ACCESSIBLE MODAL -->
   <div class="bg-[#ebeff5]/60 pb-6">
     <NewsletterModal />
   </div>
