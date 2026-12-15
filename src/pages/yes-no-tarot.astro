@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import tarotCards from '../data/tarot-cards.json';
+import { tarotToolCards } from '../data/tarot/index';
 ---
 
 <BaseLayout
   title="Free Yes / No Tarot Reading — Instant One-Card Answer"
-  description="Ask a clear Yes or No question and draw a single Tarot card with smooth 3D flip animation for an instant Yes, No, or Maybe interpretation."
+  description="Ask a clear Yes or No question and draw a card from the complete 78-card Rider-Waite 1909 Tarot deck with smooth 3D flip animation for an instant Yes, No, or Maybe verdict."
   canonicalPath="/yes-no-tarot"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -14,7 +14,7 @@ import tarotCards from '../data/tarot-cards.json';
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Instant One-Card Oracle</span>
+      <span class="eyebrow-label block mb-2">Instant 78-Card Oracle</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         Yes or No Tarot Reading
       </h1>
@@ -49,14 +49,14 @@ import tarotCards from '../data/tarot-cards.json';
               type="button"
               data-pick={idx}
               aria-label={`Choose mystery tarot card ${idx + 1}`}
-              class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-gradient-to-br from-[#20174d] via-[#34237a] to-[#5c31f6] border-2 border-[#bf8cfe]/40 shadow-[0_10px_24px_rgba(8,26,68,0.2)] hover:-translate-y-2 hover:border-[#bf8cfe] transition-all cursor-pointer flex items-center justify-center p-2"
+              class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-gradient-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] border-2 border-[#d8b15a]/55 shadow-[0_10px_24px_rgba(8,26,68,0.2)] hover:-translate-y-2 hover:border-[#f3d485] transition-all cursor-pointer flex items-center justify-center p-2"
             >
-              <div class="w-full h-full rounded-lg border border-[#bf8cfe]/30 flex flex-col items-center justify-center">
-                <svg class="w-10 h-10 text-[#bf8cfe]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <div class="w-full h-full rounded-lg border border-[#d8b15a]/35 flex flex-col items-center justify-center">
+                <svg class="w-10 h-10 text-[#f3d485]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
                   <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3" />
                   <path d="M24 8l3 13 13 3-13 3-3 13-3-13-13-3 13-3 3-13Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.3" />
                 </svg>
-                <span class="mt-2 text-[0.62rem] font-bold uppercase tracking-widest text-white/85">
+                <span class="mt-2 text-[0.62rem] font-bold uppercase tracking-widest text-[#f7df99]">
                   Card {idx + 1}
                 </span>
               </div>
@@ -65,15 +65,15 @@ import tarotCards from '../data/tarot-cards.json';
         </div>
       </div>
 
-      <!-- 3D Flip Reveal Area -->
+      <!-- 3D Flip Reveal Area with Real Rider-Waite 1909 Card Art -->
       <div id="yesno-result-area" class="hidden">
         <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 items-center">
-          <div class="tarot-perspective w-[230px] h-[330px] mx-auto">
+          <div class="tarot-perspective w-[236px] h-[400px] mx-auto">
             <div id="yesno-card-inner" class="tarot-card-inner">
-              <div class="tarot-card-face bg-gradient-to-br from-[#20174d] via-[#34237a] to-[#5c31f6] border-2 border-[#bf8cfe]/50 flex items-center justify-center">
-                <span class="text-white text-xs font-bold uppercase tracking-widest">Revealing...</span>
+              <div class="tarot-card-face bg-[#0d1735] border-2 border-[#d8b15a]/65 flex items-center justify-center">
+                <span class="text-[#f7df99] text-xs font-bold uppercase tracking-widest">Revealing...</span>
               </div>
-              <div id="yesno-card-front" class="tarot-card-face tarot-card-front bg-white border-2 border-[#5c31f6]/30 shadow-[0_14px_34px_rgba(8,26,68,0.16)] p-5 flex flex-col justify-between text-center"></div>
+              <div id="yesno-card-front" class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_14px_34px_rgba(8,26,68,0.16)] p-3 flex flex-col justify-between text-center"></div>
             </div>
           </div>
 
@@ -97,7 +97,7 @@ import tarotCards from '../data/tarot-cards.json';
               <button id="yesno-again-btn" type="button" class="btn-cta-gradient px-6 py-3 text-sm cursor-pointer">
                 Ask Another Question ↻
               </button>
-              <a id="yesno-card-link" href="/tarot-card-meanings" class="text-sm font-bold text-[#5c31f6] hover:underline">
+              <a id="yesno-card-link" href="/tarot-card-meanings/" class="text-sm font-bold text-[#5c31f6] hover:underline">
                 Explore Full Card Meaning →
               </a>
             </div>
@@ -107,7 +107,7 @@ import tarotCards from '../data/tarot-cards.json';
     </div>
   </section>
 
-  <script define:vars={{ tarotCards }}>
+  <script define:vars={{ tarotCards: tarotToolCards }}>
     const picker = document.getElementById('deck-picker');
     const resultArea = document.getElementById('yesno-result-area');
     const cardInner = document.getElementById('yesno-card-inner');
@@ -131,7 +131,7 @@ import tarotCards from '../data/tarot-cards.json';
       }
 
       const orientEl = document.getElementById('yesno-orientation');
-      if (orientEl) orientEl.textContent = `${card.arcana} · ${isReversed ? 'Reversed' : 'Upright'} · ${card.element}`;
+      if (orientEl) orientEl.textContent = `${card.suit} · ${isReversed ? 'Reversed' : 'Upright'} · ${card.element}`;
 
       const echoEl = document.getElementById('yesno-echo');
       const qVal = questionInput && 'value' in questionInput ? String(questionInput.value).trim() : '';
@@ -156,26 +156,32 @@ import tarotCards from '../data/tarot-cards.json';
           ? `Maybe — ${card.name} appears reversed, suggesting timing or hidden conditions need gentle refinement before moving full speed ahead.`
           : card.yesNoExplanation
       );
-      setText('yesno-meaning', isReversed ? card.reversed : card.upright);
+      setText('yesno-meaning', isReversed ? card.reversedLead : card.summary);
       setText('yesno-advice', card.advice);
 
       const linkEl = document.getElementById('yesno-card-link');
-      if (linkEl) linkEl.setAttribute('href', `/tarot-card-meanings/${card.slug}`);
+      if (linkEl) linkEl.setAttribute('href', `/tarot-card-meanings/${card.slug}/`);
 
       if (cardFront) {
         cardFront.innerHTML = `
-          <div class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">${card.number} · ${card.element}</div>
-          <div class="my-auto py-3">
-            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center ${isReversed ? 'rotate-180' : ''}">
-              <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="18" cy="18" r="13" stroke-dasharray="3 3" />
-                <path d="M18 6l2.6 9.4L30 18l-9.4 2.6L18 30l-2.6-9.4L6 18l9.4-2.6L18 6Z" fill="currentColor" fill-opacity="0.2" />
-              </svg>
-            </div>
-            <h3 class="font-editorial text-xl font-bold text-[#20174d]">${card.name}</h3>
-            <p class="text-xs text-[#6b748a] mt-1">${isReversed ? 'Reversed' : 'Upright'}</p>
+          <div class="w-full flex-1 overflow-hidden rounded-[10px] bg-[#f7f6ff] border border-[#e6e2ff]">
+            <picture>
+              <source srcset="/assets/cards/${card.slug}.webp" type="image/webp" />
+              <img
+                src="/assets/cards/${card.slug}.jpg"
+                alt="${card.name}${isReversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card"
+                width="480"
+                height="816"
+                class="w-full h-full object-cover ${isReversed ? 'rotate-180' : ''}"
+              />
+            </picture>
           </div>
-          <div class="text-xs font-bold uppercase tracking-widest text-[#5c31f6]">${answer}</div>
+          <div class="pt-2.5 pb-1 flex items-center justify-between gap-2 px-1">
+            <span class="font-editorial text-sm font-bold text-[#20174d] truncate">${card.name}</span>
+            <span class="text-[0.65rem] font-bold px-2 py-0.5 rounded-full shrink-0 ${isReversed ? 'bg-amber-100 text-amber-800' : 'bg-[#efedff] text-[#5c31f6]'}">
+              ${isReversed ? 'Reversed' : 'Upright'}
+            </span>
+          </div>
         `;
       }
 

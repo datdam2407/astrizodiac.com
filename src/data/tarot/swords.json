@@ -1,0 +1,618 @@
+[
+  {
+    "slug": "ace-of-swords",
+    "name": "Ace of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "Ace",
+    "element": "Air",
+    "astrology": "Root of the Powers of Air",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — crisp mental clarity, unmistakable truth, and decisive insight cut right through confusion.",
+    "keywordsUpright": ["Clarity", "Breakthrough", "Truth", "Decisive Mind", "Victory"],
+    "keywordsReversed": ["Mental Fog", "Sharp Words", "Confusion", "Indecision"],
+    "advice": "Cut cleanly away from noisy excuses and lead with plain, compassionate truth.",
+    "overview": [
+      "The Ace of Swords gleams like a beam of crisp morning logic—cutting effortlessly through mental fog, second-guessing, and polite half-truths. As the elemental seed of Air, it heralds sudden intellectual breakthroughs, firm decisions, and the courage to name reality plainly.",
+      "In Pamela Colman Smith's 1909 Rider-Waite illustration, a radiant hand emerging from a pale gray cloud grips a double-edged upright sword whose tip pierces a golden crown adorned with an olive branch of peace and a palm frond of victory, while jagged mountain peaks rise beneath golden sparks.",
+      "Notice the dual foliage upon the crown: sharpest clarity brings lasting victory only when balanced with fairness and peaceful intent."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Ace of Swords signals refreshing, honest conversations that dissolve lingering confusion overnight. Couples grow closer when brave clarity replaces quiet assumptions—stating true boundaries, expectations, and desires calmly without blame.",
+      "For singles, this card brings razor-sharp discernment: you recognize instantly who matches your values and lose appetite for ambiguous games.",
+      "Intellectual spark runs high right now; stimulating dialogue, shared wit, and transparent sincerity ignite deep respect.",
+      "Speak the unvarnished truth wrapped in kindness—clarity protects genuine affection far better than comfortable silence."
+    ],
+    "loveReversed": [
+      "Reversed, the Ace of Swords warns of clouded communication, biting sarcasm spoken in frustration, or rehearsing anxious worst-case theories silently inside your head. Words can wound sharply when clarity turns into courtroom cross-examination.",
+      "In dating, mixed signals or over-analyzing every text message blurs genuine intuition into exhaustion.",
+      "Pause before firing off reactive replies; verify facts calmly rather than arguing against imagined motives.",
+      "Write your feelings down privately first so truth arrives warm, fair, and clear rather than jagged."
+    ],
+    "wealthUpright": [
+      "Professionally, the Ace of Swords shines for strategic breakthroughs, incisive writing, clear legal contracts, decisive pitches, and launching sharp new ideas. You spot the exact structural truth behind a messy problem while others circle around symptoms.",
+      "Negotiations, technical problem-solving, publishing, and crisp executive memos earn swift approval under this Air clarity.",
+      "Financially, cutting redundant expenses and making rational, data-backed decisions strengthens margin immediately.",
+      "State your proposal plainly in plain language—sharp logic sells itself effortlessly today."
+    ],
+    "wealthReversed": [
+      "When reversed, the Ace of Swords cautions against blurry contract terms, rushed decisions without verified data, or harsh communication creating unnecessary workplace friction. Mental overload makes simple choices feel tangled.",
+      "Hold off signing major agreements until every clause is cleanly reviewed in daylight.",
+      "Notice where perfectionist overthinking is stalling a clear decision you already possess enough facts to make.",
+      "Take a quiet walk away from screens to reset perspective before making your next financial call."
+    ]
+  },
+  {
+    "slug": "two-of-swords",
+    "name": "Two of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "II",
+    "element": "Air",
+    "astrology": "Moon in Libra",
+    "readTime": "5 min read",
+    "yesNo": "Maybe",
+    "yesNoExplanation": "Maybe — you are standing at a stalemate trying to avoid a choice; remove the blindfold and weigh reality cleanly.",
+    "keywordsUpright": ["Crossroads", "Stalemate", "Guarded Truce", "Avoidance", "Deliberation"],
+    "keywordsReversed": ["Decision Made", "Information Overload", "Lifting Blindfold", "Truth Surfaces"],
+    "advice": "Take off the blindfold and accept that delaying a necessary choice is already choosing by default.",
+    "overview": [
+      "The Two of Swords marks a tense truce inside the mind—balancing two equally weighty options while quietly refusing to look at the truth right in front of you. Peace holds for a moment, yet growth waits on an honest decision.",
+      "In the 1909 Rider-Waite card, a blindfolded woman in pale robes sits motionless on a stone bench before dark rocky waters under a waxing crescent moon, holding two heavy crossed swords evenly over her heart in rigid symmetry.",
+      "Notice her arms guard her chest: avoiding the choice often stems from protecting tender feelings rather than lacking intelligence."
+    ],
+    "loveUpright": [
+      "In love, the Two of Swords reflects emotional stalemate—keeping a fragile surface truce while neither partner brings up the defining question hanging between you. Guarding your heart feels safer than risking honest vulnerability.",
+      "For singles, feeling torn between two prospects or unsure whether to open up again keeps momentum frozen.",
+      "Denying an uncomfortable pattern never preserves harmony; it simply postpones healing.",
+      "Sit calmly together, lower defensive arms, and name what both of you genuinely feel."
+    ],
+    "loveReversed": [
+      "Reversed, the Two of Swords signals the blindfold slipping off—either a long-delayed truth finally forces an honest choice, or overwhelming emotional chatter makes every option feel confusing.",
+      "In partnerships, relief arrives the moment an unspoken elephant in the room is finally acknowledged kindly.",
+      "For singles, choosing clearly—even if that means releasing an ambiguous situationship—restores instant peace of mind.",
+      "Trust what reality has already shown you rather than staying trapped in endless pros-and-cons loops."
+    ],
+    "wealthUpright": [
+      "Career and finances pause at a delicate fork—weighing two competing job offers, partnerships, or investment paths where both carry real trade-offs. Remaining neutral temporarily helps calm tension, yet permanent fence-sitting costs momentum.",
+      "Sometimes colleagues avoid tough resource decisions to preserve polite harmony until deadlines tighten.",
+      "Gather missing financial facts rather than waiting passively for an external tiebreaker.",
+      "Make a principled call aligned with long-term values—clarity frees locked energy instantly."
+    ],
+    "wealthReversed": [
+      "When reversed, the Two of Swords warns against hasty tie-breaking under information overload, or marks the moment buried workplace truths finally reveal the smarter option clearly.",
+      "Avoid splitting focus endlessly between unaligned clients or contradictory advice.",
+      "Verify numbers calmly before committing capital, especially if pressured for an instant signature.",
+      "Once the blindfold comes off, execute decisively and stop second-guessing yesterday's fork."
+    ]
+  },
+  {
+    "slug": "three-of-swords",
+    "name": "Three of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "III",
+    "element": "Air",
+    "astrology": "Saturn in Libra",
+    "readTime": "5 min read",
+    "yesNo": "No",
+    "yesNoExplanation": "No — painful truth or emotional hurt needs gentle healing and honest space before moving forward.",
+    "keywordsUpright": ["Heartbreak", "Painful Truth", "Grief", "Release", "Emotional Clarity"],
+    "keywordsReversed": ["Healing", "Forgiveness", "Releasing Pain", "Recovery"],
+    "advice": "Face the sharp truth honestly rather than disguising hurt—clear air lets deep healing begin.",
+    "overview": [
+      "The Three of Swords speaks with stark honesty about emotional heartbreak, sharp disappointment, and moments when truth cuts deeply into illusion. While painful in the storm, its clarity ultimately frees you from lingering deception.",
+      "Pamela Colman Smith's famously spare 1909 card shows a vibrant red heart suspended in gray storm clouds beneath sheets of falling rain, cleanly pierced from above by three silver swords.",
+      "Notice the storm is external weather around an unbroken heart: sorrow passes cleanly when we allow genuine mourning instead of hardening forever."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Three of Swords signifies heartbreak, harsh words spoken in conflict, betrayal, or a painful realization that illusions no longer hold. Sometimes it reflects grieving a breakup; other times it marks an overdue, tearful truth inside an existing bond.",
+      "Trying to numb hurt or pretend nothing stings slows recovery needlessly.",
+      "Lean on compassionate friends, rest deeply, and grant your heart real room to breathe.",
+      "Sharp honesty today clears space for authentic, trustworthy love tomorrow."
+    ],
+    "loveReversed": [
+      "Reversed, the Three of Swords brings genuine relief—the storm clouds begin parting, old wounds gradually release their sting, and forgiveness (of yourself or another) restores gentle peace.",
+      "Couples committed to repair remove lingering swords through patient accountability and sincere tenderness.",
+      "For singles, realizing an old heartbreak no longer defines your expectations opens the door to healthy optimism.",
+      "Keep speaking softly with your own heart; recovery is unfolding steadily."
+    ],
+    "wealthUpright": [
+      "Professionally and financially, the Three of Swords points to disappointing news—a lost contract, unexpected layoff, painful client critique, or partnership split that stings pride alongside budgets. Treat the blow factually rather than internalizing shame.",
+      "Clear away emotional shock before making reactive career moves.",
+      "Audit finances calmly to secure short-term runway and spot where trust was misplaced.",
+      "Harsh feedback, once separated from sting, often points directly toward stronger safeguards."
+    ],
+    "wealthReversed": [
+      "When reversed, the Three of Swords heralds resilience and practical recovery after a rough professional or financial setback. Disappointment fades into clear-eyed lessons learned and healthier boundaries.",
+      "Forgiving an earlier money mistake frees mental energy to rebuild stronger streams.",
+      "Workplace tension heals when accountability replaces quiet blame.",
+      "Step forward gently with wiser contracts—brighter ground dries quickly after rain."
+    ]
+  },
+  {
+    "slug": "four-of-swords",
+    "name": "Four of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "IV",
+    "element": "Air",
+    "astrology": "Jupiter in Libra",
+    "readTime": "5 min read",
+    "yesNo": "Maybe",
+    "yesNoExplanation": "Maybe — pause, rest, and restore mental calm before answering or rushing into new action.",
+    "keywordsUpright": ["Rest", "Recovery", "Meditation", "Sanctuary", "Quiet Pause"],
+    "keywordsReversed": ["Restlessness", "Burnout Risk", "Re-Entering Action", "Overwork"],
+    "advice": "Honor quiet restoration right now—clarity returns effortlessly after genuine stillness.",
+    "overview": [
+      "The Four of Swords is a quiet sanctuary after intense thought or emotional strain—inviting strategic rest, meditation, and turning down external noise before your next chapter begins.",
+      "In the 1909 Rider-Waite illustration, a knight in prayer rests peacefully atop a stone tomb inside a serene church while three swords hang neatly on the wall above him and one lies calmly horizontally beneath him—watched over by a warm stained-glass window.",
+      "Notice he hasn't abandoned his armor forever; he is deliberately recharging between chapters so wisdom catches up with experience."
+    ],
+    "loveUpright": [
+      "In love, the Four of Swords invites a peaceful breather from intense relationship debates, overthinking, or exhausting dating apps. Couples thrive by sharing quiet, low-demand companionship—reading side by side or taking a soothing weekend away from stress.",
+      "After heated conflict, agreeing to a calm 24-hour cooling pause lets tender empathy return naturally.",
+      "For singles, taking a mindful sabbatical from swiping restores clarity about what truly warms your heart.",
+      "Stillness nurtures better connection than frantic pursuit ever could."
+    ],
+    "loveReversed": [
+      "Reversed, the Four of Swords signals either overdue readiness to step gently back into love after a healing pause, or restless insomnia where anxious overthinking refuses to rest.",
+      "Within partnerships, ignoring mental fatigue makes tiny chores spark disproportionate tension.",
+      "Schedule unplugged rest intentionally before burnout turns tender conversations brittle.",
+      "If returning to dating after heartbreak, move gently at an unhurried pace."
+    ],
+    "wealthUpright": [
+      "Professionally, the Four of Swords prescribes strategic recovery—take earned vacation days, step back from constant Slack chatter, and let your subconscious integrate complex problems without forcing output.",
+      "During tense negotiations or market swings, waiting calmly often proves far wiser than panicked trades or hasty emails.",
+      "Financially, preserve stability quietly and avoid major speculative risks while recharging.",
+      "Deep focus returns sharper than ever once sleep and mental white space are honored."
+    ],
+    "wealthReversed": [
+      "When reversed, the Four of Swords warns strongly of workaholic burnout—pushing through exhaustion only produces sloppy errors and irritable meetings. Conversely, it can also mark re-entering active momentum after a refreshing hiatus.",
+      "Listen closely to physical tension signals before fatigue forces a longer mandatory pause.",
+      "Simplify your calendar, automate low-value chores, and guard evening quiet.",
+      "Sustainable success runs on rhythmic sprints paired with true recovery."
+    ]
+  },
+  {
+    "slug": "five-of-swords",
+    "name": "Five of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "V",
+    "element": "Air",
+    "astrology": "Venus in Aquarius",
+    "readTime": "5 min read",
+    "yesNo": "No",
+    "yesNoExplanation": "No — winning an argument at the cost of mutual trust leaves everyone emptier; step away from petty conflict.",
+    "keywordsUpright": ["Hollow Victory", "Ego Clash", "Friction", "Walking Away", "Betrayal"],
+    "keywordsReversed": ["Making Amends", "Ending Feuds", "Choosing Peace", "Accountability"],
+    "advice": "Ask whether proving yourself right is worth damaging trust—drop the ego battle and preserve integrity.",
+    "overview": [
+      "The Five of Swords exposes the emptiness of pyrrhic victories—moments where harsh cleverness or ego wins a fight while leaving damaged trust and cold silence across the field.",
+      "Pamela Colman Smith's 1909 artwork shows a smirking figure cradling three collected swords while two more lie dropped upon sandy ground before jagged clouds, as two defeated figures trudge away toward choppy waters.",
+      "This card asks two piercing questions: are you fighting unfairly to win at all costs, or is it finally time to walk away cleanly from someone else's manipulative game?"
+    ],
+    "loveUpright": [
+      "In upright love readings, the Five of Swords warns of sharp verbal sparring, keeping score of past mistakes, or caring more about winning an argument than protecting shared intimacy. Even when you prove your point, cold victory hurts both partners.",
+      "For singles, beware charming minds who thrive on subtle put-downs, boundary testing, or hot-and-cold mind games.",
+      "Pause mid-disagreement and choose repair over clever zingers.",
+      "Real love flourishes when both partners treat emotional safety as a shared team win."
+    ],
+    "loveReversed": [
+      "Reversed, the Five of Swords offers an overdue olive branch—laying down pride, apologizing sincerely, or walking cleanly away from toxic tension that refuses to heal. Continuing an old grudge only steals present joy.",
+      "Couples find refreshing warmth the moment one person bravely breaks a silent standoff with humility.",
+      "For singles, recognizing manipulation early lets you exit gracefully without lingering drama.",
+      "Choose dignity and peace over re-fighting battles nobody ever truly wins."
+    ],
+    "wealthUpright": [
+      "Career-wise, the Five of Swords cautions against cutthroat office politics, unfair credit-grabbing, or questionable shortcuts that win short-term gains while poisoning long-term reputation. Read every workplace dynamic with eyes wide open.",
+      "If negotiating against an aggressive counterparty, document everything in writing and refuse emotional bait.",
+      "Pick battles strictly on principles and core economics—not bruised ego.",
+      "Walking away from a toxic client or unfair deal is often the sharpest strategic win available."
+    ],
+    "wealthReversed": [
+      "When reversed, the Five of Swords marks de-escalation, resolving legal or contractual friction cleanly, and moving past petty workplace rivalries. Lingering resentment cools into pragmatic cooperation or clean parting.",
+      "Audit whether stubborn pride keeps you locked in a draining fee dispute.",
+      "Rebuild credibility through consistent fairness and transparent agreements.",
+      "Letting go of old workplace grievances frees sharp focus for genuine prosperity."
+    ]
+  },
+  {
+    "slug": "six-of-swords",
+    "name": "Six of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "VI",
+    "element": "Air",
+    "astrology": "Mercury in Aquarius",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — steady transition toward calmer waters and healing perspective is gently underway.",
+    "keywordsUpright": ["Transition", "Calmer Waters", "Healing Move", "Perspective", "Relief"],
+    "keywordsReversed": ["Unfinished Baggage", "Resisting Change", "Rocky Crossing", "Stuck Loop"],
+    "advice": "Keep rowing steadily away from turbulent habits—calmer shores sit closer than you think.",
+    "overview": [
+      "The Six of Swords captures the quiet, bittersweet passage from stormy turbulence toward peaceful shores. Relief may feel subdued rather than euphoric, yet every stroke of the oar puts distance between you and chaos.",
+      "In the 1909 Rider-Waite card, a hooded woman and small child sit silently inside a wooden ferryboat guided by a steady oarsman, carrying six upright swords in the bow as choppy waves on the right give way to mirror-calm water toward the left shoreline.",
+      "Notice those six swords ride inside the boat too: moving forward smoothly requires bringing wisdom without repeating the exact thoughts that stirred earlier storms."
+    ],
+    "loveUpright": [
+      "In love, the Six of Swords signals moving gently past a stormy season—either healing together into calmer, kinder communication or transitioning peacefully out of an exhausting bond toward emotional safety.",
+      "Trips together, changing scenery, or creating fresh relationship routines wash away stale tension quickly.",
+      "For singles, releasing old baggage opens peaceful space for healthier, drama-free attraction.",
+      "Be patient with quiet melancholy during change; calm waters always reward brave crossings."
+    ],
+    "loveReversed": [
+      "Reversed, the Six of Swords suggests dragging unresolved resentment into a fresh start, resisting necessary change out of habit, or feeling stuck mid-transition without closure.",
+      "Changing partners or apartments rarely solves repeating patterns if unspoken fears travel right beside you in the boat.",
+      "Address lingering hurt honestly before pretending everything feels fine.",
+      "Leave outdated blame on the old shore so new ground stays genuinely light."
+    ],
+    "wealthUpright": [
+      "Professionally, the Six of Swords favors thoughtful career transitions, relocating for steadier work, migrating away from chaotic clients, or implementing calmer workflows after crisis sprints. Things stabilize noticeably once you leave noisy dysfunction behind.",
+      "Travel for work, study, or fresh industry horizons proceeds smoothly.",
+      "Financially, gradual debt reduction and steadier budgeting steer you out of choppy waters.",
+      "Accept steady, quiet progress rather than demanding instant miracles overnight."
+    ],
+    "wealthReversed": [
+      "When reversed, the Six of Swords warns of stalling transitions, recurring software or logistical snags, or staying trapped inside a chaotic job purely because unfamiliar waters feel intimidating.",
+      "Notice if outdated work habits keep recreating stress even inside a new role.",
+      "Unpack root bottlenecks clearly and seek steady mentorship for the crossing.",
+      "Release sinking commitments decisively so forward momentum resumes cleanly."
+    ]
+  },
+  {
+    "slug": "seven-of-swords",
+    "name": "Seven of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "VII",
+    "element": "Air",
+    "astrology": "Moon in Aquarius",
+    "readTime": "5 min read",
+    "yesNo": "No",
+    "yesNoExplanation": "No — hidden agendas, half-truths, or clever shortcuts risk backfiring; demand full transparency first.",
+    "keywordsUpright": ["Strategy", "Secrecy", "Cleverness", "Hidden Motives", "Self-Reliance"],
+    "keywordsReversed": ["Confession", "Truth Exposed", "Imposter Syndrome", "Clean Slate"],
+    "advice": "Pair clever strategy with total integrity—never sacrifice self-respect for a sneaky shortcut.",
+    "overview": [
+      "The Seven of Swords walks a subtle moral razor's edge—representing both agile tactical cleverness and the temptation of secrecy, evasion, or cutting corners behind closed doors.",
+      "In Pamela Colman Smith's 1909 artwork, a figure in red boots tiptoes away from a colorful military encampment beneath a pale yellow sky, glancing backward over his shoulder while cradling five swords and leaving two stuck upright in the earth.",
+      "Whether signaling quiet independent strategy or warning against deception around you, this card asks: can your move withstand open daylight?"
+    ],
+    "loveUpright": [
+      "In love, the Seven of Swords urges heightened awareness around secrecy, half-truths, avoiding direct accountability, or sneaking around hard conversations. Someone may be withholding genuine feelings—or testing boundaries quietly instead of speaking plainly.",
+      "Even harmless white lies to avoid awkward tension slowly erode intimacy when partners sense something hidden.",
+      "For singles, trust consistent transparency over charming mystery—verify intentions before investing deep trust.",
+      "Lead with transparent honesty yourself and welcome nothing less in return."
+    ],
+    "loveReversed": [
+      "Reversed, the Seven of Swords marks secrets coming cleanly to light, heartfelt confessions, or dropping exhausting mind games in favor of vulnerable honesty. Pretending not to care no longer protects anyone.",
+      "Inside relationships, owning up to an oversight restores respect faster than clever excuses.",
+      "Also watch subtle self-deception—admit honestly if you have been ignoring obvious red flags.",
+      "Clean truth clears stale air immediately, opening space for real intimacy or clean freedom."
+    ],
+    "wealthUpright": [
+      "Professionally, the Seven of Swords carries two distinct lessons: first, guard intellectual property, passwords, and confidential contracts against unethical competitors; second, rely on agile unconventional strategy rather than brute force where resources are tight.",
+      "Never fudge data, skip compliance steps, or under-deliver on quiet promises—shortcuts carry hidden reputational costs.",
+      "If negotiating solo, research thoroughly before tipping your hand prematurely.",
+      "Smart discretion protects your craft while keeping ethics rock-solid."
+    ],
+    "wealthReversed": [
+      "When reversed, the Seven of Swords uncovers hidden fees, sloppy shortcuts, or imposter syndrome whispering that your real success was merely luck. Audits and sunlight expose what wasn't built cleanly.",
+      "If you feel tempted to abandon an honest plan for quick gains, course-correct early.",
+      "Own your genuine skill openly and fix tiny compliance gaps before others spot them.",
+      "Transparent bookkeeping and plain dealing build peace no clever scheme can match."
+    ]
+  },
+  {
+    "slug": "eight-of-swords",
+    "name": "Eight of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "VIII",
+    "element": "Air",
+    "astrology": "Jupiter in Gemini",
+    "readTime": "5 min read",
+    "yesNo": "No",
+    "yesNoExplanation": "No while limiting beliefs hold you frozen — challenge self-imposed rules first and step toward freedom.",
+    "keywordsUpright": ["Mental Trap", "Self-Limitation", "Fear", "Overthinking", "Powerlessness"],
+    "keywordsReversed": ["Liberation", "New Perspective", "Reclaiming Agency", "Breaking Free"],
+    "advice": "Look down at your feet—the ropes are looser than your anxious thoughts claim, and the path out is open.",
+    "overview": [
+      "The Eight of Swords illustrates the prison of anxious overthinking—feeling hopelessly trapped by circumstances while failing to notice how much freedom actually remains within reach.",
+      "In the 1909 Rider-Waite image, a blindfolded woman bound loosely around her torso stands barefoot in damp puddles surrounded by eight swords planted in the ground—yet notice her legs are unbound and clear space sits right in front of her beneath a distant castle on dry hills.",
+      "The real cage here isn't welded steel; it is fear whispering 'I can't.' Remove one assumption and the entire perimeter opens."
+    ],
+    "loveUpright": [
+      "In love, the Eight of Swords reflects feeling trapped inside repeating dating patterns, fearing vulnerability, or staying passive in an unhappy relationship because starting over feels terrifying. Self-criticism convinces you that asking for respect is 'too much.'",
+      "Notice where anxious assumptions stop you from initiating one honest conversation that could transform everything.",
+      "For singles, believing 'good partners don't exist' turns into a self-fulfilling blindfold.",
+      "Take one small brave step—speak clearly, set a boundary, or ask a trusted friend for grounded perspective."
+    ],
+    "loveReversed": [
+      "Reversed, the Eight of Swords is a thrilling jailbreak of mind and heart! Blindfolds come off, limiting relationship myths dissolve, and you reclaim full emotional agency.",
+      "Couples break out of passive helplessness by co-creating honest solutions rather than blaming external stress.",
+      "For singles, releasing old shame restores bright confidence overnight.",
+      "Step forward firmly—you were never as powerless as old fears insisted."
+    ],
+    "wealthUpright": [
+      "Professionally and financially, the Eight of Swords points to imposter paralysis, staying stuck inside an underpaid role believing no alternatives exist, or freezing before tough money decisions. Catastrophic 'what ifs' magnify risks far beyond real evidence.",
+      "Challenge every rigid rule holding you small—update your portfolio, ask one mentor for referrals, or price your work fairly.",
+      "Even constrained budgets contain creative options once panic steps aside.",
+      "Action dissolves mental paralysis ten times faster than solitary worrying."
+    ],
+    "wealthReversed": [
+      "When reversed, the Eight of Swords heralds liberation from career stagnation, financial overwhelm, or self-doubt. Fresh options appear plainly the moment you refuse victim mindset and start testing real moves.",
+      "Negotiating salary, switching specialties, or restructuring debt feels suddenly manageable step by step.",
+      "Trust evidence of your own resourcefulness rather than old scarcity scripts.",
+      "Walk steadily out between the swords—clear ground supports every bold stride."
+    ]
+  },
+  {
+    "slug": "nine-of-swords",
+    "name": "Nine of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "IX",
+    "element": "Air",
+    "astrology": "Mars in Gemini",
+    "readTime": "5 min read",
+    "yesNo": "No",
+    "yesNoExplanation": "No — 3 a.m. anxiety is distorting reality right now; seek calm perspective before making big decisions.",
+    "keywordsUpright": ["Anxiety", "Sleepless Worry", "Guilt", "Catastrophizing", "Mental Stress"],
+    "keywordsReversed": ["Morning Relief", "Perspective", "Seeking Support", "Letting Go of Guilt"],
+    "advice": "Never trust fears hatched in sleepless darkness—bring worries into morning daylight and trusted conversation.",
+    "overview": [
+      "The Nine of Swords captures the lonely intensity of midnight anxiety—replaying regrets, imagining worst-case disasters, and judging yourself mercilessly when darkness magnifies every shadow.",
+      "Pamela Colman Smith's 1909 artwork shows a figure sitting upright in bed burying her face in her hands beneath a quilt stitched with astrological glyphs and roses, while nine heavy swords hang horizontally across a pitch-black wall behind her.",
+      "Crucially, none of the swords touch her: the torment lives inside looping thoughts. Daylight, movement, and sharing fears aloud break its spell swiftly."
+    ],
+    "loveUpright": [
+      "In love, the Nine of Swords signals sleepless worry over relationship stability, silent guilt, or spiraling fears triggered by small ambiguities. Checking phones repeatedly or replaying past arguments turns tender nights exhausting.",
+      "Do not treat anxious worst-case stories as objective truth about how your partner feels.",
+      "Share vulnerability gently in daylight instead of suffering quietly in isolation.",
+      "Compassionate self-talk and grounded reassurance calm the heart far better than silent suspicion."
+    ],
+    "loveReversed": [
+      "Reversed, the Nine of Swords signals morning light breaking through—relief arrives after sharing fears openly, discovering worries were exaggerated, or releasing harsh guilt from an earlier chapter.",
+      "Occasionally it also warns against suppressing chronic stress until it spills abruptly into panic.",
+      "Lean gently on trusted friends, therapy, or calming evening rituals free of scrolling.",
+      "Forgiving human imperfection restores peaceful rest to your heart."
+    ],
+    "wealthUpright": [
+      "Career and finances feel shadowed by performance anxiety, imposter dread, or sleepless stress around bills and deadlines under the Nine of Swords. Fearful spirals exaggerate setbacks while hiding workable solutions sitting right on paper.",
+      "Write exact numbers down in daylight rather than letting vague money dread loom in shadows—concrete plans calm nervous systems rapidly.",
+      "Speak honestly with a mentor, accountant, or manager before stress escalates.",
+      "Pause major financial verdicts until well-rested; clear mornings bring far wiser choices."
+    ],
+    "wealthReversed": [
+      "When reversed, the Nine of Swords brings gradual recovery from career panic, clearer cash-flow visibility, and releasing perfectionist dread. Talking plainly about workload limits lifts invisible boulders off your shoulders.",
+      "Celebrate tangible progress instead of obsessing over minor misses.",
+      "Protect screen-free sleep hours fiercely so analytical clarity stays fresh.",
+      "Once worry loosens its grip, practical fixes move swiftly into place."
+    ]
+  },
+  {
+    "slug": "ten-of-swords",
+    "name": "Ten of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "X",
+    "element": "Air",
+    "astrology": "Sun in Gemini",
+    "readTime": "5 min read",
+    "yesNo": "No",
+    "yesNoExplanation": "No — a draining cycle has hit rock bottom and reached definitive closure; look toward the golden dawn rising ahead.",
+    "keywordsUpright": ["Rock Bottom", "Final Closure", "Exhausted Ending", "Dawn Ahead", "Release"],
+    "keywordsReversed": ["Recovery", "Refusing Defeat", "Slow Renewal", "Avoiding Ending"],
+    "advice": "Stop pouring energy into what is clearly finished—the worst is behind you, and golden sunrise is already breaking.",
+    "overview": [
+      "Though dramatic at first glance, the Ten of Swords carries profound secret mercy: an exhausting, unsustainable cycle has reached absolute completion, meaning it cannot worsen further—only rise toward dawn.",
+      "In Pamela Colman Smith's striking 1909 painting, a cloaked figure lies face-down beside dark water pierced by ten swords along his back—yet look right across the horizon: pitch-black clouds split sharply to reveal serene golden sunrise over tranquil blue mountains and calm water.",
+      "Stop trying to resuscitate dead habits, roles, or delusions. Accept final closure cleanly and watch warm daylight meet you immediately."
+    ],
+    "loveUpright": [
+      "In love, the Ten of Swords signifies total closure on a painful pattern, dead-end situationship, or exhausting emotional dynamic that finally ran out of road. Sometimes it marks a breakup; other times it marks both partners hitting absolute bottom on an unhealthy habit and finally quitting it cleanly.",
+      "Grieve honestly without dragging false hope into tomorrow—rock bottom gives you solid ground to push back upward.",
+      "Look straight toward the golden horizon: wiser standards protect your next chapter completely.",
+      "What truly ended frees your heart to heal deeply without looking back."
+    ],
+    "loveReversed": [
+      "Reversed, the Ten of Swords reflects either hard-won recovery beginning right after heartbreak or clinging stubbornly to a clearly finished relationship out of dread of finality.",
+      "If you feel bruised yet resilient, congratulate yourself—you survived what felt unsurvivable and stand stronger today.",
+      "Check honestly where denying an obvious ending only stretches quiet exhaustion.",
+      "Embrace gentle renewal, rest, and trust that warm sunrise is no longer theoretical."
+    ],
+    "wealthUpright": [
+      "Professionally and financially, the Ten of Swords signals a definitive ending—a closed project, terminated role, failed business model, or hit to unsustainable assumptions. Painful as it feels today, failing cleanly frees you from pouring another year into a sinking vessel.",
+      "Write off sunk costs without self-hatred and protect remaining cash calmly.",
+      "Look closely at the golden horizon: fresh career avenues align far better with your real strengths once this chapter shuts.",
+      "Rest briefly, extract every sharp lesson, and prepare for genuine rebirth."
+    ],
+    "wealthReversed": [
+      "When reversed, the Ten of Swords shows survival and steady rebuilding after hitting a financial or career low—debts stabilizing, skills pivoting, and hope returning gently day by day.",
+      "Alternatively, beware refusing to close an unprofitable venture long after numbers proved untenable.",
+      "Accept help cleanly, tighten essentials, and focus strictly on sustainable foundations.",
+      "Every comeback story begins the moment outdated pride steps aside for fresh dawn."
+    ]
+  },
+  {
+    "slug": "page-of-swords",
+    "name": "Page of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "Page",
+    "element": "Air",
+    "astrology": "Earth of Air",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — stay alert, ask sharp questions, and verify facts before committing swiftly.",
+    "keywordsUpright": ["Curiosity", "Sharp Mind", "Alertness", "Truth-Seeking", "Vigilance"],
+    "keywordsReversed": ["Gossip", "Cynicism", "All Talk", "Hasty Words"],
+    "advice": "Ask sharp, curious questions and verify details calmly before speaking or deciding.",
+    "overview": [
+      "The Page of Swords radiates electric mental alertness—curious, outspoken, eager to investigate ideas, spot contradictions, and learn rapidly under shifting winds.",
+      "In the 1909 Rider-Waite illustration, an agile youth stands atop wind-swept green ground gripping an upright sword with both hands while glancing alertly over his shoulder, as wispy clouds and soaring black birds cross a bright pale-blue sky.",
+      "Quick-witted and truth-hungry, this Page reminds you to pair razor-sharp observation with thoughtful restraint before speaking."
+    ],
+    "loveUpright": [
+      "In love, the Page of Swords highlights lively intellectual banter, heightened alertness, and candid questions about where things stand. Partners benefit from curious, honest dialogue without defensive armor—stay eager to learn who your partner is becoming today.",
+      "For singles, expect spirited conversation, witty texting, or noticing subtle signals closely before opening up completely.",
+      "Guard slightly against turning detective on social media—direct questions beat silent sleuthing every time.",
+      "Pair bright curiosity with warmth so sharp minds draw close comfortably."
+    ],
+    "loveReversed": [
+      "Reversed, the Page of Swords warns of careless gossip, sarcastic teasing that stings unexpectedly, or jumping to cynical conclusions from half-read messages. Clever words used as shields keep genuine vulnerability locked outside.",
+      "Watch for mixed talk without consistent follow-through in early dating.",
+      "Listen fully before crafting a witty rebuttal.",
+      "Speak plainly from real feelings rather than hiding behind cool detachment."
+    ],
+    "wealthUpright": [
+      "Career and finances shine for research, auditing, coding, investigative writing, legal prep, and fast-paced learning under the Page of Swords. Your sharp eye catches contract loopholes or clever market trends before colleagues notice.",
+      "News, feedback, or candid evaluations arrive quickly—absorb critique objectively to level up fast.",
+      "Stay nimble and well-informed rather than relying on stale assumptions.",
+      "Ask smart clarifying questions in meetings today; preparation turns heads effortlessly."
+    ],
+    "wealthReversed": [
+      "When reversed, the Page of Swords cautions against office rumors, firing off defensive emails too fast, or boasting big strategic ideas without checking basic spreadsheets. Scattered restlessness hurts credibility.",
+      "Double-check figures, spelling, and recipients before hitting send.",
+      "Avoid arguing semantics over minor policies while core deliverables wait.",
+      "Focus quick mental energy on completing one thoroughly verified task."
+    ]
+  },
+  {
+    "slug": "knight-of-swords",
+    "name": "Knight of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "Knight",
+    "element": "Air",
+    "astrology": "Fire of Air (Taurus/Gemini cusp)",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — decisive speed and fearless logic win breakthroughs swiftly, just check blind spots as you charge.",
+    "keywordsUpright": ["Swift Action", "Fierce Focus", "Direct Truth", "Ambition", "Momentum"],
+    "keywordsReversed": ["Reckless Haste", "Abrasive Tone", "Scattered Force", "Impatience"],
+    "advice": "Charge forward boldly with laser-focused clarity—remembering tact keeps allies riding beside you.",
+    "overview": [
+      "The Knight of Swords is the fastest moving force in the Tarot—pure intellectual adrenaline charging fearlessly toward truth, debate, and ambitious breakthroughs without glancing sideways.",
+      "Pamela Colman Smith's 1909 card shows an armored knight leaning dramatically forward atop a galloping white charger across wind-bent trees and racing storm clouds, holding a shining sword raised high while red plumes flare behind his helm.",
+      "Unstoppable when aimed cleanly, this Knight accomplishes weeks of hesitant work in hours—provided empathy keeps pace with speed."
+    ],
+    "loveUpright": [
+      "In love, the Knight of Swords brings fast-paced developments, bold directness, and intense mental spark—someone speaks plainly or rushes swiftly toward clearing the air. Passionate debates feel exhilarating when mutual respect stays intact.",
+      "For singles, attraction ignites quickly through sharp wit and fearless candor; enjoy the rush while watching how gently someone handles everyday patience.",
+      "Couples benefit from slicing cleanly through lingering procrastination on an important shared decision.",
+      "Deliver direct truth with warmth so honesty deepens trust rather than bruising tenderness."
+    ],
+    "loveReversed": [
+      "Reversed, the Knight of Swords warns of harsh, impatient arguments, bulldozing a partner's feelings to prove a logical point, or rushing hot into romance and cooling off just as abruptly.",
+      "High-speed reactivity turns minor misunderstandings into fiery standoffs before either person actually listens.",
+      "Take ten slow breaths before responding during tense chats.",
+      "True strength can afford patience—slow down enough for love to stay gentle."
+    ],
+    "wealthUpright": [
+      "Professionally, the Knight of Swords signals rapid pitches, decisive crisis execution, competitive wins, and cutting straight through bureaucratic red tape. When others hesitate, your bold intellectual velocity captures immediate market momentum.",
+      "Ideal for high-stakes debates, product sprints, negotiations, and defending bold strategy clearly.",
+      "Financially, act swiftly on well-researched openings while keeping clear exit rules.",
+      "Pair fearless drive with one final fact-check so speed lands cleanly on target."
+    ],
+    "wealthReversed": [
+      "When reversed, the Knight of Swords cautions against reckless leaps, abrasive emails burning key bridges, or rushing sloppy work past QA just to finish first. Scattered energy creates avoidable cleanup later.",
+      "Pause speculative financial moves driven by FOMO or impatience.",
+      "Invite a calm reviewer to sanity-check ambitious timelines before promising delivery.",
+      "Channel sharp ambition into steady, respectful execution rather than frantic force."
+    ]
+  },
+  {
+    "slug": "queen-of-swords",
+    "name": "Queen of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "Queen",
+    "element": "Air",
+    "astrology": "Water of Air (Libra)",
+    "readTime": "6 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — clear boundaries, objective wisdom, and independent discernment point straight toward truth.",
+    "keywordsUpright": ["Clear Boundaries", "Objectivity", "Wit", "Independence", "Truth"],
+    "keywordsReversed": ["Coldness", "Bitter Cynicism", "Harsh Judgement", "Guarded Walls"],
+    "advice": "Speak plainly with calm dignity and let crisp boundaries honor both your truth and your peace.",
+    "overview": [
+      "The Queen of Swords represents lucid intelligence forged through lived experience—calmly discerning, fiercely independent, witty, and allergic to manipulative fluff. She sees reality without sugarcoating yet remains deeply fair.",
+      "In the 1909 Rider-Waite artwork, a poised queen sits in profile upon a cloud-carved stone throne adorned with butterflies—emblems of Air and transformation—raising a straight upright sword in her right hand while extending her left palm calmly in open, principled invitation.",
+      "Notice the lone bird soaring high above mountain peaks: she has walked through sorrow and emerged sovereign, clear-eyed, and compassionate toward truth."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Queen of Swords calls for honest communication, healthy independence, and refusing to settle for vague ambiguity or emotional manipulation. Partnerships flourish when two whole individuals meet as clear, respectful equals.",
+      "Warmth here pairs with sharp wit and zero pretense—you appreciate partners who say what they mean and follow through consistently.",
+      "For singles, knowing your non-negotiables protects your energy effortlessly while attracting mature minds who respect clarity.",
+      "Keep your heart warm alongside crisp boundaries; truth and tenderness amplify each other beautifully."
+    ],
+    "loveReversed": [
+      "Reversed, the Queen of Swords cautions against letting past hurt harden into biting cynicism, emotional coldness, or keeping partners at icy arm's length with relentless critique. Sarcasm and hyper-independence protect pride while quietly starving intimacy.",
+      "Check whether punishing present partners for someone else's past betrayal is blocking warmth.",
+      "Allow softness to sit beside sharp discernment—vulnerability does not mean surrendering smart boundaries.",
+      "Speak honestly about hurt rather than locking hearts behind sharp walls."
+    ],
+    "wealthUpright": [
+      "Professionally, the Queen of Swords excels in executive strategy, editing, law, negotiation, analytics, leadership, and independent consulting. You cut through bloated meetings in two crisp sentences and enforce scope boundaries with effortless authority.",
+      "Clients trust your candid assessments because you prioritize reality over empty flattery.",
+      "Financially, disciplined objectivity—clean budgets, smart contracts, zero emotional impulse buys—builds serene independence.",
+      "Trust your razor-sharp judgment on hiring, partnerships, and long-term positioning today."
+    ],
+    "wealthReversed": [
+      "When reversed, the Queen of Swords warns of overly severe critiques alienating teammates, rigid distrust blocking helpful partnerships, or bitter burnout from feeling unappreciated.",
+      "Notice if sharp bluntness comes across harsher than intended in written messages.",
+      "Soften delivery with constructive encouragement while keeping standards clear.",
+      "Balance analytical rigor with collaborative grace to unlock smoother traction."
+    ]
+  },
+  {
+    "slug": "king-of-swords",
+    "name": "King of Swords",
+    "suit": "Swords",
+    "arcana": "Minor",
+    "number": "King",
+    "element": "Air",
+    "astrology": "Air of Air / Fire of Air (Aquarius/Gemini)",
+    "readTime": "6 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — impartial logic, ethical authority, and strategic mastery firmly back a well-reasoned move.",
+    "keywordsUpright": ["Ethical Authority", "Clear Logic", "Strategy", "Truth", "Discipline"],
+    "keywordsReversed": ["Rigidity", "Ruthless Criticism", "Abuse of Logic", "Cold Control"],
+    "advice": "Step back into cool, ethical objectivity and make the principled call that stands the test of time.",
+    "overview": [
+      "The King of Swords is the sovereign architect of intellect, ethics, and impartial judgment. Calmly analytical yet committed to higher principle, he separates verified truth from emotional noise before rendering wise decisions.",
+      "In the 1909 Rider-Waite card, a commanding king dressed in deep blue and purple sits squarely facing forward upon a butterfly-and-moon carved throne, holding a gleaming upright sword tilted slightly right in balanced readiness beneath steady clouds and straight cypress trees.",
+      "At his finest, this King pairs sharp intellectual authority with unwavering fairness—remembering logic exists to serve humanity, never crush it."
+    ],
+    "loveUpright": [
+      "In love, the King of Swords values transparent integrity, intellectual respect, steady accountability, and calm dialogue during hard conversations. Though less outwardly sentimental than Cups, his loyalty proves remarkably dependable and fair.",
+      "Couples resolve complex life logistics—finances, schedules, future plans—smoothly through calm teamwork and mutual respect.",
+      "For singles, this card highlights a sharp, principled, accomplished partner—or invites choosing partners with clear character rather than fleeting chemistry alone.",
+      "Balance crisp clarity with tender gestures so loved ones always feel warmth alongside wisdom."
+    ],
+    "loveReversed": [
+      "Reversed, the King of Swords warns against intellectual superiority, rigid control, shutting down a partner's feelings with cold logic, or refusing to admit human error. Turning every conversation into a courtroom debate destroys emotional safety.",
+      "Watch for manipulative spin where clever words evade simple accountability.",
+      "Step off the judge's bench and listen openly to feelings that do not fit neat spreadsheets.",
+      "Real maturity integrates empathy alongside razor-sharp discernment."
+    ],
+    "wealthUpright": [
+      "Professionally, the King of Swords is premier authority for law, engineering, executive architecture, finance, medicine, policy, and high-level strategy. Seek or embody rigorous expert counsel today—contracts, compliance, and long-term systems thrive under objective scrutiny.",
+      "Calm, evidence-based leadership earns swift confidence from boards, investors, and clients alike.",
+      "Financially, disciplined asset allocation, tax clarity, and unsentimental risk evaluation build enduring wealth.",
+      "Make principled calls cleanly and enforce standards with fair consistency."
+    ],
+    "wealthReversed": [
+      "When reversed, the King of Swords cautions against micromanaging authority, ruthless short-termism, or using technical jargon to obscure weak accountability. Analysis without empathy breeds brittle teams and hidden turnover.",
+      "Guard against biased judgment or stubbornly defending flawed strategies once data shifts.",
+      "Seek diverse candid feedback and double-check ethical alignment on tough calls.",
+      "Restoring fairness and clarity revives lasting respect swiftly."
+    ]
+  }
+]

@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import tarotCards from '../data/tarot-cards.json';
+import { tarotToolCards } from '../data/tarot/index';
 ---
 
 <BaseLayout
   title="Free Daily 3-Card Tarot Reading (Past, Present & Future)"
-  description="Draw a free interactive 3-card Tarot spread with smooth 3D card-flip reveals for Past, Present, and Future clarity, love readings, and daily advice."
+  description="Draw a free interactive 3-card Tarot spread from the full 78-card Rider-Waite 1909 deck with smooth 3D card-flip reveals for Past, Present, and Future clarity."
   canonicalPath="/daily-tarot"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -14,7 +14,7 @@ import tarotCards from '../data/tarot-cards.json';
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span id="spread-eyebrow" class="eyebrow-label block mb-2">Interactive 3-Card Tarot Spread</span>
+      <span id="spread-eyebrow" class="eyebrow-label block mb-2">Interactive 78-Card Tarot Spread</span>
       <h1 id="spread-heading" class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         Daily 3-Card Tarot Reading
       </h1>
@@ -75,28 +75,28 @@ import tarotCards from '../data/tarot-cards.json';
               type="button"
               data-slot={slot}
               aria-label={`Flip tarot card ${slot + 1}`}
-              class="tarot-slot tarot-perspective w-full max-w-[260px] h-[360px] cursor-pointer text-left focus:outline-none group"
+              class="tarot-slot tarot-perspective w-full max-w-[260px] h-[430px] cursor-pointer text-left focus:outline-none group"
             >
               <div class="tarot-card-inner" id={`card-inner-${slot}`}>
                 <!-- Card Back -->
-                <div class="tarot-card-face bg-gradient-to-br from-[#20174d] via-[#322178] to-[#5c31f6] p-4 shadow-[0_14px_32px_rgba(8,26,68,0.22)] flex flex-col items-center justify-between border-2 border-[#bf8cfe]/40 group-hover:border-[#bf8cfe]">
-                  <div class="w-full h-full rounded-xl border border-[#bf8cfe]/35 flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
-                    <svg class="w-28 h-28 text-[#bf8cfe]/85 mb-3" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <div class="tarot-card-face bg-gradient-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] p-4 shadow-[0_14px_32px_rgba(8,26,68,0.22)] flex flex-col items-center justify-between border-2 border-[#d8b15a]/55 group-hover:border-[#f3d485]">
+                  <div class="w-full h-full rounded-xl border border-[#d8b15a]/35 flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+                    <svg class="w-28 h-28 text-[#f3d485]/85 mb-3" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                       <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
                       <circle cx="60" cy="60" r="30" stroke="currentColor" stroke-width="1.2" />
                       <path d="M60 18L67 53L102 60L67 67L60 102L53 67L18 60L53 53L60 18Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5" />
                       <circle cx="60" cy="60" r="6" fill="#ffffff" />
                     </svg>
-                    <span class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white/90">
+                    <span class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-[#f7df99]">
                       Tap to Reveal
                     </span>
                   </div>
                 </div>
 
-                <!-- Card Front (Populated via JS) -->
+                <!-- Card Front (Populated via JS with Real 1909 Rider-Waite Artwork) -->
                 <div
                   id={`card-front-${slot}`}
-                  class="tarot-card-face tarot-card-front bg-white border-2 border-[#5c31f6]/25 shadow-[0_12px_30px_rgba(8,26,68,0.14)] p-5 flex flex-col justify-between"
+                  class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_12px_30px_rgba(8,26,68,0.14)] p-4 flex flex-col justify-between"
                 >
                 </div>
               </div>
@@ -115,21 +115,21 @@ import tarotCards from '../data/tarot-cards.json';
     </div>
 
     <div class="mt-8 text-center">
-      <a href="/tarot-card-meanings" class="text-sm font-bold text-[#5c31f6] hover:underline">
-        Explore All Tarot Card Meanings in the Library →
+      <a href="/tarot-card-meanings/" class="text-sm font-bold text-[#5c31f6] hover:underline">
+        Explore All 78 Tarot Card Meanings in the Library →
       </a>
     </div>
   </section>
 
-  <script define:vars={{ tarotCards }}>
+  <script define:vars={{ tarotCards: tarotToolCards }}>
     const spreads = {
       daily: {
-        eyebrow: 'Interactive 3-Card Tarot Spread',
+        eyebrow: 'Interactive 78-Card Tarot Spread',
         heading: 'Daily 3-Card Tarot Reading',
         subhead:
           'Take a calm breath, focus on what matters most today, and click each card below to reveal your Past, Present, and Future guidance.',
         labels: ['I · Past Influence', 'II · Present Energy', 'III · Emerging Future'],
-        contextField: ['pastPosition', 'presentPosition', 'futurePosition'],
+        contextField: ['summary', 'uprightLead', 'wealthUprightLead'],
       },
       'past-lover': {
         eyebrow: 'Love & Closure Tarot Spread',
@@ -137,7 +137,7 @@ import tarotCards from '../data/tarot-cards.json';
         subhead:
           'Uncover what still lingers from a former bond, the hidden lesson it carried, and the healthiest next chapter for your heart.',
         labels: ['I · Unfinished Chord', 'II · Their Current Energy', 'III · Path to Peace or Renewal'],
-        contextField: ['pastPosition', 'love', 'futurePosition'],
+        contextField: ['summary', 'loveUprightLead', 'advice'],
       },
       'mysterious-lover': {
         eyebrow: 'Romantic Destiny Tarot Spread',
@@ -145,7 +145,7 @@ import tarotCards from '../data/tarot-cards.json';
         subhead:
           'Explore the archetype, unspoken intentions, and magnetic trajectory of someone entering—or quietly admiring—your romantic world.',
         labels: ['I · Their Energy & Aura', 'II · Unspoken Intention', 'III · Potential Between You'],
-        contextField: ['presentPosition', 'love', 'futurePosition'],
+        contextField: ['uprightLead', 'loveUprightLead', 'advice'],
       },
     };
 
@@ -203,29 +203,32 @@ import tarotCards from '../data/tarot-cards.json';
         inner?.classList.remove('is-flipped');
         if (front) {
           const { card, reversed } = drawn[i];
-          const keywords = (reversed ? card.keywordsReversed : card.keywordsUpright).slice(0, 3);
+          const keywords = (reversed ? card.keywordsReversed : card.keywordsUpright).slice(0, 2);
           front.innerHTML = `
-            <div class="flex items-center justify-between text-[0.7rem] font-bold uppercase tracking-wider">
-              <span class="text-[#5c31f6]">${card.number} · ${card.element}</span>
+            <div class="flex items-center justify-between text-[0.65rem] font-bold uppercase tracking-wider">
+              <span class="text-[#5c31f6]">${card.suit === 'Major Arcana' ? `Major · ${card.number}` : card.suit}</span>
               <span class="px-2 py-0.5 rounded-full ${reversed ? 'bg-amber-100 text-amber-800' : 'bg-[#ebecff] text-[#5c31f6]'}">
                 ${reversed ? 'Reversed' : 'Upright'}
               </span>
             </div>
-            <div class="my-auto py-3 text-center">
-              <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-[#ebecff] to-white border border-[#5c31f6]/20 flex items-center justify-center text-[#5c31f6] ${reversed ? 'rotate-180' : ''}">
-                <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle cx="18" cy="18" r="13" stroke-dasharray="3 3" />
-                  <path d="M18 6l2.6 9.4L30 18l-9.4 2.6L18 30l-2.6-9.4L6 18l9.4-2.6L18 6Z" fill="currentColor" fill-opacity="0.16" />
-                </svg>
+            <div class="my-auto py-1.5 text-center">
+              <div class="w-[155px] aspect-[2/3.4] mx-auto mb-2.5 rounded-lg overflow-hidden border border-[#dcd6ff] shadow-md bg-[#f7f6ff]">
+                <picture>
+                  <source srcset="/assets/cards/${card.slug}.webp" type="image/webp" />
+                  <img
+                    src="/assets/cards/${card.slug}.jpg"
+                    alt="${card.name}${reversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card"
+                    width="480"
+                    height="816"
+                    class="w-full h-full object-cover ${reversed ? 'rotate-180' : ''}"
+                  />
+                </picture>
               </div>
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] leading-snug">${card.name}</h3>
-              <p class="text-[0.72rem] text-[#6b748a] mt-1">${card.arcana} · ${card.astrology}</p>
-              <div class="flex flex-wrap justify-center gap-1.5 mt-3">
-                ${keywords.map((k) => `<span class="text-[0.68rem] font-semibold px-2 py-0.5 rounded-full bg-[#ebeff5] text-[#20174d]">${k}</span>`).join('')}
-              </div>
+              <h3 class="font-editorial text-lg font-bold text-[#20174d] leading-snug">${card.name}</h3>
+              <p class="text-[0.68rem] text-[#6b748a] mt-0.5">${keywords.join(' · ')}</p>
             </div>
-            <div class="text-center pt-2 border-t border-[#20174d]/8">
-              <a href="/tarot-card-meanings/${card.slug}" class="text-xs font-bold text-[#5c31f6] hover:underline" onclick="event.stopPropagation()">
+            <div class="text-center pt-1.5 border-t border-[#20174d]/8">
+              <a href="/tarot-card-meanings/${card.slug}/" class="text-xs font-bold text-[#5c31f6] hover:underline" onclick="event.stopPropagation()">
                 Full Card Guide →
               </a>
             </div>
@@ -258,20 +261,35 @@ import tarotCards from '../data/tarot-cards.json';
         .map((item, idx) => {
           if (!revealed[idx]) return '';
           const { card, reversed } = item;
-          const posText = card[meta.contextField[idx]] || card.summary;
+          const posText = reversed ? card.reversedLead : (card[meta.contextField[idx]] || card.summary);
+          const secondText = reversed ? card.wealthReversedLead : card.loveUprightLead;
           return `
-            <article class="rounded-2xl bg-[#f9f9ff] border border-[#20174d]/8 p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="eyebrow-label">${meta.labels[idx]}</span>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${reversed ? 'bg-amber-100 text-amber-800' : 'bg-[#ebecff] text-[#5c31f6]'}">
-                  ${card.name} (${reversed ? 'Reversed' : 'Upright'})
-                </span>
+            <article class="rounded-2xl bg-[#f9f9ff] border border-[#20174d]/8 p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start">
+              <div class="w-16 shrink-0 aspect-[2/3.4] rounded-lg overflow-hidden border border-[#dcd6ff] bg-white shadow-xs">
+                <picture>
+                  <source srcset="/assets/cards/${card.slug}.webp" type="image/webp" />
+                  <img
+                    src="/assets/cards/${card.slug}.jpg"
+                    alt="${card.name}"
+                    width="480"
+                    height="816"
+                    class="w-full h-full object-cover ${reversed ? 'rotate-180' : ''}"
+                  />
+                </picture>
               </div>
-              <p class="text-[#20174d] font-semibold text-base mb-2">${posText}</p>
-              <p class="text-sm text-[#51596b] leading-relaxed">${reversed ? card.reversed : card.upright}</p>
-              <div class="mt-3 pt-3 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="text-[#20174d]"><strong>Guidance:</strong> ${card.advice}</span>
-                <a href="/tarot-card-meanings/${card.slug}" class="font-bold text-[#5c31f6] hover:underline">Read Full Meaning →</a>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="eyebrow-label">${meta.labels[idx]}</span>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${reversed ? 'bg-amber-100 text-amber-800' : 'bg-[#ebecff] text-[#5c31f6]'}">
+                    ${card.name} (${reversed ? 'Reversed' : 'Upright'})
+                  </span>
+                </div>
+                <p class="text-[#20174d] font-semibold text-base mb-2">${posText}</p>
+                <p class="text-sm text-[#51596b] leading-relaxed">${secondText}</p>
+                <div class="mt-3 pt-3 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="text-[#20174d]"><strong>Guidance:</strong> ${card.advice}</span>
+                  <a href="/tarot-card-meanings/${card.slug}/" class="font-bold text-[#5c31f6] hover:underline">Read Full Meaning →</a>
+                </div>
               </div>
             </article>
           `;

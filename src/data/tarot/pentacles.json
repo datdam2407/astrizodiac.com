@@ -1,0 +1,618 @@
+[
+  {
+    "slug": "ace-of-pentacles",
+    "name": "Ace of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "Ace",
+    "element": "Earth",
+    "astrology": "Root of the Powers of Earth",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — a grounded, prosperous seed of tangible opportunity and steady abundance favors your step.",
+    "keywordsUpright": ["Prosperity Seed", "New Opportunity", "Stability", "Wellness", "Tangible Gain"],
+    "keywordsReversed": ["Missed Opportunity", "Delayed Reward", "Poor Planning", "Scarcity Fear"],
+    "advice": "Plant this practical opportunity carefully in solid habits—patience turns golden seeds into lasting wealth.",
+    "overview": [
+      "The Ace of Pentacles places a tangible gift of Earth right inside your palms—a new job offer, profitable venture, healthier physical rhythm, or grounded beginning designed to grow steadily over time.",
+      "In Pamela Colman Smith's 1909 Rider-Waite painting, a luminous hand emerges from a soft cloud offering a gleaming golden coin stamped with a five-pointed pentagram above a lush walled garden of white lilies, roses, and a flowering archway framing distant sunlit mountains.",
+      "Notice the inviting garden gate: unlike fleeting luck, Earth abundance invites you to walk steadily through the arch and tend your harvest patiently."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Ace of Pentacles brings grounded devotion, sensual warmth, and relationships built on consistent real-world care rather than empty promises. Couples enjoy peaceful domestic milestones—investing in a shared home, practical stability, and quiet loyalty.",
+      "For singles, this card points toward meeting someone sincere, dependable, and refreshingly steady—someone whose actions consistently match their words.",
+      "Affection expresses itself tangibly through thoughtful meals, reliability, and present physical warmth.",
+      "Nurture connection steadily; small everyday acts of care build unshakeable long-term trust."
+    ],
+    "loveReversed": [
+      "Reversed, the Ace of Pentacles warns of feeling insecure about shared stability, neglecting everyday presence because work stress dominates, or chasing transactional appearances over real emotional depth.",
+      "Occasionally it highlights hesitating so long over practical details that a sincere connection quietly cools.",
+      "Avoid equating expensive gifts with genuine vulnerability—attention and reliability matter infinitely more.",
+      "Tend both financial clarity and simple unhurried time together to restore grounded warmth."
+    ],
+    "wealthUpright": [
+      "Financially and professionally, the Ace of Pentacles is one of the deck's strongest auspicious signs: new income streams, promotions, profitable contracts, seed capital, or smart real-asset investments arrive with genuine staying power.",
+      "Launch practical ventures, open high-yield savings plans, or invest steadily in durable tools and wellness.",
+      "Remember that Aces offer the seed—consistent craft, budgeting, and follow-through multiply it into full harvest.",
+      "Say yes to solid, transparent value creation today and build on bedrock."
+    ],
+    "wealthReversed": [
+      "When reversed, the Ace of Pentacles cautions against shaky financial offers, overlooked hidden costs, or letting disorganized follow-through cause a great opportunity to slip right past.",
+      "Check budgets carefully before impulsive purchases or under-researched ventures.",
+      "If a raise or deal feels delayed, verify your numbers and tighten practical presentation rather than succumbing to scarcity panic.",
+      "Restoring solid basic habits quickly prepares you to catch the next real opening."
+    ]
+  },
+  {
+    "slug": "two-of-pentacles",
+    "name": "Two of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "II",
+    "element": "Earth",
+    "astrology": "Jupiter in Capricorn",
+    "readTime": "5 min read",
+    "yesNo": "Maybe",
+    "yesNoExplanation": "Maybe — agile balance and playful adaptability keep things afloat, yet prioritize carefully before adding more.",
+    "keywordsUpright": ["Balance", "Adaptability", "Juggling", "Cash Flow", "Playful Agility"],
+    "keywordsReversed": ["Overwhelmed", "Financial Mess", "Dropped Ball", "Scattered Priorities"],
+    "advice": "Stay light on your feet amidst shifting priorities—and simplify low-value commitments before balls drop.",
+    "overview": [
+      "The Two of Pentacles captures the lively dance of juggling multiple responsibilities—work, money, love, and shifting tides—with grace, humor, and resilient balance.",
+      "In the 1909 Rider-Waite card, a smiling juggler in a tall red hat balances two large golden coins linked inside a glowing green infinity loop, dancing effortlessly on one foot while two ships ride steep rolling green waves behind him.",
+      "That lemniscate (infinity ribbon) reveals the secret: balance isn't rigid stillness—it is rhythmic adaptation."
+    ],
+    "loveUpright": [
+      "In love, the Two of Pentacles reflects juggling busy work schedules alongside romance, keeping playful lightheartedness alive during shifting weeks. Couples thrive by communicating openly about calendar pressures and carving out protected playful time together.",
+      "For singles, balancing dating alongside career growth or keeping options cheerfully light keeps pressure healthy.",
+      "Notice if squeezing romance solely into leftover scraps of exhausted evenings leaves partners feeling secondary.",
+      "Flexible humor and clear scheduling keep affection buoyant even on packed weeks."
+    ],
+    "loveReversed": [
+      "Reversed, the Two of Pentacles signals dropped balls—forgotten promises, double-booked evenings, or money stress spilling directly into romantic irritability. Juggling too much solo silently erodes patience and tenderness.",
+      "For singles, trying to sustain too many lukewarm chats leaves zero real energy for meaningful connection.",
+      "Own schedule limits honestly rather than stretching yourself thin to please everyone.",
+      "Set aside two non-essential commitments this week so genuine presence returns to the people you love."
+    ],
+    "wealthUpright": [
+      "Professionally and financially, the Two of Pentacles highlights managing dynamic cash flow, balancing two income streams, or adapting nimbly through shifting market waves. Your resourceful agility keeps operations humming even when priorities move daily.",
+      "Pay close attention to timing inflows against outgoing bills so short-term liquidity stays smooth.",
+      "Multitasking works temporarily here, yet remember sustainable scaling eventually asks for clearer focus.",
+      "Stay nimble, check balances weekly, and ride market swells with composed optimism."
+    ],
+    "wealthReversed": [
+      "When reversed, the Two of Pentacles warns of disorganized bookkeeping, overcommitted deadlines, or taking on side gigs that drain more time than profit. One unexpected bill can rattle finances stretched too tight.",
+      "Pause adding new projects and audit recurring expenses cleanly on one page.",
+      "Pick one primary priority to stabilize cash flow instead of spinning five plates frantically.",
+      "Simplifying obligations restores financial breathing room swiftly."
+    ]
+  },
+  {
+    "slug": "three-of-pentacles",
+    "name": "Three of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "III",
+    "element": "Earth",
+    "astrology": "Mars in Capricorn",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — skilled collaboration, dedication to craft, and respected teamwork build enduring success.",
+    "keywordsUpright": ["Craftsmanship", "Teamwork", "Mastery", "Collaboration", "Recognition"],
+    "keywordsReversed": ["Misaligned Team", "Shoddy Work", "Solo Strain", "Ego Clashes"],
+    "advice": "Take pride in meticulous craftsmanship and welcome skilled collaborators into the blueprint.",
+    "overview": [
+      "The Three of Pentacles celebrates dedicated skill, architectural planning, and the quiet dignity of building something extraordinary together with peers who value excellence.",
+      "Pamela Colman Smith's 1909 artwork shows a young stonemason standing on a wooden bench inside a grand cathedral archway carving three pentacles into stone while a monk and an architect holding blueprints carefully consult beside him.",
+      "This card reminds you that mastery shines brightest when paired with clear communication, open feedback, and complementary teamwork."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Three of Pentacles signals building a relationship like true teammates—co-creating shared plans, respecting each other's strengths, and putting thoughtful care into everyday habits. Love feels mature, grounded, and constructive.",
+      "Couples tackling home renovations, shared projects, or conscious communication growth find wonderful synergy right now.",
+      "For singles, romance often blossoms around classes, creative collaborations, or workplaces where mutual respect sparks admiration.",
+      "Appreciate your partner's quiet practical efforts today—teamwork deepens intimacy deeply."
+    ],
+    "loveReversed": [
+      "Reversed, the Three of Pentacles points to misaligned expectations, carrying household or emotional labor unevenly, or resisting honest feedback inside a relationship. Instead of tackling challenges together, partners work at cross-purposes.",
+      "Clarify shared roles around chores, finances, and plans calmly before quiet resentment grows.",
+      "For singles, mismatched life goals or lack of genuine effort early on deserves clear noticing.",
+      "True partnership thrives on shared builders—not one person doing all the lifting."
+    ],
+    "wealthUpright": [
+      "Career and finances shine brightly under the Three of Pentacles: peer recognition, lucrative team contracts, certifications, apprenticeships, and elevated client trust reward dedicated craft. Decision-makers notice consistent quality even in small details.",
+      "Collaborating across disciplines—designer with engineer, strategist with builder—produces standout deliverables.",
+      "Financially, steady skill development directly increases earning power and long-term reputation.",
+      "Seek constructive critique from seasoned masters and polish foundational quality proudly."
+    ],
+    "wealthReversed": [
+      "When reversed, the Three of Pentacles cautions against poor team coordination, cutting corners to ship faster, or under-appreciation of specialized craft. Unclear specs lead to costly rework and strained morale.",
+      "Check whether stubbornly refusing help is bottlenecking project quality.",
+      "Re-align team roles explicitly in writing and restore pride in solid execution.",
+      "Fixing foundational craftsmanship swiftly recovers both client confidence and margins."
+    ]
+  },
+  {
+    "slug": "four-of-pentacles",
+    "name": "Four of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "IV",
+    "element": "Earth",
+    "astrology": "Sun in Capricorn",
+    "readTime": "5 min read",
+    "yesNo": "Maybe",
+    "yesNoExplanation": "Maybe — protecting resources is smart, yet gripping too tightly out of fear blocks fresh growth.",
+    "keywordsUpright": ["Security", "Conservation", "Boundaries", "Control", "Hoarding Risk"],
+    "keywordsReversed": ["Letting Go", "Generosity", "Financial Fear", "Spending Loosening"],
+    "advice": "Build smart reserves without letting scarcity anxiety close your heart or freeze wise growth.",
+    "overview": [
+      "The Four of Pentacles stands at the threshold between prudent stewardship and fearful clinging. Having built tangible security, you face the classic test: can you protect what you earned without locking yourself in a vault?",
+      "In the 1909 Rider-Waite card, a crowned figure sits rigidly on a stone block outside a prosperous walled city—gripping one golden coin tightly against his chest, balancing one atop his crown, and pinning two firmly beneath his boots so nothing can move.",
+      "Notice his posture leaves both hands occupied: when fists grip too tightly, nothing fresh can be received either."
+    ],
+    "loveUpright": [
+      "In love, the Four of Pentacles reflects emotional possessiveness, guarding vulnerability behind stiff control, or clinging fearfully to outdated relationship routines out of fear of change or loss. Security is vital, yet stifling control smothers natural warmth.",
+      "Within couples, tension over personal space, jealousy, or tightly guarded money philosophies may call for relaxed dialogue.",
+      "For singles, keeping walls locked tightly to prevent future disappointment blocks genuine closeness from entering.",
+      "Practice trusting gently while preserving healthy boundaries—love breathes best in open hands."
+    ],
+    "loveReversed": [
+      "Reversed, the Four of Pentacles brings welcome emotional softening—opening a guarded heart, letting go of possessive jealousy, or sharing vulnerability and generosity warmly with someone trusted.",
+      "Alternatively, watch sudden reckless rebound behavior or neglecting sensible personal boundaries out of loneliness.",
+      "Releasing rigid past expectations lets genuine warmth circulate naturally again.",
+      "Notice how much lighter affection feels when control yields to trust."
+    ],
+    "wealthUpright": [
+      "Financially and professionally, the Four of Pentacles favors conservative budgeting, building emergency reserves, protecting assets, and keeping strict spending discipline during uncertain markets. Your stability is solid precisely because you avoid careless leaks.",
+      "However, check where extreme risk-aversion stops smart career investments, hiring help, or upgrading essential tools.",
+      "In teams, hoarding information or refusing to share credit slows collective growth.",
+      "Honor prudent security while allowing purposeful capital and ideas to circulate wisely."
+    ],
+    "wealthReversed": [
+      "When reversed, the Four of Pentacles signals either healthy release of scarcity fear—investing wisely in growth and generous giving—or conversely, impulsive overspending breaking through strained self-control.",
+      "Review recent outlays calmly to distinguish smart reinvestment from stress-driven shopping.",
+      "Releasing stagnant assets or outdated business models clears room for stronger compound returns.",
+      "Calm, balanced stewardship replaces anxious hoarding or reckless swings alike."
+    ]
+  },
+  {
+    "slug": "five-of-pentacles",
+    "name": "Five of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "V",
+    "element": "Earth",
+    "astrology": "Mercury in Taurus",
+    "readTime": "5 min read",
+    "yesNo": "No",
+    "yesNoExplanation": "No for straining forward alone in scarcity — look up, notice available help nearby, and stabilize basics first.",
+    "keywordsUpright": ["Hardship", "Scarcity Worry", "Isolation", "Overlooked Help", "Endurance"],
+    "keywordsReversed": ["Recovery", "Help Arrives", "Financial Relief", "Warmth Returning"],
+    "advice": "Lift your head from solitary struggle—genuine warmth, community, and practical assistance stand right beside you.",
+    "overview": [
+      "The Five of Pentacles marks seasons of financial squeeze, physical weariness, or feeling left out in the cold—yet embeds a luminous secret right inside its snowstorm: sanctuary is often inches away if pride allows you to look up.",
+      "In Pamela Colman Smith's poignant 1909 artwork, two ragged figures—one on crutches, the other wrapped against blowing snow—trudge past an illuminated stained-glass church window glowing warmly with five golden pentacles, eyes fixed down on the snow rather than the open shelter beside them.",
+      "This card reminds us gently that asking for support and accepting help are courageous wisdom, never shameful weakness."
+    ],
+    "loveUpright": [
+      "In love, the Five of Pentacles points to feeling emotionally lonely even beside someone, weathering tough external money or health strain together, or pulling back in shame rather than letting a loving partner comfort you.",
+      "For singles, scarcity thinking ('nobody wants me' or feeling unworthy until everything in life looks spotless) isolates you needlessly from genuine warmth.",
+      "Remember that walking through hard winters hand-in-hand actually deepens true devotion when pride doesn't freeze conversation.",
+      "Ask clearly for comfort, listen warmly, and stay open to supportive community around you."
+    ],
+    "loveReversed": [
+      "Reversed, the Five of Pentacles heralds warming relief! Emotional isolation breaks, reconciliations soften chilly distance, and couples emerge stronger from a demanding season with renewed empathy.",
+      "Releasing limiting beliefs around unworthiness opens doors to kind, generous love.",
+      "Accept encouragement from trusted friends instead of carrying quiet hurt alone.",
+      "Step steadily inside from emotional cold—warmth welcomes you back warmly."
+    ],
+    "wealthUpright": [
+      "Career and finances face temporary tightness, unexpected expenses, feeling undervalued, or fear of job instability under the Five of Pentacles. Scarcity panic narrows vision, hiding real grants, mentorship, allies, or side skills already within reach.",
+      "Do not suffer silently—consult mentors, renegotiate payment timelines early, audit essential cash runway, and tap legitimate resources.",
+      "Even modest steady moves stabilize momentum fast once shame leaves the table.",
+      "Look up toward that glowing window: practical assistance and brighter revenue streams exist right nearby."
+    ],
+    "wealthReversed": [
+      "When reversed, the Five of Pentacles brings decisive financial recovery—fresh income, clearing debt pressure, new work offers, and practical relief after lean months. Hard-won frugality turns smoothly back into steady stability.",
+      "Negotiations for fair pay or restructured bills find surprisingly sympathetic ears.",
+      "Rebuild emergency cushions methodically as income improves rather than snapping straight into relief spending.",
+      "Winter passes cleanly—step forward wiser and deeply resilient."
+    ]
+  },
+  {
+    "slug": "six-of-pentacles",
+    "name": "Six of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "VI",
+    "element": "Earth",
+    "astrology": "Moon in Taurus",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — generous reciprocity, fair balance, and supportive exchange align favorably in your favor.",
+    "keywordsUpright": ["Generosity", "Reciprocity", "Fair Scales", "Support", "Charity"],
+    "keywordsReversed": ["Strings Attached", "Unequal Power", "Unpaid Debt", "Over-Giving"],
+    "advice": "Give and receive with balanced dignity—healthy generosity empowers equals without creating silent debt.",
+    "overview": [
+      "The Six of Pentacles restores warm flow after scarcity—illustrating generous sharing, supportive mentorship, fair compensation, and balanced circulation of material and emotional resources.",
+      "In the 1909 Rider-Waite card, a wealthy merchant wearing crimson robes holds balanced brass scales evenly in his left hand while dropping golden coins warmly from his right palm into the upturned hands of two kneeling figures.",
+      "Notice those scales carefully: true generosity respects fairness and human dignity on both sides—neither patronizing superiority nor silent self-depletion."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Six of Pentacles highlights warm mutual support, thoughtful generosity, and balanced give-and-take between partners. Each person joyfully shows up when the other needs extra strength, knowing affection balances gracefully over seasons.",
+      "For singles, expect sincere kindness and refreshing emotional fairness—dating someone genuinely generous with time, warmth, and respect.",
+      "Let loved ones support you without guilt too; receiving gracefully honors their care.",
+      "Fair, open-hearted reciprocity turns ordinary bonds into deep sanctuary."
+    ],
+    "loveReversed": [
+      "Reversed, the Six of Pentacles warns of lopsided relationships—one person endlessly over-giving patience or money while the other takes effortlessly, or favors subtly tied to unspoken guilt and control.",
+      "Notice if affection feels transactional or conditional on pleasing someone's mood.",
+      "Restore clean balance by stating needs plainly and stopping martyr habits that breed quiet resentment.",
+      "Real love breathes between equals—never between creditor and debtor."
+    ],
+    "wealthUpright": [
+      "Professionally and financially, the Six of Pentacles shines on raises, fair bonuses, investor funding, grants, helpful mentors, and mutually profitable partnerships. Capital and goodwill flow freely when value is exchanged transparently.",
+      "Whether mentoring others or receiving timely backing yourself, balanced fairness creates lasting prosperity.",
+      "Settling accounts cleanly and paying fair wages strengthens business karma and team loyalty.",
+      "Ask confidently for fair market compensation or extend smart support where it empowers genuine growth."
+    ],
+    "wealthReversed": [
+      "When reversed, the Six of Pentacles cautions against predatory loan terms, underpaid labor, hidden strings on 'generous' offers, or lending money you cannot comfortably afford to lose.",
+      "Check whether excessive people-pleasing keeps you giving unpaid discounts to demanding clients.",
+      "Read every financial contract carefully for power imbalances and enforce firm billing policies.",
+      "Reclaiming fair exchange protects both cash reserves and professional dignity."
+    ]
+  },
+  {
+    "slug": "seven-of-pentacles",
+    "name": "Seven of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "VII",
+    "element": "Earth",
+    "astrology": "Saturn in Taurus",
+    "readTime": "5 min read",
+    "yesNo": "Maybe",
+    "yesNoExplanation": "Maybe — steady progress is growing nicely beneath the soil; stay patient and evaluate long-term yield calmly.",
+    "keywordsUpright": ["Patience", "Long-Term Growth", "Evaluation", "Harvest Prep", "Perseverance"],
+    "keywordsReversed": ["Impatience", "Low Return", "Rushing Harvest", "Sunk-Cost Doubt"],
+    "advice": "Pause to evaluate what is genuinely bearing fruit—and give real roots the patient time mastery requires.",
+    "overview": [
+      "The Seven of Pentacles marks the thoughtful pause midway through long-horizon cultivation. You have tilled soil, planted seeds, and worked faithfully—now you lean calmly on your hoe to assess what deserves continued nurturing.",
+      "Pamela Colman Smith's 1909 artwork shows a weary gardener in blue and orange leaning thoughtfully over his wooden hoe, gazing at a lush leafy bush laden with six glowing golden pentacles while one lies beside his boot.",
+      "Notice the message is neither quitting prematurely nor grinding blindly: periodic strategic assessment ensures patient effort compounds in the right field."
+    ],
+    "loveUpright": [
+      "In love, the Seven of Pentacles reflects slow, authentic growth—a relationship deepening organically through consistent care, patience, and realistic expectations rather than instant cinematic fireworks.",
+      "Couples pause productively to check shared direction: what habits nourish us deeply, and where do small adjustments help intimacy thrive over years?",
+      "For singles, patient self-cultivation pays off quietly—building a rich life draws steady, worthy connection rather than rushing mismatched sparks.",
+      "Respect natural pacing; enduring love grows deeper roots before blooming widest."
+    ],
+    "loveReversed": [
+      "Reversed, the Seven of Pentacles warns of growing impatient with natural timing—either demanding overnight commitment prematurely or pouring endless effort into a dry, unresponsive bond yielding zero emotional harvest.",
+      "Assess honestly whether a connection actually shows mutual growth over months or merely survives on one-sided hope.",
+      "Stop trying to force unripe fruit; either adjust communication meaningfully or redirect energy toward fertile soil.",
+      "Clear evaluation protects years of future heartache."
+    ],
+    "wealthUpright": [
+      "Professionally and financially, the Seven of Pentacles strongly backs long-term compounding: retirement portfolios, steady SEO/brand building, graduate study, sustainable startups, and real estate investments. Visible harvest is taking shape steadily even before peak payout arrives.",
+      "This is an ideal week to audit ROI calmly—keep investing in high-yield work and gently prune low-return busyness.",
+      "Resist switching strategies every month out of boredom; consistency beats frantic hopping.",
+      "Stay patient and deliberate—rich harvest rewards steady stewardship."
+    ],
+    "wealthReversed": [
+      "When reversed, the Seven of Pentacles signals frustration over slow financial returns, chasing risky 'get rich quick' shortcuts out of impatience, or pouring good capital into an underperforming venture out of stubborn pride.",
+      "Audit metrics honestly without emotional distortion: is this simply early gestation, or structurally broken economics?",
+      "Cut sunk-cost drains cleanly if numbers consistently miss reality.",
+      "Redirect steady effort toward assets and skills with genuine long-term momentum."
+    ]
+  },
+  {
+    "slug": "eight-of-pentacles",
+    "name": "Eight of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "VIII",
+    "element": "Earth",
+    "astrology": "Sun in Virgo",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — focused practice, dedicated craftsmanship, and steady daily improvement guarantee strong mastery.",
+    "keywordsUpright": ["Mastery", "Diligence", "Skill Building", "Apprenticeship", "Focus"],
+    "keywordsReversed": ["Perfectionism", "Monotony", "Sloppy Shortcuts", "Burnout"],
+    "advice": "Show up cleanly for focused daily practice—quiet repetition builds mastery nobody can imitate overnight.",
+    "overview": [
+      "The Eight of Pentacles honors humble, absorbing craftsmanship—putting distractions aside to refine a skill stroke by stroke until excellence becomes second nature.",
+      "In the 1909 Rider-Waite card, an artisan in a dark apron sits quietly on a wooden bench outside a distant town, hammer and chisel poised calmly in hand as he carefully carves a crisp pentagram into his seventh golden disk beside six finished coins hung vertically on a wooden post.",
+      "Notice the town sits far behind him: deep work thrives when you step out of noisy chatter and fall in love with steady craft."
+    ],
+    "loveUpright": [
+      "In love, the Eight of Pentacles brings comforting dedication—showing love through consistent daily effort, active listening, remembering little preferences, and patiently tending partnership health. Romance grows deeply resilient when both partners stay willing to learn and refine together.",
+      "For singles, investing joyfully in your own skills, wellness, and passions raises quiet confidence that draws grounded, respectful admirers.",
+      "Even small thoughtful habits—undivided dinner attention, keeping promises—compound dramatically over time.",
+      "Love thrives through steady everyday devotion, not grand gestures once a year."
+    ],
+    "loveReversed": [
+      "Reversed, the Eight of Pentacles warns of treating relationships like a joyless checklist, letting overwork steal every tender evening, or obsessing critically over tiny partner flaws while overlooking genuine affection.",
+      "Alternatively, neglecting basic effort—assuming love maintains itself effortlessly—gradually wears closeness thin.",
+      "Drop perfectionism and restore playful warmth alongside steady care.",
+      "Small mindful presence tonight works wonders without feeling like a chore."
+    ],
+    "wealthUpright": [
+      "Career and finances thrive powerfully under the Eight of Pentacles: deep-work mastery, skill certifications, refined portfolios, clean code, meticulous client deliverables, and steady production create unstoppable reputation.",
+      "Clients happily pay premium rates for unmistakable polish and reliability.",
+      "Financially, consistent automated savings and patient reinvestment build durable prosperity brick by brick.",
+      "Protect uninterrupted focus blocks daily—quiet craftsmanship outpaces loud shortcuts every time."
+    ],
+    "wealthReversed": [
+      "When reversed, the Eight of Pentacles cautions against perfectionism stalling delivery, monotonous burnout from repetitive busywork, or rushing sloppy quality just to clear an overflowing queue.",
+      "Ask whether tedious manual work could be simplified, automated, or delegated so craft stays inspiring.",
+      "Ship thoughtfully completed work rather than endlessly polishing invisible pixels.",
+      "Refreshing your curiosity restores pride and productivity cleanly."
+    ]
+  },
+  {
+    "slug": "nine-of-pentacles",
+    "name": "Nine of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "IX",
+    "element": "Earth",
+    "astrology": "Venus in Virgo",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — earned independence, serene abundance, and refined self-reliance bless this path generously.",
+    "keywordsUpright": ["Independence", "Abundance", "Refinement", "Self-Reliance", "Luxury"],
+    "keywordsReversed": ["Financial Dependence", "Overwork", "Hollow Status", "Self-Doubt"],
+    "advice": "Savor the calm independence you built through your own steady discipline—you have earned serene abundance.",
+    "overview": [
+      "The Nine of Pentacles radiates serene, self-authored prosperity—the lush peace of stepping into a flourishing garden built by your own discipline, refined taste, and wise boundaries.",
+      "Pamela Colman Smith's elegant 1909 artwork shows a gracefully poised woman dressed in a richly flowered gold gown standing calmly inside an abundant vineyard heavy with purple grapes and nine golden coins. A hooded falcon perches peacefully upon her gloved left hand while a sunlit estate rises peacefully behind her.",
+      "That calm falcon symbolizes sharpened focus disciplined by wisdom—yielding freedom, dignity, and quiet luxury earned cleanly."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Nine of Pentacles celebrates loving from wholeness rather than anxious need. Whether single or partnered, self-respect, rich personal interests, and serene independence make intimacy deeply attractive and drama-free.",
+      "Couples cherish mutual respect for personal space, aesthetic beauty, peaceful dates, and supporting each other's autonomy.",
+      "For singles, thriving happily in your own skin magnetically attracts mature, accomplished partners who add joy to an already whole life.",
+      "Never shrink your standards or peace—refined companionship elevates your garden further."
+    ],
+    "loveReversed": [
+      "Reversed, the Nine of Pentacles cautions against staying dependent financially or emotionally in an unfulfilling bond, or conversely building protective luxury walls so high that vulnerable intimacy feels risky.",
+      "Watch spending recklessly on image just to feel desirable or mask quiet loneliness.",
+      "Reclaim authentic personal sovereignty—both emotional self-worth and clear personal finances—before seeking external rescue.",
+      "True confidence blooms naturally when inner simplicity aligns with outer poise."
+    ],
+    "wealthUpright": [
+      "Professionally and financially, the Nine of Pentacles is a gorgeous emblem of independent mastery, thriving solo businesses, passive income streams, refined branding, and debt-free breathing room. Disciplined years of craft now yield comfortable abundance and sovereign time freedom.",
+      "Enjoy high quality thoughtfully without guilt—you cultivated every vine patiently.",
+      "Strong autonomy lets you choose aligned clients and say a calm no to draining compromises.",
+      "Celebrate your milestones graciously while keeping thoughtful stewardship steady."
+    ],
+    "wealthReversed": [
+      "When reversed, the Nine of Pentacles warns of lifestyle inflation eroding hard-earned savings, relying precariously on a single client or paycheck, or realizing workaholic hustle robbed you of time to actually enjoy your garden.",
+      "Audit discretionary prestige expenses honestly and diversify income safety nets.",
+      "Resist cutting corners on ethical fundamentals for flashy short-term optics.",
+      "Slow down to savor real life and tighten steady reserves quietly."
+    ]
+  },
+  {
+    "slug": "ten-of-pentacles",
+    "name": "Ten of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "X",
+    "element": "Earth",
+    "astrology": "Mercury in Virgo",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — lasting prosperity, generational stability, and rock-solid foundations firmly crown this venture.",
+    "keywordsUpright": ["Legacy", "Generational Wealth", "Stability", "Family Roots", "Enduring Success"],
+    "keywordsReversed": ["Family Money Friction", "Short-Term Risk", "Legacy Burden", "Financial Strain"],
+    "advice": "Build patiently with a multi-year horizon—decisions made with integrity today become tomorrow's lasting sanctuary.",
+    "overview": [
+      "The Ten of Pentacles crowns the material suit with enduring legacy—prosperity that matures beyond individual comfort into generational stability, beloved home roots, and institutions built to last.",
+      "In the 1909 Rider-Waite card, a white-haired elder clad in richly embroidered robes sits warmly beneath a stone gateway watching a young couple converse happily while a small child plays with two loyal white hounds—framed by ten gleaming pentacles arranged in the sacred Kabbalistic Tree of Life pattern.",
+      "True wealth here weaves material security seamlessly together with belonging, lineage, and generous stewardship."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Ten of Pentacles heralds deep long-term commitment, shared home building, family harmony, and enduring security. Partners align smoothly around real-world values—building a shared future meant to weather decades gracefully.",
+      "For singles, this card strongly points toward connections with genuine marriage or life-partner potential—grounded, loyal, and warmly embraced by loved ones.",
+      "Comforting traditions, shared meals, and practical reliability anchor romance in profound safety.",
+      "Honor shared roots and invest patiently in the lasting life you want to build together."
+    ],
+    "loveReversed": [
+      "Reversed, the Ten of Pentacles highlights disagreements around shared money, inheritance expectations, intrusive family opinions, or pressure to follow traditional relationship scripts that feel stifling.",
+      "Short-term instability or differing attitudes toward saving versus spending may trigger quiet tension until addressed transparently.",
+      "Protect your partnership's private alignment first before accommodating external expectations.",
+      "Clear, respectful agreements on shared finances restore lasting peace smoothly."
+    ],
+    "wealthUpright": [
+      "Financially and professionally, the Ten of Pentacles represents enduring wealth, retirement readiness, successful family enterprises, real estate milestones, long-term equity, and rock-solid institutional prestige. Systems you built over years now generate dependable compounding strength.",
+      "Ideal for estate planning, long-horizon investments, establishing trusted company culture, and mentoring successors.",
+      "Prosperity feels calm, ethical, and deeply anchored rather than volatile.",
+      "Think in decades this week—sound legal, tax, and asset structures protect everything you built."
+    ],
+    "wealthReversed": [
+      "When reversed, the Ten of Pentacles cautions against messy family business disputes, neglected estate or legal paperwork, or gambling away long-term stability on speculative short-term hype.",
+      "Clarify inheritance, co-ownership, and succession terms cleanly in writing to protect relationships alongside assets.",
+      "Avoid chasing risky debt leverage when slow steady compounding already works cleanly.",
+      "Rebuild conservative foundations thoughtfully—true legacy values preservation as highly as growth."
+    ]
+  },
+  {
+    "slug": "page-of-pentacles",
+    "name": "Page of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "Page",
+    "element": "Earth",
+    "astrology": "Earth of Earth",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — grounded study, practical initiative, and promising tangible news reward diligent effort.",
+    "keywordsUpright": ["Study", "Practical Seed", "Focus", "Promising News", "Diligence"],
+    "keywordsReversed": ["Procrastination", "Lack of Focus", "Missed Details", "Short-Term Slump"],
+    "advice": "Stay humble, attentive, and wonderfully curious about practical craft—small daily steps build real mastery.",
+    "overview": [
+      "The Page of Pentacles is the earnest scholar and grounded apprentice—holding a promising idea calmly in both hands and actually taking time to learn the real-world mechanics required to make it flourish.",
+      "In Pamela Colman Smith's 1909 artwork, a focused youth in green tunic and red cap stands amidst a blossoming meadow of wildflowers, cradling a single golden coin steadily in open hands as furrowed fields and distant blue mountains stretch softly behind him.",
+      "Notice he doesn't throw the coin recklessly—he studies its weight carefully, turning abstract dreams into steady, learnable craft."
+    ],
+    "loveUpright": [
+      "In love, the Page of Pentacles brings steady, sincere affection, thoughtful small gestures, and willingness to learn what genuinely helps a partner feel cherished. Romance here favors quiet consistency, shared practical hobbies, and honest reliability over flashy drama.",
+      "For singles, a grounded, curious, conscientious connection may start slowly through study, work, or wellness circles—growing deeper with every dependable date.",
+      "Taking time to build stable self-care and financial footing enhances romantic readiness deeply.",
+      "Show love through attentive follow-through today; steady presence speaks louder than grand speeches."
+    ],
+    "loveReversed": [
+      "Reversed, the Page of Pentacles points to neglecting small thoughtful commitments, getting stuck in rigid practical routines that starve romance of spontaneity, or procrastinating on an important growth conversation.",
+      "In dating, lukewarm effort or chronic busyness keeps promising sparks from catching flame.",
+      "Avoid judging a connection purely by status checklists while overlooking real warmth.",
+      "Bring fresh presence and small reliable kindnesses back into daily rhythm."
+    ],
+    "wealthUpright": [
+      "Career and finances benefit tremendously from focused learning, scholarships, certifications, business planning, internships, and testing practical new income skills under the Page of Pentacles. Encouraging financial news, modest raises, or promising new briefs land smoothly.",
+      "Approach unfamiliar tools or investments as an eager student—ask smart questions and verify fundamentals thoroughly.",
+      "Starting a fresh budget, savings automation, or side skill right now compounds impressively.",
+      "Stay patient with early learning curves; diligent focus turns beginners into valued specialists fast."
+    ],
+    "wealthReversed": [
+      "When reversed, the Page of Pentacles warns of procrastinating on practical tasks, ignoring budgets, or jumping straight for quick payoffs without bothering to master core skills first.",
+      "Missed typos, disorganized notes, or scattered attention can stall an otherwise promising offer.",
+      "Break intimidating projects into tiny 25-minute daily study blocks so inertia melts cleanly.",
+      "Return to solid fundamentals—steady preparation revives momentum rapidly."
+    ]
+  },
+  {
+    "slug": "knight-of-pentacles",
+    "name": "Knight of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "Knight",
+    "element": "Earth",
+    "astrology": "Fire of Earth (Leo/Virgo cusp)",
+    "readTime": "5 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — methodical consistency, unwavering reliability, and patient follow-through ensure durable results.",
+    "keywordsUpright": ["Reliability", "Steady Progress", "Patience", "Dedication", "Methodical"],
+    "keywordsReversed": ["Stagnation", "Stubborn Routine", "Boredom", "Workaholism"],
+    "advice": "Trust steady, unglamorous daily consistency—patience and reliability outlast flashy bursts every time.",
+    "overview": [
+      "The Knight of Pentacles is the quiet tortoise of the Tarot—unhurried, deeply dependable, methodical, and virtually unstoppable once committed. While flashier Knights gallop off chasing novelty, this Knight finishes everything he starts.",
+      "In the 1909 Rider-Waite card, a heavy-armored knight sits motionless atop a sturdy black plow horse overlooking freshly plowed golden fields, holding a single golden pentacle thoughtfully in calm readiness while oak leaves—symbols of patient endurance—crown his helmet.",
+      "Never mistake steady pace for stagnation: every careful step compounds into rock-solid results."
+    ],
+    "loveUpright": [
+      "In upright love readings, the Knight of Pentacles symbolizes deeply loyal, trustworthy devotion where promises are kept faithfully through ordinary weeks as well as big milestones. Partners feel profoundly secure because actions consistently match words.",
+      "For singles, this card heralds a steady, sincere, grounded partner who prefers real long-term building over fleeting games—though courtship may unfold calmly rather than explosively.",
+      "Patience, reliability, and practical acts of service keep romance flourishing warmly.",
+      "Celebrate dependable love wholeheartedly; quiet consistency is deeply rare and precious."
+    ],
+    "loveReversed": [
+      "Reversed, the Knight of Pentacles cautions against letting predictable routine turn dull and mechanical, stubborn resistance to compromising small habits, or burying emotional tenderness under endless chores and work schedules.",
+      "When every week repeats identically without surprise or curiosity, spark slowly dims.",
+      "For singles, overly cautious perfectionism can make exciting connections lose momentum waiting for an opening.",
+      "Inject playful novelty, warm compliments, and spontaneous dates into steady loyalty to keep hearts glowing."
+    ],
+    "wealthUpright": [
+      "Career and finances thrive on methodical execution, accurate accounting, quality assurance, disciplined saving, and honoring every deadline cleanly under the Knight of Pentacles. Teams and clients rely heavily on your calm follow-through.",
+      "Ideal for long-term engineering, operations, finance, health routines, and building compounding wealth without speculative drama.",
+      "Expect steady, earned raises or dependable revenue rather than overnight jackpots.",
+      "Stay patient with detailed work this week—your consistency builds unshakeable authority."
+    ],
+    "wealthReversed": [
+      "When reversed, the Knight of Pentacles signals stubborn resistance to smarter tools, monotonous burnout, or cutting corners secretly out of sheer boredom with slow routines.",
+      "Alternatively, extreme caution may leave idle capital or outdated workflows falling quietly behind changing markets.",
+      "Experiment with one small process improvement this week while keeping core standards intact.",
+      "Pair dependable grit with fresh curiosity so steady craft stays vibrant."
+    ]
+  },
+  {
+    "slug": "queen-of-pentacles",
+    "name": "Queen of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "Queen",
+    "element": "Earth",
+    "astrology": "Water of Earth (Capricorn)",
+    "readTime": "6 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — nurturing pragmatism, resourceful warmth, and steady abundance support lasting thriving.",
+    "keywordsUpright": ["Abundance", "Nurturing Care", "Practical Wisdom", "Sanctuary", "Prosperity"],
+    "keywordsReversed": ["Self-Neglect", "Overworking", "Financial Anxiety", "Smothering Care"],
+    "advice": "Nurture your practical foundations, home comfort, and physical wellness with the same generosity you offer others.",
+    "overview": [
+      "The Queen of Pentacles weaves earthly abundance seamlessly together with warmhearted hospitality—creating thriving homes, sustainable businesses, and calm security where everyone feels genuinely cared for.",
+      "In Pamela Colman Smith's lush 1909 Rider-Waite card, a warm queen sits comfortably upon a fruit-and-goat carved stone throne beneath blooming red roses, cradling a gleaming golden pentacle lovingly in both hands while a small white rabbit hops cheerfully beside lush green fields.",
+      "Grounded, sensual, and remarkably capable, she knows true prosperity feels cozy, nourished, and shared generously."
+    ],
+    "loveUpright": [
+      "In love, the Queen of Pentacles radiates warm devotion, sensual comfort, practical loyalty, and nurturing sanctuary. Partners express affection through shared meals, cozy homes, steady presence, and attentive physical care.",
+      "Couples flourish when combining warm tenderness with smart teamwork around finances and everyday household balance.",
+      "For singles, radiating grounded warmth and self-care attracts loyal, generous, emotionally steady partners effortlessly.",
+      "Create welcoming unhurried sanctuary tonight—simple beauty and genuine care heal everything."
+    ],
+    "loveReversed": [
+      "Reversed, the Queen of Pentacles warns of burning yourself out managing everyone else's practical life while neglecting your own rest, health, or emotional joy. Caretaking can quietly turn controlling or resentful when boundaries slip.",
+      "Money worries may also create subtle tension or make you feel unappreciated for invisible domestic labor.",
+      "Release perfectionist hosting standards and ask loved ones warmly to share real duties.",
+      "Pouring gentle care back into your own body and peace restores radiance immediately."
+    ],
+    "wealthUpright": [
+      "Professionally and financially, the Queen of Pentacles excels in operations, finance, real estate, wellness, hospitality, leadership, and heart-led entrepreneurship. You balance crisp bottom-line realism with genuine care for people—creating loyal clients and steady profit.",
+      "Smart budgeting, quality investments, and warm networking yield dependable abundance without frantic hustle.",
+      "Health, nutrition, and comfortable workspace ergonomics directly boost financial stamina too.",
+      "Trust your grounded practical instinct—it knows exactly how to turn good ideas into thriving comfort."
+    ],
+    "wealthReversed": [
+      "When reversed, the Queen of Pentacles cautions against messy work-home boundaries, financial anxiety causing disorganized spending, or undervaluing practical skills out of fatigue.",
+      "Avoid stretching personal cash to rescue disorganized people or underpricing sustainable margins.",
+      "Block guilt-free rest hours, simplify budgets cleanly, and prioritize core revenue pillars.",
+      "Nurturing your own energy first restores wise stewardship swiftly."
+    ]
+  },
+  {
+    "slug": "king-of-pentacles",
+    "name": "King of Pentacles",
+    "suit": "Pentacles",
+    "arcana": "Minor",
+    "number": "King",
+    "element": "Earth",
+    "astrology": "Air of Earth / Fire of Earth (Taurus/Virgo)",
+    "readTime": "6 min read",
+    "yesNo": "Yes",
+    "yesNoExplanation": "Yes — seasoned stewardship, abundant stability, and disciplined mastery promise rock-solid success.",
+    "keywordsUpright": ["Wealth Mastery", "Stewardship", "Abundance", "Dependability", "Enterprise"],
+    "keywordsReversed": ["Greed", "Stubbornness", "Risk Aversion", "Material Obsession"],
+    "advice": "Build patiently with generous integrity—disciplined stewardship turns steady competence into lasting abundance.",
+    "overview": [
+      "The King of Pentacles is the master steward of Earth—seasoned, generous, calmly prosperous, and deeply reliable. Everything he touches turns steadily into enduring value because he respects both people and patient craftsmanship.",
+      "In the 1909 Rider-Waite illustration, a richly dressed king wearing grapevine-embroidered robes sits solidly upon a bull-carved throne surrounded by lush flowers and castle ramparts, resting one foot lightly atop an armored boot while holding a golden scepter and gleaming pentacle.",
+      "Unlike anxious hoarders, this King shares abundance confidently—building institutions and homes built to flourish for generations."
+    ],
+    "loveUpright": [
+      "In upright love readings, the King of Pentacles signifies rock-solid loyalty, protective warmth, sensual comfort, and a partner who backs devotion with steady real-world action. Relationships feel wonderfully safe, grounded, and abundant.",
+      "Couples build impressive shared futures—homes, investments, peaceful routines—without sacrificing warm affection.",
+      "For singles, this card heralds a mature, dependable, successful partner who values commitment, fidelity, and genuine comfort—or signals stepping into that grounded sovereignty yourself.",
+      "Pair dependable provision with tender, unhurried emotional presence so love feels rich in every sense."
+    ],
+    "loveReversed": [
+      "Reversed, the King of Pentacles cautions against stubborn rigidity, measuring relationship worth purely in status or money, or working so relentlessly that loved ones rarely feel your warm presence.",
+      "Watch controlling tendencies around shared finances or mistaking material gifts for genuine emotional listening.",
+      "Stay open to spontaneous change and tender vulnerability rather than clinging tightly to predictability.",
+      "Generous time and attentive warmth enrich love infinitely more than another promotion."
+    ],
+    "wealthUpright": [
+      "Financially and professionally, the King of Pentacles sits at the apex of lasting material success: thriving enterprises, disciplined investing, executive stewardship, real estate gains, and rock-solid credit and reputation. Calm patience and proven skill compound effortlessly.",
+      "Clients, boards, and partners trust your seasoned judgment implicitly when stakes are high.",
+      "Use strong reserves to invest thoughtfully in enduring quality, talent, and fair generosity.",
+      "Lead with calm steadiness—everything built on integrity continues appreciating solidly."
+    ],
+    "wealthReversed": [
+      "When reversed, the King of Pentacles warns of greed, stubbornly clinging to obsolete business models, corrupt shortcuts, or anxious hoarding that refuses smart modernization.",
+      "Alternatively, disorganized financial neglect or over-leveraged risk undermines hard-won credibility.",
+      "Invite honest independent financial review and separate ego from asset decisions.",
+      "Returning to patient, principled stewardship restores abundant trust cleanly."
+    ]
+  }
+]

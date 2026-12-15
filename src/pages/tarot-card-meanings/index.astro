@@ -1,28 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import tarotCards from '../../data/tarot-cards.json';
-
-const majorArcana = tarotCards.filter((c) => c.arcana === 'Major Arcana');
-const minorArcana = tarotCards.filter((c) => c.arcana === 'Minor Arcana');
+import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
+import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
 ---
 
 <BaseLayout
-  title="Tarot Card Meanings — Major & Minor Arcana Guide"
-  description="Complete tarot card meanings guide for the 22 Major Arcana and key Minor Arcana cards: upright, reversed, love, wealth, and Yes/No tarot interpretations."
+  title="All 78 Tarot Card Meanings — Classic 1909 Rider-Waite Deck Guide"
+  description="Browse all 78 cards of the classic 1909 Rider-Waite-Smith Tarot deck: Major Arcana, Wands, Cups, Swords, and Pentacles with upright & reversed love, wealth, and symbolism."
   canonicalPath="/tarot-card-meanings"
+  ogImage="/assets/cards/the-fool.jpg"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Tarot Card Meanings', path: '/tarot-card-meanings' },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
+  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Tarot Encyclopedia</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
-        Tarot Card Meanings
+      <span class="eyebrow-label block mb-2">TAROT DECK LIBRARY</span>
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        All 78 Tarot Card Meanings
       </h1>
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Decode the symbolism of the Major and Minor Arcana—including upright &amp; reversed meanings, love, wealth, and Yes/No tarot answers.
+        Explore the complete 1909 Rider-Waite-Smith Tarot deck—from The Fool to the King of Pentacles. Filter by suit or search keywords to uncover card symbolism, upright &amp; reversed love, and wealth guidance.
       </p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
         <a href="/daily-tarot" class="btn-cta-gradient px-6 py-3 text-sm">Draw Daily 3-Card Tarot →</a>
@@ -33,53 +32,226 @@ const minorArcana = tarotCards.filter((c) => c.arcana === 'Minor Arcana');
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-    <!-- Major Arcana -->
-    <div>
-      <div class="mb-6">
-        <span class="eyebrow-label block mb-1">22 Archetypal Milestones</span>
-        <h2 class="font-editorial text-3xl font-bold text-[#20174d]">The Major Arcana</h2>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Interactive Suit Filter Pills + Instant Keyword Search -->
+    <div class="surface-card p-4 sm:p-6 mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div role="tablist" aria-label="Filter tarot cards by suit" class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-suit-filter="all"
+            class="suit-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#5c31f6] text-white cursor-pointer transition-colors"
+          >
+            All ({allTarotCards.length})
+          </button>
+          {SUIT_META.map((meta) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-suit-filter={meta.key}
+              class="suit-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#efedff] text-[#20174d] hover:bg-[#e3deff] cursor-pointer transition-colors"
+            >
+              {meta.suit} ({meta.count})
+            </button>
+          ))}
+        </div>
+
+        <div class="relative w-full lg:w-72 shrink-0">
+          <label for="tarot-search" class="sr-only">Search tarot cards by name or keyword</label>
+          <svg
+            class="w-4 h-4 text-[#6b748a] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input
+            id="tarot-search"
+            type="search"
+            placeholder="Search card or keyword..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#20174d]/15 text-sm text-[#20174d] placeholder:text-[#6b748a] focus:border-[#5c31f6] focus:outline-none"
+          />
+        </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {majorArcana.map((card) => (
-          <a href={`/tarot-card-meanings/${card.slug}`} class="surface-card surface-card-hover p-5 flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between text-xs font-bold mb-2">
-                <span class="text-[#5c31f6]">{card.number} · {card.element}</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#ebecff] text-[#20174d]">{card.yesNo}</span>
-              </div>
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">{card.name}</h3>
-              <p class="text-xs text-[#6b748a] mt-0.5">{card.astrology}</p>
-              <p class="text-sm text-[#51596b] mt-2.5 line-clamp-3 leading-relaxed">{card.summary}</p>
-            </div>
-            <span class="mt-4 text-xs font-bold text-[#5c31f6]">Explore Meaning →</span>
-          </a>
-        ))}
-      </div>
+
+      <p id="tarot-filter-count" class="mt-3 text-xs font-semibold text-[#6b748a]">
+        Showing {allTarotCards.length} of {allTarotCards.length} cards
+      </p>
     </div>
 
-    <!-- Minor Arcana Highlights -->
-    <div>
-      <div class="mb-6">
-        <span class="eyebrow-label block mb-1">Everyday Energy &amp; Suits</span>
-        <h2 class="font-editorial text-3xl font-bold text-[#20174d]">Key Minor Arcana Cards</h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {minorArcana.map((card) => (
-          <a href={`/tarot-card-meanings/${card.slug}`} class="surface-card surface-card-hover p-5 flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between text-xs font-bold mb-2">
-                <span class="text-[#5c31f6]">{card.suit} · {card.element}</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#ebecff] text-[#20174d]">{card.yesNo}</span>
+    <!-- Empty Filter State -->
+    <div id="tarot-empty-state" class="hidden surface-card p-10 text-center my-8">
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">No matching tarot cards found</h2>
+      <p class="text-sm text-[#51596b] mt-2">
+        Try searching a different card name, suit, or keyword—or reset filters to view all 78 cards.
+      </p>
+      <button
+        id="tarot-reset-filters"
+        type="button"
+        class="mt-5 btn-cta-gradient px-6 py-2.5 text-sm cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Suit Sections -->
+    <div class="space-y-14">
+      {SUIT_META.map((meta) => {
+        const cards = tarotBySuit[meta.suit];
+        return (
+          <section data-suit-section={meta.key} class="suit-section">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#20174d]/10 mb-6">
+              <div>
+                <span class="eyebrow-label block mb-1">{meta.element}</span>
+                <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+                  {meta.suit}
+                  <span class="text-base font-sans font-semibold text-[#6b748a] ml-2">({meta.count} cards)</span>
+                </h2>
+                <p class="text-sm text-[#51596b] mt-1 max-w-2xl">{meta.description}</p>
               </div>
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">{card.name}</h3>
-              <p class="text-xs text-[#6b748a] mt-0.5">{card.astrology}</p>
-              <p class="text-sm text-[#51596b] mt-2.5 line-clamp-3 leading-relaxed">{card.summary}</p>
             </div>
-            <span class="mt-4 text-xs font-bold text-[#5c31f6]">Explore Meaning →</span>
-          </a>
-        ))}
-      </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+              {cards.map((card) => {
+                const searchIndex = [
+                  card.name,
+                  card.suit,
+                  card.yesNo,
+                  ...card.keywordsUpright,
+                  ...card.keywordsReversed,
+                ]
+                  .join(' ')
+                  .toLowerCase();
+
+                return (
+                  <a
+                    href={`/tarot-card-meanings/${card.slug}/`}
+                    data-suit={meta.key}
+                    data-search={searchIndex}
+                    class="tarot-tile surface-card surface-card-hover p-3 sm:p-3.5 flex flex-col justify-between group"
+                  >
+                    <div>
+                      <div class="aspect-[2/3.4] w-full overflow-hidden rounded-[10px] bg-[#f7f6ff] border border-[#20174d]/8 mb-3">
+                        <picture>
+                          <source srcset={`/assets/cards/${card.slug}.webp`} type="image/webp" />
+                          <img
+                            src={`/assets/cards/${card.slug}.jpg`}
+                            alt={`${card.name} — 1909 Rider-Waite Tarot Card`}
+                            width="480"
+                            height="816"
+                            loading="lazy"
+                            decoding="async"
+                            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                          />
+                        </picture>
+                      </div>
+
+                      <div class="flex items-center justify-between gap-1.5 mb-1">
+                        <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] truncate">
+                          {card.suit === 'Major Arcana' ? `Major · ${card.number}` : card.suit}
+                        </span>
+                        <span
+                          class:list={[
+                            'text-[0.62rem] font-bold px-2 py-0.5 rounded-full shrink-0',
+                            card.yesNo === 'Yes'
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : card.yesNo === 'No'
+                              ? 'bg-rose-50 text-rose-700'
+                              : 'bg-amber-50 text-amber-700',
+                          ]}
+                        >
+                          {card.yesNo}
+                        </span>
+                      </div>
+
+                      <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6] leading-snug">
+                        {card.name}
+                      </h3>
+
+                      <p class="text-[0.72rem] text-[#6b748a] mt-1 line-clamp-2 leading-snug">
+                        {card.keywordsUpright.slice(0, 3).join(' · ')}
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </div>
   </section>
+
+  <DiscoverUniverse />
+
+  <script>
+    const pills = document.querySelectorAll('.suit-pill');
+    const searchInput = document.getElementById('tarot-search') as HTMLInputElement | null;
+    const sections = document.querySelectorAll('.suit-section');
+    const tiles = document.querySelectorAll('.tarot-tile');
+    const countEl = document.getElementById('tarot-filter-count');
+    const emptyEl = document.getElementById('tarot-empty-state');
+    const resetBtn = document.getElementById('tarot-reset-filters');
+
+    let activeSuit = 'all';
+
+    function applyFilters() {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      let visibleTotal = 0;
+
+      tiles.forEach((tile) => {
+        const tileSuit = tile.getAttribute('data-suit') || '';
+        const haystack = tile.getAttribute('data-search') || '';
+        const matchesSuit = activeSuit === 'all' || tileSuit === activeSuit;
+        const matchesQuery = !query || haystack.includes(query);
+        const show = matchesSuit && matchesQuery;
+        tile.classList.toggle('hidden', !show);
+        if (show) visibleTotal += 1;
+      });
+
+      sections.forEach((section) => {
+        const secSuit = section.getAttribute('data-suit-section') || '';
+        const visibleInSection = section.querySelectorAll('.tarot-tile:not(.hidden)').length;
+        const showSec = (activeSuit === 'all' || secSuit === activeSuit) && visibleInSection > 0;
+        section.classList.toggle('hidden', !showSec);
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${visibleTotal} of ${tiles.length} cards`;
+      }
+      emptyEl?.classList.toggle('hidden', visibleTotal > 0);
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeSuit = pill.getAttribute('data-suit-filter') || 'all';
+        pills.forEach((p) => {
+          const isCurrent = p === pill;
+          p.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          p.classList.toggle('bg-[#5c31f6]', isCurrent);
+          p.classList.toggle('text-white', isCurrent);
+          p.classList.toggle('font-bold', isCurrent);
+          p.classList.toggle('bg-[#efedff]', !isCurrent);
+          p.classList.toggle('text-[#20174d]', !isCurrent);
+          p.classList.toggle('font-semibold', !isCurrent);
+        });
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      const allBtn = document.querySelector('[data-suit-filter="all"]') as HTMLElement | null;
+      allBtn?.click();
+    });
+  </script>
 </BaseLayout>
