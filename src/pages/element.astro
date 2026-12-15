@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import guides from '../data/astrology-guides.json';
+---
+
+<BaseLayout
+  title="The Four Astrology Elements — Fire, Earth, Air & Water Signs"
+  description="Understand how Fire, Earth, Air, and Water shape zodiac temperaments, relationship chemistry, and elemental balance in your birth chart."
+  canonicalPath="/element"
+  ogType="article"
+  schemaType="Article"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Elements', path: '/element' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Astrology Foundations</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        The Four Elements of the Zodiac
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Every zodiac sign draws its core temperament from one of four classical elements: Fire, Earth, Air, or Water.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+    {guides.elements.map((el) => (
+      <article class="surface-card p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h2 class="font-editorial text-3xl font-bold text-[#20174d]">{el.name} Element</h2>
+          <div class="flex flex-wrap gap-2">
+            {el.slugs.map((slug, idx) => (
+              <a
+                href={`/zodiac-sign/${slug}`}
+                class="px-3.5 py-1 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold hover:bg-[#5c31f6] hover:text-white transition-colors"
+              >
+                {el.signs[idx]}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          {el.keywords.map((k) => (
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#ebeff5] text-[#20174d]">{k}</span>
+          ))}
+        </div>
+        <p class="text-[#51596b] leading-relaxed mb-4">{el.summary}</p>
+        <p class="text-sm text-[#20174d] bg-[#f7f7ff] border border-[#5c31f6]/12 rounded-xl p-4">
+          <strong>Elemental Balance Tip:</strong> {el.balanceTip}
+        </p>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

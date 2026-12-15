@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import angelNumbers from '../../data/angel-numbers.json';
+---
+
+<BaseLayout
+  title="Angel Numbers Meanings — Decode 111, 222, 444, 777 & 1111"
+  description="Discover the spiritual meaning behind recurring angel numbers including 111, 222, 333, 444, 555, 666, 777, 888, 999, 1111, and 1212 for love, twin flame, and career."
+  canonicalPath="/angel-number"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Angel Numbers', path: '/angel-number' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Numerology &amp; Synchronicity</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Angel Number Meanings
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Notice the same repeating digits on clocks, receipts, or license plates? Select a number below to decode its grounded spiritual, love, and career message.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {angelNumbers.map((item) => (
+        <a href={`/angel-number/${item.number}`} class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-editorial text-4xl font-bold text-[#5c31f6]">{item.number}</span>
+              <span class="text-[0.68rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#ebecff] text-[#20174d]">
+                Angel Number
+              </span>
+            </div>
+            <h2 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6] leading-snug">
+              {item.title}
+            </h2>
+            <p class="text-sm text-[#51596b] mt-2.5 leading-relaxed">{item.summary}</p>
+          </div>
+          <span class="mt-5 text-xs font-bold text-[#5c31f6]">Decode {item.number} Meaning →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

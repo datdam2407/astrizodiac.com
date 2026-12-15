@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import tarotCards from '../../data/tarot-cards.json';
+
+const majorArcana = tarotCards.filter((c) => c.arcana === 'Major Arcana');
+const minorArcana = tarotCards.filter((c) => c.arcana === 'Minor Arcana');
+---
+
+<BaseLayout
+  title="Tarot Card Meanings — Major & Minor Arcana Guide"
+  description="Complete tarot card meanings guide for the 22 Major Arcana and key Minor Arcana cards: upright, reversed, love, wealth, and Yes/No tarot interpretations."
+  canonicalPath="/tarot-card-meanings"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Tarot Card Meanings', path: '/tarot-card-meanings' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Tarot Encyclopedia</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Tarot Card Meanings
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Decode the symbolism of the Major and Minor Arcana—including upright &amp; reversed meanings, love, wealth, and Yes/No tarot answers.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="/daily-tarot" class="btn-cta-gradient px-6 py-3 text-sm">Draw Daily 3-Card Tarot →</a>
+        <a href="/yes-no-tarot" class="px-6 py-3 rounded-full bg-white border border-[#20174d]/14 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          Try Yes / No Tarot
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+    <!-- Major Arcana -->
+    <div>
+      <div class="mb-6">
+        <span class="eyebrow-label block mb-1">22 Archetypal Milestones</span>
+        <h2 class="font-editorial text-3xl font-bold text-[#20174d]">The Major Arcana</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {majorArcana.map((card) => (
+          <a href={`/tarot-card-meanings/${card.slug}`} class="surface-card surface-card-hover p-5 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-2">
+                <span class="text-[#5c31f6]">{card.number} · {card.element}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#ebecff] text-[#20174d]">{card.yesNo}</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">{card.name}</h3>
+              <p class="text-xs text-[#6b748a] mt-0.5">{card.astrology}</p>
+              <p class="text-sm text-[#51596b] mt-2.5 line-clamp-3 leading-relaxed">{card.summary}</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-[#5c31f6]">Explore Meaning →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Minor Arcana Highlights -->
+    <div>
+      <div class="mb-6">
+        <span class="eyebrow-label block mb-1">Everyday Energy &amp; Suits</span>
+        <h2 class="font-editorial text-3xl font-bold text-[#20174d]">Key Minor Arcana Cards</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {minorArcana.map((card) => (
+          <a href={`/tarot-card-meanings/${card.slug}`} class="surface-card surface-card-hover p-5 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-2">
+                <span class="text-[#5c31f6]">{card.suit} · {card.element}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#ebecff] text-[#20174d]">{card.yesNo}</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">{card.name}</h3>
+              <p class="text-xs text-[#6b748a] mt-0.5">{card.astrology}</p>
+              <p class="text-sm text-[#51596b] mt-2.5 line-clamp-3 leading-relaxed">{card.summary}</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-[#5c31f6]">Explore Meaning →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import guides from '../data/astrology-guides.json';
+---
+
+<BaseLayout
+  title="The 12 Astrological Houses — Life Arenas in Your Birth Chart"
+  description="Complete guide to all 12 astrological houses, from the 1st House of Identity to the 10th House of Legacy and 12th House of Dreams."
+  canonicalPath="/houses"
+  ogType="article"
+  schemaType="Article"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Astrological Houses', path: '/houses' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Birth Chart Architecture</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        The 12 Astrological Houses
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        The 12 houses divide your natal wheel into the concrete life arenas where planetary energy unfolds—identity, wealth, love, career, community, and inner spirit.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {guides.houses.map((h) => (
+        <article class="surface-card p-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="eyebrow-label">{h.number}</span>
+            <span class="text-xs font-semibold text-[#6b748a]">Natural Sign: {h.naturalSign}</span>
+          </div>
+          <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-2">{h.theme}</h2>
+          <p class="text-sm text-[#51596b] leading-relaxed">{h.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

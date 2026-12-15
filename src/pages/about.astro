@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About Indivitualzodiologist — Archetypes, Astrology & Modern Self-Discovery"
+  description="Learn about Indivitualzodiologist’s mission to combine Carl Jung’s 12 psychological archetypes, reflective astrology, and modern tarot into fast, free self-discovery tools."
+  canonicalPath="/about"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About Us', path: '/about' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Our Mission</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        About Indivitualzodiologist
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        Thoughtful, grounded self-discovery blending depth psychology, zodiac symbolism, and reflective tarot—built for clarity, privacy, and zero paywalls.
+      </p>
+    </div>
+  </section>
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+    <div class="surface-card p-7 sm:p-10 space-y-6 text-[#51596b] leading-relaxed">
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Why We Built Indivitualzodiologist</h2>
+      <p>
+        Most astrology and tarot websites overwhelm readers with clutter, pop-ups, and vague predictions. Indivitualzodiologist was designed as a calm editorial sanctuary where timeless symbolic systems—the 12 Jungian psychological archetypes, the zodiac wheel, tarot spreads, and numerology—serve practical reflection and personal growth.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Privacy-First &amp; Instant by Architecture</h2>
+      <p>
+        Every quiz answer, tarot draw, and compatibility calculation runs directly inside your browser. We never sell your personal questions or lock basic self-discovery tools behind expensive subscriptions.
+      </p>
+
+      <div class="pt-4 border-t border-[#20174d]/8 flex flex-wrap gap-3">
+        <a href="/archetype-quiz" class="btn-cta-gradient px-6 py-3 text-sm">Take the Archetype Quiz →</a>
+        <a href="/horoscope" class="px-5 py-3 rounded-full border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          Read Today's Horoscope
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

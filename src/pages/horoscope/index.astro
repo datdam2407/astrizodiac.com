@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ZodiacIcon from '../../components/ZodiacIcon.astro';
+import zodiacSigns from '../../data/zodiac-signs.json';
+import { getDailyItem, getFormattedUtcDate } from '../../utils/dailyRotation';
+
+const todayDate = getFormattedUtcDate();
+const signsWithDaily = zodiacSigns.map((sign) => ({
+  ...sign,
+  today: getDailyItem(sign.dailyHoroscopes, `horoscope-${sign.slug}`),
+}));
+---
+
+<BaseLayout
+  title={`Daily Horoscope for All 12 Zodiac Signs — ${todayDate}`}
+  description="Read today’s free UTC-updated daily horoscope for all 12 zodiac signs, including love guidance, career energy, mood, and lucky hours."
+  canonicalPath="/horoscope"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Daily Horoscope', path: '/horoscope' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Daily Forecast · {todayDate}</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Today's Daily Horoscope
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Choose your Sun or Rising sign below to explore today’s grounded astrological guidance for love, career, and personal clarity.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {signsWithDaily.map((sign) => (
+        <a href={`/horoscope/${sign.slug}`} class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center group-hover:bg-[#5c31f6] group-hover:text-white transition-colors">
+                  <ZodiacIcon sign={sign.slug} class="w-7 h-7" />
+                </div>
+                <div>
+                  <h2 class="font-editorial text-2xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+                    {sign.name}
+                  </h2>
+                  <p class="text-xs font-medium text-[#6b748a]">{sign.dateRange}</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#ebecff] text-[#5c31f6]">
+                {sign.today.energyScore}/100
+              </span>
+            </div>
+
+            <p class="text-sm text-[#51596b] leading-relaxed">
+              {sign.today.snippet}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-[#20174d]/8 flex items-center justify-between text-xs">
+            <span class="text-[#6b748a]">Mood: <strong class="text-[#20174d]">{sign.today.mood}</strong></span>
+            <span class="font-bold text-[#5c31f6]">Read Full Forecast →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

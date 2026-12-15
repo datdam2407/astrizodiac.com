@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tarotCards from '../data/tarot-cards.json';
+---
+
+<BaseLayout
+  title="Free Yes / No Tarot Reading — Instant One-Card Answer"
+  description="Ask a clear Yes or No question and draw a single Tarot card with smooth 3D flip animation for an instant Yes, No, or Maybe interpretation."
+  canonicalPath="/yes-no-tarot"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Yes / No Tarot', path: '/yes-no-tarot' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Instant One-Card Oracle</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Yes or No Tarot Reading
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        Hold one focused yes-or-no question in your mind, optionally type it below for clarity, and select a card to receive your instant guidance.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+    <div class="surface-card p-6 sm:p-10">
+      <div class="max-w-xl mx-auto mb-8">
+        <label for="yesno-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+          Your Question (Private — Never Stored)
+        </label>
+        <input
+          id="yesno-question"
+          type="text"
+          placeholder="e.g., Is now the right time to take this creative leap?"
+          class="w-full px-4 py-3.5 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
+        />
+      </div>
+
+      <!-- Clickable Card Fan Picker (5 mystery cards) -->
+      <div id="deck-picker" class="mb-8">
+        <p class="text-center text-sm font-semibold text-[#20174d] mb-5">
+          Choose the card that intuitively draws your attention:
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          {[0, 1, 2, 3, 4].map((idx) => (
+            <button
+              type="button"
+              data-pick={idx}
+              aria-label={`Choose mystery tarot card ${idx + 1}`}
+              class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-gradient-to-br from-[#20174d] via-[#34237a] to-[#5c31f6] border-2 border-[#bf8cfe]/40 shadow-[0_10px_24px_rgba(8,26,68,0.2)] hover:-translate-y-2 hover:border-[#bf8cfe] transition-all cursor-pointer flex items-center justify-center p-2"
+            >
+              <div class="w-full h-full rounded-lg border border-[#bf8cfe]/30 flex flex-col items-center justify-center">
+                <svg class="w-10 h-10 text-[#bf8cfe]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3" />
+                  <path d="M24 8l3 13 13 3-13 3-3 13-3-13-13-3 13-3 3-13Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.3" />
+                </svg>
+                <span class="mt-2 text-[0.62rem] font-bold uppercase tracking-widest text-white/85">
+                  Card {idx + 1}
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- 3D Flip Reveal Area -->
+      <div id="yesno-result-area" class="hidden">
+        <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 items-center">
+          <div class="tarot-perspective w-[230px] h-[330px] mx-auto">
+            <div id="yesno-card-inner" class="tarot-card-inner">
+              <div class="tarot-card-face bg-gradient-to-br from-[#20174d] via-[#34237a] to-[#5c31f6] border-2 border-[#bf8cfe]/50 flex items-center justify-center">
+                <span class="text-white text-xs font-bold uppercase tracking-widest">Revealing...</span>
+              </div>
+              <div id="yesno-card-front" class="tarot-card-face tarot-card-front bg-white border-2 border-[#5c31f6]/30 shadow-[0_14px_34px_rgba(8,26,68,0.16)] p-5 flex flex-col justify-between text-center"></div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="yesno-badge" class="px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider"></span>
+              <span id="yesno-orientation" class="text-xs font-semibold text-[#6b748a]"></span>
+            </div>
+
+            <p id="yesno-echo" class="text-xs italic text-[#6b748a] hidden"></p>
+
+            <h2 id="yesno-card-name" class="font-editorial text-3xl font-bold text-[#20174d]"></h2>
+            <p id="yesno-verdict" class="text-base font-semibold text-[#20174d] leading-relaxed"></p>
+            <p id="yesno-meaning" class="text-sm text-[#51596b] leading-relaxed"></p>
+
+            <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-4 text-sm text-[#20174d]">
+              <strong>Actionable Guidance:</strong> <span id="yesno-advice"></span>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <button id="yesno-again-btn" type="button" class="btn-cta-gradient px-6 py-3 text-sm cursor-pointer">
+                Ask Another Question ↻
+              </button>
+              <a id="yesno-card-link" href="/tarot-card-meanings" class="text-sm font-bold text-[#5c31f6] hover:underline">
+                Explore Full Card Meaning →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ tarotCards }}>
+    const picker = document.getElementById('deck-picker');
+    const resultArea = document.getElementById('yesno-result-area');
+    const cardInner = document.getElementById('yesno-card-inner');
+    const cardFront = document.getElementById('yesno-card-front');
+    const questionInput = document.getElementById('yesno-question');
+    const againBtn = document.getElementById('yesno-again-btn');
+
+    function revealCard() {
+      const card = tarotCards[Math.floor(Math.random() * tarotCards.length)];
+      const isReversed = Math.random() < 0.25;
+      let answer = card.yesNo;
+      if (isReversed && answer === 'Yes') answer = 'Maybe';
+
+      const badge = document.getElementById('yesno-badge');
+      if (badge) {
+        badge.textContent = `Answer: ${answer}`;
+        badge.className = 'px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider ';
+        if (answer === 'Yes') badge.className += 'bg-emerald-100 text-emerald-800';
+        else if (answer === 'No') badge.className += 'bg-rose-100 text-rose-800';
+        else badge.className += 'bg-amber-100 text-amber-800';
+      }
+
+      const orientEl = document.getElementById('yesno-orientation');
+      if (orientEl) orientEl.textContent = `${card.arcana} · ${isReversed ? 'Reversed' : 'Upright'} · ${card.element}`;
+
+      const echoEl = document.getElementById('yesno-echo');
+      const qVal = questionInput && 'value' in questionInput ? String(questionInput.value).trim() : '';
+      if (echoEl) {
+        if (qVal) {
+          echoEl.textContent = `For your question: “${qVal}”`;
+          echoEl.classList.remove('hidden');
+        } else {
+          echoEl.classList.add('hidden');
+        }
+      }
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('yesno-card-name', card.name);
+      setText(
+        'yesno-verdict',
+        isReversed && card.yesNo === 'Yes'
+          ? `Maybe — ${card.name} appears reversed, suggesting timing or hidden conditions need gentle refinement before moving full speed ahead.`
+          : card.yesNoExplanation
+      );
+      setText('yesno-meaning', isReversed ? card.reversed : card.upright);
+      setText('yesno-advice', card.advice);
+
+      const linkEl = document.getElementById('yesno-card-link');
+      if (linkEl) linkEl.setAttribute('href', `/tarot-card-meanings/${card.slug}`);
+
+      if (cardFront) {
+        cardFront.innerHTML = `
+          <div class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">${card.number} · ${card.element}</div>
+          <div class="my-auto py-3">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center ${isReversed ? 'rotate-180' : ''}">
+              <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="18" cy="18" r="13" stroke-dasharray="3 3" />
+                <path d="M18 6l2.6 9.4L30 18l-9.4 2.6L18 30l-2.6-9.4L6 18l9.4-2.6L18 6Z" fill="currentColor" fill-opacity="0.2" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-bold text-[#20174d]">${card.name}</h3>
+            <p class="text-xs text-[#6b748a] mt-1">${isReversed ? 'Reversed' : 'Upright'}</p>
+          </div>
+          <div class="text-xs font-bold uppercase tracking-widest text-[#5c31f6]">${answer}</div>
+        `;
+      }
+
+      picker?.classList.add('hidden');
+      resultArea?.classList.remove('hidden');
+      cardInner?.classList.remove('is-flipped');
+      requestAnimationFrame(() => {
+        setTimeout(() => cardInner?.classList.add('is-flipped'), 60);
+      });
+    }
+
+    document.querySelectorAll('.yesno-pick').forEach((btn) => {
+      btn.addEventListener('click', revealCard);
+    });
+
+    againBtn?.addEventListener('click', () => {
+      cardInner?.classList.remove('is-flipped');
+      resultArea?.classList.add('hidden');
+      picker?.classList.remove('hidden');
+    });
+  </script>
+</BaseLayout>

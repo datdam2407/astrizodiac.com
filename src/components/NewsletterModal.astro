@@ -1,0 +1,214 @@
+---
+import zodiacSigns from '../data/zodiac-signs.json';
+---
+
+<!-- Floating Elevated Newsletter Banner -->
+<section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mb-6 pt-8">
+  <div class="newsletter-elevated p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#20174d]/6">
+    <div class="flex items-start gap-4">
+      <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 7l9 6 9-6" />
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow-label block mb-1">Cosmic Dispatch</span>
+        <h2 class="text-2xl sm:text-[1.75rem] font-bold text-[#20174d] leading-snug">
+          Join our Newsletter!
+        </h2>
+        <p class="text-[#51596b] mt-1 text-sm sm:text-base">
+          Personalized Daily, Weekly, &amp; Monthly Horoscopes, Archetype Insights, and Tarot Prompts—100% Free.
+        </p>
+      </div>
+    </div>
+
+    <button
+      id="open-newsletter-modal"
+      type="button"
+      class="btn-cta-gradient px-7 py-3.5 text-sm sm:text-base whitespace-nowrap cursor-pointer shrink-0"
+    >
+      Subscribe Now →
+    </button>
+  </div>
+</section>
+
+<!-- Accessible Blurred-Backdrop Newsletter Modal -->
+<div
+  id="newsletter-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="newsletter-modal-title"
+  aria-hidden="true"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#081a44]/55 backdrop-blur-sm"
+>
+  <div
+    id="newsletter-modal-panel"
+    class="relative w-full max-w-md bg-white rounded-2xl shadow-[0_24px_60px_rgba(8,26,68,0.3)] border border-[#20174d]/10 p-7 sm:p-8"
+  >
+    <button
+      id="close-newsletter-modal"
+      type="button"
+      aria-label="Close newsletter signup modal"
+      class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-[#6b748a] hover:text-[#20174d] hover:bg-[#ebecff]/60 transition-colors cursor-pointer"
+    >
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6l-12 12" />
+      </svg>
+    </button>
+
+    <div class="mb-6">
+      <span class="eyebrow-label block mb-2">Free Celestial Briefings</span>
+      <h3 id="newsletter-modal-title" class="text-2xl font-bold text-[#20174d] leading-tight">
+        Receive Your Personalized Horoscope
+      </h3>
+      <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+        Get daily zodiac forecasts, Jungian archetype prompts, and new-moon tarot guidance delivered directly to your inbox.
+      </p>
+    </div>
+
+    <form id="newsletter-form" novalidate class="space-y-4">
+      <div>
+        <label for="newsletter-email" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+          Email Address
+        </label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="w-full px-4 py-3 rounded-xl border border-[#20174d]/18 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm focus:border-[#5c31f6] focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="newsletter-sign" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+          Your Zodiac Sign (Optional)
+        </label>
+        <select
+          id="newsletter-sign"
+          name="sign"
+          class="w-full px-4 py-3 rounded-xl border border-[#20174d]/18 text-[#20174d] bg-white text-sm focus:border-[#5c31f6] focus:outline-none"
+        >
+          <option value="">Choose your sign...</option>
+          {zodiacSigns.map((s) => (
+            <option value={s.slug}>{s.symbol} {s.name} ({s.dateRange})</option>
+          ))}
+        </select>
+      </div>
+
+      <p id="newsletter-status" role="status" aria-live="polite" class="text-sm min-h-[1.25rem] hidden"></p>
+
+      <button
+        id="newsletter-submit-btn"
+        type="submit"
+        class="w-full py-3.5 px-6 btn-cta-gradient text-sm cursor-pointer disabled:opacity-65"
+      >
+        Unlock Free Horoscopes →
+      </button>
+
+      <p class="text-[0.75rem] text-[#6b748a] text-center">
+        Zero spam. Unsubscribe anytime with one click. Read our{' '}
+        <a href="/privacy-policy" class="underline hover:text-[#5c31f6]">Privacy Policy</a>.
+      </p>
+    </form>
+  </div>
+</div>
+
+<script>
+  /**
+   * Configure your zero-cost webhook endpoint here (e.g., Google Apps Script Web App URL or Brevo Form API).
+   * Leave empty ('') for graceful client-side demo confirmation until connected.
+   */
+  const NEWSLETTER_WEBHOOK_ENDPOINT = '';
+
+  const openBtn = document.getElementById('open-newsletter-modal');
+  const modal = document.getElementById('newsletter-modal');
+  const closeBtn = document.getElementById('close-newsletter-modal');
+  const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  const emailInput = document.getElementById('newsletter-email') as HTMLInputElement | null;
+  const signSelect = document.getElementById('newsletter-sign') as HTMLSelectElement | null;
+  const statusEl = document.getElementById('newsletter-status');
+  const submitBtn = document.getElementById('newsletter-submit-btn') as HTMLButtonElement | null;
+
+  function openModal() {
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    emailInput?.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    openBtn?.focus();
+  }
+
+  function setStatus(message: string, isError: boolean) {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
+    statusEl.classList.add(isError ? 'text-red-600' : 'text-emerald-700');
+  }
+
+  openBtn?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+
+  modal?.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && modal.getAttribute('aria-hidden') === 'false') {
+      closeModal();
+    }
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const email = emailInput?.value.trim() ?? '';
+    const sign = signSelect?.value ?? '';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      setStatus('Please enter a valid email address.', true);
+      emailInput?.focus();
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Subscribing...';
+    }
+
+    try {
+      if (NEWSLETTER_WEBHOOK_ENDPOINT) {
+        const res = await fetch(NEWSLETTER_WEBHOOK_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, sign, source: 'indivitualzodiologist.com' }),
+        });
+        if (!res.ok) throw new Error('Subscription request failed');
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 450));
+      }
+
+      setStatus('Welcome! Your cosmic horoscope subscription is confirmed.', false);
+      form.reset();
+    } catch {
+      setStatus('Something went wrong. Please try again in a moment.', true);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Unlock Free Horoscopes →';
+      }
+    }
+  });
+</script>

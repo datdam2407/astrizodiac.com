@@ -1,0 +1,244 @@
+---
+import zodiacSigns from '../data/zodiac-signs.json';
+import compatibilityData from '../data/compatibility.json';
+
+export interface Props {
+  mode: 'love' | 'work';
+}
+
+const { mode } = Astro.props;
+const isLove = mode === 'love';
+---
+
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+  <div class="surface-card p-6 sm:p-10">
+    <!-- Two-Sign Selector -->
+    <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-end">
+      <div>
+        <label for="sign-one" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+          {isLove ? 'Your Zodiac Sign' : 'Your Zodiac Sign'}
+        </label>
+        <select
+          id="sign-one"
+          class="w-full px-4 py-3.5 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
+        >
+          {zodiacSigns.map((s, idx) => (
+            <option value={s.slug} selected={idx === 0}>
+              {s.symbol} {s.name} ({s.element} · {s.modality})
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div class="flex items-center justify-center pb-2">
+        <span class="w-10 h-10 rounded-full bg-[#ebecff] text-[#5c31f6] font-bold flex items-center justify-center text-sm">
+          {isLove ? '♥' : '✦'}
+        </span>
+      </div>
+
+      <div>
+        <label for="sign-two" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+          {isLove ? "Partner's Zodiac Sign" : "Colleague or Co-Founder's Sign"}
+        </label>
+        <select
+          id="sign-two"
+          class="w-full px-4 py-3.5 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
+        >
+          {zodiacSigns.map((s, idx) => (
+            <option value={s.slug} selected={idx === 4}>
+              {s.symbol} {s.name} ({s.element} · {s.modality})
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <!-- Live Compatibility Breakdown -->
+    <div id="compat-output" class="mt-9 pt-8 border-t border-[#20174d]/10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-7">
+        <div>
+          <span id="compat-badges" class="eyebrow-label block mb-1.5"></span>
+          <h2 id="compat-headline" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]"></h2>
+          <p id="compat-aspect-note" class="text-sm text-[#6b748a] mt-1.5"></p>
+        </div>
+
+        <div class="shrink-0 bg-[#f7f7ff] border border-[#5c31f6]/18 rounded-2xl px-6 py-4 text-center min-w-[140px]">
+          <span class="block text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">
+            {isLove ? 'Love Score' : 'Synergy Score'}
+          </span>
+          <span id="compat-score" class="font-editorial text-4xl font-bold text-[#20174d]">--%</span>
+        </div>
+      </div>
+
+      <!-- Animated Score Meter -->
+      <div class="mb-7">
+        <div class="h-3 w-full rounded-full bg-[#ebecff] overflow-hidden">
+          <div
+            id="compat-meter-bar"
+            class="h-full rounded-full transition-all duration-500"
+            style="width: 0%; background: linear-gradient(63.09deg, #5c31f6, #6169f6 50%, #bf8cfe);"
+          ></div>
+        </div>
+      </div>
+
+      <p id="compat-summary" class="text-[#51596b] leading-relaxed text-base mb-4"></p>
+      <p id="compat-curated" class="hidden rounded-xl bg-[#ebecff]/60 border border-[#5c31f6]/18 p-4 text-sm text-[#20174d] font-medium mb-6"></p>
+
+      <!-- Sub-Score Breakdown Bars -->
+      <div id="compat-subscores" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7"></div>
+
+      <!-- Strengths & Friction -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">
+            {isLove ? 'Romantic Strengths' : 'Workplace Superpowers'}
+          </h3>
+          <ul id="compat-strengths" class="space-y-2 text-sm text-[#20174d]"></ul>
+        </div>
+        <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">
+            Growth &amp; Friction Points
+          </h3>
+          <ul id="compat-friction" class="space-y-2 text-sm text-[#51596b]"></ul>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#20174d] text-white p-5 sm:p-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1.5">
+          Astrologer's Advice for This Pair
+        </span>
+        <p id="compat-advice" class="text-sm sm:text-base text-white/90 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ zodiacSigns, compatibilityData, mode }}>
+  const selectOne = document.getElementById('sign-one');
+  const selectTwo = document.getElementById('sign-two');
+  const isLove = mode === 'love';
+
+  const elementOrder = { Fire: 0, Earth: 1, Air: 2, Water: 3 };
+
+  function getElementPairKey(e1, e2) {
+    return elementOrder[e1] <= elementOrder[e2] ? `${e1}-${e2}` : `${e2}-${e1}`;
+  }
+
+  function getAspectKey(idx1, idx2) {
+    const raw = Math.abs(idx1 - idx2);
+    const steps = Math.min(raw, 12 - raw);
+    const map = {
+      0: 'conjunction',
+      1: 'semisextile',
+      2: 'sextile',
+      3: 'square',
+      4: 'trine',
+      5: 'quincunx',
+      6: 'opposition',
+    };
+    return map[steps] || 'sextile';
+  }
+
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, Math.round(val)));
+  }
+
+  function renderCompatibility() {
+    const slug1 = selectOne && 'value' in selectOne ? String(selectOne.value) : 'aries';
+    const slug2 = selectTwo && 'value' in selectTwo ? String(selectTwo.value) : 'leo';
+
+    const idx1 = zodiacSigns.findIndex((s) => s.slug === slug1);
+    const idx2 = zodiacSigns.findIndex((s) => s.slug === slug2);
+    const s1 = zodiacSigns[idx1] || zodiacSigns[0];
+    const s2 = zodiacSigns[idx2] || zodiacSigns[4];
+
+    const elemKey = getElementPairKey(s1.element, s2.element);
+    const elemProfile = compatibilityData.elementMatrix[elemKey];
+    const aspectKey = getAspectKey(idx1, idx2);
+    const aspect = compatibilityData.aspectModifiers[aspectKey];
+
+    const sortedKey = [s1.slug, s2.slug].sort().join('-');
+    const curated = compatibilityData.curatedPairs[sortedKey] || null;
+
+    // Deterministic minor variation per specific pair so all 144 pairs feel nuanced
+    const pairHash = (idx1 * 13 + idx2 * 7 + (isLove ? 3 : 11)) % 5;
+    const base = isLove ? elemProfile.loveBase : elemProfile.workBase;
+    const delta = isLove ? aspect.loveDelta : aspect.workDelta;
+    const curatedBoost = curated ? 2 : 0;
+    const score = clamp(base + delta + curatedBoost + (pairHash - 2), 62, 99);
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText('compat-badges', `${s1.element} + ${s2.element} · ${aspect.label}`);
+    setText(
+      'compat-headline',
+      curated ? `${s1.name} & ${s2.name}: ${curated.headline}` : `${s1.name} & ${s2.name}: ${elemProfile.archetypeTitle}`
+    );
+    setText('compat-aspect-note', aspect.note);
+    setText('compat-score', `${score}%`);
+    setText('compat-summary', isLove ? elemProfile.loveSummary : elemProfile.workSummary);
+    setText('compat-advice', isLove ? elemProfile.loveAdvice : elemProfile.workAdvice);
+
+    const meter = document.getElementById('compat-meter-bar');
+    if (meter) meter.style.width = `${score}%`;
+
+    const curatedEl = document.getElementById('compat-curated');
+    if (curatedEl) {
+      if (curated) {
+        curatedEl.textContent = `Signature Pairing Note: ${curated.customNote}`;
+        curatedEl.classList.remove('hidden');
+      } else {
+        curatedEl.classList.add('hidden');
+      }
+    }
+
+    const subMetrics = isLove
+      ? [
+          { label: 'Emotional Chemistry', val: clamp(score + ((idx1 + idx2) % 7) - 3, 60, 99) },
+          { label: 'Communication Flow', val: clamp(score + ((idx1 * 3 + idx2) % 9) - 4, 60, 99) },
+          { label: 'Trust & Loyalty', val: clamp(score + ((idx1 + idx2 * 2) % 7) - 2, 62, 99) },
+          { label: 'Long-Term Potential', val: clamp(score + ((idx1 * 2 + idx2 * 3) % 7) - 3, 60, 99) },
+        ]
+      : [
+          { label: 'Strategic Alignment', val: clamp(score + ((idx1 + idx2) % 7) - 2, 62, 99) },
+          { label: 'Execution & Delivery', val: clamp(score + ((idx1 * 2 + idx2) % 9) - 4, 62, 99) },
+          { label: 'Communication Clarity', val: clamp(score + ((idx1 + idx2 * 3) % 7) - 3, 62, 99) },
+          { label: 'Creative Innovation', val: clamp(score + ((idx1 * 3 + idx2 * 2) % 7) - 2, 62, 99) },
+        ];
+
+    const subEl = document.getElementById('compat-subscores');
+    if (subEl) {
+      subEl.innerHTML = subMetrics
+        .map(
+          (m) => `
+          <div class="rounded-xl border border-[#20174d]/8 p-3.5 bg-white">
+            <div class="flex items-center justify-between text-xs font-bold text-[#20174d] mb-2">
+              <span>${m.label}</span>
+              <span class="text-[#5c31f6]">${m.val}%</span>
+            </div>
+            <div class="h-2 rounded-full bg-[#ebecff] overflow-hidden">
+              <div class="h-full rounded-full bg-[#5c31f6]" style="width: ${m.val}%"></div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    const strengths = isLove ? elemProfile.loveStrengths : elemProfile.workStrengths;
+    const friction = isLove ? elemProfile.loveFriction : elemProfile.workFriction;
+
+    const strEl = document.getElementById('compat-strengths');
+    if (strEl) strEl.innerHTML = strengths.map((t) => `<li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>${t}</span></li>`).join('');
+
+    const fricEl = document.getElementById('compat-friction');
+    if (fricEl) fricEl.innerHTML = friction.map((t) => `<li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>${t}</span></li>`).join('');
+  }
+
+  selectOne?.addEventListener('change', renderCompatibility);
+  selectTwo?.addEventListener('change', renderCompatibility);
+  renderCompatibility();
+</script>

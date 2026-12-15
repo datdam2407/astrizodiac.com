@@ -1,0 +1,602 @@
+[
+  {
+    "slug": "caregiver",
+    "name": "Caregiver",
+    "title": "The Caregiver",
+    "group": "Provide Structure",
+    "motto": "Love your neighbor as yourself.",
+    "coreDesire": "To protect, nurture, and uplift others from harm.",
+    "goal": "To help others thrive with compassion, generosity, and steadiness.",
+    "greatestFear": "Selfishness, ingratitude, or failing someone who counts on you.",
+    "strategy": "Anticipate needs, create emotional safety, and offer practical support.",
+    "gift": "Compassion, generosity, and healing presence.",
+    "shadow": "Martyrdom, burnout, and enabling out of fear of saying no.",
+    "tagline": "The Compassionate Guardian of Wellbeing & Trust",
+    "description": "The Caregiver archetype embodies empathy in action. Drawn to heal, shelter, and support, Caregivers notice quiet distress long before others speak up. When balanced with self-respect, their generosity creates communities where everyone rises.",
+    "strengths": ["Deep emotional attunement", "Dependable follow-through", "Warm, stabilizing leadership", "Selfless generosity", "Conflict-soothing grace"],
+    "shadowTraits": ["Neglecting personal rest", "Guilt when setting boundaries", "Quiet resentment when unappreciated", "Over-rescuing capable adults"],
+    "relationships": "In relationships, the Caregiver creates an oasis of warmth and devotion. Their deepest growth comes from choosing partners who reciprocate care rather than merely consuming it.",
+    "careerPath": "Caregivers excel in healthcare, counseling, education, hospitality, customer advocacy, non-profit leadership, and human-centered operations.",
+    "growthAdvice": "Remember that sustainable compassion includes yourself. Setting loving boundaries protects your energy so your kindness stays joyful rather than exhausted.",
+    "dailyMessages": [
+      {
+        "theme": "Sacred Boundaries",
+        "guidance": "Before saying yes to another request today, pause and check your own energy reserve. Offering care from overflow creates genuine warmth; offering from depletion breeds quiet fatigue.",
+        "affirmation": "My care is most powerful when I nourish my own spirit first.",
+        "shadowAlert": "Watch for the urge to fix someone else's discomfort before they have asked for help.",
+        "actionStep": "Schedule 20 unscheduled minutes today strictly for your own restoration."
+      },
+      {
+        "theme": "Graceful Receiving",
+        "guidance": "You spend countless hours holding space for others. Today, practice receiving a compliment, favor, or kindness without immediately deflecting or repaying it.",
+        "affirmation": "I deserve the same tenderness and support I freely offer the world.",
+        "shadowAlert": "Notice if pride or guilt tempts you to insist 'I've got it' when support is offered.",
+        "actionStep": "Accept one kind gesture today with a simple, heartfelt 'Thank you.'"
+      },
+      {
+        "theme": "Empowering Compassion",
+        "guidance": "True nurturing empowers others to discover their own strength. Today, listen deeply and ask a thoughtful question instead of rushing to solve the problem for someone.",
+        "affirmation": "I uplift others best by believing in their capacity to grow.",
+        "shadowAlert": "Avoid mistaking control or over-functioning for love.",
+        "actionStep": "Encourage someone close by naming a strength you genuinely admire in them."
+      },
+      {
+        "theme": "Quiet Sanctuary",
+        "guidance": "Your environment mirrors your nervous system. Small acts of order and warmth in your own space replenish the calm presence others love about you.",
+        "affirmation": "Peace begins inside my own boundaries and radiates outward.",
+        "shadowAlert": "Don't absorb the anxious urgency of a room that isn't yours to carry.",
+        "actionStep": "Refresh one corner of your desk or home so it feels calm and inviting."
+      }
+    ]
+  },
+  {
+    "slug": "creator",
+    "name": "Creator",
+    "title": "The Creator",
+    "group": "Provide Structure",
+    "motto": "If you can imagine it, it can be made.",
+    "coreDesire": "To bring enduring vision, beauty, and originality into form.",
+    "goal": "To express authentic imagination through craft, art, and innovation.",
+    "greatestFear": "Mediocrity, creative stagnation, or living an unoriginal life.",
+    "strategy": "Develop artistic skill, cultivate inspiration, and shape raw ideas into tangible work.",
+    "gift": "Visionary imagination, aesthetic mastery, and expressive originality.",
+    "shadow": "Perfectionism, unfinished projects, and tying self-worth to applause.",
+    "tagline": "The Visionary Artisan of Original Form",
+    "description": "The Creator sees the world not merely as it is, but as a canvas brimming with latent beauty and meaning. Whether crafting software, prose, design, music, or daily rituals, Creators live to turn invisible intuition into enduring form.",
+    "strengths": ["Original problem-solving", "Refined aesthetic sensitivity", "Deep expressive passion", "Ability to spot emerging patterns", "Devotion to craft"],
+    "shadowTraits": ["Endless tinkering without shipping", "Harsh self-criticism", "Creative procrastination", "Mood swings tied to external feedback"],
+    "relationships": "Creators bring poetry, imagination, and depth to love. They flourish with partners who celebrate their expressive world while grounding them when perfectionism strikes.",
+    "careerPath": "Creators shine in design, writing, architecture, filmmaking, music, brand strategy, product invention, and independent artistry.",
+    "growthAdvice": "Treat completion as part of the art. Sharing imperfect, living work teaches you ten times faster than polishing a masterpiece no one ever sees.",
+    "dailyMessages": [
+      {
+        "theme": "Courage to Ship",
+        "guidance": "Your inner critic mistakes hesitation for high standards. Today, let a piece of your work leave the studio and breathe in the real world—momentum refines craft faster than isolation.",
+        "affirmation": "Done and alive beats flawless and hidden.",
+        "shadowAlert": "Catch yourself tweaking tiny margins to delay sharing the real substance.",
+        "actionStep": "Finish and share one tangible draft, sketch, or prototype before sunset."
+      },
+      {
+        "theme": "Playful Experimentation",
+        "guidance": "Originality wilts under pressure to perform. Reconnect with pure curiosity today by making something small with zero commercial stakes.",
+        "affirmation": "Joyful curiosity is the purest fuel for my originality.",
+        "shadowAlert": "Avoid scrolling others' highlight reels until comparison dims your own spark.",
+        "actionStep": "Spend 15 minutes sketching, writing, or tinkering purely for delight."
+      },
+      {
+        "theme": "Curating Inspiration",
+        "guidance": "What you consume shapes what you create. Feed your mind with timeless art, nature, or a conversation outside your usual niche today.",
+        "affirmation": "I gather rich influences and alchemize them into my unmistakable voice.",
+        "shadowAlert": "Guard against mistaking endless research for actual creation.",
+        "actionStep": "Capture three striking observations or phrases in a dedicated idea log."
+      },
+      {
+        "theme": "Honoring the Process",
+        "guidance": "Every masterpiece passes through a messy middle stage. Stay affectionate toward your work while it is still awkward—breakthrough sits just beyond impatience.",
+        "affirmation": "I trust the messy middle where true originality is forged.",
+        "shadowAlert": "Resist abandoning a promising idea just because the initial thrill faded.",
+        "actionStep": "Revisit one paused project and move it forward by a single focused milestone."
+      }
+    ]
+  },
+  {
+    "slug": "explorer",
+    "name": "Explorer",
+    "title": "The Explorer",
+    "group": "Yearn for Paradise",
+    "motto": "Don't fence me in.",
+    "coreDesire": "To discover who you truly are through freedom and firsthand experience.",
+    "goal": "To live an authentic, expansive, self-authored life.",
+    "greatestFear": "Trapping conformity, inner emptiness, or living someone else's script.",
+    "strategy": "Seek new horizons, question assumptions, and follow curiosity into the unknown.",
+    "gift": "Autonomy, ambition, adaptability, and fierce authenticity.",
+    "shadow": "Aimless wandering, commitment avoidance, and chronic restlessness.",
+    "tagline": "The Independent Pathfinder of Authentic Horizons",
+    "description": "The Explorer is driven by an unquenchable call toward discovery—of distant landscapes, unconventional ideas, and deeper self-knowledge. Refusing to settle for inherited molds, Explorers blaze fresh trails that inspire others to live more boldly.",
+    "strengths": ["Self-reliant resourcefulness", "Open-minded curiosity", "Courage in unfamiliar terrain", "Authentic non-conformity", "Infectious sense of adventure"],
+    "shadowTraits": ["Fleeing right before intimacy deepens", "Restlessness with necessary routine", "Mistaking novelty for growth", "Feeling perpetually rootless"],
+    "relationships": "Explorers need love that feels like an open sky, not a cage. They bond deeply with fellow adventurers who respect independence while sharing curiosity and honest growth.",
+    "careerPath": "Explorers thrive in travel, journalism, outdoor leadership, research, remote entrepreneurship, market discovery, and pioneering startups.",
+    "growthAdvice": "Remember that depth is its own frontier. Staying long enough to master a craft or deepen a bond can be the boldest adventure of all.",
+    "dailyMessages": [
+      {
+        "theme": "Depth as Adventure",
+        "guidance": "You don't need a boarding pass to discover new territory today. Explore a familiar relationship, skill, or neighborhood with fresh beginner's eyes and uncover hidden richness.",
+        "affirmation": "Every moment holds uncharted territory when I meet it with awake curiosity.",
+        "shadowAlert": "Notice if boredom is tempting you to abandon something valuable right before it blooms.",
+        "actionStep": "Take an unfamiliar route or ask a deeper question than usual today."
+      },
+      {
+        "theme": "Intentional Freedom",
+        "guidance": "True freedom isn't running away from structure—it is choosing the few commitments worthy of your spirit. Clear one draining obligation so your compass points true north.",
+        "affirmation": "I design my path consciously rather than drifting by default.",
+        "shadowAlert": "Check whether saying 'maybe' everywhere is silently stealing your autonomy.",
+        "actionStep": "Name one clear destination or goal you want to reach over the next 30 days."
+      },
+      {
+        "theme": "Courageous Detours",
+        "guidance": "An unexpected shift in plans today isn't a setback—it is an invitation to improvise. Your adaptability shines brightest when the map runs out.",
+        "affirmation": "I trust my resourcefulness wherever the trail turns.",
+        "shadowAlert": "Avoid growing impatient with companions who prefer a steadier pace.",
+        "actionStep": "Say yes to one small spontaneous experiment that expands your comfort zone."
+      },
+      {
+        "theme": "Bringing Wisdom Home",
+        "guidance": "Explorers collect stories and insights meant to be shared. Distill one lesson from a recent experience and pass it on to someone standing at a crossroads.",
+        "affirmation": "My discoveries enrich both my own journey and the communities I touch.",
+        "shadowAlert": "Guard against isolating yourself when genuine connection is available.",
+        "actionStep": "Share a favorite resource, place, or insight with a friend today."
+      }
+    ]
+  },
+  {
+    "slug": "hero",
+    "name": "Hero",
+    "title": "The Hero",
+    "group": "Leave a Mark",
+    "motto": "Where there's a will, there's a way.",
+    "coreDesire": "To prove worth through courageous action and mastery.",
+    "goal": "To overcome adversity, protect the vulnerable, and leave the world stronger.",
+    "greatestFear": "Weakness, cowardice, or failing when it matters most.",
+    "strategy": "Build discipline, face challenges head-on, and turn obstacles into triumphs.",
+    "gift": "Courage, grit, competence, and inspiring determination.",
+    "shadow": "Arrogance, workaholism, and turning every moment into a battle.",
+    "tagline": "The Courageous Champion of Grit & Mastery",
+    "description": "The Hero rises when stakes are high. Fueled by conviction, resilience, and discipline, the Hero refuses to surrender to cynicism—choosing instead to train, step into the arena, and champion meaningful victory.",
+    "strengths": ["Steadfast courage under fire", "Disciplined execution", "Protective integrity", "High personal standards", "Ability to rally others"],
+    "shadowTraits": ["Treating rest like weakness", "Creating enemies where allies exist", "Burnout from carrying every crusade", "Hiding vulnerability behind armor"],
+    "relationships": "Heroes are fiercely loyal, protective partners who show love through steadfast effort. They thrive when reminded they are cherished for who they are—not just the battles they win.",
+    "careerPath": "Heroes excel in leadership, athletics, emergency response, advocacy, engineering execution, sales, turnaround management, and mission-driven founding.",
+    "growthAdvice": "Put down the sword when the battle is over. True strength includes tenderness, collaboration, and knowing which hills are actually worth climbing.",
+    "dailyMessages": [
+      {
+        "theme": "Strategic Courage",
+        "guidance": "True bravery today isn't fighting louder—it is choosing the single challenge that genuinely moves the needle and confronting it with calm discipline.",
+        "affirmation": "My focus and courage turn difficult obstacles into stepping stones.",
+        "shadowAlert": "Watch out for picking unnecessary friction just to feel energized.",
+        "actionStep": "Tackle the most avoided item on your list within the first two hours of work."
+      },
+      {
+        "theme": "Strength in Rest",
+        "guidance": "Even champions schedule recovery because endurance depends on renewal. Stepping back deliberately sharpens your clarity for tomorrow's arena.",
+        "affirmation": "Rest is a vital pillar of my strength, not a retreat from it.",
+        "shadowAlert": "Notice if guilt creeps in whenever you aren't visibly pushing hard.",
+        "actionStep": "End your workday on time and enjoy guilt-free physical movement or rest."
+      },
+      {
+        "theme": "Humility & Teamwork",
+        "guidance": "You do not have to slay every dragon solo. Inviting a skilled ally into your mission multiplies what you can accomplish and deepens mutual trust.",
+        "affirmation": "Asking for support strengthens the mission and honors my allies.",
+        "shadowAlert": "Guard against assuming no one else will execute to your standards.",
+        "actionStep": "Delegate or co-own one meaningful task with someone you respect."
+      },
+      {
+        "theme": "Leading with Heart",
+        "guidance": "People follow Heroes not because they are invincible, but because they care deeply. Share one honest challenge you overcame to encourage someone silently struggling.",
+        "affirmation": "My honesty and resilience inspire courage in everyone around me.",
+        "shadowAlert": "Don't let perfectionist armor keep loved ones at arm's length.",
+        "actionStep": "Check in on a teammate or friend and champion their next bold step."
+      }
+    ]
+  },
+  {
+    "slug": "innocent",
+    "name": "Innocent",
+    "title": "The Innocent",
+    "group": "Yearn for Paradise",
+    "motto": "Free to be you and me.",
+    "coreDesire": "To experience wholeness, peace, and simple goodness.",
+    "goal": "To live with joy, trust, integrity, and unclouded wonder.",
+    "greatestFear": "Doing something wrong, losing harmony, or succumbing to cynicism.",
+    "strategy": "Choose optimism, act with transparent honesty, and honor simple truths.",
+    "gift": "Faith, pure optimism, renewal, and refreshing sincerity.",
+    "shadow": "Denial, naivety, and avoiding uncomfortable realities.",
+    "tagline": "The Luminous Keeper of Wonder & Sincerity",
+    "description": "The Innocent preserves clarity of heart in a noisy, cynical world. Rather than blindness, the mature Innocent practices wise optimism—choosing goodness, simplicity, and faith in renewal even after hardship.",
+    "strengths": ["Refreshing sincerity", "Uplifting optimism", "Deep appreciation for simple joys", "Trustworthy integrity", "Ability to inspire hope"],
+    "shadowTraits": ["Overlooking red flags", "Shying away from tough confrontation", "Idealizing people prematurely", "Feeling overwhelmed by harsh conflict"],
+    "relationships": "The Innocent brings warmth, loyalty, and heartfelt sincerity to love. Paired with discernment, their genuine affection builds a joyful, trusting haven.",
+    "careerPath": "Innocents excel in wellness, early education, sustainable living, community care, brand storytelling, hospitality, and mindfulness leadership.",
+    "growthAdvice": "Pair your open heart with clear-eyed discernment. You can see reality honestly and still choose kindness, hope, and wonder.",
+    "dailyMessages": [
+      {
+        "theme": "Wise Optimism",
+        "guidance": "Hope is strongest when paired with clear eyes. Today, notice one real challenge plainly while trusting your calm ability to nurture a positive outcome.",
+        "affirmation": "I see life clearly and still choose hope, honesty, and goodness.",
+        "shadowAlert": "Avoid brushing past a genuine concern just to keep the mood sunny.",
+        "actionStep": "Name one simple truth gently and kindly where clarity is overdue."
+      },
+      {
+        "theme": "Sacred Simplicity",
+        "guidance": "When life feels overcomplicated, return to fundamentals: fresh air, honest words, and gratitude for what is already whole right in front of you.",
+        "affirmation": "Joy lives in simple, sincere presence.",
+        "shadowAlert": "Don't let other people's cynicism convince you that wonder is naive.",
+        "actionStep": "Pause outdoors for five minutes today and savor the sensory details around you."
+      },
+      {
+        "theme": "Fresh Beginnings",
+        "guidance": "Yesterday's mistakes do not define today's sky. Offer yourself—and someone else—the grace of a clean slate and watch lightness return.",
+        "affirmation": "Every sunrise brings renewal and an unburdened start.",
+        "shadowAlert": "Watch out for harsh self-blame over a small, human oversight.",
+        "actionStep": "Release one lingering self-criticism and celebrate a small win instead."
+      },
+      {
+        "theme": "Clear-Eyed Trust",
+        "guidance": "Your sincerity draws trustworthy people into your orbit. Honor your intuition about who truly respects your open heart.",
+        "affirmation": "My discernment protects my joy and invites aligned relationships.",
+        "shadowAlert": "Remember that setting a firm boundary is completely compatible with being kind.",
+        "actionStep": "Invest time today in a person or ritual that reliably lifts your spirit."
+      }
+    ]
+  },
+  {
+    "slug": "jester",
+    "name": "Jester",
+    "title": "The Jester",
+    "group": "Connect to Others",
+    "motto": "You only live once—enjoy the ride.",
+    "coreDesire": "To live fully in the present moment with joy, wit, and truth.",
+    "goal": "To lighten heavy rooms, puncture pretension, and spark creative play.",
+    "greatestFear": "Boredom, stiffness, or wasting life in joyless seriousness.",
+    "strategy": "Use humor, playfulness, and clever perspective shifts to unlock fresh energy.",
+    "gift": "Joy, irreverent wisdom, social ease, and creative levity.",
+    "shadow": "Deflecting pain with jokes, distraction, and dodging serious responsibility.",
+    "tagline": "The Clever Alchemist of Joy & Playful Truth",
+    "description": "Far more than a comedian, the Jester is the court truth-teller who uses humor to dissolve rigid hierarchies and wake people up to the present moment. Jesters remind us that joy is not frivolous—it is vital resilience.",
+    "strengths": ["Disarming humor & wit", "Ability to reframe tension", "Magnetic social warmth", "Creative lateral thinking", "Living vividly in the now"],
+    "shadowTraits": ["Using sarcasm to hide hurt", "Procrastinating on dry tasks", "Fearing quiet or serious conversations", "Performing for approval"],
+    "relationships": "Jesters bring laughter, spontaneity, and fresh air into romance. Their deepest intimacy blossoms when they also let loved ones hold their quiet, unguarded moments.",
+    "careerPath": "Jesters flourish in creative advertising, comedy, entertainment, experiential design, facilitation, media, viral storytelling, and culture-building.",
+    "growthAdvice": "Honor both your laughter and your stillness. When you anchor your sparkling wit with steady follow-through, your influence becomes unforgettable.",
+    "dailyMessages": [
+      {
+        "theme": "Playful Reframe",
+        "guidance": "A tense situation today doesn't need more solemnity—it needs a lighter angle. Bring warmth and gentle humor to help everyone breathe and think creatively again.",
+        "affirmation": "My lightness opens minds and turns heavy moments into creative flow.",
+        "shadowAlert": "Ensure your humor brings people together rather than deflecting an important feeling.",
+        "actionStep": "Inject one playful twist into a routine meeting, message, or afternoon chore."
+      },
+      {
+        "theme": "Honest Stillness",
+        "guidance": "You don't have to entertain the room every hour. Allow yourself a quiet, unperformed moment today to check in with what you sincerely feel beneath the smile.",
+        "affirmation": "I am lovable both in my brightest laughter and my quietest honesty.",
+        "shadowAlert": "Catch yourself cracking a joke right when someone asks how you really are.",
+        "actionStep": "Give one completely sincere, unfiltered answer in conversation today."
+      },
+      {
+        "theme": "Clever Truth-Telling",
+        "guidance": "You see absurdities others politely ignore. Share your sharp observation with charm and goodwill—it may spark the smartest pivot of the week.",
+        "affirmation": "My wit reveals liberating truth with grace and warmth.",
+        "shadowAlert": "Avoid mistaking cynicism for cleverness; keep your spirit generous.",
+        "actionStep": "Question one stale habit or assumption and propose a livelier alternative."
+      },
+      {
+        "theme": "Anchored Delight",
+        "guidance": "Gamify one dull task you have been dodging so you finish it fast and free your evening for genuine fun.",
+        "affirmation": "Follow-through expands my freedom to play wholeheartedly.",
+        "shadowAlert": "Watch for shiny distractions pulling you away from a short, finishable commitment.",
+        "actionStep": "Set a 20-minute timer, knock out one lingering errand, then reward yourself."
+      }
+    ]
+  },
+  {
+    "slug": "lover",
+    "name": "Lover",
+    "title": "The Lover",
+    "group": "Connect to Others",
+    "motto": "You are the only one—and life is meant to be felt.",
+    "coreDesire": "Intimacy, sensory beauty, and wholehearted emotional connection.",
+    "goal": "To cultivate deep devotion—in love, friendship, art, and meaningful work.",
+    "greatestFear": "Emotional isolation, feeling unwanted, or living a numb, disconnected life.",
+    "strategy": "Bring warmth, aesthetic appreciation, passion, and emotional presence to everything.",
+    "gift": "Passion, devotion, sensory richness, and heartfelt appreciation.",
+    "shadow": "Losing self-identity to please others, jealousy, or chasing external validation.",
+    "tagline": "The Devoted Muse of Passion, Beauty & Connection",
+    "description": "The Lover archetype extends far beyond romance—it is the deep capacity to savor beauty, commit wholeheartedly, and connect soul-to-soul. Lovers bring warmth, elegance, and emotional aliveness to every room they enter.",
+    "strengths": ["Wholehearted devotion", "Deep emotional presence", "Refined sensory & aesthetic taste", "Warm appreciation of others", "Magnetic intimacy"],
+    "shadowTraits": ["Over-adapting to avoid rejection", "Fear of solitude", "Idealizing romance at the expense of boundaries", "Emotional intensity tipping into insecurity"],
+    "relationships": "Lovers pour poetry, loyalty, and sensory attentiveness into partnership. Their highest harmony arrives when self-love stands as strong as their devotion to another.",
+    "careerPath": "Lovers thrive in luxury branding, culinary arts, fashion, interior design, matchmaking, arts curation, therapy, and bespoke client experiences.",
+    "growthAdvice": "Fall in love with your own company first. When you feel whole within yourself, your devotion becomes luminous rather than anxious.",
+    "dailyMessages": [
+      {
+        "theme": "Devotion to Self",
+        "guidance": "Pour a fraction of the beauty and attentiveness you reserve for loved ones directly into yourself today. Self-cherishing elevates every relationship you touch.",
+        "affirmation": "My wholeness makes my love richer, freer, and deeply magnetic.",
+        "shadowAlert": "Notice if you are shaping your mood around someone else's text or approval.",
+        "actionStep": "Create one sensory ritual today—great tea, music, fragrance, or a slow walk—purely for yourself."
+      },
+      {
+        "theme": "Wholehearted Presence",
+        "guidance": "Beauty hides in plain sight when we rush. Slow down and truly savor one meal, conversation, or piece of craft with all five senses awake.",
+        "affirmation": "I experience life richly by giving my full presence to what I love.",
+        "shadowAlert": "Avoid comparing real, living connections against cinematic fantasies.",
+        "actionStep": "Express specific, heartfelt appreciation to someone who enriches your life."
+      },
+      {
+        "theme": "Courageous Boundaries",
+        "guidance": "Honest boundaries protect passion rather than dimming it. Speak clearly about what honors your heart so intimacy stays clean and mutual.",
+        "affirmation": "Authentic love welcomes my full truth and clear boundaries.",
+        "shadowAlert": "Resist saying yes out of fear of disappointing someone.",
+        "actionStep": "Honor one personal preference unapologetically today."
+      },
+      {
+        "theme": "Passionate Craft",
+        "guidance": "Bring the Lover's artistry into your work today. When you care deeply about the human experience on the receiving end, ordinary tasks become memorable.",
+        "affirmation": "Everything I touch with genuine care carries lasting beauty.",
+        "shadowAlert": "Guard against draining your emotional energy on people who don't reciprocate.",
+        "actionStep": "Add one thoughtful, elegant finishing touch to a project you are working on."
+      }
+    ]
+  },
+  {
+    "slug": "magician",
+    "name": "Magician",
+    "title": "The Magician",
+    "group": "Leave a Mark",
+    "motto": "I make dreams tangible through insight and transformation.",
+    "coreDesire": "To understand hidden laws of mind and cosmos to catalyze real change.",
+    "goal": "To transform vision into reality and turn challenges into breakthroughs.",
+    "greatestFear": "Unintended negative consequences or losing catalytic power.",
+    "strategy": "Synthesize intuition, knowledge, and timing to spark quantum shifts.",
+    "gift": "Catalytic vision, charisma, intuitive synthesis, and transformation.",
+    "shadow": "Manipulation, detachment from ethics, or chasing grand illusions without grounding.",
+    "tagline": "The Catalytic Visionary of Insight & Alchemy",
+    "description": "The Magician bridges unseen possibility and tangible reality. Attuned to psychology, timing, and systemic leverage, Magicians see how one subtle shift in mindset or design can transform an entire landscape.",
+    "strengths": ["Catalytic problem-solving", "Intuitive pattern synthesis", "Inspiring transformative vision", "Calm presence during upheaval", "Strategic alchemy"],
+    "shadowTraits": ["Steering outcomes covertly", "Detaching from mundane details", "Over-promising rapid miracles", "Using charm instead of transparency"],
+    "relationships": "Magicians bring electric depth, growth, and fascination to relationships. Grounded in transparent honesty, they help partners unlock hidden potential.",
+    "careerPath": "Magicians excel in strategy, innovation, psychology, coaching, product architecture, science, filmmaking, and transformative consulting.",
+    "growthAdvice": "Anchor your brilliance in radical integrity and patient craft. True magic serves everyone involved—never at another's expense.",
+    "dailyMessages": [
+      {
+        "theme": "Precision Leverage",
+        "guidance": "You don't need brute force today—look for the subtle pivot point where a 5% shift produces an 80% transformation.",
+        "affirmation": "Clear insight and aligned timing turn vision into effortless reality.",
+        "shadowAlert": "Make sure your cleverness stays transparent and uplifting for everyone involved.",
+        "actionStep": "Identify the single root assumption behind a current bottleneck and reframe it."
+      },
+      {
+        "theme": "Grounded Alchemy",
+        "guidance": "Brilliant insights only become real when grounded in daily practice. Pair your big vision with one small, repeatable habit today.",
+        "affirmation": "I weave intuition and disciplined action into lasting transformation.",
+        "shadowAlert": "Avoid floating in pure theory while practical details wait patiently.",
+        "actionStep": "Turn one inspiring idea into a written 3-step action plan today."
+      },
+      {
+        "theme": "Catalyzing Others",
+        "guidance": "Your greatest spell is helping someone see their own latent brilliance. Reflect a hidden strength back to a colleague or friend today.",
+        "affirmation": "My vision empowers others to step into their own transformation.",
+        "shadowAlert": "Guard against subtly steering someone's choice when they need their own discovery.",
+        "actionStep": "Ask one transformative question that opens a fresh possibility for someone."
+      },
+      {
+        "theme": "Sacred Integrity",
+        "guidance": "Power deepens when aligned with clean ethics. Check your intentions before launching a new move—clarity of motive makes outcomes flow smoothly.",
+        "affirmation": "Integrity magnifies the reach and beauty of everything I build.",
+        "shadowAlert": "Resist shortcuts that look impressive today but erode trust tomorrow.",
+        "actionStep": "Review one upcoming decision through the lens of long-term win-win impact."
+      }
+    ]
+  },
+  {
+    "slug": "member",
+    "name": "Member",
+    "title": "The Member (Everyperson)",
+    "group": "Connect to Others",
+    "motto": "All people are created equal and belong together.",
+    "coreDesire": "Authentic belonging, mutual respect, and grounded human connection.",
+    "goal": "To build welcoming communities free of pretension or exclusion.",
+    "greatestFear": "Being left out, alienated, or standing apart in cold isolation.",
+    "strategy": "Practice humility, empathy, practical solidarity, and down-to-earth honesty.",
+    "gift": "Realism, solid virtues, approachable warmth, and quiet dependability.",
+    "shadow": "Blending in at the cost of your true voice or settling for conformity.",
+    "tagline": "The Grounded Bridge of Belonging & Solidarity",
+    "description": "The Member (also known as the Everyperson) is the heart of healthy community. Unpretentious, empathetic, and refreshingly real, Members put others instantly at ease and remind us that ordinary kindness holds the world together.",
+    "strengths": ["Approachable authenticity", "Deep democratic fairness", "Dependable teamwork", "Grounded common sense", "Welcoming warmth"],
+    "shadowTraits": ["Dimming personal brilliance to fit in", "Following group consensus over inner truth", "Fear of standing out", "Quietly accepting less than deserved"],
+    "relationships": "Members make wonderfully loyal, honest, no-drama partners who value real companionship, shared laughter, and showing up faithfully every day.",
+    "careerPath": "Members thrive in community management, cooperative leadership, HR, customer success, civic service, journalism, and collaborative operations.",
+    "growthAdvice": "True belonging never requires shrinking yourself. Bring your unique voice into the circle—communities grow richer when you stand tall as yourself.",
+    "dailyMessages": [
+      {
+        "theme": "Authentic Belonging",
+        "guidance": "Fitting in asks you to edit yourself; true belonging welcomes your honest voice. Share your genuine viewpoint in a group setting today.",
+        "affirmation": "I belong most deeply when I show up honestly as myself.",
+        "shadowAlert": "Notice if you are nodding along to keep the peace while disagreeing inside.",
+        "actionStep": "Voice one thoughtful, original idea in a conversation or team chat today."
+      },
+      {
+        "theme": "Everyday Kindness",
+        "guidance": "Your gift for making people feel genuinely seen is rare. A warm greeting or small check-in today quietly brightens someone's entire week.",
+        "affirmation": "Grounded kindness builds bridges that status never could.",
+        "shadowAlert": "Don't overlook your own quiet needs while making sure everyone else feels included.",
+        "actionStep": "Reach out to someone who has been quiet lately just to say hello."
+      },
+      {
+        "theme": "Stepping Into Visibility",
+        "guidance": "Humility is admirable, yet hiding your real achievements serves no one. Own a skill or contribution proudly today without apologizing for your competence.",
+        "affirmation": "Sharing my strengths honors my community without losing my humility.",
+        "shadowAlert": "Watch for self-deprecating remarks that subtly undersell your craft.",
+        "actionStep": "Accept recognition gracefully and note one win you are genuinely proud of."
+      },
+      {
+        "theme": "Practical Solidarity",
+        "guidance": "Your common-sense clarity cuts right through unnecessary complexity. Offer a straightforward, practical solution that helps everyone move forward together.",
+        "affirmation": "Clarity, fairness, and teamwork turn big goals into shared victories.",
+        "shadowAlert": "Avoid mistaking cynical conformity for realism.",
+        "actionStep": "Simplify one shared workflow or plan so it is easier for everyone involved."
+      }
+    ]
+  },
+  {
+    "slug": "outlaw",
+    "name": "Outlaw",
+    "title": "The Outlaw (Rebel)",
+    "group": "Leave a Mark",
+    "motto": "Rules are meant to be questioned—and broken when unjust.",
+    "coreDesire": "Liberation, radical honesty, and overturning stagnant systems.",
+    "goal": "To disrupt what no longer works and clear space for vital renewal.",
+    "greatestFear": "Powerlessness, suffocating conformity, or silent complicity.",
+    "strategy": "Challenge sacred cows, speak taboo truths, and catalyze bold disruption.",
+    "gift": "Radical freedom, fearless truth-telling, and systemic renewal.",
+    "shadow": "Rebelling without a cause, cynicism, or burning bridges that still matter.",
+    "tagline": "The Fearless Catalyst of Liberation & Renewal",
+    "description": "The Outlaw refuses to bow to hollow conventions or outdated rules. Whether reforming broken institutions, pioneering counterculture art, or claiming personal liberation, the mature Outlaw tears down decay so fresh life can grow.",
+    "strengths": ["Unshakeable moral independence", "Courage to challenge status quo", "Electric originality", "Fierce advocacy for outsiders", "Zero tolerance for hypocrisy"],
+    "shadowTraits": ["Opposing good ideas just because they are mainstream", "Chronic cynicism", "Alienating potential allies", "Self-sabotage near success"],
+    "relationships": "Outlaws crave raw honesty, passion, and zero pretense. They bond fiercely with partners who stand strong in their own truth and welcome spirited, unfiltered dialogue.",
+    "careerPath": "Outlaws excel in disruptive startups, investigative journalism, activism, avant-garde art, cybersecurity, reform advocacy, and turnaround strategy.",
+    "growthAdvice": "Know what you are fighting FOR, not only what you fight against. Constructive rebellion builds a freer world instead of leaving ashes.",
+    "dailyMessages": [
+      {
+        "theme": "Purposeful Disruption",
+        "guidance": "Channel your fierce edge toward building a smarter alternative today. Anyone can criticize a broken rule; the mature Outlaw pioneers what replaces it.",
+        "affirmation": "My courage clears away outdated limits to make room for real freedom.",
+        "shadowAlert": "Check whether you are resisting a helpful structure simply out of reflex.",
+        "actionStep": "Replace one stale habit or flawed process with a bolder, cleaner version."
+      },
+      {
+        "theme": "Unapologetic Honesty",
+        "guidance": "Speak the elephant-in-the-room truth clearly today—without cruelty, yet without shrinking. Others are quietly grateful someone finally said it aloud.",
+        "affirmation": "My clear, courageous truth liberates both myself and the room.",
+        "shadowAlert": "Guard against sharp sarcasm when plain, direct candor is far stronger.",
+        "actionStep": "Name one boundary or truth you have been holding back."
+      },
+      {
+        "theme": "Choosing Your Battles",
+        "guidance": "Not every minor rule deserves your wildfire. Save your rebellious energy for causes and creative leaps that genuinely matter.",
+        "affirmation": "I aim my fire deliberately where transformation counts most.",
+        "shadowAlert": "Avoid picking small fights when you are simply craving fresh stimulation.",
+        "actionStep": "Direct your boldest energy into one high-impact project today."
+      },
+      {
+        "theme": "Allies in Freedom",
+        "guidance": "Independence does not mean going it alone. Look for fellow trailblazers who value authenticity—together your movement travels twice as far.",
+        "affirmation": "True freedom thrives alongside brave, honest allies.",
+        "shadowAlert": "Don't push away sincere support just to prove you don't need anyone.",
+        "actionStep": "Connect with someone whose unconventional path genuinely inspires you."
+      }
+    ]
+  },
+  {
+    "slug": "ruler",
+    "name": "Ruler",
+    "title": "The Ruler",
+    "group": "Provide Structure",
+    "motto": "Power isn't everything—wise stewardship is.",
+    "coreDesire": "Order, prosperity, excellence, and lasting stability.",
+    "goal": "To lead families, teams, or enterprises toward thriving abundance.",
+    "greatestFear": "Chaos, loss of control, or failing those under your stewardship.",
+    "strategy": "Exercise calm authority, establish clear standards, and take full ownership.",
+    "gift": "Responsible leadership, strategic clarity, and abundant prosperity.",
+    "shadow": "Micromanagement, rigidity, and equating vulnerability with weakness.",
+    "tagline": "The Sovereign Architect of Order & Prosperity",
+    "description": "The Ruler steps forward when chaos threatens, bringing structure, decisive accountability, and refined standards. At its highest expression, the Ruler archetype is a generous steward who builds institutions where others prosper.",
+    "strengths": ["Decisive executive clarity", "High accountability", "Ability to architect order from chaos", "Resourceful stewardship", "Calm authority"],
+    "shadowTraits": ["Over-controlling details", "Difficulty delegating trust", "Status anxiety", "Impatience with messy creative exploration"],
+    "relationships": "Rulers offer stability, loyalty, and protective generosity. Partnership flourishes when they trade managing for co-creating and let tenderness sit alongside strength.",
+    "careerPath": "Rulers shine in executive leadership, entrepreneurship, law, finance, governance, operations direction, and organizational design.",
+    "growthAdvice": "Lead by empowering, not micromanaging. True sovereignty is calm enough to delegate, listen deeply, and celebrate others' brilliance.",
+    "dailyMessages": [
+      {
+        "theme": "Generous Stewardship",
+        "guidance": "Great leaders create clarity, then give talented people room to shine. Set a clear destination today and trust someone else to choose the route.",
+        "affirmation": "My calm clarity empowers everyone around me to rise and prosper.",
+        "shadowAlert": "Catch yourself stepping in to micromanage a task you already delegated.",
+        "actionStep": "Define the outcome clearly on one project and let a collaborator own the how."
+      },
+      {
+        "theme": "Sovereign Calm",
+        "guidance": "When unexpected noise hits the schedule, your steadiness sets the tone for everyone watching. Respond deliberately rather than rushing to clamp down.",
+        "affirmation": "True authority radiates from inner stillness, not force.",
+        "shadowAlert": "Watch for rigidity when an adaptive compromise would actually serve better.",
+        "actionStep": "Take three slow breaths before answering the trickiest message of the day."
+      },
+      {
+        "theme": "Architecting Abundance",
+        "guidance": "Review the systems supporting your time, finances, and energy today. Tightening one foundational standard frees enormous bandwidth for strategic vision.",
+        "affirmation": "Wise structure multiplies my peace, impact, and prosperity.",
+        "shadowAlert": "Avoid equating busyness with high-level leadership.",
+        "actionStep": "Eliminate or automate one recurring source of friction this week."
+      },
+      {
+        "theme": "Human Warmth",
+        "guidance": "Excellence lands even better when paired with genuine appreciation. Recognize the quiet dedication of someone who keeps your world running smoothly.",
+        "affirmation": "Strength and warmth walk hand in hand in my leadership.",
+        "shadowAlert": "Don't assume people know you appreciate them—say it plainly.",
+        "actionStep": "Send a sincere note of thanks acknowledging someone's reliable excellence."
+      }
+    ]
+  },
+  {
+    "slug": "sage",
+    "name": "Sage",
+    "title": "The Sage",
+    "group": "Yearn for Paradise",
+    "motto": "The truth will set you free.",
+    "coreDesire": "Deep understanding, objective clarity, and lasting wisdom.",
+    "goal": "To illuminate reality through inquiry, reflection, and discernment.",
+    "greatestFear": "Ignorance, self-deception, or being misled by shallow noise.",
+    "strategy": "Seek truth relentlessly, study patterns deeply, and think independently.",
+    "gift": "Wisdom, lucid intelligence, calm perspective, and insightful mentorship.",
+    "shadow": "Analysis paralysis, ivory-tower detachment, and judging rather than participating.",
+    "tagline": "The Lucid Seeker of Truth & Timeless Wisdom",
+    "description": "The Sage looks past surface hype in search of enduring truth. Driven by intellectual curiosity, contemplative depth, and clarity of thought, Sages illuminate complex problems and help humanity make wiser choices.",
+    "strengths": ["Lucid critical thinking", "Calm objective perspective", "Deep love of lifelong learning", "Thoughtful mentorship", "Pattern recognition"],
+    "shadowTraits": ["Over-analyzing instead of acting", "Emotional detachment under stress", "Perfectionism around being 'right'", "Withdrawing into endless research"],
+    "relationships": "Sages cherish deep, stimulating dialogue, mutual respect, and emotional honesty. Their partnerships deepen magically when they let heart and body speak alongside the mind.",
+    "careerPath": "Sages excel in research, academia, strategy, journalism, philosophy, data science, advisory roles, writing, and thoughtful leadership.",
+    "growthAdvice": "Remember that lived experience is the ultimate teacher. Step out of observation and into action—wisdom becomes luminous when embodied.",
+    "dailyMessages": [
+      {
+        "theme": "Embodied Wisdom",
+        "guidance": "You already know enough to take the next right step. Trade one extra hour of research today for a real-world experiment that teaches through action.",
+        "affirmation": "My insight comes alive when paired with courageous action.",
+        "shadowAlert": "Notice if gathering 'just one more source' is disguising hesitation.",
+        "actionStep": "Make one clear decision today using the solid evidence you already have."
+      },
+      {
+        "theme": "Clarity Over Noise",
+        "guidance": "Information is abundant; discernment is rare. Step away from reactive chatter today and devote quiet focus to a timeless question that genuinely matters.",
+        "affirmation": "Stillness sharpens my mind and reveals what truly endures.",
+        "shadowAlert": "Avoid getting pulled into trivial debates that generate heat without light.",
+        "actionStep": "Read or reflect deeply for 20 uninterrupted minutes without multitasking."
+      },
+      {
+        "theme": "Generous Mentorship",
+        "guidance": "Knowledge grows brighter when shared simply. Distill a complex concept into plain, helpful language for someone navigating a tough choice today.",
+        "affirmation": "I share wisdom with humility, warmth, and clear simplicity.",
+        "shadowAlert": "Watch for subtly lecturing when someone mainly wants curious dialogue.",
+        "actionStep": "Offer one concise, illuminating perspective—then listen openly."
+      },
+      {
+        "theme": "Heart-Mind Balance",
+        "guidance": "Logic illuminates the map, while emotion tells you which destination actually matters. Honor a quiet feeling today without rushing to explain it away.",
+        "affirmation": "My intellect and intuition work together in harmonious clarity.",
+        "shadowAlert": "Guard against retreating into cool detachment when vulnerability feels tender.",
+        "actionStep": "Journal three honest sentences about how you feel, not just what you think."
+      }
+    ]
+  }
+]

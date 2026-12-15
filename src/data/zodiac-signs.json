@@ -1,0 +1,806 @@
+[
+  {
+    "slug": "aries",
+    "name": "Aries",
+    "symbol": "♈",
+    "dateRange": "Mar 21 – Apr 19",
+    "element": "Fire",
+    "modality": "Cardinal",
+    "rulingPlanet": "Mars",
+    "house": "1st House (Self & Identity)",
+    "polarity": "Yang / Active",
+    "luckyColor": "Crimson Scarlet",
+    "luckyNumbers": [1, 9, 19],
+    "compatibleSigns": ["leo", "sagittarius", "gemini", "aquarius"],
+    "tagline": "The Fearless Pioneer of Bold Beginnings",
+    "summary": "As the first sign of the zodiac, Aries carries the spark of initiation, raw courage, and unfiltered momentum. Ruled by Mars, Aries meets life head-on, preferring action over hesitation and authenticity over polite masks.",
+    "strengths": ["Decisive leadership", "Unshakeable courage", "Infectious enthusiasm", "Honest communication", "Rapid resilience"],
+    "challenges": ["Impatience with slow processes", "Acting before weighing nuances", "Restlessness when unchallenged", "Short-lived frustration"],
+    "loveProfile": "In romance, Aries thrives on electric honesty, shared adventure, and playful passion. They adore partners who match their directness and celebrate their independence while keeping intimacy vivid and alive.",
+    "careerProfile": "Aries excels in entrepreneurial ventures, crisis leadership, athletics, product launches, and roles where initiative, speed, and bold vision are rewarded.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "A decisive spark opens a fresh path today—trust your first strategic instinct before overthinking.",
+        "general": "Mars energizes your personal initiative today, making this an ideal window to launch a project you have been mentally rehearsing. Conversations move faster when you lead with clarity rather than urgency. Channel your high stamina into one high-leverage priority rather than scattering your fire across five small tasks.",
+        "love": "Direct warmth wins hearts today. Express appreciation openly without waiting for the other person to make the first move; a spontaneous gesture refreshes emotional chemistry.",
+        "career": "Step forward in a meeting where others hesitate. Your willingness to propose a clear next step positions you as a natural catalyst.",
+        "mood": "Driven & Clear",
+        "energyScore": 91,
+        "luckyHour": "10:00 AM UTC"
+      },
+      {
+        "snippet": "Slow down just enough to notice an ally quietly offering the exact leverage you need.",
+        "general": "Today rewards tactical patience alongside your natural drive. Rather than forcing a closed door, look two steps to the left—a smarter route is already open. Grounding your morning routine gives your afternoon decisions remarkable precision.",
+        "love": "Listen deeply to what goes unspoken beneath your partner's words. Showing curiosity rather than rushing to fix an issue deepens trust immediately.",
+        "career": "Review a contract, brief, or timeline with fresh eyes. Catching one small detail early saves hours later this week.",
+        "mood": "Focused & Grounded",
+        "energyScore": 84,
+        "luckyHour": "2:00 PM UTC"
+      },
+      {
+        "snippet": "Bold creative energy surges—turn an ambitious idea into a visible first prototype.",
+        "general": "Your creative confidence peaks under today's dynamic sky. If you have been holding back a daring pitch, lifestyle change, or personal boundary, speak it with calm conviction. People respond magnetically to grounded self-assurance.",
+        "love": "Playfulness breaks through routine. Plan something slightly out of the ordinary—even a new walk or honest late-night conversation sparks renewed closeness.",
+        "career": "Pitch the boldest version of your concept first. Even if it gets refined, you set a higher standard for the whole team.",
+        "mood": "Magnetic & Bold",
+        "energyScore": 94,
+        "luckyHour": "11:30 AM UTC"
+      },
+      {
+        "snippet": "Reclaim your bandwidth by pruning obligations that no longer reflect your true goals.",
+        "general": "Not every battle deserves your flame. Today invites wise selectivity: decline one low-value distraction so your best hours go toward work and relationships that genuinely inspire you. Evening brings a restorative sense of relief.",
+        "love": "Honest boundaries actually invite deeper intimacy. Share what you need to feel energized rather than silently pushing through fatigue.",
+        "career": "Delegate or streamline a repetitive task. Protecting deep focus time pays off in sharper strategic output.",
+        "mood": "Selective & Centered",
+        "energyScore": 79,
+        "luckyHour": "4:00 PM UTC"
+      },
+      {
+        "snippet": "Unexpected news or an energizing conversation rekindles an old ambition.",
+        "general": "A chance exchange today unlocks fresh perspective on a goal you paused months ago. Your timing is stronger now because you pair enthusiasm with hard-earned wisdom. Keep your calendar flexible enough to welcome a serendipitous invite.",
+        "love": "Shared curiosity fuels romance. Ask a deeper question than usual and let the conversation wander into future dreams.",
+        "career": "Reconnect with a former colleague or mentor. One brief message can spark a lucrative or inspiring collaboration.",
+        "mood": "Inspired & Alert",
+        "energyScore": 88,
+        "luckyHour": "1:00 PM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "taurus",
+    "name": "Taurus",
+    "symbol": "♉",
+    "dateRange": "Apr 20 – May 20",
+    "element": "Earth",
+    "modality": "Fixed",
+    "rulingPlanet": "Venus",
+    "house": "2nd House (Values & Abundance)",
+    "polarity": "Yin / Receptive",
+    "luckyColor": "Emerald Moss",
+    "luckyNumbers": [2, 6, 15],
+    "compatibleSigns": ["virgo", "capricorn", "cancer", "pisces"],
+    "tagline": "The Steadfast Architect of Lasting Beauty",
+    "summary": "Governed by Venus and rooted in Fixed Earth, Taurus brings sensuality, calm endurance, and an instinct for tangible value. Taurus builds things meant to last—deep friendships, peaceful homes, financial stability, and refined craft.",
+    "strengths": ["Unwavering reliability", "Refined aesthetic eye", "Patient wealth-building", "Calming emotional presence", "Fierce devotion"],
+    "challenges": ["Resistance to abrupt change", "Holding onto outdated routines", "Quiet stubbornness under pressure", "Over-indulgence for comfort"],
+    "loveProfile": "Taurus loves through devotion, physical presence, and thoughtful acts of care. Once trust is earned, their loyalty is rock-solid, creating a sanctuary of warmth and sensual depth.",
+    "careerProfile": "Taurus flourishes in finance, architecture, culinary arts, design, real estate, operations, and long-horizon leadership where quality and steadiness triumph.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "Steady craftsmanship pays dividends—your quiet consistency outpaces louder competition today.",
+        "general": "Venus highlights beauty, comfort, and practical abundance in your chart today. Focus on refining what already works rather than chasing shiny detours. A calm, methodical pace allows you to finish an important task with signature polish.",
+        "love": "Small sensory gestures—a favorite meal, a sincere compliment, unhurried time together—speak louder than grand speeches today.",
+        "career": "Financial clarity sharpens. Review pricing, budgets, or long-term resource plans; a sensible adjustment creates lasting margin.",
+        "mood": "Serene & Assured",
+        "energyScore": 86,
+        "luckyHour": "9:30 AM UTC"
+      },
+      {
+        "snippet": "Embrace one gentle shift in routine—flexibility unlocks a surprisingly lucrative opportunity.",
+        "general": "While you naturally value predictability, today rewards welcoming a fresh method or viewpoint. What initially feels unfamiliar quickly reveals itself as a smarter foundation for your comfort and security.",
+        "love": "Open your heart to a new rhythm with someone close. Letting go of how things 'should' look invites genuine delight.",
+        "career": "Say yes to testing a new tool or workflow. Mastering it now secures a durable edge over the coming quarter.",
+        "mood": "Open & Resourceful",
+        "energyScore": 82,
+        "luckyHour": "3:00 PM UTC"
+      },
+      {
+        "snippet": "Your grounded advice becomes an anchor for someone navigating uncertainty.",
+        "general": "People gravitate toward your steady nervous system today. Offer clear, practical counsel, but remember to protect your own peaceful boundaries so you end the evening restored rather than drained.",
+        "love": "Reliability is deeply attractive right now. Keeping a simple promise builds profound emotional safety.",
+        "career": "Your reputation for follow-through opens a door to greater autonomy or leadership trust.",
+        "mood": "Warm & Anchored",
+        "energyScore": 89,
+        "luckyHour": "12:00 PM UTC"
+      },
+      {
+        "snippet": "Invest time in your personal sanctuary—rest and beauty sharpen your next big decision.",
+        "general": "Productivity today flows best from restoration, not strain. Clearing physical clutter or stepping into nature resets your intuition and brings crisp clarity around a personal investment.",
+        "love": "Slow intimacy thrives. Put phones away for an hour and savor genuine, unhurried conversation.",
+        "career": "Quality beats speed today. Polish the final 10% of a deliverable—people will remember the craftsmanship.",
+        "mood": "Restorative & Calm",
+        "energyScore": 80,
+        "luckyHour": "5:00 PM UTC"
+      },
+      {
+        "snippet": "A tangible reward or milestone validates the patience you invested weeks ago.",
+        "general": "Seeds planted with quiet discipline begin showing unmistakable sprouts today. Celebrate how far you have come without rushing straight to the next mountain; gratitude amplifies momentum.",
+        "love": "Mutual appreciation reaches a sweet high point. Share a dream for the next season you want to build together.",
+        "career": "Recognition arrives through measurable results. Document your wins while they are fresh.",
+        "mood": "Fulfilled & Steady",
+        "energyScore": 92,
+        "luckyHour": "11:00 AM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "gemini",
+    "name": "Gemini",
+    "symbol": "♊",
+    "dateRange": "May 21 – Jun 20",
+    "element": "Air",
+    "modality": "Mutable",
+    "rulingPlanet": "Mercury",
+    "house": "3rd House (Mind & Communication)",
+    "polarity": "Yang / Active",
+    "luckyColor": "Sunlit Citrine",
+    "luckyNumbers": [3, 5, 14],
+    "compatibleSigns": ["libra", "aquarius", "aries", "leo"],
+    "tagline": "The Agile Messenger of Ideas & Connection",
+    "summary": "Ruled by Mercury, Gemini moves through the world with electric curiosity, linguistic grace, and an ability to weave distant concepts into sparkling insights. Mutable Air gives Gemini unmatched adaptability and wit.",
+    "strengths": ["Brilliant communication", "Mental agility", "Social charm", "Rapid learning", "Seeing multiple perspectives"],
+    "challenges": ["Mental overstimulation", "Scattered focus across too many tabs", "Restless indecisiveness", "Skimming past deeper feelings"],
+    "loveProfile": "Mind-to-mind chemistry is essential for Gemini. They fall for witty banter, shared discovery, and partners who keep conversations fresh, curious, and emotionally light yet honest.",
+    "careerProfile": "Gemini shines in writing, media, teaching, marketing, strategy, sales, software design, and roles bridging diverse people and ideas.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "A lively conversation sparks an insight that solves a weeks-old puzzle in minutes.",
+        "general": "Mercury sharpens your eloquence and pattern-recognition today. Write down sudden ideas before they float past—one casual observation holds genuine gold. Balance social buzz with 30 minutes of uninterrupted synthesis.",
+        "love": "Witty banter melts tension effortlessly. Send a thoughtful voice note or share something fascinating you read to spark playful connection.",
+        "career": "Your ability to translate complex ideas into crisp, human language stands out in presentations and emails today.",
+        "mood": "Bright & Curious",
+        "energyScore": 90,
+        "luckyHour": "10:30 AM UTC"
+      },
+      {
+        "snippet": "Focus your brilliant curiosity on one meaningful thread instead of chasing five.",
+        "general": "Information flows rapidly today, and your superpower is editing out the noise. Choose one priority to bring across the finish line before noon; the mental clarity afterward feels exhilarating.",
+        "love": "Pause the mental analysis and tune into what your heart actually feels. Sincere vulnerability creates deeper magnetism than cleverness alone.",
+        "career": "Close open loops in your inbox or task list. Clearing small communication debts frees creative energy.",
+        "mood": "Sharp & Selective",
+        "energyScore": 83,
+        "luckyHour": "1:30 PM UTC"
+      },
+      {
+        "snippet": "Serendipitous timing brings a fascinating introduction or fresh learning path.",
+        "general": "Follow a curiosity rabbit hole today—it leads somewhere practical. An article, workshop, or spontaneous chat introduces a perspective that upgrades how you approach an upcoming goal.",
+        "love": "Variety keeps romance glowing. Try a new cafe, book, or shared game that gets both minds sparkling.",
+        "career": "Networking feels natural and fruitful. Ask genuinely curious questions and people will eagerly champion your ideas.",
+        "mood": "Electric & Social",
+        "energyScore": 93,
+        "luckyHour": "3:30 PM UTC"
+      },
+      {
+        "snippet": "Step away from screens briefly to let your subconscious connect the dots.",
+        "general": "Your mind runs fast, and quiet white space is where your sharpest epiphanies land. A short walk without headphones clears mental static and reveals an elegant shortcut.",
+        "love": "Be fully present when someone shares their day. Undivided attention is the rarest gift you can offer right now.",
+        "career": "Draft your thoughts offline first before publishing or pitching—your second edit will be twice as persuasive.",
+        "mood": "Reflective & Agile",
+        "energyScore": 78,
+        "luckyHour": "6:00 PM UTC"
+      },
+      {
+        "snippet": "Your diplomacy bridges two opposing viewpoints and wins quiet admiration.",
+        "general": "Seeing both sides of a debate comes effortlessly to you today. Use your gift for nuance to reframe a sticky problem into a win-win solution everyone can rally behind.",
+        "love": "Clear, gentle words heal an earlier misunderstanding. Say what you mean with warmth and humor.",
+        "career": "Negotiations and collaborative brainstorming flourish under your quick wit and fair framing.",
+        "mood": "Harmonious & Clever",
+        "energyScore": 87,
+        "luckyHour": "11:00 AM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "cancer",
+    "name": "Cancer",
+    "symbol": "♋",
+    "dateRange": "Jun 21 – Jul 22",
+    "element": "Water",
+    "modality": "Cardinal",
+    "rulingPlanet": "Moon",
+    "house": "4th House (Home & Roots)",
+    "polarity": "Yin / Receptive",
+    "luckyColor": "Moonlit Pearl",
+    "luckyNumbers": [2, 7, 11],
+    "compatibleSigns": ["scorpio", "pisces", "taurus", "virgo"],
+    "tagline": "The Intuitive Guardian of Heart & Sanctuary",
+    "summary": "Guided by the ever-changing Moon, Cancer combines fierce protective strength with deep emotional intelligence. Cardinal Water makes Cancer a quiet leader who senses undercurrents long before others notice them.",
+    "strengths": ["Profound empathy", "Uncanny intuition", "Fierce loyalty", "Nurturing leadership", "Emotional courage"],
+    "challenges": ["Absorbing others' moods", "Retreating behind a protective shell", "Clinging to past hurts", "Indirect hints instead of clear asks"],
+    "loveProfile": "Cancer seeks soulful safety, tenderness, and emotional honesty. When they feel cherished, they pour deep devotion, intuition, and warmth into creating an unforgettable bond.",
+    "careerProfile": "Cancer excels in counseling, hospitality, brand storytelling, leadership coaching, healthcare, real estate, and mission-driven teams.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "Trust the quiet nudge in your intuition—it reads the room more accurately than surface chatter.",
+        "general": "Lunar currents amplify your emotional clarity today. Rather than second-guessing a subtle gut feeling, honor it with calm action. Nourishing your home or workspace sets the stage for effortless flow.",
+        "love": "Heartfelt honesty draws someone closer than ever. Express your affection directly without worrying about seeming too tender.",
+        "career": "Your ability to sense what clients or teammates truly need gives you an unmistakable edge in strategy today.",
+        "mood": "Intuitive & Tender",
+        "energyScore": 85,
+        "luckyHour": "8:30 AM UTC"
+      },
+      {
+        "snippet": "Protect your emotional peace by saying a kind, firm no to unnecessary drama.",
+        "general": "Your empathy is a gift, not an obligation to carry everyone else's weather. Set compassionate boundaries early in the day so your energy stays bright for the people and work you love most.",
+        "love": "Ask clearly for the reassurance or quality time you crave—loved ones want to show up for you when they know how.",
+        "career": "Work behind the scenes on a high-craft project where depth matters more than spotlight.",
+        "mood": "Protected & Clear",
+        "energyScore": 81,
+        "luckyHour": "4:30 PM UTC"
+      },
+      {
+        "snippet": "A meaningful memory or family connection warms your spirit and restores perspective.",
+        "general": "Honoring your roots reminds you how resilient you have become. Reach out to someone who feels like home, or revisit a creative ritual that brings instant calm.",
+        "love": "Cozy intimacy outshines flashy plans. Cooking together or sharing favorite stories deepens your emotional bond.",
+        "career": "Mentoring or supporting a junior teammate brings unexpected goodwill back to your own goals.",
+        "mood": "Warm & Nostalgic",
+        "energyScore": 88,
+        "luckyHour": "7:00 PM UTC"
+      },
+      {
+        "snippet": "Step gently outside your comfort zone—your quiet courage surprises even yourself.",
+        "general": "Remember that Cancer is a Cardinal sign: you are built to initiate. Take one brave step toward a personal ambition you have been nurturing privately.",
+        "love": "Vulnerability opens a door you thought was half-closed. Lead with sincerity and watch trust bloom.",
+        "career": "Share your vision with confidence. Your human-centered perspective is exactly what decision-makers need to hear.",
+        "mood": "Brave & Centered",
+        "energyScore": 90,
+        "luckyHour": "11:00 AM UTC"
+      },
+      {
+        "snippet": "Emotional clarity turns a lingering doubt into calm, grounded certainty.",
+        "general": "Fog lifts around a personal or financial question today. Once you name what truly feels aligned with your values, the practical next step becomes obvious.",
+        "love": "Deep mutual understanding brings a sigh of relief. Celebrate the quiet stability you are co-creating.",
+        "career": "A thoughtful follow-up email or gesture cements a valuable long-term partnership.",
+        "mood": "Peaceful & Wise",
+        "energyScore": 87,
+        "luckyHour": "2:00 PM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "leo",
+    "name": "Leo",
+    "symbol": "♌",
+    "dateRange": "Jul 23 – Aug 22",
+    "element": "Fire",
+    "modality": "Fixed",
+    "rulingPlanet": "Sun",
+    "house": "5th House (Joy & Creativity)",
+    "polarity": "Yang / Active",
+    "luckyColor": "Royal Gold",
+    "luckyNumbers": [1, 5, 19],
+    "compatibleSigns": ["aries", "sagittarius", "gemini", "libra"],
+    "tagline": "The Radiant Creator of Heart-Led Courage",
+    "summary": "Ruled by the Sun, Leo radiates warmth, creative pride, and generous leadership. Fixed Fire gives Leo an unmistakable presence—when they lead from the heart rather than ego, they lift everyone around them.",
+    "strengths": ["Generous spirit", "Magnetic presence", "Creative brilliance", "Steadfast loyalty", "Inspiring confidence"],
+    "challenges": ["Sensitivity to feeling overlooked", "Pride blocking quick apologies", "Overcommitting to keep up appearances", "Dramatic reactions when hurt"],
+    "loveProfile": "Leo loves boldly, romantically, and loyally. They crave mutual admiration, wholehearted playfulness, and a partner who celebrates their light while matching their warmth.",
+    "careerProfile": "Leo thrives in creative direction, leadership, performing arts, entrepreneurship, public speaking, luxury branding, and community building.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "Your natural warmth turns heads today—lead with generosity and watch doors swing open.",
+        "general": "Solar energy highlights your voice, charisma, and creative flair. Do not shrink to make others comfortable; when you shine authentically and lift others up with you, your influence multiplies.",
+        "love": "Romance feels cinematic and playful. Plan a thoughtful surprise or speak an unguarded compliment that makes someone's day.",
+        "career": "Step into visibility—present your work, share your perspective, or champion a bold creative direction.",
+        "mood": "Radiant & Confident",
+        "energyScore": 95,
+        "luckyHour": "12:00 PM UTC"
+      },
+      {
+        "snippet": "True strength today looks like gracious listening and quiet self-assurance.",
+        "general": "You don't need to prove anything right now; your track record already speaks. Sharing the spotlight with an unsung collaborator builds lasting loyalty and elevates the whole project.",
+        "love": "Tender reassurance deepens passion. Celebrate your partner's wins as enthusiastically as your own.",
+        "career": "Refine the details behind a big presentation. Preparation turns natural charisma into unstoppable authority.",
+        "mood": "Gracious & Poised",
+        "energyScore": 86,
+        "luckyHour": "2:30 PM UTC"
+      },
+      {
+        "snippet": "A creative spark demands expression—make space for joy, art, or bold play.",
+        "general": "Productivity rises when you reconnect with genuine delight. Carve out time for a passion project, inspiring music, or playful brainstorming; your best breakthrough arrives when you are having fun.",
+        "love": "Flirtation and laughter dissolve minor stresses. Bring fresh spontaneity into your evening.",
+        "career": "Think bigger about how you package your talents. A signature aesthetic or memorable story sets you apart.",
+        "mood": "Playful & Inspired",
+        "energyScore": 92,
+        "luckyHour": "4:00 PM UTC"
+      },
+      {
+        "snippet": "Honor your energy reserves—even the Sun rests behind the horizon to rise brighter.",
+        "general": "Generosity starts with replenishing your own cup. Take an unhurried break from performing or managing others' expectations so your authentic vitality returns at full voltage.",
+        "love": "Drop the strong facade and let someone care for you for a change. Receiving is its own kind of courage.",
+        "career": "Focus on your highest-impact deliverable rather than saying yes to every side request.",
+        "mood": "Centered & Restored",
+        "energyScore": 81,
+        "luckyHour": "6:30 PM UTC"
+      },
+      {
+        "snippet": "Recognition for your loyalty and craft lands right when it matters most.",
+        "general": "Effort you poured in with heart begins returning tangible praise and opportunity. Accept appreciation warmly—you earned it through consistent dedication.",
+        "love": "Loyalty and devotion glow brightly. A heartfelt conversation aligns your shared vision for the months ahead.",
+        "career": "A leadership opportunity or high-visibility collaboration invites your signature stamp.",
+        "mood": "Triumphant & Warm",
+        "energyScore": 93,
+        "luckyHour": "10:00 AM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "virgo",
+    "name": "Virgo",
+    "symbol": "♍",
+    "dateRange": "Aug 23 – Sep 22",
+    "element": "Earth",
+    "modality": "Mutable",
+    "rulingPlanet": "Mercury",
+    "house": "6th House (Craft & Wellness)",
+    "polarity": "Yin / Receptive",
+    "luckyColor": "Sage Olive",
+    "luckyNumbers": [5, 14, 23],
+    "compatibleSigns": ["taurus", "capricorn", "cancer", "scorpio"],
+    "tagline": "The Discerning Alchemist of Craft & Clarity",
+    "summary": "Ruled by Mercury in Mutable Earth, Virgo blends analytical precision with quiet devotion to service. Virgo sees how tiny adjustments transform chaos into elegance—in work, health, and relationships.",
+    "strengths": ["Sharp analytical discernment", "Thoughtful acts of service", "Mastery of craft", "Calm problem-solving", "Health & systems awareness"],
+    "challenges": ["Harsh inner critic", "Perfectionism delaying launch", "Over-worrying small variables", "Forgetting to receive help"],
+    "loveProfile": "Virgo shows deep love through attentiveness, remembering the tiny details that make life smoother, and building a grounded, intelligent partnership rooted in mutual growth.",
+    "careerProfile": "Virgo excels in engineering, editing, healthcare, analytics, operations, research, UX architecture, and sustainable systems design.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "One smart refinement transforms a cluttered workflow into effortless momentum.",
+        "general": "Your discerning mind cuts straight to what matters today. Instead of overhauling everything at once, tune the single bottleneck slowing your day down—the ripple effect brings immediate calm.",
+        "love": "Notice what is already wonderful before offering suggestions. A warm word of appreciation softens the air immediately.",
+        "career": "Your precision catches an opportunity others overlooked. Present your solution concisely and watch it get green-lit.",
+        "mood": "Crisp & Capable",
+        "energyScore": 89,
+        "luckyHour": "9:00 AM UTC"
+      },
+      {
+        "snippet": "Release perfectionism—shipping 'thoughtfully done' beats waiting for mythical flawlessness.",
+        "general": "Your standards are admirable, yet today favors forward motion over endless polishing. Trust that your 90% already outperforms most people's best and allow yourself to share your work proudly.",
+        "love": "Let an evening unfold without a strict schedule. Imperfect, spontaneous moments carry surprising sweetness.",
+        "career": "Publish, send, or submit the project you have been tweaking. Real-world feedback will accelerate your next upgrade.",
+        "mood": "Liberated & Practical",
+        "energyScore": 85,
+        "luckyHour": "1:00 PM UTC"
+      },
+      {
+        "snippet": "Mind-body alignment is your secret superpower—small wellness habits pay big returns today.",
+        "general": "Pay attention to hydration, posture, and quiet pauses between meetings. When your physical rhythm feels supported, your mental clarity reaches razor-sharp brilliance.",
+        "love": "Caring gestures speak volumes. Checking in thoughtfully on a loved one's stress creates lasting gratitude.",
+        "career": "Organizing your notes, metrics, or calendar today sets up an unusually smooth week ahead.",
+        "mood": "Balanced & Clear",
+        "energyScore": 87,
+        "luckyHour": "10:30 AM UTC"
+      },
+      {
+        "snippet": "Someone seeks your honest perspective—deliver truth wrapped in kindness.",
+        "general": "People trust your judgment because you look past hype to reality. Pair your crisp insight with encouragement and you become an unforgettable mentor today.",
+        "love": "Deep, grounded conversation builds intimacy. Talk openly about shared habits and future plans.",
+        "career": "Audit a budget, codebase, or editorial calendar—your calm rigor protects long-term quality.",
+        "mood": "Insightful & Kind",
+        "energyScore": 84,
+        "luckyHour": "3:00 PM UTC"
+      },
+      {
+        "snippet": "Celebrate quiet mastery—your behind-the-scenes excellence earns well-deserved respect.",
+        "general": "Even if you rarely boast, today brings clear evidence that others notice your reliability and craft. Take a moment to acknowledge your own growth with the same kindness you offer friends.",
+        "love": "Mutual respect fuels lasting romance. Enjoy simple elegance and unhurried companionship tonight.",
+        "career": "A complex challenge yields neatly to your step-by-step approach.",
+        "mood": "Proud & Grounded",
+        "energyScore": 91,
+        "luckyHour": "11:30 AM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "libra",
+    "name": "Libra",
+    "symbol": "♎",
+    "dateRange": "Sep 23 – Oct 22",
+    "element": "Air",
+    "modality": "Cardinal",
+    "rulingPlanet": "Venus",
+    "house": "7th House (Partnerships & Balance)",
+    "polarity": "Yang / Active",
+    "luckyColor": "Soft Periwinkle",
+    "luckyNumbers": [6, 9, 15],
+    "compatibleSigns": ["gemini", "aquarius", "leo", "sagittarius"],
+    "tagline": "The Graceful Diplomat of Harmony & Design",
+    "summary": "Ruled by Venus in Cardinal Air, Libra brings social grace, aesthetic sophistication, and a deep devotion to fairness. Libra elevates spaces, ideas, and relationships by finding the golden equilibrium between extremes.",
+    "strengths": ["Diplomatic grace", "Refined design sense", "Fair-minded judgment", "Effortless charm", "Collaborative leadership"],
+    "challenges": ["Delaying tough choices to keep peace", "People-pleasing at self-expense", "Comparing options endlessly", "Avoiding necessary conflict"],
+    "loveProfile": "Libra is the sign of partnership, thriving on mutual devotion, aesthetic romance, intellectual rapport, and balanced give-and-take where both people feel deeply seen.",
+    "careerProfile": "Libra excels in law, design, art direction, diplomacy, PR, partnerships, hospitality, curation, and conflict resolution.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "A decisive choice brings instant relief—trust your own preference before polling the room.",
+        "general": "Venus illuminates elegance and clarity in your decisions today. You already know which option aligns best with your peace and standards; claiming it calmly frees surprising energy.",
+        "love": "Romantic harmony glows brightly. Thoughtful reciprocity—listening and being heard equally—makes connection feel effortless.",
+        "career": "Partnerships thrive. Co-creating with a complementary mind yields far richer results than working solo today.",
+        "mood": "Poised & Decisive",
+        "energyScore": 88,
+        "luckyHour": "11:00 AM UTC"
+      },
+      {
+        "snippet": "Your refined eye upgrades a conversation, design, or environment with effortless grace.",
+        "general": "Small touches of beauty lift your mood and productivity today. Whether smoothing out a presentation or curating your desk, harmony in your surroundings sharpens your strategic thinking.",
+        "love": "Plan an aesthetically inspiring date or share art and music that speak to your heart.",
+        "career": "Clients and teammates respond strongly to thoughtful framing. Lead with shared goals before diving into trade-offs.",
+        "mood": "Inspired & Graceful",
+        "energyScore": 90,
+        "luckyHour": "2:00 PM UTC"
+      },
+      {
+        "snippet": "Honest truth creates deeper harmony than polite silence ever could.",
+        "general": "Today invites courageous diplomacy: voice a fair boundary or constructive opinion without sugarcoating it away. Real balance honors your needs just as much as everyone else's.",
+        "love": "Clearing the air gently brings partners closer than pretending everything is fine.",
+        "career": "Negotiate terms with calm confidence—you spot fair compromises others miss.",
+        "mood": "Balanced & Honest",
+        "energyScore": 84,
+        "luckyHour": "1:00 PM UTC"
+      },
+      {
+        "snippet": "Social magnetism peaks—an inviting introduction opens an inspiring door.",
+        "general": "People feel genuinely welcomed in your presence today. Say yes to a meaningful gathering or reconnect with a creative peer whose energy lifts yours.",
+        "love": "Charm and warmth draw admiration effortlessly. Express appreciation for the unique rhythm you share.",
+        "career": "A referral or warm introduction accelerates a goal that felt slow last week.",
+        "mood": "Charming & Connected",
+        "energyScore": 92,
+        "luckyHour": "4:30 PM UTC"
+      },
+      {
+        "snippet": "Pause to weigh what genuinely restores your equilibrium this season.",
+        "general": "Check the scales between giving and receiving today. Reclaiming a quiet hour for reading, beauty, or reflection returns you to your most luminous self.",
+        "love": "Softness and curiosity turn ordinary moments into lasting memories.",
+        "career": "Aligning two teams or stakeholders earns quiet praise for your tactful leadership.",
+        "mood": "Serene & Fair",
+        "energyScore": 85,
+        "luckyHour": "5:30 PM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "scorpio",
+    "name": "Scorpio",
+    "symbol": "♏",
+    "dateRange": "Oct 23 – Nov 21",
+    "element": "Water",
+    "modality": "Fixed",
+    "rulingPlanet": "Pluto & Mars",
+    "house": "8th House (Transformation & Depth)",
+    "polarity": "Yin / Receptive",
+    "luckyColor": "Obsidian Plum",
+    "luckyNumbers": [8, 11, 22],
+    "compatibleSigns": ["cancer", "pisces", "virgo", "capricorn"],
+    "tagline": "The Fearless Alchemist of Truth & Renewal",
+    "summary": "Guided by Pluto and Mars in Fixed Water, Scorpio looks straight past polite surfaces into the beating heart of truth. Deeply loyal, strategic, and regenerative, Scorpio turns adversity into quiet power.",
+    "strengths": ["X-ray emotional perception", "Unbreakable loyalty", "Strategic focus", "Transformative resilience", "Magnetic presence"],
+    "challenges": ["Guarding trust too tightly", "All-or-nothing intensity", "Brooding over unspoken doubts", "Testing loyalty silently"],
+    "loveProfile": "Scorpio seeks soul-deep devotion, complete honesty, and transformative intimacy. Surface small talk bores them; once trust is sealed, their protection and passion are unmatched.",
+    "careerProfile": "Scorpio shines in psychology, investigative research, venture strategy, finance, medicine, cybersecurity, and high-stakes leadership.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "Laser-sharp perception reveals the hidden lever that changes the whole game today.",
+        "general": "Your instinct for strategy and subtext is extraordinary right now. Look beneath the obvious headline—one quiet insight into motives or timing gives you calm mastery over a complex decision.",
+        "love": "Depth beats small talk. Share a real truth from your heart rather than waiting to see if the other person opens up first.",
+        "career": "Deep research, financial planning, or behind-the-scenes negotiation yields strong leverage today.",
+        "mood": "Focused & Magnetic",
+        "energyScore": 91,
+        "luckyHour": "9:00 PM UTC"
+      },
+      {
+        "snippet": "Release an outdated resentment—letting go restores far more power than holding on.",
+        "general": "Transformation begins with lightness. Decide today which old weight no longer deserves rent in your mind; the clarity that follows feels fiercely liberating.",
+        "love": "Choose curiosity over suspicion. Asking a direct, calm question dissolves imagined tension fast.",
+        "career": "Pivot gracefully away from a low-return effort and concentrate your intensity where impact compounds.",
+        "mood": "Regenerative & Clear",
+        "energyScore": 86,
+        "luckyHour": "3:00 PM UTC"
+      },
+      {
+        "snippet": "Quiet determination carries you across a threshold others gave up on weeks ago.",
+        "general": "Your staying power shines under pressure today. Keep your cards close until your work speaks for itself—when you reveal the result, its polish will be undeniable.",
+        "love": "Passionate presence and undivided loyalty deepen an already magnetic connection.",
+        "career": "A challenging technical or strategic puzzle cracks open under your persistent focus.",
+        "mood": "Resolute & Powerful",
+        "energyScore": 93,
+        "luckyHour": "1:30 PM UTC"
+      },
+      {
+        "snippet": "Allow a trusted ally inside your circle—shared strength multiplies your reach.",
+        "general": "Self-reliance is your pride, yet strategic trust opens bigger doors today. Collaborating with someone who shares your integrity accelerates a major milestone.",
+        "love": "Tenderness beneath your strength is deeply disarming. Let yourself be genuinely supported tonight.",
+        "career": "Align resources or expertise with a vetted partner for a mutually rewarding outcome.",
+        "mood": "Deep & Trusting",
+        "energyScore": 84,
+        "luckyHour": "5:00 PM UTC"
+      },
+      {
+        "snippet": "An intuitive breakthrough illuminates your next bold chapter of growth.",
+        "general": "You are shedding an old skin and stepping into clearer authority. Honor the subtle signs confirming you have outgrown an earlier compromise.",
+        "love": "Soulful honesty sparks renewed devotion and emotional renewal.",
+        "career": "Trust your instinct about long-term value over short-term flash.",
+        "mood": "Transformative & Wise",
+        "energyScore": 90,
+        "luckyHour": "8:00 PM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "sagittarius",
+    "name": "Sagittarius",
+    "symbol": "♐",
+    "dateRange": "Nov 22 – Dec 21",
+    "element": "Fire",
+    "modality": "Mutable",
+    "rulingPlanet": "Jupiter",
+    "house": "9th House (Wisdom & Horizons)",
+    "polarity": "Yang / Active",
+    "luckyColor": "Royal Violet",
+    "luckyNumbers": [3, 9, 21],
+    "compatibleSigns": ["aries", "leo", "libra", "aquarius"],
+    "tagline": "The Expansive Seeker of Truth & Adventure",
+    "summary": "Ruled by expansive Jupiter in Mutable Fire, Sagittarius aims its arrow toward meaning, freedom, and wider horizons. Optimistic, philosophical, and refreshingly candid, Sagittarius turns life into a grand quest.",
+    "strengths": ["Infectious optimism", "Philosophical vision", "Love of learning & travel", "Refreshing candor", "Adaptable courage"],
+    "challenges": ["Promising faster than logistics allow", "Restlessness with routine details", "Bluntness without gentle cushioning", "Chasing the next horizon too soon"],
+    "loveProfile": "Sagittarius seeks a co-adventurer and honest best friend—someone who values freedom, laughter, big-picture dreams, and mutual growth without suffocating control.",
+    "careerProfile": "Sagittarius thrives in publishing, education, travel, philosophy, international business, entrepreneurship, coaching, and storytelling.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "Jupiter widens your lens today—an ambitious horizon suddenly feels within reach.",
+        "general": "Optimism meets practical momentum under today's sky. Zoom out from minor hiccups and remind yourself of the larger adventure you are building; one bold outreach opens an exciting path.",
+        "love": "Laughter and shared curiosity make sparks fly. Talk about a future trip, book, or wild idea you want to explore together.",
+        "career": "Big-picture strategy shines. Pitch a visionary expansion, course, or partnership that stretches your reach.",
+        "mood": "Expansive & Joyful",
+        "energyScore": 94,
+        "luckyHour": "11:30 AM UTC"
+      },
+      {
+        "snippet": "Pair your grand vision with one concrete checklist step to lock in real progress.",
+        "general": "Inspiration flows effortlessly, and anchoring just one idea into a calendar date turns daydreaming into momentum. Keep your freedom alive by clearing small logistical errands early.",
+        "love": "Honesty lands best when paired with warmth. Share your truth playfully and compassionately.",
+        "career": "Follow up on a promising thread from earlier this month—timing is suddenly on your side.",
+        "mood": "Upbeat & Purposeful",
+        "energyScore": 87,
+        "luckyHour": "2:00 PM UTC"
+      },
+      {
+        "snippet": "Learning something unfamiliar reignites your creative fire immediately.",
+        "general": "Feed your philosopher's mind today with a fresh topic, podcast, or lively debate. A perspective from outside your usual industry sparks a remarkably original solution.",
+        "love": "Give each other breathing room to grow individually—you will return with even richer stories to share.",
+        "career": "Teaching, writing, or sharing lessons learned positions you as a generous thought leader.",
+        "mood": "Curious & Free",
+        "energyScore": 90,
+        "luckyHour": "3:30 PM UTC"
+      },
+      {
+        "snippet": "Lucky timing rewards your willingness to say yes to an unexpected detour.",
+        "general": "Don't over-script the day. Leaving a pocket of spontaneity invites a delightful encounter or creative insight that rigid schedules would have missed.",
+        "love": "Spontaneous plans bring out your brightest charm and keep chemistry electric.",
+        "career": "Explore an international, remote, or cross-disciplinary opportunity—your adaptability is an asset.",
+        "mood": "Adventurous & Lucky",
+        "energyScore": 92,
+        "luckyHour": "1:00 PM UTC"
+      },
+      {
+        "snippet": "Pause on the trail to appreciate how much wisdom this year has already gifted you.",
+        "general": "Reflection fuels wiser aim. Look back at a challenge that once felt daunting and notice how far your perspective has expanded—your arrow flies straighter now.",
+        "love": "Sincere gratitude deepens affection and invites warm, open-hearted conversation.",
+        "career": "Clarify your guiding mission before adding new commitments; purpose sharpens execution.",
+        "mood": "Wise & Optimistic",
+        "energyScore": 86,
+        "luckyHour": "5:00 PM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "capricorn",
+    "name": "Capricorn",
+    "symbol": "♑",
+    "dateRange": "Dec 22 – Jan 19",
+    "element": "Earth",
+    "modality": "Cardinal",
+    "rulingPlanet": "Saturn",
+    "house": "10th House (Legacy & Mastery)",
+    "polarity": "Yin / Receptive",
+    "luckyColor": "Slate Indigo",
+    "luckyNumbers": [4, 8, 10],
+    "compatibleSigns": ["taurus", "virgo", "scorpio", "pisces"],
+    "tagline": "The Strategic Master of Legacy & Endurance",
+    "summary": "Ruled by Saturn in Cardinal Earth, Capricorn climbs steadily where others burn out. Wise beyond their years, disciplined, and secretly dry-humored, Capricorn turns vision into enduring legacy.",
+    "strengths": ["Strategic foresight", "Unmatched discipline", "Calm authority", "Dry wit & realism", "Long-term stewardship"],
+    "challenges": ["Measuring self-worth solely by output", "Carrying responsibility alone", "Guarded vulnerability", "Postponing joy until 'later'"],
+    "loveProfile": "Capricorn approaches love with sincerity, devotion, and long-term intention. Beneath a composed exterior lies fierce loyalty, protective care, and a partner who builds a real future.",
+    "careerProfile": "Capricorn excels in executive leadership, architecture, finance, law, engineering management, systems strategy, and legacy entrepreneurship.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "Saturn rewards disciplined focus—one structured move today secures long-term leverage.",
+        "general": "Your clarity around priorities is razor-sharp. Ignore noisy shortcuts and invest your morning in the high-value pillar that compounds over months; your future self will thank you.",
+        "love": "Show tenderness without waiting for a special occasion. Dropping your armor for ten honest minutes melts distance immediately.",
+        "career": "Senior stakeholders notice your calm reliability. Step up with a crisp roadmap and realistic milestones.",
+        "mood": "Composed & Ambitious",
+        "energyScore": 91,
+        "luckyHour": "8:00 AM UTC"
+      },
+      {
+        "snippet": "Allow yourself to savor present wins instead of instantly moving the goalpost.",
+        "general": "Mastery includes knowing when to celebrate. Acknowledge a milestone you quietly crossed this week and let a touch of warmth and humor soften your schedule.",
+        "love": "Quality, distraction-free time means more than grand logistics. Put work away on time tonight.",
+        "career": "Mentoring someone on structure or strategy strengthens your leadership reputation effortlessly.",
+        "mood": "Grounded & Warm",
+        "energyScore": 85,
+        "luckyHour": "12:30 PM UTC"
+      },
+      {
+        "snippet": "A smart boundary protects both your time and the caliber of your craft.",
+        "general": "Excellence thrives on focus. Saying a polite, firm no to an unaligned commitment keeps your best energy devoted to work that genuinely builds your legacy.",
+        "love": "Clear expectations create peace. Discuss shared schedules or long-term goals with calm mutual respect.",
+        "career": "Review financial projections or resource allocations—your pragmatic eye spots sustainable growth.",
+        "mood": "Clear & Authoritative",
+        "energyScore": 88,
+        "luckyHour": "10:00 AM UTC"
+      },
+      {
+        "snippet": "Quiet perseverance turns a slow negotiation into a rock-solid agreement.",
+        "general": "Patience is your competitive advantage today. While others rush or lose steam, your measured cadence guides a pivotal conversation to a durable win.",
+        "love": "Devotion shines through dependability. Following through on a thoughtful promise deepens intimacy.",
+        "career": "Document systems and processes that scale your impact beyond solo effort.",
+        "mood": "Steady & Strategic",
+        "energyScore": 89,
+        "luckyHour": "2:30 PM UTC"
+      },
+      {
+        "snippet": "Fresh inspiration arrives when you blend timeless wisdom with modern tools.",
+        "general": "Respecting tradition doesn't mean resisting evolution. Adopting one clever modern workflow today saves hours without sacrificing your signature rigor.",
+        "love": "Let your dry humor shine—shared laughter brings light into serious weeks.",
+        "career": "A long-term vision clicks into a concrete 90-day action plan.",
+        "mood": "Visionary & Practical",
+        "energyScore": 90,
+        "luckyHour": "11:00 AM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "aquarius",
+    "name": "Aquarius",
+    "symbol": "♒",
+    "dateRange": "Jan 20 – Feb 18",
+    "element": "Air",
+    "modality": "Fixed",
+    "rulingPlanet": "Uranus & Saturn",
+    "house": "11th House (Community & Future)",
+    "polarity": "Yang / Active",
+    "luckyColor": "Electric Cobalt",
+    "luckyNumbers": [4, 7, 11],
+    "compatibleSigns": ["gemini", "libra", "aries", "sagittarius"],
+    "tagline": "The Visionary Innovator of Future Patterns",
+    "summary": "Guided by Uranus and Saturn in Fixed Air, Aquarius sees tomorrow's patterns today. Independent, humanitarian, and refreshingly original, Aquarius challenges stale norms to build smarter communities and ideas.",
+    "strengths": ["Original systems thinking", "Humanitarian vision", "Intellectual independence", "Loyal friendship", "Calm objectivity"],
+    "challenges": ["Detaching emotionally under stress", "Fixed attachment to own theories", "Feeling misunderstood by convention", "Over-intellectualizing feelings"],
+    "loveProfile": "Aquarius values intellectual spark, deep friendship, and mutual authenticity. They thrive with partners who respect their individuality and share a fascination with ideas and the future.",
+    "careerProfile": "Aquarius excels in technology, systems architecture, social innovation, science, futurism, community platforms, and avant-garde design.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "An unconventional idea lands like lightning—trust your original blueprint today.",
+        "general": "Uranian brilliance sparks fresh solutions to problems everyone else accepts as fixed. Sketch out the boldest version of your concept before editing it for convention.",
+        "love": "Authenticity is magnetic. Share an eccentric passion or future dream and let someone know the real you.",
+        "career": "Innovation wins attention today. Propose the cleaner, smarter architecture rather than patching an outdated habit.",
+        "mood": "Visionary & Electric",
+        "energyScore": 93,
+        "luckyHour": "3:00 PM UTC"
+      },
+      {
+        "snippet": "Community momentum elevates a goal you have been carrying solo.",
+        "general": "Your 11th-house gift for networks shines today. Share your progress with like-minded peers—one thoughtful comment or collaboration sparks an immediate leap forward.",
+        "love": "Friendship is the heartbeat of romance right now. Enjoy quirky humor and stimulating conversation.",
+        "career": "Group brainstorming or open-source collaboration brings unexpected inspiration.",
+        "mood": "Connected & Inventive",
+        "energyScore": 88,
+        "luckyHour": "1:00 PM UTC"
+      },
+      {
+        "snippet": "Step out of analysis mode long enough to honor what your heart quietly feels.",
+        "general": "Your mind sees patterns miles ahead, yet today's wisest clue comes from emotional honesty. Checking in with your body and feelings grounds your brilliance in human warmth.",
+        "love": "Express affection plainly rather than assuming your partner already knows. Warm words bridge distance quickly.",
+        "career": "Pair visionary ideas with empathetic storytelling so teammates immediately feel included.",
+        "mood": "Reflective & Humane",
+        "energyScore": 82,
+        "luckyHour": "6:00 PM UTC"
+      },
+      {
+        "snippet": "Freedom and focus align when you redesign one outdated habit.",
+        "general": "Experiment with a cleaner rhythm for your work or evening routine. Treating your schedule like a thoughtful design prototype unlocks immediate mental space.",
+        "love": "Give love fresh oxygen with an unexpected outing or deep late-night conversation.",
+        "career": "Your calm objectivity helps a team untangle a heated disagreement smoothly.",
+        "mood": "Clear & Independent",
+        "energyScore": 87,
+        "luckyHour": "11:30 AM UTC"
+      },
+      {
+        "snippet": "A future-facing connection confirms you are right on schedule with your unique path.",
+        "general": "Being ahead of the curve can feel solitary until the world catches up—today brings encouraging validation that your perspective is timely and needed.",
+        "love": "Mutual respect for each other's individuality deepens lasting devotion.",
+        "career": "Share your work publicly or pitch a forward-thinking initiative; the right audience is listening.",
+        "mood": "Inspired & Assured",
+        "energyScore": 91,
+        "luckyHour": "4:00 PM UTC"
+      }
+    ]
+  },
+  {
+    "slug": "pisces",
+    "name": "Pisces",
+    "symbol": "♓",
+    "dateRange": "Feb 19 – Mar 20",
+    "element": "Water",
+    "modality": "Mutable",
+    "rulingPlanet": "Neptune & Jupiter",
+    "house": "12th House (Dreams & Transcendence)",
+    "polarity": "Yin / Receptive",
+    "luckyColor": "Seafoam Lavender",
+    "luckyNumbers": [3, 7, 12],
+    "compatibleSigns": ["cancer", "scorpio", "taurus", "capricorn"],
+    "tagline": "The Poetic Mystic of Empathy & Imagination",
+    "summary": "As the twelfth sign of the zodiac, Pisces carries the distilled empathy, artistry, and spiritual intuition of the entire wheel. Ruled by Neptune and Jupiter, Pisces turns subtle dreams into healing beauty.",
+    "strengths": ["Boundless imagination", "Deep compassion", "Artistic & musical sensitivity", "Spiritual intuition", "Graceful adaptability"],
+    "challenges": ["Blurred personal boundaries", "Escaping when overwhelmed", "Idealizing people too quickly", "Doubting practical follow-through"],
+    "loveProfile": "Pisces loves poetically, devotedly, and soulfully. They blossom with gentle, grounded partners who cherish their sensitivity while helping turn shared dreams into reality.",
+    "careerProfile": "Pisces thrives in art, music, film, healing arts, psychology, creative writing, photography, UX empathy, and compassionate leadership.",
+    "dailyHoroscopes": [
+      {
+        "snippet": "Dreams and subtle synchronicities carry clear creative guidance—capture them early.",
+        "general": "Neptune heightens your imagination and emotional resonance today. Keep a notebook nearby for stray metaphors, ideas, or intuitive hits—one gentle whisper holds remarkable creative value.",
+        "love": "Soulful tenderness fills the air. Express what someone means to you with poetic honesty and unhurried presence.",
+        "career": "Your empathy and creative vision turn a routine brief into something genuinely moving.",
+        "mood": "Dreamy & Inspired",
+        "energyScore": 88,
+        "luckyHour": "9:00 AM UTC"
+      },
+      {
+        "snippet": "Anchor your vivid imagination with one gentle, grounded step into reality.",
+        "general": "Magic becomes real through small earthly actions. Pick one dream you cherish and spend 30 focused minutes shaping its practical foundation—you will feel both inspired and calm.",
+        "love": "Clear, kind boundaries keep romance healthy and luminous. Speak your needs before resentment builds.",
+        "career": "Break a large creative project into three simple milestones so momentum feels soothing, not overwhelming.",
+        "mood": "Grounded & Creative",
+        "energyScore": 84,
+        "luckyHour": "2:00 PM UTC"
+      },
+      {
+        "snippet": "Compassion opens a heart—and quiet solitude restores your own luminous clarity.",
+        "general": "Your sensitivity picks up subtle energy effortlessly today. Offer warmth where it is welcomed, then unwind with music, water, or quiet reflection to keep your spirit clear.",
+        "love": "Deep listening creates a sacred space where both hearts feel truly understood.",
+        "career": "Collaborate with people who value meaning and craft; your intuitive insights shine in supportive rooms.",
+        "mood": "Peaceful & Empathetic",
+        "energyScore": 86,
+        "luckyHour": "7:30 PM UTC"
+      },
+      {
+        "snippet": "Art, beauty, or nature sparks an unexpected breakthrough on a practical question.",
+        "general": "Step away from forcing an answer and immerse yourself in inspiration instead. Your subconscious solves complex puzzles effortlessly when given breathing room.",
+        "love": "Romantic serendipity favors soft gestures—a handwritten note, shared playlist, or moonlit walk.",
+        "career": "Trust your aesthetic instinct; your sense of tone and story elevates the whole project.",
+        "mood": "Luminous & Fluid",
+        "energyScore": 90,
+        "luckyHour": "4:00 PM UTC"
+      },
+      {
+        "snippet": "Gentle closure on an old chapter makes room for a brighter, truer alignment.",
+        "general": "As the zodiac's wise final sign, you know how to release with grace. Forgive a past detour and notice the quiet peace welcoming your next creative season.",
+        "love": "Healing conversation brings renewed softness, hope, and heartfelt devotion.",
+        "career": "A meaningful opportunity aligns better with your deeper purpose than you dared hope.",
+        "mood": "Renewed & Serene",
+        "energyScore": 89,
+        "luckyHour": "11:00 AM UTC"
+      }
+    ]
+  }
+]

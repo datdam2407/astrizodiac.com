@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ZodiacIcon from '../../components/ZodiacIcon.astro';
+import zodiacSigns from '../../data/zodiac-signs.json';
+
+export function getStaticPaths() {
+  return zodiacSigns.map((sign) => ({
+    params: { sign: sign.slug },
+    props: { sign },
+  }));
+}
+
+const { sign } = Astro.props;
+const compatibleList = zodiacSigns.filter((s) => sign.compatibleSigns.includes(s.slug));
+---
+
+<BaseLayout
+  title={`${sign.name} Zodiac Sign: Personality, Dates, Love & Career`}
+  description={`Complete guide to ${sign.name} (${sign.dateRange}): ${sign.element} element, ${sign.modality} modality, ruling planet ${sign.rulingPlanet}, strengths, challenges, and top matches.`}
+  canonicalPath={`/zodiac-sign/${sign.slug}`}
+  ogType="article"
+  schemaType="Article"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Zodiac Signs', path: '/zodiac-sign' },
+    { name: sign.name, path: `/zodiac-sign/${sign.slug}` },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center gap-2">
+        <a href="/" class="hover:text-[#5c31f6]">Home</a>
+        <span>/</span>
+        <a href="/zodiac-sign" class="hover:text-[#5c31f6]">Zodiac Signs</a>
+        <span>/</span>
+        <span class="text-[#20174d]">{sign.name}</span>
+      </nav>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 text-[#5c31f6] flex items-center justify-center shrink-0">
+          <ZodiacIcon sign={sign.slug} class="w-10 h-10" />
+        </div>
+        <div>
+          <span class="eyebrow-label block mb-1">{sign.dateRange} · {sign.house}</span>
+          <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+            {sign.name} Zodiac Sign
+          </h1>
+          <p class="text-[#5c31f6] font-semibold mt-1">{sign.tagline}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
+    <div class="surface-card p-6 sm:p-9">
+      <!-- Quick Fact Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8">
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Element</span>
+          <p class="font-bold text-[#20174d] mt-1"><a href="/element" class="hover:text-[#5c31f6]">{sign.element}</a></p>
+        </div>
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Modality</span>
+          <p class="font-bold text-[#20174d] mt-1"><a href="/modalities" class="hover:text-[#5c31f6]">{sign.modality}</a></p>
+        </div>
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Ruling Planet</span>
+          <p class="font-bold text-[#20174d] mt-1"><a href="/planet" class="hover:text-[#5c31f6]">{sign.rulingPlanet}</a></p>
+        </div>
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Lucky Numbers</span>
+          <p class="font-bold text-[#5c31f6] mt-1">{sign.luckyNumbers.join(', ')}</p>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-6">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">Essence &amp; Personality</h2>
+          <p class="text-[#51596b] leading-relaxed">{sign.summary}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">Core Strengths</h3>
+            <ul class="space-y-2 text-sm text-[#20174d]">
+              {sign.strengths.map((item) => (
+                <li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">Growth Edges</h3>
+            <ul class="space-y-2 text-sm text-[#51596b]">
+              {sign.challenges.map((item) => (
+                <li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div>
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">{sign.name} in Love</h2>
+            <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{sign.loveProfile}</p>
+          </div>
+          <div>
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">{sign.name} in Career</h2>
+            <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{sign.careerProfile}</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-[#20174d]/8">
+          <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-3">Most Compatible Signs for {sign.name}</h2>
+          <div class="flex flex-wrap gap-2.5">
+            {compatibleList.map((match) => (
+              <a
+                href={`/zodiac-sign/${match.slug}`}
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ebecff] text-[#20174d] text-sm font-semibold hover:bg-[#5c31f6] hover:text-white transition-colors"
+              >
+                <span>{match.symbol}</span>
+                {match.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
+        <a href={`/horoscope/${sign.slug}`} class="btn-cta-gradient px-6 py-3 text-sm">
+          Read Today's {sign.name} Horoscope →
+        </a>
+        <a href="/love-compatibility" class="text-sm font-bold text-[#5c31f6] hover:underline">
+          Test {sign.name} Love Compatibility →
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

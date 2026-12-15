@@ -1,0 +1,365 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import archetypes from '../data/archetypes.json';
+
+const quizQuestions = [
+  {
+    id: 1,
+    question: 'When facing a major crossroads in life, what is your first instinct?',
+    options: [
+      { text: 'Research deeply and look for the underlying truth before acting.', scores: { sage: 3, magician: 1 } },
+      { text: 'Take bold, decisive action and learn by stepping into the arena.', scores: { hero: 3, outlaw: 1 } },
+      { text: 'Follow curiosity toward the path that offers the most freedom.', scores: { explorer: 3, jester: 1 } },
+      { text: 'Consider how the decision protects and supports the people I love.', scores: { caregiver: 3, member: 1 } },
+    ],
+  },
+  {
+    id: 2,
+    question: 'What kind of compliment makes you feel most deeply seen?',
+    options: [
+      { text: '“You brought something genuinely original and beautiful into the world.”', scores: { creator: 3, lover: 1 } },
+      { text: '“Your calm leadership turned total chaos into clarity.”', scores: { ruler: 3, hero: 1 } },
+      { text: '“Being around you makes everyone feel genuinely welcomed and understood.”', scores: { member: 3, caregiver: 1 } },
+      { text: '“You somehow turn impossible challenges into breakthroughs.”', scores: { magician: 3, sage: 1 } },
+    ],
+  },
+  {
+    id: 3,
+    question: 'Which environment drains your spirit the fastest?',
+    options: [
+      { text: 'Rigid bureaucracy and stale rules that nobody dares to question.', scores: { outlaw: 3, explorer: 2 } },
+      { text: 'Cold cynicism where joy, wonder, and simple goodness are mocked.', scores: { innocent: 3, jester: 2 } },
+      { text: 'Emotional distance where conversations stay polite, hollow, and numb.', scores: { lover: 3, caregiver: 1 } },
+      { text: 'Disorganized environments with no accountability or clear standards.', scores: { ruler: 3, hero: 1 } },
+    ],
+  },
+  {
+    id: 4,
+    question: 'In a group project under sudden deadline pressure, what role do you naturally take?',
+    options: [
+      { text: 'Lighten the tension with humor so everyone breathes and thinks creatively again.', scores: { jester: 3, member: 1 } },
+      { text: 'Architect a crisp structure, assign ownership, and keep standards high.', scores: { ruler: 3, sage: 1 } },
+      { text: 'Spot the clever leverage point that transforms the whole approach.', scores: { magician: 3, creator: 2 } },
+      { text: 'Roll up your sleeves, take the hardest piece, and rally the team to victory.', scores: { hero: 3, caregiver: 1 } },
+    ],
+  },
+  {
+    id: 5,
+    question: 'How do you recharge best after an emotionally demanding week?',
+    options: [
+      { text: 'Immersing myself in art, writing, music, or crafting something with my hands.', scores: { creator: 3, innocent: 1 } },
+      { text: 'A spontaneous drive, hike, or wandering somewhere completely unfamiliar.', scores: { explorer: 3, outlaw: 1 } },
+      { text: 'Candlelight, favorite food, rich music, and unhurried time with someone dear.', scores: { lover: 3, caregiver: 1 } },
+      { text: 'Quiet solitude with an illuminating book, journal, and zero interruptions.', scores: { sage: 3, innocent: 1 } },
+    ],
+  },
+  {
+    id: 6,
+    question: 'Which personal fear feels most relatable beneath the surface?',
+    options: [
+      { text: 'Being trapped in an ordinary, fenced-in life I did not choose.', scores: { explorer: 3, outlaw: 2 } },
+      { text: 'Feeling isolated, unchosen, or living without deep connection.', scores: { lover: 3, member: 2 } },
+      { text: 'Letting down someone who depended on my strength or care.', scores: { caregiver: 3, hero: 2 } },
+      { text: 'Living a mediocre life without realizing my fullest vision.', scores: { creator: 3, ruler: 1, magician: 1 } },
+    ],
+  },
+  {
+    id: 7,
+    question: 'When someone shares a tough problem with you, how do you instinctively respond?',
+    options: [
+      { text: 'Hold warm, compassionate space and ask how I can help ease their load.', scores: { caregiver: 3, innocent: 1 } },
+      { text: 'Ask one piercing question that flips their entire perspective overnight.', scores: { magician: 3, sage: 2 } },
+      { text: 'Tell them the refreshing, unfiltered truth everyone else is too polite to say.', scores: { outlaw: 3, jester: 2 } },
+      { text: 'Remind them gently of their resilience and help map out the winning comeback.', scores: { hero: 3, ruler: 1 } },
+    ],
+  },
+  {
+    id: 8,
+    question: 'Which life motto resonates most strongly with your current season?',
+    options: [
+      { text: '“Joy, sincerity, and simple goodness still win in the end.”', scores: { innocent: 3, caregiver: 1 } },
+      { text: '“You only live once—bring wit, play, and aliveness to every room.”', scores: { jester: 3, lover: 1 } },
+      { text: '“Stand with real people—humility and solidarity beat status every time.”', scores: { member: 3, innocent: 1 } },
+      { text: '“Question broken systems until freedom and truth have room to breathe.”', scores: { outlaw: 3, magician: 1 } },
+    ],
+  },
+  {
+    id: 9,
+    question: 'What kind of legacy do you most hope to leave behind?',
+    options: [
+      { text: 'Timeless ideas, discoveries, or books that help future minds see clearly.', scores: { sage: 3, creator: 1 } },
+      { text: 'Thriving institutions, families, or ventures built to endure and prosper.', scores: { ruler: 3, hero: 1 } },
+      { text: 'A trail of courage, freedom, and unforgettable stories lived on my own terms.', scores: { explorer: 3, outlaw: 1 } },
+      { text: 'Deep love, healed hearts, and communities where everyone felt they belonged.', scores: { lover: 2, caregiver: 2, member: 2 } },
+    ],
+  },
+  {
+    id: 10,
+    question: 'Pick the symbol that magnetically draws your eye right now:',
+    options: [
+      { text: 'A glowing golden compass pointing beyond the edge of the map.', scores: { explorer: 2, innocent: 2, sage: 1 } },
+      { text: 'An intricate crown resting beside a balanced set of scales.', scores: { ruler: 2, hero: 2, member: 1 } },
+      { text: 'A velvet rose blooming beside a sparkling glass prism.', scores: { lover: 2, creator: 2, jester: 1 } },
+      { text: 'A lightning bolt illuminating a hidden silver key.', scores: { magician: 2, outlaw: 2, caregiver: 1 } },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Free Psychological Archetype Quiz (12 Jungian Archetypes)"
+  description="Take our free 10-question Jungian archetype quiz to uncover your dominant psychological archetype, core desire, hidden strengths, and shadow patterns."
+  canonicalPath="/archetype-quiz"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Archetype Quiz', path: '/archetype-quiz' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Interactive Self-Discovery Assessment</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Discover Your Dominant Psychological Archetype
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        Answer 10 intuitive questions honestly—go with your immediate instinct rather than how you think you “should” answer.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+    <!-- Quiz Container -->
+    <div id="quiz-card" class="surface-card p-6 sm:p-10">
+      <!-- Progress Bar -->
+      <div class="mb-8">
+        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-2">
+          <span id="quiz-step-label">Question 1 of 10</span>
+          <span id="quiz-percent-label" class="text-[#5c31f6]">10%</span>
+        </div>
+        <div class="h-2.5 w-full rounded-full bg-[#ebecff] overflow-hidden">
+          <div
+            id="quiz-progress-bar"
+            class="h-full rounded-full transition-all duration-300"
+            style="width: 10%; background: linear-gradient(63.09deg, #5c31f6, #6169f6 50%, #bf8cfe);"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Question View -->
+      <div id="quiz-question-view">
+        <h2 id="quiz-question-text" class="font-editorial text-2xl sm:text-[1.7rem] font-bold text-[#20174d] leading-snug mb-6">
+          {quizQuestions[0].question}
+        </h2>
+
+        <div id="quiz-options" class="space-y-3"></div>
+
+        <div class="mt-8 flex items-center justify-between pt-4 border-t border-[#20174d]/8">
+          <button
+            id="quiz-prev-btn"
+            type="button"
+            disabled
+            class="px-4 py-2 text-sm font-semibold text-[#51596b] hover:text-[#20174d] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+          >
+            ← Previous
+          </button>
+          <span class="text-xs text-[#6b748a]">Instant private scoring · Zero signup required</span>
+        </div>
+      </div>
+
+      <!-- Result View (Hidden Until Completion) -->
+      <div id="quiz-result-view" class="hidden">
+        <div class="text-center pb-7 border-b border-[#20174d]/10">
+          <span class="eyebrow-label block mb-2">Your Primary Archetype</span>
+          <h2 id="result-title" class="font-editorial text-3xl sm:text-4xl font-bold text-[#20174d]"></h2>
+          <p id="result-tagline" class="text-[#5c31f6] font-semibold mt-1.5"></p>
+          <p id="result-motto" class="italic text-sm text-[#6b748a] mt-2"></p>
+        </div>
+
+        <p id="result-description" class="text-[#51596b] leading-relaxed mt-6 text-base"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">Core Desire &amp; Gift</h3>
+            <p id="result-desire" class="text-sm text-[#20174d] font-medium"></p>
+            <p id="result-gift" class="text-sm text-[#51596b] mt-2"></p>
+          </div>
+          <div class="rounded-xl bg-[#ebeff5]/70 border border-[#20174d]/8 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">Shadow &amp; Growth Edge</h3>
+            <p id="result-shadow" class="text-sm text-[#20174d] font-medium"></p>
+            <p id="result-advice" class="text-sm text-[#51596b] mt-2"></p>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-[#20174d]/10 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-3">Your Key Strengths</h3>
+          <ul id="result-strengths" class="flex flex-wrap gap-2"></ul>
+        </div>
+
+        <div class="mt-5 rounded-xl bg-[#ebecff]/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+          <div>
+            <span class="font-bold text-[#20174d]">Secondary Resonance: </span>
+            <span id="result-secondary" class="text-[#5c31f6] font-semibold"></span>
+          </div>
+          <a id="result-secondary-link" href="/12-archetypes" class="text-xs font-bold text-[#20174d] hover:text-[#5c31f6] underline">
+            Explore Secondary Profile →
+          </a>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a id="result-profile-link" href="/12-archetypes" class="btn-cta-gradient px-7 py-3.5 text-sm sm:text-base w-full sm:w-auto text-center">
+            Read Full Archetype Profile →
+          </a>
+          <a
+            id="result-daily-link"
+            href="/daily-archetypes"
+            class="px-6 py-3.5 rounded-full border border-[#20174d]/16 text-[#20174d] font-semibold text-sm hover:border-[#5c31f6] hover:text-[#5c31f6] w-full sm:w-auto text-center transition-colors"
+          >
+            Read Today's Guidance
+          </a>
+          <button
+            id="quiz-retake-btn"
+            type="button"
+            class="px-5 py-3 text-sm font-semibold text-[#6b748a] hover:text-[#20174d] cursor-pointer"
+          >
+            Retake Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ quizQuestions, archetypes }}>
+    let currentIndex = 0;
+    const answers = new Array(quizQuestions.length).fill(null);
+
+    const stepLabel = document.getElementById('quiz-step-label');
+    const percentLabel = document.getElementById('quiz-percent-label');
+    const progressBar = document.getElementById('quiz-progress-bar');
+    const questionView = document.getElementById('quiz-question-view');
+    const resultView = document.getElementById('quiz-result-view');
+    const questionText = document.getElementById('quiz-question-text');
+    const optionsEl = document.getElementById('quiz-options');
+    const prevBtn = document.getElementById('quiz-prev-btn');
+    const retakeBtn = document.getElementById('quiz-retake-btn');
+
+    function renderQuestion() {
+      const q = quizQuestions[currentIndex];
+      const pct = Math.round(((currentIndex + 1) / quizQuestions.length) * 100);
+      if (stepLabel) stepLabel.textContent = `Question ${currentIndex + 1} of ${quizQuestions.length}`;
+      if (percentLabel) percentLabel.textContent = `${pct}%`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+      if (questionText) questionText.textContent = q.question;
+      if (prevBtn) prevBtn.disabled = currentIndex === 0;
+
+      if (!optionsEl) return;
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = answers[currentIndex] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = [
+          'w-full text-left px-5 py-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5',
+          isSelected
+            ? 'border-[#5c31f6] bg-[#ebecff]/60 text-[#20174d] shadow-xs'
+            : 'border-[#20174d]/12 bg-white hover:border-[#5c31f6]/50 hover:bg-[#f7f7ff] text-[#20174d]',
+        ].join(' ');
+
+        const letter = String.fromCharCode(65 + idx);
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${
+            isSelected ? 'bg-[#5c31f6] text-white' : 'bg-[#ebecff] text-[#5c31f6]'
+          }">${letter}</span>
+          <span class="text-sm sm:text-base font-medium leading-relaxed">${opt.text}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          answers[currentIndex] = idx;
+          if (currentIndex < quizQuestions.length - 1) {
+            currentIndex += 1;
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        });
+
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function showResult() {
+      const totals = {};
+      archetypes.forEach((a) => {
+        totals[a.slug] = 0;
+      });
+
+      answers.forEach((optIdx, qIdx) => {
+        if (optIdx === null) return;
+        const chosen = quizQuestions[qIdx].options[optIdx];
+        Object.entries(chosen.scores).forEach(([slug, pts]) => {
+          totals[slug] = (totals[slug] || 0) + Number(pts);
+        });
+      });
+
+      const ranked = [...archetypes].sort((a, b) => (totals[b.slug] || 0) - (totals[a.slug] || 0));
+      const primary = ranked[0];
+      const secondary = ranked[1];
+
+      if (stepLabel) stepLabel.textContent = 'Assessment Complete';
+      if (percentLabel) percentLabel.textContent = '100%';
+      if (progressBar) progressBar.style.width = '100%';
+
+      questionView?.classList.add('hidden');
+      resultView?.classList.remove('hidden');
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('result-title', primary.title);
+      setText('result-tagline', primary.tagline);
+      setText('result-motto', `“${primary.motto}”`);
+      setText('result-description', primary.description);
+      setText('result-desire', primary.coreDesire);
+      setText('result-gift', `Gift: ${primary.gift}`);
+      setText('result-shadow', `Shadow: ${primary.shadow}`);
+      setText('result-advice', primary.growthAdvice);
+      setText('result-secondary', `${secondary.title} — ${secondary.tagline}`);
+
+      const strengthsEl = document.getElementById('result-strengths');
+      if (strengthsEl) {
+        strengthsEl.innerHTML = primary.strengths
+          .map(
+            (s) =>
+              `<li class="px-3 py-1 rounded-full bg-[#ebecff] text-[#20174d] text-xs font-semibold">${s}</li>`
+          )
+          .join('');
+      }
+
+      const profileLink = document.getElementById('result-profile-link');
+      const dailyLink = document.getElementById('result-daily-link');
+      const secondaryLink = document.getElementById('result-secondary-link');
+      if (profileLink) profileLink.setAttribute('href', `/12-archetypes/${primary.slug}`);
+      if (dailyLink) dailyLink.setAttribute('href', `/daily-archetypes/${primary.slug}`);
+      if (secondaryLink) secondaryLink.setAttribute('href', `/12-archetypes/${secondary.slug}`);
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    retakeBtn?.addEventListener('click', () => {
+      currentIndex = 0;
+      answers.fill(null);
+      resultView?.classList.add('hidden');
+      questionView?.classList.remove('hidden');
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</BaseLayout>

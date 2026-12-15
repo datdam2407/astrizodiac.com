@@ -1,0 +1,91 @@
+{
+  "planets": [
+    { "name": "Sun", "symbol": "☉", "rules": "Leo", "domain": "Core Identity, Vitality & Life Purpose", "summary": "The Sun illuminates your conscious self, creative spark, and the central theme you are growing into across your lifetime." },
+    { "name": "Moon", "symbol": "☽", "rules": "Cancer", "domain": "Emotions, Instincts & Inner Sanctuary", "summary": "The Moon reveals how you process feelings, seek comfort, nurture loved ones, and respond intuitively beneath the surface." },
+    { "name": "Mercury", "symbol": "☿", "rules": "Gemini & Virgo", "domain": "Mind, Speech & Pattern Recognition", "summary": "Mercury governs how you think, learn, write, negotiate, and connect information into clear ideas." },
+    { "name": "Venus", "symbol": "♀", "rules": "Taurus & Libra", "domain": "Love, Aesthetics, Values & Magnetism", "summary": "Venus reflects how you give and receive affection, what you find beautiful, and how you attract harmony and abundance." },
+    { "name": "Mars", "symbol": "♂", "rules": "Aries (& Scorpio)", "domain": "Drive, Courage, Desire & Action", "summary": "Mars fuels ambition, physical vitality, assertive boundaries, and how you pursue goals or handle conflict." },
+    { "name": "Jupiter", "symbol": "♃", "rules": "Sagittarius (& Pisces)", "domain": "Expansion, Wisdom, Luck & Horizons", "summary": "Jupiter magnifies optimism, philosophy, travel, mentorship, and the life arenas where abundance flows most freely." },
+    { "name": "Saturn", "symbol": "♄", "rules": "Capricorn (& Aquarius)", "domain": "Structure, Mastery, Time & Legacy", "summary": "Saturn teaches patience, accountability, and craft—turning disciplined boundaries into enduring authority." },
+    { "name": "Uranus", "symbol": "♅", "rules": "Aquarius", "domain": "Innovation, Awakening & Freedom", "summary": "Uranus sparks sudden insights, originality, technological leaps, and liberation from stagnant norms." },
+    { "name": "Neptune", "symbol": "♆", "rules": "Pisces", "domain": "Dreams, Artistry, Mysticism & Empathy", "summary": "Neptune dissolves rigid boundaries into imagination, poetic intuition, spirituality, and universal compassion." },
+    { "name": "Pluto", "symbol": "♇", "rules": "Scorpio", "domain": "Transformation, Depth & Rebirth", "summary": "Pluto uncovers hidden truths, catalyzes profound psychological renewal, and reveals authentic inner power." }
+  ],
+  "elements": [
+    {
+      "name": "Fire",
+      "signs": ["Aries", "Leo", "Sagittarius"],
+      "slugs": ["aries", "leo", "sagittarius"],
+      "keywords": ["Initiative", "Passion", "Courage", "Inspiration"],
+      "summary": "Fire signs ignite momentum, confidence, and visionary warmth. They lead with instinct and creative vitality, inspiring others to act boldly rather than wait on the sidelines.",
+      "balanceTip": "Ground bright enthusiasm with Earth routines and Water reflection so your flame stays radiant without burning out."
+    },
+    {
+      "name": "Earth",
+      "signs": ["Taurus", "Virgo", "Capricorn"],
+      "slugs": ["taurus", "virgo", "capricorn"],
+      "keywords": ["Stability", "Craft", "Sensuality", "Endurance"],
+      "summary": "Earth signs turn abstract dreams into tangible reality. Pragmatic, loyal, and deeply attuned to quality, they build homes, fortunes, and systems meant to endure.",
+      "balanceTip": "Invite Air curiosity and Fire spontaneity so dependable structures stay joyful and alive."
+    },
+    {
+      "name": "Air",
+      "signs": ["Gemini", "Libra", "Aquarius"],
+      "slugs": ["gemini", "libra", "aquarius"],
+      "keywords": ["Intellect", "Dialogue", "Design", "Perspective"],
+      "summary": "Air signs weave ideas, diplomacy, and social vision. Curious, articulate, and agile, they zoom out to spot patterns and connect people across boundaries.",
+      "balanceTip": "Reconnect regularly with physical Earth habits and Water feelings so bright concepts stay rooted in lived warmth."
+    },
+    {
+      "name": "Water",
+      "signs": ["Cancer", "Scorpio", "Pisces"],
+      "slugs": ["cancer", "scorpio", "pisces"],
+      "keywords": ["Intuition", "Empathy", "Depth", "Renewal"],
+      "summary": "Water signs navigate the unseen currents of emotion, memory, and artistry. Deeply loyal and perceptive, they heal, protect, and transform through heartfelt truth.",
+      "balanceTip": "Pair rich sensitivity with Air clarity and Earth boundaries so empathy empowers rather than drains you."
+    }
+  ],
+  "modalities": [
+    {
+      "name": "Cardinal",
+      "seasonRole": "Season Starters (Equinoxes & Solstices)",
+      "signs": ["Aries", "Cancer", "Libra", "Capricorn"],
+      "slugs": ["aries", "cancer", "libra", "capricorn"],
+      "summary": "Cardinal signs are the initiators and trailblazers of the zodiac. Each opens a new season—sparking bold beginnings, leadership, and decisive directional shifts.",
+      "strength": "Courageous first-mover energy and strategic leadership.",
+      "growthEdge": "Building steady follow-through after the thrilling launch phase."
+    },
+    {
+      "name": "Fixed",
+      "seasonRole": "Mid-Season Stabilizers",
+      "signs": ["Taurus", "Leo", "Scorpio", "Aquarius"],
+      "slugs": ["taurus", "leo", "scorpio", "aquarius"],
+      "summary": "Fixed signs sustain, deepen, and fortify what Cardinal signs begin. Anchored in the heart of each season, they bring focus, loyalty, and unshakeable staying power.",
+      "strength": "Deep devotion, endurance, and mastery over time.",
+      "growthEdge": "Embracing timely flexibility before holding on becomes rigidity."
+    },
+    {
+      "name": "Mutable",
+      "seasonRole": "Season Bridges & Adapters",
+      "signs": ["Gemini", "Virgo", "Sagittarius", "Pisces"],
+      "slugs": ["gemini", "virgo", "sagittarius", "pisces"],
+      "summary": "Mutable signs close each season and prepare the soil for the next. Agile, synthesizing, and resourceful, they translate insights smoothly across shifting landscapes.",
+      "strength": "Brilliant adaptability, empathy, and multi-perspective synthesis.",
+      "growthEdge": "Committing cleanly to core priorities instead of scattering energy."
+    }
+  ],
+  "houses": [
+    { "number": "1st House", "naturalSign": "Aries", "theme": "Self, Identity & First Impressions", "summary": "Your Ascendant (Rising sign), outward presence, vitality, and how you instinctively initiate new chapters." },
+    { "number": "2nd House", "naturalSign": "Taurus", "theme": "Values, Finances & Self-Worth", "summary": "Personal resources, earning patterns, material security, sensory pleasures, and what you deeply treasure." },
+    { "number": "3rd House", "naturalSign": "Gemini", "theme": "Communication, Learning & Local World", "summary": "Everyday thinking, writing, speaking, siblings, neighborhoods, and agile curiosity." },
+    { "number": "4th House", "naturalSign": "Cancer", "theme": "Home, Roots & Emotional Foundation", "summary": "Private sanctuary, family lineage, inner emotional safety, and the soil from which your public life grows." },
+    { "number": "5th House", "naturalSign": "Leo", "theme": "Creativity, Romance & Pure Joy", "summary": "Self-expression, courtship, playfulness, artistry, hobbies, and heart-led creation." },
+    { "number": "6th House", "naturalSign": "Virgo", "theme": "Daily Craft, Wellness & Service", "summary": "Work habits, mind-body rhythms, practical skills, helpful systems, and everyday devotion." },
+    { "number": "7th House", "naturalSign": "Libra", "theme": "Committed Partnerships & Mirror Bonds", "summary": "Romantic marriage, close business allies, contracts, and the qualities you seek in one-to-one balance." },
+    { "number": "8th House", "naturalSign": "Scorpio", "theme": "Transformation, Shared Resources & Depth", "summary": "Intimate trust, joint finances, psychological renewal, shadow integration, and rebirth." },
+    { "number": "9th House", "naturalSign": "Sagittarius", "theme": "Philosophy, Travel & Higher Horizons", "summary": "Worldview, higher education, publishing, distant journeys, and the search for lasting meaning." },
+    { "number": "10th House", "naturalSign": "Capricorn", "theme": "Career, Vocation & Public Legacy", "summary": "Your Midheaven, reputation, leadership milestones, and the visible contribution you leave in the world." },
+    { "number": "11th House", "naturalSign": "Aquarius", "theme": "Community, Friendships & Future Dreams", "summary": "Allies, networks, humanitarian causes, long-range hopes, and collective innovation." },
+    { "number": "12th House", "naturalSign": "Pisces", "theme": "Subconscious, Rest & Spiritual Synthesis", "summary": "Dreams, solitude, intuition, hidden strengths, healing closure, and quiet spiritual renewal." }
+  ]
+}

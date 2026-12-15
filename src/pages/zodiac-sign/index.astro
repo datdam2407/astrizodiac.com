@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ZodiacIcon from '../../components/ZodiacIcon.astro';
+import zodiacSigns from '../../data/zodiac-signs.json';
+---
+
+<BaseLayout
+  title="All 12 Zodiac Signs — Personality Traits, Elements & Dates"
+  description="Complete astrological directory of all 12 zodiac signs: date ranges, elements, modalities, ruling planets, strengths, love profiles, and career paths."
+  canonicalPath="/zodiac-sign"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Zodiac Signs', path: '/zodiac-sign' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Astrology Encyclopedia</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        The 12 Zodiac Signs
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Explore the complete astrological profile of every sign across Fire, Earth, Air, and Water—including ruling planets, strengths, shadows, and compatibility.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {zodiacSigns.map((sign) => (
+        <a href={`/zodiac-sign/${sign.slug}`} class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center group-hover:bg-[#5c31f6] group-hover:text-white transition-colors">
+                <ZodiacIcon sign={sign.slug} class="w-7 h-7" />
+              </div>
+              <div>
+                <h2 class="font-editorial text-2xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">{sign.name}</h2>
+                <p class="text-xs font-medium text-[#6b748a]">{sign.dateRange}</p>
+              </div>
+            </div>
+            <p class="text-xs font-bold text-[#5c31f6] mb-2">
+              {sign.element} · {sign.modality} · {sign.rulingPlanet}
+            </p>
+            <p class="text-sm text-[#51596b] leading-relaxed">{sign.summary}</p>
+          </div>
+          <span class="mt-5 text-xs font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+            Explore {sign.name} Profile →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

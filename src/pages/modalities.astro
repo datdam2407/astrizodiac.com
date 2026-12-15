@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import guides from '../data/astrology-guides.json';
+---
+
+<BaseLayout
+  title="Astrology Modalities — Cardinal, Fixed & Mutable Zodiac Signs"
+  description="Discover how Cardinal, Fixed, and Mutable modalities reveal how each zodiac sign initiates change, sustains momentum, and adapts across the seasons."
+  canonicalPath="/modalities"
+  ogType="article"
+  schemaType="Article"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Modalities', path: '/modalities' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Astrology Foundations</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Zodiac Modalities: Cardinal, Fixed &amp; Mutable
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Modalities explain how each sign moves through time and handles change—whether sparking new beginnings, fortifying stability, or bridging transitions.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+    {guides.modalities.map((mod) => (
+      <article class="surface-card p-6 sm:p-8">
+        <span class="eyebrow-label block mb-1">{mod.seasonRole}</span>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h2 class="font-editorial text-3xl font-bold text-[#20174d]">{mod.name} Signs</h2>
+          <div class="flex flex-wrap gap-2">
+            {mod.slugs.map((slug, idx) => (
+              <a
+                href={`/zodiac-sign/${slug}`}
+                class="px-3.5 py-1 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold hover:bg-[#5c31f6] hover:text-white transition-colors"
+              >
+                {mod.signs[idx]}
+              </a>
+            ))}
+          </div>
+        </div>
+        <p class="text-[#51596b] leading-relaxed mb-5">{mod.summary}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-4 text-[#20174d]">
+            <strong>Core Strength:</strong> {mod.strength}
+          </div>
+          <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-4 text-[#51596b]">
+            <strong class="text-[#20174d]">Growth Edge:</strong> {mod.growthEdge}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

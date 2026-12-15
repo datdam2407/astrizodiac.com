@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CompatibilityCalculator from '../components/CompatibilityCalculator.astro';
+---
+
+<BaseLayout
+  title="Zodiac Work Compatibility Calculator — Team & Co-Founder Synergy"
+  description="Explore workplace and co-founder zodiac compatibility across all 144 sign combinations with collaboration scores, leadership strengths, and communication tips."
+  canonicalPath="/work-compatibility"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Work Compatibility', path: '/work-compatibility' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Career &amp; Collaboration Synastry</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Zodiac Work Compatibility
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        Compare any two signs to decode how you collaborate on strategy, execution, leadership, and conflict resolution in the workplace.
+      </p>
+      <div class="mt-6">
+        <a href="/love-compatibility" class="text-sm font-bold text-[#5c31f6] hover:underline">
+          Checking Romantic Chemistry Instead? Switch to Love Compatibility →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CompatibilityCalculator mode="work" />
+</BaseLayout>

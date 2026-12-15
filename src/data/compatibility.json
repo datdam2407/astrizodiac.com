@@ -1,0 +1,228 @@
+{
+  "elementMatrix": {
+    "Fire-Fire": {
+      "loveBase": 88,
+      "workBase": 82,
+      "archetypeTitle": "Wildfire & Momentum",
+      "loveSummary": "Electric chemistry, shared courage, and bold adventure define this vibrant match. Both partners inspire each other to dream bigger—the key to lasting peace is taking turns holding the spotlight.",
+      "workSummary": "Fast execution, visionary pitches, and infectious team momentum. Pair your high-octane drive with clear ownership lanes so ambition turns into shipped outcomes rather than competing agendas.",
+      "loveStrengths": ["Unstoppable passion and spontaneity", "Mutual courage and honest directness", "Shared enthusiasm for growth and travel"],
+      "loveFriction": ["Competing egos during heated debates", "Impatience when routines slow down"],
+      "workStrengths": ["Rapid prototyping and bold launches", "High resilience under tight deadlines", "Inspiring leadership presence"],
+      "workFriction": ["Overlapping authority if roles aren't defined", "Skipping tedious QA details in favor of speed"],
+      "loveAdvice": "Celebrate each other's wins loudly and pause for ten calm breaths before debating pride-sensitive topics.",
+      "workAdvice": "Divide strategic domains clearly and partner with an Earth or Air reviewer for fine-grained logistics."
+    },
+    "Fire-Air": {
+      "loveBase": 91,
+      "workBase": 89,
+      "archetypeTitle": "Spark & Oxygen",
+      "loveSummary": "Air fans Fire into luminous brilliance! This lively pairing thrives on witty conversation, social adventure, creative brainstorming, and mutual freedom without suffocating control.",
+      "workSummary": "One of the zodiac's strongest innovation duos: Air architects brilliant concepts and communication strategies while Fire ignites decisive launch energy.",
+      "loveStrengths": ["Effortless mental and romantic spark", "Respect for personal autonomy and growth", "Vibrant social life and shared curiosity"],
+      "loveFriction": ["Moving so fast that tender feelings go unspoken", "Restlessness if emotional grounding is neglected"],
+      "workStrengths": ["Visionary ideation paired with rapid execution", "Persuasive storytelling and market momentum", "Adaptable problem-solving"],
+      "workFriction": ["Chasing too many exciting ideas simultaneously", "Underestimating operational maintenance"],
+      "loveAdvice": "Slow down regularly for quiet, grounded check-ins so emotional depth keeps pace with intellectual excitement.",
+      "workAdvice": "Lock in a crisp quarterly roadmap so your boundless creativity compounds into finished milestones."
+    },
+    "Fire-Earth": {
+      "loveBase": 74,
+      "workBase": 85,
+      "archetypeTitle": "Forge & Foundation",
+      "loveSummary": "A classic yin-yang attraction: Fire brings warmth, daring, and spontaneity, while Earth offers sensual loyalty, calm sanctuary, and lasting devotion.",
+      "workSummary": "Remarkably effective in business! Fire pioneers new frontiers and rallies stakeholders while Earth builds durable systems, budgets, and impeccable craft.",
+      "loveStrengths": ["Complementary balance of excitement and security", "Fierce loyalty once mutual trust is earned", "Strong physical and practical partnership"],
+      "loveFriction": ["Fire's speed clashing with Earth's deliberate pace", "Different definitions of comfort versus adventure"],
+      "workStrengths": ["Bold vision anchored by reliable execution", "Strong balance of growth and profitability", "Mutual respect for tangible results"],
+      "workFriction": ["Debates over risk tolerance and timelines", "Frustration if communication turns impatient"],
+      "loveAdvice": "Treat your different tempos as a strength: let Earth create peaceful anchors and let Fire schedule joyful surprises.",
+      "workAdvice": "Agree upfront on risk guardrails so Fire can innovate freely inside Earth's sustainable structure."
+    },
+    "Fire-Water": {
+      "loveBase": 72,
+      "workBase": 75,
+      "archetypeTitle": "Steam & Alchemy",
+      "loveSummary": "Deeply magnetic and intensely transformative. Fire's radiant directness meets Water's poetic intuition—creating soulful passion when wrapped in empathy and patience.",
+      "workSummary": "Powerful creative synergy combining Fire's bold momentum with Water's emotional intelligence, audience empathy, and intuitive timing.",
+      "loveStrengths": ["Profound emotional and passionate intensity", "Mutual growth through contrasting strengths", "Fierce protective devotion"],
+      "loveFriction": ["Fire's blunt honesty bruising Water's sensitivity", "Water's indirect hints puzzling straightforward Fire"],
+      "workStrengths": ["Compelling brand storytelling and human insight", "Courage paired with deep strategic intuition", "High creative originality"],
+      "workFriction": ["Mismatched conflict styles—direct heat vs. quiet retreat", "Energy swings under high stress"],
+      "loveAdvice": "Fire: soften your delivery with warmth. Water: voice your needs plainly before pulling back into silence.",
+      "workAdvice": "Build psychological safety and structured check-ins so intuitive insights guide bold action smoothly."
+    },
+    "Earth-Earth": {
+      "loveBase": 90,
+      "workBase": 94,
+      "archetypeTitle": "Bedrock & Sanctuary",
+      "loveSummary": "Peaceful, sensual, and deeply trustworthy. Both partners value loyalty, quiet luxury, follow-through, and building a genuinely abundant life that stands the test of time.",
+      "workSummary": "An operational powerhouse. Two Earth signs deliver unmatched reliability, craftsmanship, financial discipline, and long-horizon excellence.",
+      "loveStrengths": ["Rock-solid trust and shared practical values", "Sensory warmth and peaceful domestic harmony", "Mutual dedication to long-term goals"],
+      "loveFriction": ["Falling into overly predictable routines", "Quiet stubbornness when both dig in their heels"],
+      "workStrengths": ["Exceptional execution quality and dependability", "Prudent financial and resource stewardship", "Calm focus under sustained pressure"],
+      "workFriction": ["Over-caution delaying bold creative pivots", "Perfectionism slowing final release"],
+      "loveAdvice": "Intentionally schedule novelty, playfulness, and spontaneous getaways to keep sensual spark fresh.",
+      "workAdvice": "Carve out dedicated experimentation budgets so your excellence stays innovative as well as reliable."
+    },
+    "Earth-Air": {
+      "loveBase": 73,
+      "workBase": 84,
+      "archetypeTitle": "Blueprint & Builder",
+      "loveSummary": "An intriguing meeting of mind and matter. Air brings sparkling wit, curiosity, and fresh perspectives, while Earth brings grounding presence, consistency, and real-world devotion.",
+      "workSummary": "Air designs clever frameworks and strategy while Earth converts blueprints into resilient, profitable reality—a highly complementary team.",
+      "loveStrengths": ["Stimulating perspectives paired with steady care", "Mutual respect for intelligence and competence", "Balance between social breeze and cozy sanctuary"],
+      "loveFriction": ["Air's love of abstract change vs. Earth's preference for stability", "Different communication rhythms around commitment"],
+      "workStrengths": ["Clean strategy backed by disciplined delivery", "Objective analysis free of melodrama", "Strong product-to-market rigor"],
+      "workFriction": ["Air pivoting ideas mid-build while Earth wants finalized specs", "Over-intellectualizing instead of aligning expectations"],
+      "loveAdvice": "Air: back sweet words with consistent actions. Earth: stay curious and open to playful change.",
+      "workAdvice": "Freeze specs during sprint cycles and reserve ideation windows so both minds feel respected."
+    },
+    "Earth-Water": {
+      "loveBase": 92,
+      "workBase": 88,
+      "archetypeTitle": "Garden & Rain",
+      "loveSummary": "One of astrology's most nurturing, enduring harmonies. Water nourishes Earth with emotional depth and poetic tenderness, while Earth holds Water in calm, protective stability.",
+      "workSummary": "Deeply cohesive and thoughtful collaboration. Water senses subtle human needs and creative nuance while Earth translates them into enduring products and steady growth.",
+      "loveStrengths": ["Deep emotional safety and intuitive loyalty", "Shared love of home, beauty, and meaningful devotion", "Natural mutual care without ego games"],
+      "loveFriction": ["Avoiding uncomfortable topics to keep peace", "Holding onto quiet worries instead of speaking up"],
+      "workStrengths": ["High-trust collaboration and client empathy", "Sustained craft paired with intuitive foresight", "Calm, supportive team culture"],
+      "workFriction": ["Reluctance to make rapid, disruptive cuts", "Over-accommodating external demands"],
+      "loveAdvice": "Practice gentle, direct honesty early—your foundation is strong enough to welcome every truth.",
+      "workAdvice": "Pair your thoughtful stewardship with crisp deadlines and assertive external boundaries."
+    },
+    "Air-Air": {
+      "loveBase": 87,
+      "workBase": 88,
+      "archetypeTitle": "Twin Winds & Ideas",
+      "loveSummary": "Endless fascinating conversation, effortless friendship, and breezy mutual respect. Two Air signs keep love lively, intellectually vivid, and delightfully free of possessiveness.",
+      "workSummary": "Lightning-fast brainstorming, lucid communication, and network-building mastery. Ideal for media, strategy, software design, and thought leadership.",
+      "loveStrengths": ["Electric intellectual chemistry and humor", "Deep friendship at the core of romance", "Open-minded curiosity and social ease"],
+      "loveFriction": ["Staying in your heads instead of voicing vulnerable feelings", "Indecision when too many options stay open"],
+      "workStrengths": ["Rapid synthesis and crisp communication", "Expansive networking and partnership building", "Original conceptual breakthroughs"],
+      "workFriction": ["Starting brilliant threads without finishing operational details", "Debating options longer than necessary"],
+      "loveAdvice": "Anchor sparkling banter with heartfelt vulnerability and shared everyday rituals.",
+      "workAdvice": "Use clear decision deadlines and lightweight checklists so brilliant concepts always ship."
+    },
+    "Air-Water": {
+      "loveBase": 75,
+      "workBase": 80,
+      "archetypeTitle": "Mist & Horizon",
+      "loveSummary": "A poetic blend of intellect and intuition. Air offers fresh clarity when emotions run deep, while Water teaches Air the lush wisdom of feeling and soulful intimacy.",
+      "workSummary": "Creative alchemy combining Air's analytical clarity and communication polish with Water's emotional resonance and deep psychological insight.",
+      "loveStrengths": ["Rich imaginative and artistic bond", "Air brings perspective; Water brings heartfelt warmth", "Deep potential for personal growth together"],
+      "loveFriction": ["Air analyzing emotions while Water wants pure empathy", "Different needs for social space vs. deep closeness"],
+      "workStrengths": ["Emotionally resonant messaging backed by smart logic", "Creative storytelling and UX empathy", "Diplomatic stakeholder insight"],
+      "workFriction": ["Misreading objective critique as personal rejection", "Unclear boundaries between logic and gut feel"],
+      "loveAdvice": "Air: listen to feel before offering solutions. Water: share your heart directly rather than expecting mind-reading.",
+      "workAdvice": "Translate intuitive hunches into shared notes so both analytical and empathetic perspectives shine."
+    },
+    "Water-Water": {
+      "loveBase": 91,
+      "workBase": 83,
+      "archetypeTitle": "Deep Ocean & Resonance",
+      "loveSummary": "Almost telepathic emotional intimacy, devotion, and artistic romance. Two Water signs understand each other's unspoken currents effortlessly, creating a sacred sanctuary of heart.",
+      "workSummary": "Extraordinary empathy, creative intuition, and loyal team chemistry—especially brilliant in design, psychology, healing arts, storytelling, and mission-led work.",
+      "loveStrengths": ["Effortless emotional attunement and loyalty", "Rich imagination, tenderness, and romance", "Deep mutual healing and understanding"],
+      "loveFriction": ["Amplifying each other's moods during stressful weeks", "Retreating quietly instead of naming practical needs"],
+      "workStrengths": ["Uncanny customer and human insight", "Deep creative depth and loyalty", "Compassionate, intuitive leadership"],
+      "workFriction": ["Blurred boundaries around scope and workload", "Hesitating on blunt commercial decisions"],
+      "loveAdvice": "Keep grounding daily habits—walks, clear words, honest check-ins—so deep empathy stays joyful and clear.",
+      "workAdvice": "Anchor your intuitive brilliance with crisp metrics, schedules, and clear written agreements."
+    }
+  },
+  "aspectModifiers": {
+    "conjunction": {
+      "label": "Same Sign (Conjunction · 0°)",
+      "loveDelta": 3,
+      "workDelta": 2,
+      "note": "Instant mirror recognition—you intuitively understand each other's core instincts, though you also share the same blind spots."
+    },
+    "semisextile": {
+      "label": "Adjacent Signs (Semisextile · 30°)",
+      "loveDelta": 1,
+      "workDelta": 3,
+      "note": "Intriguing contrast right next door on the zodiac wheel: you notice completely different details, turning curiosity into steady growth."
+    },
+    "sextile": {
+      "label": "Harmonic Flow (Sextile · 60°)",
+      "loveDelta": 5,
+      "workDelta": 6,
+      "note": "Effortless friendly synergy—ideas, affection, and collaborative opportunities spark naturally whenever you team up."
+    },
+    "square": {
+      "label": "Dynamic Tension (Square · 90°)",
+      "loveDelta": -2,
+      "workDelta": 2,
+      "note": "High-voltage chemistry and constructive friction that stretches both signs toward sharper growth and undeniable vitality."
+    },
+    "trine": {
+      "label": "Golden Harmony (Trine · 120°)",
+      "loveDelta": 6,
+      "workDelta": 5,
+      "note": "Classic same-element grace—natural rhythm, shared language, and effortless ease make being together feel like coming home."
+    },
+    "quincunx": {
+      "label": "Unconventional Spark (Quincunx · 150°)",
+      "loveDelta": 2,
+      "workDelta": 1,
+      "note": "Unexpected fascination and creative recalibration—you expand each other's worlds precisely because you operate so differently."
+    },
+    "opposition": {
+      "label": "Magnetic Opposites (Opposition · 180°)",
+      "loveDelta": 7,
+      "workDelta": 4,
+      "note": "Sister signs across the zodiac wheel! Magnetic yin-yang attraction where each partner embodies the exact trait the other secretly admires."
+    }
+  },
+  "curatedPairs": {
+    "aries-leo": {
+      "headline": "Royal Fire & Unstoppable Radiance",
+      "customNote": "Aries brings fearless spark while Leo brings golden warmth and devotion—together you light up every room and champion each other's grandest ambitions."
+    },
+    "aries-libra": {
+      "headline": "The Magnetic Sister-Sign Dance",
+      "customNote": "Direct Aries and graceful Libra complete each other's axis of Self and Partnership, blending bold passion with refined harmony."
+    },
+    "taurus-scorpio": {
+      "headline": "Unbreakable Devotion & Magnetic Depth",
+      "customNote": "Opposite fixed signs Taurus and Scorpio form one of the zodiac's most loyal, sensual, and intensely devoted bonds."
+    },
+    "taurus-virgo": {
+      "headline": "Refined Craft & Quiet Luxury",
+      "customNote": "Venus-ruled Taurus and Mercury-ruled Virgo create serene beauty, dependable trust, and effortless day-to-day excellence."
+    },
+    "gemini-aquarius": {
+      "headline": "Electric Minds & Future Visionaries",
+      "customNote": "Quick-witted Gemini and inventive Aquarius share endless curiosity, playful independence, and world-changing conversation."
+    },
+    "cancer-pisces": {
+      "headline": "Poetic Sanctuary & Soulful Intuition",
+      "customNote": "Protective Cancer and dreamy Pisces weave one of the most tender, imaginative, and deeply empathetic bonds in astrology."
+    },
+    "cancer-scorpio": {
+      "headline": "Fierce Loyalty & Deep Waters",
+      "customNote": "Two deeply intuitive Water signs create an unshakeable harbor of emotional honesty, fierce protection, and quiet power."
+    },
+    "leo-sagittarius": {
+      "headline": "Radiant Adventure & Big-Hearted Joy",
+      "customNote": "Sunny Leo and free-spirited Sagittarius fill life with laughter, grand visions, generous warmth, and unforgettable adventures."
+    },
+    "virgo-capricorn": {
+      "headline": "Master Architects of Enduring Legacy",
+      "customNote": "Discerning Virgo and strategic Capricorn turn shared ambition into quiet mastery, deep respect, and rock-solid prosperity."
+    },
+    "libra-aquarius": {
+      "headline": "Graceful Vision & Effortless Rapport",
+      "customNote": "Charming Libra and original Aquarius bond over ideas, beauty, fairness, and a refreshing partnership free of petty drama."
+    },
+    "scorpio-pisces": {
+      "headline": "Mystic Chemistry & Transformative Love",
+      "customNote": "Strategic Scorpio anchors poetic Pisces while Pisces softens Scorpio's armor—creating luminous, soul-deep romance."
+    },
+    "sagittarius-aquarius": {
+      "headline": "Boundless Horizons & Free Spirits",
+      "customNote": "Philosophical Sagittarius and visionary Aquarius thrive on freedom, bold ideas, and exploring uncharted possibilities together."
+    }
+  }
+}

@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import zodiacSigns from '../data/zodiac-signs.json';
+import archetypes from '../data/archetypes.json';
+import tarotCards from '../data/tarot-cards.json';
+import angelNumbers from '../data/angel-numbers.json';
+---
+
+<BaseLayout
+  title="HTML Sitemap — Complete Directory of Indivitualzodiologist"
+  description="Browse every page, horoscope, psychological archetype profile, tarot card meaning, compatibility tool, and angel number guide on Indivitualzodiologist."
+  canonicalPath="/sitemap"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Sitemap', path: '/sitemap' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Site Architecture</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Indivitualzodiologist Sitemap
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Every psychological archetype profile, daily horoscope, astrology guide, tarot reading, and angel number page—organized for effortless exploration.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2-Column Desktop / 1-Column Mobile Structured HTML Sitemap -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+      <!-- LEFT COLUMN -->
+      <div class="space-y-7">
+        <!-- Core Tools & Main Pages -->
+        <div class="surface-card p-6 sm:p-7">
+          <h2 class="font-editorial text-2xl font-bold text-[#20174d] pb-3 border-b border-[#20174d]/8 mb-4">
+            Core Pages &amp; Interactive Tools
+          </h2>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <li><a href="/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Homepage</a></li>
+            <li><a href="/archetype-quiz" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Archetype Quiz</a></li>
+            <li><a href="/daily-tarot" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Daily 3-Card Tarot</a></li>
+            <li><a href="/yes-no-tarot" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Yes / No Tarot</a></li>
+            <li><a href="/love-compatibility" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Love Compatibility</a></li>
+            <li><a href="/work-compatibility" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Work Compatibility</a></li>
+            <li><a href="/archetype-guide" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Archetype Guide</a></li>
+            <li><a href="/about" class="text-[#20174d] font-medium hover:text-[#5c31f6]">About Us</a></li>
+            <li><a href="/privacy-policy" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- 12 Psychological Archetypes -->
+        <div class="surface-card p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d]">12 Psychological Archetypes</h2>
+            <a href="/12-archetypes" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+          </div>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+            {archetypes.map((a) => (
+              <li>
+                <a href={`/12-archetypes/${a.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                  {a.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Daily Archetypes -->
+        <div class="surface-card p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Daily Archetype Readings</h2>
+            <a href="/daily-archetypes" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+          </div>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+            {archetypes.map((a) => (
+              <li>
+                <a href={`/daily-archetypes/${a.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                  Daily {a.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Angel Numbers -->
+        <div class="surface-card p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Angel Numbers</h2>
+            <a href="/angel-number" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+          </div>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+            {angelNumbers.map((n) => (
+              <li>
+                <a href={`/angel-number/${n.number}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                  {n.number} Angel Number
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="space-y-7">
+        <!-- Daily Horoscopes -->
+        <div class="surface-card p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Daily Horoscopes</h2>
+            <a href="/horoscope" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+          </div>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+            {zodiacSigns.map((s) => (
+              <li>
+                <a href={`/horoscope/${s.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                  {s.name} Horoscope
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Astrology & Zodiac Signs -->
+        <div class="surface-card p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Astrology &amp; Zodiac Signs</h2>
+            <a href="/zodiac-sign" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4 pb-4 border-b border-[#20174d]/6">
+            <a href="/planet" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Planets</a>
+            <a href="/element" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Elements</a>
+            <a href="/modalities" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Modalities</a>
+            <a href="/houses" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Houses</a>
+          </div>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+            {zodiacSigns.map((s) => (
+              <li>
+                <a href={`/zodiac-sign/${s.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                  {s.name} Sign Guide
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Tarot Card Meanings -->
+        <div class="surface-card p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Tarot Card Meanings</h2>
+            <a href="/tarot-card-meanings" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+          </div>
+          <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+            {tarotCards.map((c) => (
+              <li>
+                <a href={`/tarot-card-meanings/${c.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

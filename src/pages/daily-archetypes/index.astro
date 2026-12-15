@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
+import archetypes from '../../data/archetypes.json';
+import { getDailyItem, getFormattedUtcDate } from '../../utils/dailyRotation';
+
+const todayDate = getFormattedUtcDate();
+const dailyList = archetypes.map((a) => ({
+  ...a,
+  daily: getDailyItem(a.dailyMessages, `archetype-${a.slug}`),
+}));
+---
+
+<BaseLayout
+  title={`Daily Archetype Guidance & Affirmations — ${todayDate}`}
+  description="Read today’s UTC-updated daily psychological archetype reading, shadow alert, affirmation, and practical action step for all 12 Jungian archetypes."
+  canonicalPath="/daily-archetypes"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Daily Archetypes', path: '/daily-archetypes' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Daily Psychology Dispatch · {todayDate}</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Daily Archetype Readings
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Select your dominant psychological archetype to read today’s focused theme, shadow reminder, affirmation, and one clear step toward alignment.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {dailyList.map((item) => (
+        <a href={`/daily-archetypes/${item.slug}`} class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3.5">
+              <div class="w-11 h-11 rounded-xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center group-hover:bg-[#5c31f6] group-hover:text-white transition-colors">
+                <ArchetypeEmblem slug={item.slug} class="w-6 h-6" />
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#ebecff] text-[#5c31f6]">
+                {item.daily.theme}
+              </span>
+            </div>
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+              {item.title}
+            </h2>
+            <p class="text-sm text-[#51596b] mt-2.5 leading-relaxed line-clamp-3">
+              {item.daily.guidance}
+            </p>
+          </div>
+          <span class="mt-5 text-xs font-bold text-[#5c31f6]">Read Today's Action Step →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

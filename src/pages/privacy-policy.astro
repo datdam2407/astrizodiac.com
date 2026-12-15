@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — Indivitualzodiologist"
+  description="Read how Indivitualzodiologist respects your privacy, processes client-side readings locally, and handles optional newsletter subscriptions."
+  canonicalPath="/privacy-policy"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy-policy' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Legal &amp; Privacy</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d]">Privacy Policy</h1>
+      <p class="text-sm text-[#6b748a] mt-3">Last Updated: 2026</p>
+    </div>
+  </section>
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+    <div class="surface-card p-7 sm:p-10 space-y-5 text-sm sm:text-base text-[#51596b] leading-relaxed">
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">1. Client-Side Privacy</h2>
+      <p>
+        Interactive readings on Indivitualzodiologist.com—including the Psychological Archetype Quiz, Daily 3-Card Tarot, Yes/No Tarot, and Love &amp; Work Compatibility calculators—execute locally in your web browser. Your quiz answers, private tarot questions, and sign selections are not stored on our servers.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">2. Optional Newsletter Subscriptions</h2>
+      <p>
+        If you voluntarily subscribe to our cosmic newsletter, we collect only the email address and optional zodiac sign you submit in order to deliver horoscope and archetype dispatches. We never sell or rent subscriber emails to third-party data brokers, and you may unsubscribe at any time via a single link.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">3. Static Infrastructure &amp; Fonts</h2>
+      <p>
+        This website is served as a fast static site. Standard web server logs (such as anonymized IP and user-agent headers for DDoS protection) and Google Fonts asset requests may be processed by our edge hosting and font providers in accordance with their respective privacy standards.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">4. Contact &amp; Updates</h2>
+      <p>
+        We may update this policy periodically to reflect improvements to our site. Continued use of Indivitualzodiologist.com following updates signifies your acceptance of the revised policy.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ZodiacIcon from '../../components/ZodiacIcon.astro';
+import zodiacSigns from '../../data/zodiac-signs.json';
+import { getDailyItem, getFormattedUtcDate } from '../../utils/dailyRotation';
+
+export function getStaticPaths() {
+  return zodiacSigns.map((sign) => ({
+    params: { sign: sign.slug },
+    props: { sign },
+  }));
+}
+
+const { sign } = Astro.props;
+const todayDate = getFormattedUtcDate();
+const forecast = getDailyItem(sign.dailyHoroscopes, `horoscope-${sign.slug}`);
+const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
+---
+
+<BaseLayout
+  title={`${sign.name} Daily Horoscope Today (${todayDate})`}
+  description={`Read today's free ${sign.name} daily horoscope for ${todayDate}: love, career, energy score (${forecast.energyScore}/100), and cosmic advice.`}
+  canonicalPath={`/horoscope/${sign.slug}`}
+  ogType="article"
+  schemaType="Article"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Daily Horoscope', path: '/horoscope' },
+    { name: `${sign.name} Horoscope`, path: `/horoscope/${sign.slug}` },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center gap-2">
+        <a href="/" class="hover:text-[#5c31f6]">Home</a>
+        <span>/</span>
+        <a href="/horoscope" class="hover:text-[#5c31f6]">Daily Horoscope</a>
+        <span>/</span>
+        <span class="text-[#20174d]">{sign.name}</span>
+      </nav>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 text-[#5c31f6] flex items-center justify-center shrink-0">
+          <ZodiacIcon sign={sign.slug} class="w-10 h-10" />
+        </div>
+        <div>
+          <span class="eyebrow-label block mb-1">Daily Horoscope · {todayDate}</span>
+          <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+            {sign.name} Daily Horoscope
+          </h1>
+          <p class="text-sm text-[#51596b] mt-1.5">
+            {sign.dateRange} · {sign.element} · {sign.modality} · Ruled by {sign.rulingPlanet}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
+    <!-- Highlight Metrics Bar -->
+    <div class="surface-card p-6 sm:p-8">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8">
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Cosmic Energy</span>
+          <p class="font-editorial text-2xl font-bold text-[#5c31f6] mt-0.5">{forecast.energyScore}%</p>
+        </div>
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Daily Mood</span>
+          <p class="font-semibold text-[#20174d] mt-1 text-sm">{forecast.mood}</p>
+        </div>
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Lucky Window</span>
+          <p class="font-semibold text-[#20174d] mt-1 text-sm">{forecast.luckyHour}</p>
+        </div>
+        <div>
+          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Power Color</span>
+          <p class="font-semibold text-[#20174d] mt-1 text-sm">{sign.luckyColor}</p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <span class="eyebrow-label block mb-2">Today's Core Outlook</span>
+        <p class="text-lg font-semibold text-[#20174d] leading-relaxed mb-3">
+          {forecast.snippet}
+        </p>
+        <p class="text-[#51596b] leading-relaxed text-base">
+          {forecast.general}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
+          <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-2">Love &amp; Relationships</h2>
+          <p class="text-sm text-[#51596b] leading-relaxed">{forecast.love}</p>
+        </div>
+        <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
+          <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-2">Career &amp; Focus</h2>
+          <p class="text-sm text-[#51596b] leading-relaxed">{forecast.career}</p>
+        </div>
+      </div>
+
+      <div class="mt-7 pt-6 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
+        <a href={`/zodiac-sign/${sign.slug}`} class="text-sm font-bold text-[#5c31f6] hover:underline">
+          Explore Complete {sign.name} Personality Traits →
+        </a>
+        <div class="flex flex-wrap gap-3">
+          <a href="/love-compatibility" class="px-4 py-2 rounded-full border border-[#20174d]/15 text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+            Check Love Match
+          </a>
+          <a href="/daily-tarot" class="btn-cta-gradient px-5 py-2 text-xs">
+            Draw Today's Tarot →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Switch Signs Navigation -->
+    <div class="surface-card p-6 sm:p-7">
+      <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-4">Read Another Sign's Horoscope</h2>
+      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+        {otherSigns.map((other) => (
+          <a
+            href={`/horoscope/${other.slug}`}
+            class="px-3 py-2.5 rounded-xl bg-[#f7f7ff] hover:bg-[#ebecff] text-center text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors"
+          >
+            <span class="block text-base text-[#5c31f6]" aria-hidden="true">{other.symbol}</span>
+            {other.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

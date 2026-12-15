@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CompatibilityCalculator from '../components/CompatibilityCalculator.astro';
+---
+
+<BaseLayout
+  title="Zodiac Love Compatibility Calculator (All 144 Sign Pairs)"
+  description="Test romantic zodiac compatibility across all 144 sign combinations with emotional chemistry scores, element synastry, strengths, and relationship guidance."
+  canonicalPath="/love-compatibility"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Love Compatibility', path: '/love-compatibility' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Romantic Synastry Calculator</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Zodiac Love Compatibility
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        Compare any two signs across all 144 zodiac pairings to discover emotional chemistry, astrological aspect dynamics, strengths, and practical advice.
+      </p>
+      <div class="mt-6">
+        <a href="/work-compatibility" class="text-sm font-bold text-[#5c31f6] hover:underline">
+          Looking for Career &amp; Team Synergy? Switch to Work Compatibility →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CompatibilityCalculator mode="love" />
+</BaseLayout>
