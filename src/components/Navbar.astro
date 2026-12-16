@@ -29,26 +29,17 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
       </a>
 
       <!-- Desktop Navigation (Zero-JS CSS hover + focus-within dropdowns) -->
-      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1">
-        <a
-          href="/archetype-quiz"
-          class:list={[
-            'px-3 py-2 text-[0.9rem] font-semibold rounded-lg transition-colors',
-            currentPath === '/archetype-quiz'
-              ? 'text-[#5c31f6] bg-[#ebecff]/60'
-              : 'text-[#20174d] hover:text-[#5c31f6] hover:bg-[#ebecff]/40',
-          ]}
-        >
-          Archetype Quiz
-        </a>
-
-        <!-- Archetypes Mega Dropdown -->
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1.5">
+        <!-- Archetypes Mega Dropdown (includes Archetype Quiz) -->
         <div class="nav-item">
           <a
-            href="/12-archetypes"
+            href="/12-archetypes/"
             class:list={[
-              'inline-flex items-center gap-1 px-3 py-2 text-[0.9rem] font-semibold rounded-lg transition-colors',
-              currentPath.startsWith('/12-archetypes') || currentPath.startsWith('/daily-archetypes') || currentPath === '/archetype-guide'
+              'inline-flex items-center gap-1 px-3 py-2 text-[0.92rem] font-semibold rounded-lg whitespace-nowrap transition-colors',
+              currentPath === '/archetype-quiz' ||
+              currentPath.startsWith('/12-archetypes') ||
+              currentPath.startsWith('/daily-archetypes') ||
+              currentPath === '/archetype-guide'
                 ? 'text-[#5c31f6] bg-[#ebecff]/60'
                 : 'text-[#20174d] hover:text-[#5c31f6] hover:bg-[#ebecff]/40',
             ]}
@@ -58,15 +49,28 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
               <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-          <div class="nav-dropdown absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[680px]">
+          <div class="nav-dropdown absolute left-0 top-full pt-3 w-[680px]">
             <div class="bg-white rounded-2xl border border-[#20174d]/10 shadow-[0_18px_48px_rgba(8,26,68,0.16)] p-6 grid grid-cols-1 gap-5">
-              <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8">
-                <a href="/archetype-guide" class="group flex items-center gap-2 text-sm font-bold text-[#20174d] hover:text-[#5c31f6]">
-                  <span class="inline-flex w-7 h-7 rounded-lg bg-[#ebecff] text-[#5c31f6] items-center justify-center text-xs">✦</span>
-                  Archetype Guide — Understand the 12 Jungian Patterns
+              <div class="grid grid-cols-2 gap-3 pb-4 border-b border-[#20174d]/8">
+                <a
+                  href="/archetype-quiz/"
+                  class="group flex items-center gap-3 p-3 rounded-xl bg-[#f5f3ff] hover:bg-[#ebecff] border border-[#5c31f6]/18 transition-colors"
+                >
+                  <span class="inline-flex w-9 h-9 rounded-lg bg-[#5c31f6] text-white items-center justify-center text-sm shrink-0">✦</span>
+                  <div>
+                    <span class="block text-sm font-bold text-[#20174d] group-hover:text-[#5c31f6]">Archetype Quiz</span>
+                    <span class="block text-xs text-[#6b748a]">Free 10-question assessment →</span>
+                  </div>
                 </a>
-                <a href="/archetype-quiz" class="text-xs font-bold text-[#5c31f6] hover:underline">
-                  Take Free Quiz →
+                <a
+                  href="/archetype-guide/"
+                  class="group flex items-center gap-3 p-3 rounded-xl bg-[#f9fafc] hover:bg-[#ebecff]/60 border border-[#20174d]/8 transition-colors"
+                >
+                  <span class="inline-flex w-9 h-9 rounded-lg bg-[#ebecff] text-[#5c31f6] items-center justify-center text-sm shrink-0">📖</span>
+                  <div>
+                    <span class="block text-sm font-bold text-[#20174d] group-hover:text-[#5c31f6]">Archetype Guide</span>
+                    <span class="block text-xs text-[#6b748a]">Understand the 12 Jungian patterns</span>
+                  </div>
                 </a>
               </div>
 

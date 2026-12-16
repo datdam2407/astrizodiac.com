@@ -46,9 +46,21 @@
     text-size-adjust: 100%;
   }
 
-  h1, h2, h3, h4, .font-editorial {
+  /* Gently scale mobile typography for effortless reading on phones */
+  @media (max-width: 639px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  h1, h2, h3, h4 {
     font-family: var(--font-serif);
     color: var(--color-indigo-deep);
+    letter-spacing: -0.015em;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
     letter-spacing: -0.015em;
   }
 

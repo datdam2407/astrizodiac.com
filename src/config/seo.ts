@@ -24,8 +24,8 @@ export const SEO_CONFIG = {
     'Angel Numbers',
     'Numerology',
   ],
-  // Configure in Cloudflare Pages Environment Variables (optional, 0 KB JS when unset):
-  ga4MeasurementId: import.meta.env.PUBLIC_GA4_ID || '',
+  // Google Analytics 4 Measurement ID (override via PUBLIC_GA4_ID env var if needed):
+  ga4MeasurementId: import.meta.env.PUBLIC_GA4_ID || 'G-1HQ6WFT0G1',
   googleSiteVerification: import.meta.env.PUBLIC_GSC_VERIFICATION || '',
   bingSiteVerification: import.meta.env.PUBLIC_BING_VERIFICATION || '',
 } as const;

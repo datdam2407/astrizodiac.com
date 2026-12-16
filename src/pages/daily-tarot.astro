@@ -25,14 +25,14 @@ import { tarotToolCards } from '../data/tarot/index';
       </p>
 
       <!-- Spread Switcher -->
-      <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-2 bg-white/85 p-1.5 rounded-full border border-[#20174d]/10 shadow-xs">
-        <button data-spread="daily" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer bg-[#5c31f6] text-white">
+      <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-2 bg-white/90 p-1.5 rounded-full border border-[#20174d]/10 shadow-xs">
+        <button data-spread="daily" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer transition-colors bg-[#5c31f6] text-white hover:bg-[#4c24d9]">
           Daily Past · Present · Future
         </button>
-        <button data-spread="past-lover" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer text-[#20174d] hover:text-[#5c31f6]">
+        <button data-spread="past-lover" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer transition-colors text-[#20174d] hover:bg-[#efedff] hover:text-[#5c31f6]">
           Past Lover Spread
         </button>
-        <button data-spread="mysterious-lover" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer text-[#20174d] hover:text-[#5c31f6]">
+        <button data-spread="mysterious-lover" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer transition-colors text-[#20174d] hover:bg-[#efedff] hover:text-[#5c31f6]">
           Mysterious Lover Spread
         </button>
       </div>
@@ -183,11 +183,11 @@ import { tarotToolCards } from '../data/tarot/index';
       spreadTabs.forEach((tab) => {
         const key = tab.getAttribute('data-spread');
         if (key === activeSpreadKey) {
-          tab.classList.add('bg-[#5c31f6]', 'text-white');
-          tab.classList.remove('text-[#20174d]');
+          tab.classList.add('bg-[#5c31f6]', 'text-white', 'hover:bg-[#4c24d9]');
+          tab.classList.remove('text-[#20174d]', 'hover:text-[#5c31f6]', 'hover:bg-[#efedff]');
         } else {
-          tab.classList.remove('bg-[#5c31f6]', 'text-white');
-          tab.classList.add('text-[#20174d]');
+          tab.classList.remove('bg-[#5c31f6]', 'text-white', 'hover:bg-[#4c24d9]');
+          tab.classList.add('text-[#20174d]', 'hover:text-[#5c31f6]', 'hover:bg-[#efedff]');
         }
       });
     }

@@ -1,8 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
+import NewsletterModal from '../../components/NewsletterModal.astro';
+import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
+import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import archetypes from '../../data/archetypes.json';
-import { getDailyItem, getFormattedUtcDate } from '../../utils/dailyRotation';
+import {
+  getDailyItem,
+  getFormattedUtcDate,
+  getUtcDateWithOffset,
+} from '../../utils/dailyRotation';
+import { ARCHETYPE_TO_TAROT } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
   return archetypes.map((archetype) => ({
@@ -12,29 +20,86 @@ export function getStaticPaths() {
 }
 
 const { archetype } = Astro.props;
-const todayDate = getFormattedUtcDate();
-const daily = getDailyItem(archetype.dailyMessages, `archetype-${archetype.slug}`);
+const todayObj = getUtcDateWithOffset(0);
+const yesterdayObj = getUtcDateWithOffset(-1);
+const todayDate = getFormattedUtcDate(todayObj);
+const yesterdayDate = getFormattedUtcDate(yesterdayObj);
+
+const daily = getDailyItem(archetype.dailyMessages, `archetype-${archetype.slug}`, todayObj, 0);
+const yesterdayDaily = getDailyItem(archetype.dailyMessages, `archetype-${archetype.slug}`, todayObj, -1);
 const others = archetypes.filter((a) => a.slug !== archetype.slug);
+const tarotMatch = ARCHETYPE_TO_TAROT[archetype.slug];
+
+const journalPrompts = [
+  `Where today did I honor my core desire ("${archetype.coreDesire.toLowerCase()}") from a place of genuine calm rather than pressure?`,
+  `Did my shadow pattern (${archetype.shadowTraits[0].toLowerCase()}) surface in any conversation or decision today, and what was it trying to protect?`,
+  `What one small boundary or brave choice tomorrow will keep my gift of ${archetype.gift.toLowerCase()} feeling energized?`,
+];
+
+const faqs = [
+  {
+    question: `How does ${archetype.title} daily archetype guidance work?`,
+    answer: `Each day on UTC midnight, ${archetype.title}'s reading rotates to spotlight a focused psychological theme (${daily.theme}), a grounding affirmation, a shadow alert, and a practical action step rooted in Carl Jung's archetype framework.`,
+  },
+  {
+    question: `What is ${archetype.title}'s shadow pattern to watch for today?`,
+    answer: `Today's specific shadow alert for ${archetype.title} is: "${daily.shadowAlert}" More broadly, ${archetype.title}'s core shadow involves ${archetype.shadow.toLowerCase()}`,
+  },
+  {
+    question: `How can I apply ${archetype.title} energy in work and relationships?`,
+    answer: `Lean into your natural strength of ${archetype.strengths[0].toLowerCase()} and ${archetype.strengths[1].toLowerCase()}, while remembering your growth edge: ${archetype.growthAdvice}`,
+  },
+];
 ---
 
 <BaseLayout
-  title={`${archetype.title} Daily Archetype Guidance (${todayDate})`}
-  description={`Today’s ${archetype.title} archetype message for ${todayDate}: ${daily.theme}, affirmation, shadow alert, and practical action step.`}
+  title={`${archetype.title} Daily Archetype Guidance — ${daily.theme}`}
+  description={`Read today's ${archetype.title} daily archetype message (${todayDate}): ${daily.theme}, affirmation, shadow alert, love & career focus, and journal prompts.`}
   canonicalPath={`/daily-archetypes/${archetype.slug}`}
   ogType="article"
   schemaType="Article"
+  keywords={[
+    `${archetype.title} daily archetype`,
+    `${archetype.name} archetype guidance`,
+    'daily Jungian archetype',
+    `${archetype.name} affirmation`,
+  ]}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Daily Archetypes', path: '/daily-archetypes' },
     { name: archetype.title, path: `/daily-archetypes/${archetype.slug}` },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
+  <!-- Mobile-Friendly 12-Archetype Horizontal Switcher -->
+  <div class="bg-[#f7f6ff] border-b border-[#e6e2ff] py-2.5 px-4 overflow-x-auto no-scrollbar">
+    <div class="max-w-7xl mx-auto flex items-center gap-2 min-w-max">
+      {archetypes.map((a) => {
+        const isCurrent = a.slug === archetype.slug;
+        return (
+          <a
+            href={`/daily-archetypes/${a.slug}/`}
+            class:list={[
+              'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors',
+              isCurrent
+                ? 'bg-[#5c31f6] text-white shadow-xs'
+                : 'bg-white text-[#20174d] border border-[#e6e2ff] hover:border-[#5c31f6]',
+            ]}
+          >
+            {a.name}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center gap-2">
         <a href="/" class="hover:text-[#5c31f6]">Home</a>
         <span>/</span>
-        <a href="/daily-archetypes" class="hover:text-[#5c31f6]">Daily Archetypes</a>
+        <a href="/daily-archetypes/" class="hover:text-[#5c31f6]">Daily Archetypes</a>
         <span>/</span>
         <span class="text-[#20174d]">{archetype.name}</span>
       </nav>
@@ -44,56 +109,163 @@ const others = archetypes.filter((a) => a.slug !== archetype.slug);
           <ArchetypeEmblem slug={archetype.slug} class="w-9 h-9" />
         </div>
         <div>
-          <span class="eyebrow-label block mb-1">Daily Guidance · {todayDate}</span>
+          <span class="eyebrow-label block mb-1">Daily Guidance · {todayDate} · {archetype.group}</span>
           <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
             {archetype.title}: {daily.theme}
           </h1>
-          <p class="text-sm text-[#51596b] mt-1.5">{archetype.tagline}</p>
+          <p class="text-sm sm:text-base text-[#51596b] mt-1.5">
+            {archetype.tagline} · <span class="italic text-[#5c31f6] font-semibold">“{archetype.motto}”</span>
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-12 space-y-7">
+    <!-- Main Daily Focus Card -->
     <div class="surface-card p-6 sm:p-9 space-y-6">
-      <div>
-        <span class="eyebrow-label block mb-2">Today's Psychological Focus</span>
-        <p class="text-[#20174d] text-lg leading-relaxed font-medium">{daily.guidance}</p>
+      <div class="space-y-3">
+        <span class="eyebrow-label block">Today's Psychological Focus</span>
+        <p class="text-[#20174d] text-lg sm:text-xl leading-relaxed font-semibold">{daily.guidance}</p>
+        <p class="text-[#51596b] text-base leading-[1.8]">
+          {archetype.description} Today's theme of <strong>{daily.theme}</strong> invites you to align your natural strategy—<em>{archetype.strategy.toLowerCase()}</em>—with grounded self-awareness so your core gift ({archetype.gift.toLowerCase()}) shines cleanly without burning you out.
+        </p>
       </div>
 
-      <div class="rounded-2xl bg-[#20174d] text-white p-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#bf8cfe] block mb-2">Daily Affirmation</span>
-        <p class="font-editorial text-xl sm:text-2xl italic leading-snug">“{daily.affirmation}”</p>
+      <!-- Daily Affirmation (Crisp White Text on Deep Indigo) -->
+      <div class="rounded-2xl bg-[#20174d] text-white p-6 sm:p-7 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#d4b3ff] block mb-2">
+          Daily Affirmation
+        </span>
+        <p class="font-editorial text-xl sm:text-2xl italic leading-snug text-white">
+          “{daily.affirmation}”
+        </p>
       </div>
 
+      <!-- Action Step + Shadow Alert -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
-          <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">Today's Action Step</h2>
-          <p class="text-sm text-[#20174d] leading-relaxed">{daily.actionStep}</p>
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/14 p-5">
+          <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">
+            ✦ Today's Action Step
+          </h2>
+          <p class="text-sm sm:text-base text-[#20174d] leading-relaxed">{daily.actionStep}</p>
         </div>
-        <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
-          <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">Shadow Alert</h2>
-          <p class="text-sm text-[#51596b] leading-relaxed">{daily.shadowAlert}</p>
+        <div class="rounded-xl bg-[#f4f6fa] border border-[#20174d]/10 p-5">
+          <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+            ⚠ Shadow Alert
+          </h2>
+          <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{daily.shadowAlert}</p>
         </div>
       </div>
 
-      <div class="pt-4 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
-        <a href={`/12-archetypes/${archetype.slug}`} class="text-sm font-bold text-[#5c31f6] hover:underline">
+      <!-- Deep Daily Life Domains (Love, Work, Inner Energy) -->
+      <div class="pt-4 border-t border-[#20174d]/8">
+        <span class="eyebrow-label block mb-1">Applying Today's Energy</span>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-4">
+          {archetype.title} in Love, Work &amp; Inner Balance Today
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-[#fff5fa] border border-[#d83692]/18 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#b82274] block mb-2">💖 Love &amp; Connection</span>
+            <p class="text-sm text-[#51596b] leading-relaxed">{archetype.relationships}</p>
+          </div>
+          <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/18 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] block mb-2">💼 Work &amp; Calling</span>
+            <p class="text-sm text-[#51596b] leading-relaxed">{archetype.careerPath}</p>
+          </div>
+          <div class="rounded-xl bg-[#f0fdf4] border border-emerald-200 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-2">🌿 Integration Tip</span>
+            <p class="text-sm text-[#51596b] leading-relaxed">{archetype.growthAdvice}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Archetype Compass (Strengths vs Shadow Watchlist) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div class="rounded-xl border border-[#20174d]/10 p-5 bg-white">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">
+            Strengths to Lean Into Today
+          </h3>
+          <ul class="space-y-1.5 text-sm text-[#20174d]">
+            {archetype.strengths.map((s) => (
+              <li class="flex gap-2"><span class="text-[#5c31f6]">✓</span><span>{s}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-xl border border-[#20174d]/10 p-5 bg-white">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">
+            Unconscious Triggers to Notice
+          </h3>
+          <ul class="space-y-1.5 text-sm text-[#51596b]">
+            {archetype.shadowTraits.map((s) => (
+              <li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>{s}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3 Evening Journal Prompts -->
+      <div class="rounded-2xl bg-[#f9f8ff] border border-[#e6e2ff] p-5 sm:p-6">
+        <span class="eyebrow-label block mb-1">2-Minute Evening Check-In</span>
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d] mb-3">
+          Journal Prompts for {archetype.title}
+        </h2>
+        <ol class="space-y-3 text-sm sm:text-base text-[#51596b]">
+          {journalPrompts.map((prompt, idx) => (
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                {idx + 1}
+              </span>
+              <span class="leading-relaxed">{prompt}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <!-- Yesterday's Reflection Recap -->
+      <div class="rounded-xl bg-[#f8fafc] border border-[#20174d]/8 p-5">
+        <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a] block mb-1">
+          Yesterday's Theme · {yesterdayDate} — {yesterdayDaily.theme}
+        </span>
+        <p class="text-sm text-[#51596b] leading-relaxed">{yesterdayDaily.guidance}</p>
+      </div>
+
+      <!-- Cross-Cluster Links (Tarot Mirror + Full Profile) -->
+      {tarotMatch && (
+        <a
+          href={`/tarot-card-meanings/${tarotMatch.slug}/`}
+          class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between gap-4"
+        >
+          <div>
+            <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6] block">
+              Mirror Major Arcana Card for {archetype.title}
+            </span>
+            <strong class="font-editorial text-lg text-[#20174d]">{tarotMatch.name} Tarot Card Meaning</strong>
+          </div>
+          <span class="text-xs font-bold text-[#5c31f6] shrink-0">Read Card →</span>
+        </a>
+      )}
+
+      <SeoFaqSection title={`${archetype.title} Daily Reading FAQ`} faqs={faqs} compact={true} />
+
+      <div class="pt-5 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
+        <a href={`/12-archetypes/${archetype.slug}/`} class="text-sm font-bold text-[#5c31f6] hover:underline">
           Read Complete {archetype.title} Profile →
         </a>
-        <a href="/daily-tarot" class="btn-cta-gradient px-6 py-2.5 text-xs sm:text-sm">
+        <a href="/daily-tarot/" class="btn-cta-gradient px-6 py-3 text-xs sm:text-sm">
           Pair With Today's 3-Card Tarot →
         </a>
       </div>
     </div>
 
+    <!-- Switch to Other Archetypes -->
     <div class="surface-card p-6 sm:p-7">
       <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-4">Daily Readings for Other Archetypes</h2>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
         {others.map((a) => (
           <a
-            href={`/daily-archetypes/${a.slug}`}
-            class="px-3.5 py-2.5 rounded-xl bg-[#f7f7ff] hover:bg-[#ebecff] text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors"
+            href={`/daily-archetypes/${a.slug}/`}
+            class="px-3.5 py-2.5 rounded-xl bg-[#f7f7ff] hover:bg-[#ebecff] text-xs sm:text-sm font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors"
           >
             {a.title}
           </a>
@@ -101,4 +273,10 @@ const others = archetypes.filter((a) => a.slug !== archetype.slug);
       </div>
     </div>
   </article>
+
+  <DiscoverUniverse />
+  <NewsletterModal
+    heading={`Get Daily ${archetype.title} Insights by Email`}
+    description="Receive daily Jungian archetype reflections, personalized horoscopes, and shadow-work prompts free."
+  />
 </BaseLayout>
