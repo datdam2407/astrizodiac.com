@@ -79,7 +79,20 @@ const {
       </p>
     </div>
 
-    <form id="newsletter-form" novalidate class="space-y-4">
+    <form
+      id="newsletter-form"
+      name="newsletter"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      novalidate
+      class="space-y-4"
+    >
+      <input type="hidden" name="form-name" value="newsletter" />
+      <input type="hidden" name="source_page" value="" />
+      <p class="hidden">
+        <label>Leave blank: <input name="bot-field" /></label>
+      </p>
       <div>
         <label for="newsletter-email" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
           Email Address
@@ -130,9 +143,6 @@ const {
 </div>
 
 <script>
-  /**
-   * Zero-cost email lead forwarding via FormSubmit AJAX.
-   */
   const NEWSLETTER_RECIPIENT_EMAIL = 'customersupport6868@gmail.com';
   const NEWSLETTER_WEBHOOK_ENDPOINT = `https://formsubmit.co/ajax/${NEWSLETTER_RECIPIENT_EMAIL}`;
 
@@ -200,34 +210,47 @@ const {
       submitBtn.textContent = 'Subscribing...';
     }
 
-    try {
-      const res = await fetch(NEWSLETTER_WEBHOOK_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `Newsletter Signup (${sign}): ${email}`,
-          _template: 'table',
-          _captcha: 'false',
-          subscriber_email: email,
-          zodiac_sign: sign,
-          source_page: window.location.pathname,
-          subscribed_at: new Date().toISOString(),
-        }),
-      });
-      if (!res.ok) throw new Error('Subscription request failed');
+    const netlifyReq = fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        'form-name': 'newsletter',
+        email,
+        sign,
+        source_page: window.location.pathname,
+      }).toString(),
+    })
+      .then((r) => r.ok)
+      .catch(() => false);
 
+    const fsData = new FormData();
+    fsData.append('_subject', `Newsletter Signup (${sign}): ${email}`);
+    fsData.append('_template', 'table');
+    fsData.append('_captcha', 'false');
+    fsData.append('subscriber_email', email);
+    fsData.append('zodiac_sign', sign);
+    fsData.append('source_page', window.location.pathname);
+
+    const formSubmitReq = fetch(NEWSLETTER_WEBHOOK_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: fsData,
+    })
+      .then((r) => r.ok)
+      .catch(() => false);
+
+    const [netlifyOk, formSubmitOk] = await Promise.all([netlifyReq, formSubmitReq]);
+
+    if (netlifyOk || formSubmitOk) {
       setStatus('Welcome! You are subscribed to our daily horoscope & cosmic newsletter.', false);
       form.reset();
-    } catch {
+    } else {
       setStatus('Could not connect right now. Please try again in a moment.', true);
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Unlock Free Horoscopes →';
-      }
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Unlock Free Horoscopes →';
     }
   });
 </script>

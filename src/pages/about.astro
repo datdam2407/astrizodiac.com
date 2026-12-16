@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DiscoverUniverse from '../components/DiscoverUniverse.astro';
 import { SEO_CONFIG } from '../config/seo';
 
 const contactEmail = SEO_CONFIG.contactEmail;
 ---
 
 <BaseLayout
-  title="About AstriZodiac — Editorial Methodology, Standards & Team"
-  description="Learn how the AstriZodiac editorial team researches Carl Jung’s 12 psychological archetypes, traditional astrology, and the 1909 Rider-Waite-Smith Tarot deck."
+  title="About Us — Welcome to AstriZodiac"
+  description="Meet AstriZodiac: a calm, friendly home for daily horoscopes, the 12 Jungian archetypes, classic 78-card Tarot readings, and zodiac compatibility—always free."
   canonicalPath="/about"
   schemaType="Article"
   breadcrumbs={[
@@ -17,53 +18,57 @@ const contactEmail = SEO_CONFIG.contactEmail;
 >
   <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Mission &amp; Editorial Standards</span>
+      <span class="eyebrow-label block mb-2">Our Story</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         About AstriZodiac
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
-        Thoughtful, grounded self-discovery blending Jungian depth psychology, classical zodiac symbolism, and the complete 1909 Rider-Waite-Smith Tarot—free to explore with zero paywalls.
+      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
+        A calm, welcoming space to reflect on your day through Astrology, Tarot, and the 12 Archetypes—free for everyone, with no confusing jargon.
       </p>
     </div>
   </section>
 
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
-    <div class="surface-card p-6 sm:p-10 space-y-6 text-[#51596b] leading-relaxed">
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Why We Built AstriZodiac</h2>
+    <div class="surface-card p-6 sm:p-10 space-y-6 text-[#51596b] leading-[1.8] text-sm sm:text-base">
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Why We Created AstriZodiac</h2>
       <p>
-        Many astrology and tarot websites overwhelm readers with clickbait predictions, aggressive paywalls, and superficial one-line blurbs. <strong>AstriZodiac</strong> was created as a calm, well-structured editorial sanctuary where timeless symbolic systems—the 12 Jungian psychological archetypes, the 12 zodiac signs and their 36 decans, all 78 cards of the 1909 Rider-Waite-Smith Tarot deck, and numerology—serve practical reflection and self-awareness.
+        We built <strong>AstriZodiac</strong> because reading your daily horoscope or pulling a tarot card should feel peaceful and inspiring—not overwhelming. Too many sites bury simple guidance under noisy pop-ups, paywalls, or vague one-sentence blurbs.
+      </p>
+      <p>
+        Our goal is simple: give you thoughtful, easy-to-read guides that help you pause, check in with yourself, and see your relationships, career, and personal strengths from a fresh perspective.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Editorial Methodology &amp; Source Integrity</h2>
-      <ul class="space-y-3 text-sm sm:text-base">
-        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Jungian Archetype Framework:</strong> Grounded in Carl Jung’s analytical psychology and modern 12-archetype behavioral research (Caregiver, Creator, Explorer, Hero, Innocent, Jester, Lover, Magician, Member, Outlaw, Ruler, and Sage).</span></li>
-        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>1909 Rider-Waite-Smith Tarot Archive:</strong> Every single card page pairs verified public-domain 1909 Pamela Colman Smith illustrations with original multi-section analysis covering visual symbolism, upright &amp; reversed love, wealth, and Yes/No guidance.</span></li>
-        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Classical Element, Decan &amp; Aspect Astrology:</strong> Our 12 zodiac encyclopedias and 78 compatibility pair guides synthesize traditional elements (Fire, Earth, Air, Water), modalities (Cardinal, Fixed, Mutable), planetary rulerships, 10-degree decans, and Ptolemaic aspects (0°–180°).</span></li>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">What You’ll Find Here</h2>
+      <ul class="space-y-3">
+        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Daily Horoscopes &amp; 12 Zodiac Guides:</strong> Fresh daily readings for love, career, and dating, plus in-depth profiles for every zodiac sign.</span></li>
+        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>The 12 Psychological Archetypes:</strong> Inspired by Carl Jung’s work on human patterns, helping you spot your natural gifts, hidden blind spots, and what truly motivates you.</span></li>
+        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Classic 78-Card Tarot Library &amp; Spreads:</strong> Interactive daily spreads, Yes/No readings, and complete guides to every card in the timeless 1909 Rider-Waite-Smith deck.</span></li>
+        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Compatibility &amp; Angel Numbers:</strong> Fun, insightful calculators for love, friendship, work, and even your pets, alongside everyday meanings for repeating numbers like 111 and 1111.</span></li>
       </ul>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Editorial Ownership &amp; Transparency</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Who Writes Our Guides</h2>
       <p>
-        Content across AstriZodiac.com is researched, written, and reviewed by the <strong>AstriZodiac Editorial Team</strong>—an independent group of astrology writers, tarot historians, and web designers committed to accurate symbolic references and humane UX. We review our zodiac encyclopedia, tarot library, and daily rotation pools periodically to ensure factual accuracy, readability, and ethical framing (never presenting astrology or tarot as a substitute for medical, legal, or mental health professionals).
+        Every guide on AstriZodiac is written and reviewed by our independent editorial team of astrology lovers, tarot readers, and psychology enthusiasts. We treat astrology and tarot as gentle tools for self-reflection—never as rigid predictions or a replacement for medical, legal, or professional advice.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">How We Keep AstriZodiac Free &amp; Respect Your Privacy</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">How We Keep Everything Free</h2>
       <p>
-        Interactive tools such as our Tarot card draws and compatibility calculators run directly in your browser without requiring account registration. To support hosting and ongoing editorial work while keeping all 240+ pages free of paywalls, AstriZodiac uses aggregate analytics (Google Analytics 4) and plans to display non-intrusive advertising via Google AdSense. Full details on cookies and opt-out controls are always available in our <a href="/privacy-policy/" class="text-[#5c31f6] underline">Privacy Policy</a>.
+        All of our readings, quizzes, and zodiac guides are free to enjoy without needing to create an account. To cover the cost of running the website and writing new guides, we use basic visitor statistics (Google Analytics) and display respectful advertisements through Google AdSense. You can always read more in our simple <a href="/privacy-policy/" class="text-[#5c31f6] underline">Privacy Policy</a>.
       </p>
 
       <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/18 p-5">
-        <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1">Contact the Editorial &amp; Support Team</h3>
+        <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1">Say Hello Anytime</h3>
         <p class="text-sm text-[#51596b]">
-          Spot a typo, have a suggestion for a new astrology guide, or need assistance? Email us anytime at{' '}
+          Have an idea for a guide, spotted something we can improve, or want to get in touch? Write to us at{' '}
           <a href={`mailto:${contactEmail}`} class="text-[#5c31f6] font-semibold underline">{contactEmail}</a>{' '}
-          or send a message via our <a href="/contact/" class="text-[#5c31f6] font-semibold underline">Contact page</a>.
+          or use our <a href="/contact/" class="text-[#5c31f6] font-semibold underline">Contact page</a>.
         </p>
       </div>
 
       <div class="pt-4 border-t border-[#20174d]/8 flex flex-wrap gap-3">
         <a href="/archetype-quiz/" class="btn-cta-gradient px-6 py-3 text-sm">Take the Archetype Quiz →</a>
-        <a href="/tarot-cheat-sheet/" class="px-5 py-3 rounded-full border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
-          78-Card Tarot Cheat Sheet
+        <a href="/horoscope/" class="px-5 py-3 rounded-full border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          Read Today's Horoscope
         </a>
         <a href="/contact/" class="px-5 py-3 rounded-full border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
           Contact Us
@@ -71,4 +76,6 @@ const contactEmail = SEO_CONFIG.contactEmail;
       </div>
     </div>
   </article>
+
+  <DiscoverUniverse />
 </BaseLayout>

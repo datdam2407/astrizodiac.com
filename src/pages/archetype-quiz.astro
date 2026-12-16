@@ -218,7 +218,23 @@ const quizQuestions = [
             <li class="flex items-center gap-2"><span class="text-[#5c31f6]">✓</span> Personalized Growth Roadmap &amp; Prompts</li>
           </ul>
 
-          <form id="quiz-email-form" novalidate class="mt-5 space-y-3.5">
+          <form
+            id="quiz-email-form"
+            name="archetype-quiz"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            novalidate
+            class="mt-5 space-y-3.5"
+          >
+            <input type="hidden" name="form-name" value="archetype-quiz" />
+            <input type="hidden" name="primary_archetype" value="" />
+            <input type="hidden" name="secondary_archetype" value="" />
+            <input type="hidden" name="full_12_archetype_scores" value="" />
+            <input type="hidden" name="quiz_answers" value="" />
+            <p class="hidden">
+              <label>Leave blank: <input name="bot-field" /></label>
+            </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="quiz-lead-name" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">
@@ -506,46 +522,62 @@ const quizQuestions = [
       }
       if (leadStatusEl) leadStatusEl.classList.add('hidden');
 
-      try {
-        const res = await fetch(QUIZ_REPORT_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            _subject: `Archetype Quiz Report Request: ${latestResultPayload.primary.title} (${email})`,
-            _template: 'table',
-            _captcha: 'false',
-            user_email: email,
-            user_name: name || 'Not provided',
-            zodiac_sign: zodiacSign || 'Not provided',
-            primary_archetype: `${latestResultPayload.primary.title} (${latestResultPayload.primary.tagline})`,
-            secondary_archetype: latestResultPayload.secondary.title,
-            third_archetype: latestResultPayload.tertiary.title,
-            full_12_archetype_scores: latestResultPayload.scoreBreakdown,
-            quiz_answers: latestResultPayload.answersText,
-            submitted_at: new Date().toISOString(),
-          }),
-        });
+      const netlifyReq = fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          'form-name': 'archetype-quiz',
+          name: name || 'Not provided',
+          zodiacSign: zodiacSign || 'Not provided',
+          email,
+          primary_archetype: `${latestResultPayload.primary.title} (${latestResultPayload.primary.tagline})`,
+          secondary_archetype: latestResultPayload.secondary.title,
+          full_12_archetype_scores: latestResultPayload.scoreBreakdown,
+          quiz_answers: latestResultPayload.answersText,
+        }).toString(),
+      })
+        .then((r) => r.ok)
+        .catch(() => false);
 
-        if (!res.ok) throw new Error('Failed to send quiz report request');
+      const fsData = new FormData();
+      fsData.append('_subject', `Archetype Quiz Report Request: ${latestResultPayload.primary.title} (${email})`);
+      fsData.append('_template', 'table');
+      fsData.append('_captcha', 'false');
+      fsData.append('user_email', email);
+      fsData.append('user_name', name || 'Not provided');
+      fsData.append('zodiac_sign', zodiacSign || 'Not provided');
+      fsData.append('primary_archetype', `${latestResultPayload.primary.title} (${latestResultPayload.primary.tagline})`);
+      fsData.append('secondary_archetype', latestResultPayload.secondary.title);
+      fsData.append('third_archetype', latestResultPayload.tertiary.title);
+      fsData.append('full_12_archetype_scores', latestResultPayload.scoreBreakdown);
+      fsData.append('quiz_answers', latestResultPayload.answersText);
 
+      const formSubmitReq = fetch(QUIZ_REPORT_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: fsData,
+      })
+        .then((r) => r.ok)
+        .catch(() => false);
+
+      const [netlifyOk, formSubmitOk] = await Promise.all([netlifyReq, formSubmitReq]);
+
+      if (netlifyOk || formSubmitOk) {
         leadForm.classList.add('hidden');
         if (leadSuccessMsg) {
           leadSuccessMsg.textContent = `We have received your ${latestResultPayload.primary.title} quiz results for ${email}. Our team will send your full detailed archetype report to your inbox shortly.`;
         }
         leadSuccessBox?.classList.remove('hidden');
-      } catch {
+      } else {
         if (leadStatusEl) {
           leadStatusEl.textContent = 'Unable to submit right now. Please check your connection and try again.';
           leadStatusEl.className = 'text-sm font-medium text-red-600';
         }
-      } finally {
-        if (leadSubmitBtn && 'disabled' in leadSubmitBtn) {
-          leadSubmitBtn.disabled = false;
-          leadSubmitBtn.textContent = 'Send Me My Detailed Archetype Report →';
-        }
+      }
+
+      if (leadSubmitBtn && 'disabled' in leadSubmitBtn) {
+        leadSubmitBtn.disabled = false;
+        leadSubmitBtn.textContent = 'Send Me My Detailed Archetype Report →';
       }
     });
 

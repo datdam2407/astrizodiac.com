@@ -1,82 +1,66 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+import DiscoverUniverse from '../components/DiscoverUniverse.astro';
 import { SEO_CONFIG } from '../config/seo';
 
 const contactEmail = SEO_CONFIG.contactEmail;
+
+const faqs = [
+  {
+    question: 'How do I get my detailed Archetype reading?',
+    answer:
+      'Take our free 10-question Archetype Quiz and enter your email address on the results screen. Our team will send your full archetype report straight to your inbox.',
+  },
+  {
+    question: "I can't find my report in my inbox. What should I do?",
+    answer: `Please check your Spam, Junk, or Promotions folder first. If it still isn't there, send us a quick note at ${contactEmail} with the email you used and we will gladly re-send it.`,
+  },
+  {
+    question: 'Are the horoscopes, tarot readings, and compatibility tools really free?',
+    answer:
+      'Yes! Every daily horoscope, tarot reading, zodiac guide, and compatibility calculator on AstriZodiac is completely free to use with no account required.',
+  },
+  {
+    question: 'How do I unsubscribe from emails?',
+    answer: `You can opt out anytime by clicking the unsubscribe link at the bottom of our emails, or simply email us at ${contactEmail} and we will remove your address right away.`,
+  },
+];
 ---
 
 <BaseLayout
-  title="Contact Us — AstriZodiac Support, Editorial & Privacy Inquiries"
-  description="Contact the AstriZodiac editorial and support team at customersupport6868@gmail.com for reader feedback, archetype reports, privacy requests, or partnerships."
+  title="Contact Us — Get in Touch with AstriZodiac"
+  description="Have a question about your horoscope, tarot reading, or archetype report? Reach out to the AstriZodiac team and we will reply within 1–2 working days."
   canonicalPath="/contact"
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Contact Us', path: '/contact' },
   ]}
 >
+  <!-- Warm, Simple Hero (Modeled after individualogist.com/contact) -->
   <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Reader Support &amp; Editorial Desk</span>
+      <span class="eyebrow-label block mb-2">Get in Touch</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
-        Contact AstriZodiac
+        Got a question or need a hand?
       </h1>
       <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
-        Have a question about our horoscopes, 78-card Rider-Waite Tarot guides, psychological archetype reports, privacy rights, or advertising inquiries? Reach our team directly below.
+        Whether you’re looking for your Archetype report, have a suggestion for our astrology guides, or just want to say hello, fill out the form below and we’ll reply within 1–2 working days.
       </p>
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.35fr] gap-7 items-start">
-      <!-- Direct Contact Information Card -->
-      <div class="surface-card p-6 sm:p-8 space-y-6">
-        <div>
-          <span class="eyebrow-label block mb-1.5">Direct Email</span>
-          <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Get in Touch</h2>
-          <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
-            Every message goes directly to our editorial and reader-support inbox. We aim to respond to all inquiries within <strong>24–48 business hours</strong>.
-          </p>
-        </div>
-
-        <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/18 p-5">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] block mb-1">
-            Official Support &amp; Editorial Email
-          </span>
-          <a
-            href={`mailto:${contactEmail}`}
-            class="font-semibold text-base text-[#20174d] hover:text-[#5c31f6] break-all underline underline-offset-4"
-          >
-            {contactEmail}
-          </a>
-        </div>
-
-        <div class="space-y-3 pt-2 border-t border-[#20174d]/8 text-sm text-[#51596b]">
-          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d]">
-            What You Can Contact Us About
-          </h3>
-          <ul class="space-y-2">
-            <li class="flex gap-2.5"><span class="text-[#5c31f6]">✦</span><span><strong>Archetype Quiz Reports &amp; Newsletter:</strong> Questions about personalized reports or email preferences.</span></li>
-            <li class="flex gap-2.5"><span class="text-[#5c31f6]">✦</span><span><strong>Editorial Feedback &amp; Corrections:</strong> Suggestions for astrology, tarot symbolism, or compatibility guides.</span></li>
-            <li class="flex gap-2.5"><span class="text-[#5c31f6]">✦</span><span><strong>Privacy &amp; Data Requests:</strong> GDPR, CCPA/US State privacy inquiries, or email removal requests.</span></li>
-            <li class="flex gap-2.5"><span class="text-[#5c31f6]">✦</span><span><strong>Technical &amp; Partnership Inquiries:</strong> Bug reports, accessibility notes, or ethical collaborations.</span></li>
-          </ul>
-        </div>
-
-        <div class="pt-3 border-t border-[#20174d]/8 flex flex-wrap gap-4 text-xs font-bold">
-          <a href="/about/" class="text-[#5c31f6] hover:underline">About AstriZodiac →</a>
-          <a href="/privacy-policy/" class="text-[#20174d] hover:text-[#5c31f6] hover:underline">Privacy Policy →</a>
-          <a href="/terms-and-conditions/" class="text-[#20174d] hover:text-[#5c31f6] hover:underline">Terms →</a>
-        </div>
-      </div>
-
-      <!-- Interactive Contact Form (Netlify Forms + FormSubmit AJAX Backup) -->
-      <div class="surface-card p-6 sm:p-8">
-        <span class="eyebrow-label block mb-1">Send a Message</span>
-        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">
-          Write to Our Team
+  <!-- Main 2-Column Contact Section -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-14">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-7 items-start">
+      <!-- Friendly Contact Form (Dual Netlify Forms + FormSubmit Relay) -->
+      <div class="surface-card p-6 sm:p-9">
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-1.5">
+          Send Us a Message
         </h2>
         <p class="text-sm text-[#51596b] mb-6">
-          Fill out the form below and your inquiry will be delivered straight to <strong>{contactEmail}</strong>.
+          Your note goes straight to our friendly support team.
         </p>
 
         <form
@@ -90,13 +74,13 @@ const contactEmail = SEO_CONFIG.contactEmail;
         >
           <input type="hidden" name="form-name" value="contact" />
           <p class="hidden">
-            <label>Do not fill this out: <input name="bot-field" /></label>
+            <label>Leave this blank: <input name="bot-field" /></label>
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
-                Your Name *
+                Full Name *
               </label>
               <input
                 id="contact-name"
@@ -104,8 +88,8 @@ const contactEmail = SEO_CONFIG.contactEmail;
                 type="text"
                 required
                 autocomplete="name"
-                placeholder="Alex Morgan"
-                class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                placeholder="Your name"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
               />
             </div>
 
@@ -120,25 +104,25 @@ const contactEmail = SEO_CONFIG.contactEmail;
                 required
                 autocomplete="email"
                 placeholder="you@example.com"
-                class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
             <label for="contact-topic" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
-              Topic
+              How can we help? (Optional)
             </label>
             <select
               id="contact-topic"
               name="topic"
-              class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+              class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
             >
-              <option value="General Inquiry">General Reader Inquiry</option>
-              <option value="Archetype Quiz Report">Archetype Quiz Report / Newsletter</option>
-              <option value="Editorial Feedback">Editorial Feedback or Correction</option>
-              <option value="Privacy / Data Request">Privacy, Cookie or Data Deletion Request</option>
-              <option value="Partnership / Advertising">Partnership or Advertising Inquiry</option>
+              <option value="General Question">General Question</option>
+              <option value="Archetype Quiz Report">My Archetype Quiz Report</option>
+              <option value="Horoscope & Tarot Feedback">Horoscope, Zodiac or Tarot Feedback</option>
+              <option value="Newsletter & Email Preferences">Newsletter or Email Preferences</option>
+              <option value="Privacy or Removal Request">Privacy or Data Removal Request</option>
             </select>
           </div>
 
@@ -151,7 +135,7 @@ const contactEmail = SEO_CONFIG.contactEmail;
               name="message"
               rows="5"
               required
-              placeholder="How can our team help you?"
+              placeholder="Write your question or message here..."
               class="w-full px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none resize-y"
             ></textarea>
           </div>
@@ -167,8 +151,49 @@ const contactEmail = SEO_CONFIG.contactEmail;
           </button>
         </form>
       </div>
+
+      <!-- Simple, Friendly Info Cards (Matching individualogist.com/contact) -->
+      <div class="space-y-5">
+        <div class="surface-card p-6">
+          <span class="eyebrow-label block mb-1">Response Time</span>
+          <h2 class="font-editorial text-2xl font-bold text-[#20174d]">1–2 Working Days</h2>
+          <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+            Every message is read by a real person on our team. While you wait, feel free to pull a daily tarot card or check your sign’s horoscope.
+          </p>
+        </div>
+
+        <div class="surface-card p-6">
+          <span class="eyebrow-label block mb-1">Email Us Directly</span>
+          <a
+            href={`mailto:${contactEmail}`}
+            class="font-editorial text-lg sm:text-xl font-bold text-[#20174d] hover:text-[#5c31f6] break-all underline underline-offset-4"
+          >
+            {contactEmail}
+          </a>
+          <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+            Prefer writing from your own inbox? Send an email directly to the address above anytime.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#f7f6ff] border border-[#e6e2ff] p-6 space-y-2.5">
+          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Helpful Links</h3>
+          <div class="flex flex-col gap-2 text-sm font-semibold">
+            <a href="/archetype-quiz/" class="text-[#5c31f6] hover:underline">Take the Free Archetype Quiz →</a>
+            <a href="/about/" class="text-[#20174d] hover:text-[#5c31f6] hover:underline">About AstriZodiac →</a>
+            <a href="/privacy-policy/" class="text-[#20174d] hover:text-[#5c31f6] hover:underline">Privacy Policy →</a>
+            <a href="/terms-and-conditions/" class="text-[#20174d] hover:text-[#5c31f6] hover:underline">Terms &amp; Conditions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frequently Asked Questions -->
+    <div class="mt-10 surface-card p-6 sm:p-9">
+      <SeoFaqSection title="Frequently Asked Questions" eyebrow="Quick Help" faqs={faqs} compact={true} />
     </div>
   </section>
+
+  <DiscoverUniverse />
 
   <script define:vars={{ contactEmail }}>
     const form = document.getElementById('contact-form');
@@ -184,14 +209,14 @@ const contactEmail = SEO_CONFIG.contactEmail;
       statusEl.textContent = msg;
       statusEl.className = isError
         ? 'text-sm font-medium text-red-600'
-        : 'text-sm font-medium text-emerald-700';
+        : 'text-sm font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5';
     }
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = nameInput && 'value' in nameInput ? String(nameInput.value).trim() : '';
       const email = emailInput && 'value' in emailInput ? String(emailInput.value).trim() : '';
-      const topic = topicSelect && 'value' in topicSelect ? String(topicSelect.value) : 'General Inquiry';
+      const topic = topicSelect && 'value' in topicSelect ? String(topicSelect.value) : 'General Question';
       const message = messageInput && 'value' in messageInput ? String(messageInput.value).trim() : '';
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -205,8 +230,8 @@ const contactEmail = SEO_CONFIG.contactEmail;
         emailInput?.focus();
         return;
       }
-      if (message.length < 10) {
-        setStatus('Please share a brief message (at least 10 characters).', true);
+      if (message.length < 5) {
+        setStatus('Please write a short message so we know how to help.', true);
         messageInput?.focus();
         return;
       }
@@ -216,36 +241,53 @@ const contactEmail = SEO_CONFIG.contactEmail;
         submitBtn.textContent = 'Sending...';
       }
 
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            _subject: `AstriZodiac Contact [${topic}] from ${name}`,
-            _template: 'table',
-            _captcha: 'false',
-            sender_name: name,
-            sender_email: email,
-            topic,
-            message,
-            submitted_at: new Date().toISOString(),
-          }),
-        });
+      // 1. Primary delivery: Netlify Forms (same-origin, zero CORS issues on astrizodiac.com)
+      const netlifyBody = new URLSearchParams({
+        'form-name': 'contact',
+        name,
+        email,
+        topic,
+        message,
+      }).toString();
 
-        if (!res.ok) throw new Error('Contact request failed');
+      const netlifyReq = fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: netlifyBody,
+      })
+        .then((r) => r.ok)
+        .catch(() => false);
 
-        setStatus('Thank you! Your message has been sent to our support team. We will reply within 24–48 hours.', false);
+      // 2. Direct email relay: FormSubmit using FormData (avoids JSON CORS preflight)
+      const fsData = new FormData();
+      fsData.append('_subject', `AstriZodiac Contact [${topic}] from ${name}`);
+      fsData.append('_template', 'table');
+      fsData.append('_captcha', 'false');
+      fsData.append('name', name);
+      fsData.append('email', email);
+      fsData.append('topic', topic);
+      fsData.append('message', message);
+
+      const formSubmitReq = fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: fsData,
+      })
+        .then((r) => r.ok)
+        .catch(() => false);
+
+      const [netlifyOk, formSubmitOk] = await Promise.all([netlifyReq, formSubmitReq]);
+
+      if (netlifyOk || formSubmitOk) {
+        setStatus('Thank you! Your message has been sent. We will reply within 1–2 working days.', false);
         if ('reset' in form) form.reset();
-      } catch {
-        setStatus(`Unable to submit right now. Please email us directly at ${contactEmail}.`, true);
-      } finally {
-        if (submitBtn && 'disabled' in submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Message →';
-        }
+      } else {
+        setStatus(`We could not send your message right now. Please email us directly at ${contactEmail}.`, true);
+      }
+
+      if (submitBtn && 'disabled' in submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message →';
       }
     });
   </script>
