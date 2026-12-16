@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.resolve('dist');
-const SITE_URL = 'https://indivitualzodiologist.com';
+const SITE_URL = 'https://indivitualzodiologist.netlify.app';
 
 if (!fs.existsSync(DIST_DIR)) {
   console.error('dist/ directory not found. Run `npm run build` first.');
@@ -124,7 +124,7 @@ for (const file of htmlFiles) {
     issues.push(`[HREFLANG] Missing en/x-default hreflang on ${route}`);
   }
 
-  if (/property="og:image"\s+content="https:\/\/indivitualzodiologist\.com\/assets\//i.test(html)) {
+  if (html.includes(`property="og:image" content="${SITE_URL}/assets/`)) {
     ogImagePages++;
   } else {
     issues.push(`[OG] Missing og:image on ${route}`);

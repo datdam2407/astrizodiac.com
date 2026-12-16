@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 const todayIso = new Date().toISOString();
 
 export default defineConfig({
-  site: 'https://indivitualzodiologist.com',
+  site: 'https://indivitualzodiologist.netlify.app',
   output: 'static',
   trailingSlash: 'ignore',
   compressHTML: true,
@@ -17,7 +17,7 @@ export default defineConfig({
         const url = item.url;
         item.lastmod = todayIso;
 
-        if (url === 'https://indivitualzodiologist.com/') {
+        if (url === 'https://indivitualzodiologist.netlify.app/') {
           item.changefreq = 'daily';
           item.priority = 1.0;
         } else if (url.includes('/horoscope/') || url.includes('/daily-archetypes/')) {

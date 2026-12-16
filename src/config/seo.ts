@@ -6,11 +6,11 @@
 
 export const SEO_CONFIG = {
   siteName: 'Indivitualzodiologist',
-  siteUrl: 'https://indivitualzodiologist.com',
+  siteUrl: 'https://indivitualzodiologist.netlify.app',
   defaultLocale: 'en_US',
   defaultLang: 'en',
   defaultOgImage: '/assets/og-default.jpg',
-  logoUrl: 'https://indivitualzodiologist.com/favicon.svg',
+  logoUrl: 'https://indivitualzodiologist.netlify.app/favicon.svg',
   brandDescription:
     'Indivitualzodiologist is a free editorial self-discovery platform combining Carl Jung’s 12 psychological archetypes, UTC-updated daily horoscopes, the complete 78-card 1909 Rider-Waite-Smith Tarot library, 144-pair zodiac compatibility, and angel number meanings.',
   knowsAbout: [
