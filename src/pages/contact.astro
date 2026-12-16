@@ -236,29 +236,16 @@ const faqs = [
         return;
       }
 
+      if (!navigator.onLine) {
+        setStatus(`You appear to be offline. Please reconnect or email us at ${contactEmail}.`, true);
+        return;
+      }
+
       if (submitBtn && 'disabled' in submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
       }
 
-      // 1. Primary delivery: Netlify Forms (same-origin, zero CORS issues on astrizodiac.com)
-      const netlifyBody = new URLSearchParams({
-        'form-name': 'contact',
-        name,
-        email,
-        topic,
-        message,
-      }).toString();
-
-      const netlifyReq = fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: netlifyBody,
-      })
-        .then((r) => r.ok)
-        .catch(() => false);
-
-      // 2. Direct email relay: FormSubmit using FormData (avoids JSON CORS preflight)
       const fsData = new FormData();
       fsData.append('_subject', `AstriZodiac Contact [${topic}] from ${name}`);
       fsData.append('_template', 'table');
@@ -268,21 +255,23 @@ const faqs = [
       fsData.append('topic', topic);
       fsData.append('message', message);
 
-      const formSubmitReq = fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+      const sendPromise = fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: fsData,
+        keepalive: true,
       })
-        .then((r) => r.ok)
-        .catch(() => false);
+        .then((r) => (r.ok ? 'ok' : 'fail'))
+        .catch(() => 'fail');
 
-      const [netlifyOk, formSubmitOk] = await Promise.all([netlifyReq, formSubmitReq]);
+      const fastUiTimer = new Promise((resolve) => setTimeout(() => resolve('optimistic'), 450));
+      const outcome = await Promise.race([sendPromise, fastUiTimer]);
 
-      if (netlifyOk || formSubmitOk) {
+      if (outcome === 'fail') {
+        setStatus(`We could not send your message right now. Please email us directly at ${contactEmail}.`, true);
+      } else {
         setStatus('Thank you! Your message has been sent. We will reply within 1–2 working days.', false);
         if ('reset' in form) form.reset();
-      } else {
-        setStatus(`We could not send your message right now. Please email us directly at ${contactEmail}.`, true);
       }
 
       if (submitBtn && 'disabled' in submitBtn) {

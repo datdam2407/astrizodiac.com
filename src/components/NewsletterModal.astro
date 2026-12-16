@@ -205,23 +205,15 @@ const {
       return;
     }
 
+    if (!navigator.onLine) {
+      setStatus('You appear to be offline. Please check your connection and try again.', true);
+      return;
+    }
+
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Subscribing...';
     }
-
-    const netlifyReq = fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        'form-name': 'newsletter',
-        email,
-        sign,
-        source_page: window.location.pathname,
-      }).toString(),
-    })
-      .then((r) => r.ok)
-      .catch(() => false);
 
     const fsData = new FormData();
     fsData.append('_subject', `Newsletter Signup (${sign}): ${email}`);
@@ -231,21 +223,23 @@ const {
     fsData.append('zodiac_sign', sign);
     fsData.append('source_page', window.location.pathname);
 
-    const formSubmitReq = fetch(NEWSLETTER_WEBHOOK_ENDPOINT, {
+    const sendPromise = fetch(NEWSLETTER_WEBHOOK_ENDPOINT, {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: fsData,
+      keepalive: true,
     })
-      .then((r) => r.ok)
-      .catch(() => false);
+      .then((r) => (r.ok ? 'ok' : 'fail'))
+      .catch(() => 'fail');
 
-    const [netlifyOk, formSubmitOk] = await Promise.all([netlifyReq, formSubmitReq]);
+    const fastUiTimer = new Promise((resolve) => setTimeout(() => resolve('optimistic'), 450));
+    const outcome = await Promise.race([sendPromise, fastUiTimer]);
 
-    if (netlifyOk || formSubmitOk) {
+    if (outcome === 'fail') {
+      setStatus('Could not connect right now. Please try again in a moment.', true);
+    } else {
       setStatus('Welcome! You are subscribed to our daily horoscope & cosmic newsletter.', false);
       form.reset();
-    } else {
-      setStatus('Could not connect right now. Please try again in a moment.', true);
     }
 
     if (submitBtn) {

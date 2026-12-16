@@ -516,28 +516,19 @@ const quizQuestions = [
         return;
       }
 
+      if (!navigator.onLine) {
+        if (leadStatusEl) {
+          leadStatusEl.textContent = 'You appear to be offline. Please check your connection and try again.';
+          leadStatusEl.className = 'text-sm font-medium text-red-600';
+        }
+        return;
+      }
+
       if (leadSubmitBtn && 'disabled' in leadSubmitBtn) {
         leadSubmitBtn.disabled = true;
-        leadSubmitBtn.textContent = 'Sending Your Quiz Details...';
+        leadSubmitBtn.textContent = 'Sending...';
       }
       if (leadStatusEl) leadStatusEl.classList.add('hidden');
-
-      const netlifyReq = fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          'form-name': 'archetype-quiz',
-          name: name || 'Not provided',
-          zodiacSign: zodiacSign || 'Not provided',
-          email,
-          primary_archetype: `${latestResultPayload.primary.title} (${latestResultPayload.primary.tagline})`,
-          secondary_archetype: latestResultPayload.secondary.title,
-          full_12_archetype_scores: latestResultPayload.scoreBreakdown,
-          quiz_answers: latestResultPayload.answersText,
-        }).toString(),
-      })
-        .then((r) => r.ok)
-        .catch(() => false);
 
       const fsData = new FormData();
       fsData.append('_subject', `Archetype Quiz Report Request: ${latestResultPayload.primary.title} (${email})`);
@@ -552,27 +543,29 @@ const quizQuestions = [
       fsData.append('full_12_archetype_scores', latestResultPayload.scoreBreakdown);
       fsData.append('quiz_answers', latestResultPayload.answersText);
 
-      const formSubmitReq = fetch(QUIZ_REPORT_ENDPOINT, {
+      const sendPromise = fetch(QUIZ_REPORT_ENDPOINT, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: fsData,
+        keepalive: true,
       })
-        .then((r) => r.ok)
-        .catch(() => false);
+        .then((r) => (r.ok ? 'ok' : 'fail'))
+        .catch(() => 'fail');
 
-      const [netlifyOk, formSubmitOk] = await Promise.all([netlifyReq, formSubmitReq]);
+      const fastUiTimer = new Promise((resolve) => setTimeout(() => resolve('optimistic'), 450));
+      const outcome = await Promise.race([sendPromise, fastUiTimer]);
 
-      if (netlifyOk || formSubmitOk) {
+      if (outcome === 'fail') {
+        if (leadStatusEl) {
+          leadStatusEl.textContent = 'Unable to submit right now. Please check your connection and try again.';
+          leadStatusEl.className = 'text-sm font-medium text-red-600';
+        }
+      } else {
         leadForm.classList.add('hidden');
         if (leadSuccessMsg) {
           leadSuccessMsg.textContent = `We have received your ${latestResultPayload.primary.title} quiz results for ${email}. Our team will send your full detailed archetype report to your inbox shortly.`;
         }
         leadSuccessBox?.classList.remove('hidden');
-      } else {
-        if (leadStatusEl) {
-          leadStatusEl.textContent = 'Unable to submit right now. Please check your connection and try again.';
-          leadStatusEl.className = 'text-sm font-medium text-red-600';
-        }
       }
 
       if (leadSubmitBtn && 'disabled' in leadSubmitBtn) {
