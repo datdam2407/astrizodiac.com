@@ -10,7 +10,7 @@ export const SEO_CONFIG = {
   defaultLocale: 'en_US',
   defaultLang: 'en',
   defaultOgImage: '/assets/og-default.jpg',
-  logoUrl: 'https://astrizodiac.com/favicon.svg',
+  logoUrl: 'https://astrizodiac.com/favicon.png',
   brandDescription:
     'AstriZodiac is a free editorial self-discovery platform combining Carl Jung’s 12 psychological archetypes, UTC-updated daily horoscopes, the complete 78-card 1909 Rider-Waite-Smith Tarot library, 144-pair zodiac compatibility, and angel number meanings.',
   knowsAbout: [
