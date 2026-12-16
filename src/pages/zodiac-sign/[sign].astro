@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
+import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
+import {
+  SIGN_TO_TAROT,
+  SIGN_TO_ARCHETYPE,
+  getCanonicalPairSlug,
+} from '../../utils/seoLinks';
 
 export function getStaticPaths() {
   return zodiacSigns.map((sign) => ({
@@ -12,14 +18,33 @@ export function getStaticPaths() {
 
 const { sign } = Astro.props;
 const compatibleList = zodiacSigns.filter((s) => sign.compatibleSigns.includes(s.slug));
+const tarotMatch = SIGN_TO_TAROT[sign.slug];
+const archMatch = SIGN_TO_ARCHETYPE[sign.slug];
+
+const faqs = [
+  {
+    question: `What are ${sign.name}'s dates, element, and ruling planet?`,
+    answer: `${sign.name} spans ${sign.dateRange}. It is a ${sign.modality} ${sign.element} sign ruled by ${sign.rulingPlanet}, naturally associated with the ${sign.house}.`,
+  },
+  {
+    question: `Which zodiac signs are most compatible with ${sign.name}?`,
+    answer: `${sign.name} shares the strongest natural harmony with ${compatibleList.map((m) => m.name).join(', ')}. You can explore detailed Love and Work chemistry for every ${sign.name} pairing in our compatibility guides.`,
+  },
+  {
+    question: `What are ${sign.name}'s greatest strengths and challenges?`,
+    answer: `${sign.name}'s signature strengths include ${sign.strengths.join(', ').toLowerCase()}, while common growth edges involve ${sign.challenges.slice(0, 2).join(' and ').toLowerCase()}.`,
+  },
+];
 ---
 
 <BaseLayout
-  title={`${sign.name} Zodiac Sign: Personality, Dates, Love & Career`}
-  description={`Complete guide to ${sign.name} (${sign.dateRange}): ${sign.element} element, ${sign.modality} modality, ruling planet ${sign.rulingPlanet}, strengths, challenges, and top matches.`}
+  title={`${sign.name} Zodiac Sign: Dates, Traits, Love & Compatibility`}
+  description={`Complete guide to ${sign.name} (${sign.dateRange}): ${sign.element} element, ${sign.modality} modality, ruling planet ${sign.rulingPlanet}, strengths, career, and best matches.`}
   canonicalPath={`/zodiac-sign/${sign.slug}`}
   ogType="article"
   schemaType="Article"
+  keywords={[`${sign.name} zodiac sign`, `${sign.name} personality traits`, `${sign.name} compatibility`, `${sign.name} dates`]}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Zodiac Signs', path: '/zodiac-sign' },
@@ -31,14 +56,14 @@ const compatibleList = zodiacSigns.filter((s) => sign.compatibleSigns.includes(s
       <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center gap-2">
         <a href="/" class="hover:text-[#5c31f6]">Home</a>
         <span>/</span>
-        <a href="/zodiac-sign" class="hover:text-[#5c31f6]">Zodiac Signs</a>
+        <a href="/zodiac-sign/" class="hover:text-[#5c31f6]">Zodiac Signs</a>
         <span>/</span>
         <span class="text-[#20174d]">{sign.name}</span>
       </nav>
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 text-[#5c31f6] flex items-center justify-center shrink-0">
-          <ZodiacIcon sign={sign.slug} class="w-10 h-10" />
+        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 flex items-center justify-center shrink-0">
+          <ZodiacIcon sign={sign.slug} colored={true} class="w-11 h-11" />
         </div>
         <div>
           <span class="eyebrow-label block mb-1">{sign.dateRange} · {sign.house}</span>
@@ -53,25 +78,25 @@ const compatibleList = zodiacSigns.filter((s) => sign.compatibleSigns.includes(s
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
     <div class="surface-card p-6 sm:p-9">
-      <!-- Quick Fact Strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8">
+      <!-- Quick Fact Strip (Featured Snippet Structure) -->
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8">
         <div>
-          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Element</span>
-          <p class="font-bold text-[#20174d] mt-1"><a href="/element" class="hover:text-[#5c31f6]">{sign.element}</a></p>
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Element</dt>
+          <dd class="font-bold text-[#20174d] mt-1"><a href="/element/" class="hover:text-[#5c31f6]">{sign.element}</a></dd>
         </div>
         <div>
-          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Modality</span>
-          <p class="font-bold text-[#20174d] mt-1"><a href="/modalities" class="hover:text-[#5c31f6]">{sign.modality}</a></p>
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Modality</dt>
+          <dd class="font-bold text-[#20174d] mt-1"><a href="/modalities/" class="hover:text-[#5c31f6]">{sign.modality}</a></dd>
         </div>
         <div>
-          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Ruling Planet</span>
-          <p class="font-bold text-[#20174d] mt-1"><a href="/planet" class="hover:text-[#5c31f6]">{sign.rulingPlanet}</a></p>
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Ruling Planet</dt>
+          <dd class="font-bold text-[#20174d] mt-1"><a href="/planet/" class="hover:text-[#5c31f6]">{sign.rulingPlanet}</a></dd>
         </div>
         <div>
-          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Lucky Numbers</span>
-          <p class="font-bold text-[#5c31f6] mt-1">{sign.luckyNumbers.join(', ')}</p>
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Lucky Numbers</dt>
+          <dd class="font-bold text-[#5c31f6] mt-1">{sign.luckyNumbers.join(', ')}</dd>
         </div>
-      </div>
+      </dl>
 
       <div class="mt-6 space-y-6">
         <div>
@@ -109,28 +134,61 @@ const compatibleList = zodiacSigns.filter((s) => sign.compatibleSigns.includes(s
           </div>
         </div>
 
+        <!-- Programmatic Compatibility Pair Links -->
         <div class="pt-4 border-t border-[#20174d]/8">
           <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-3">Most Compatible Signs for {sign.name}</h2>
           <div class="flex flex-wrap gap-2.5">
             {compatibleList.map((match) => (
               <a
-                href={`/zodiac-sign/${match.slug}`}
+                href={`/love-compatibility/${getCanonicalPairSlug(sign.slug, match.slug)}/`}
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ebecff] text-[#20174d] text-sm font-semibold hover:bg-[#5c31f6] hover:text-white transition-colors"
               >
                 <span>{match.symbol}</span>
-                {match.name}
+                {sign.name} &amp; {match.name} Match →
               </a>
             ))}
           </div>
         </div>
+
+        <!-- Cross-Cluster Topic Links (Tarot + Archetype) -->
+        {(tarotMatch || archMatch) && (
+          <div class="pt-4 border-t border-[#20174d]/8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {tarotMatch && (
+              <a
+                href={`/tarot-card-meanings/${tarotMatch.slug}/`}
+                class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between"
+              >
+                <div>
+                  <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Major Arcana Tarot Card</span>
+                  <strong class="font-editorial text-lg text-[#20174d]">{tarotMatch.name}</strong>
+                </div>
+                <span class="text-xs font-bold text-[#5c31f6]">Explore →</span>
+              </a>
+            )}
+            {archMatch && (
+              <a
+                href={`/12-archetypes/${archMatch.slug}/`}
+                class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between"
+              >
+                <div>
+                  <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Resonant Jungian Archetype</span>
+                  <strong class="font-editorial text-lg text-[#20174d]">{archMatch.name}</strong>
+                </div>
+                <span class="text-xs font-bold text-[#5c31f6]">Explore →</span>
+              </a>
+            )}
+          </div>
+        )}
       </div>
 
+      <SeoFaqSection title={`${sign.name} FAQ`} faqs={faqs} compact={true} />
+
       <div class="mt-8 pt-6 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
-        <a href={`/horoscope/${sign.slug}`} class="btn-cta-gradient px-6 py-3 text-sm">
+        <a href={`/horoscope/${sign.slug}/`} class="btn-cta-gradient px-6 py-3 text-sm">
           Read Today's {sign.name} Horoscope →
         </a>
-        <a href="/love-compatibility" class="text-sm font-bold text-[#5c31f6] hover:underline">
-          Test {sign.name} Love Compatibility →
+        <a href={`/love-compatibility/?s1=${sign.slug}`} class="text-sm font-bold text-[#5c31f6] hover:underline">
+          Test All 12 {sign.name} Matches →
         </a>
       </div>
     </div>

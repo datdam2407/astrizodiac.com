@@ -5,11 +5,22 @@ import zodiacSigns from '../data/zodiac-signs.json';
 import archetypes from '../data/archetypes.json';
 import { allTarotCards as tarotCards } from '../data/tarot/index';
 import angelNumbers from '../data/angel-numbers.json';
+import { getCanonicalPairSlug } from '../utils/seoLinks';
+
+const compatibilityPairs: { slug: string; label: string }[] = [];
+for (let i = 0; i < zodiacSigns.length; i++) {
+  for (let j = i; j < zodiacSigns.length; j++) {
+    compatibilityPairs.push({
+      slug: getCanonicalPairSlug(zodiacSigns[i].slug, zodiacSigns[j].slug),
+      label: `${zodiacSigns[i].name} & ${zodiacSigns[j].name}`,
+    });
+  }
+}
 ---
 
 <BaseLayout
   title="HTML Sitemap — Complete Directory of Indivitualzodiologist"
-  description="Browse every page, horoscope, psychological archetype profile, tarot card meaning, compatibility tool, and angel number guide on Indivitualzodiologist."
+  description="Browse every page, horoscope, psychological archetype profile, tarot card meaning, 78 zodiac compatibility pair guide, and angel number on Indivitualzodiologist."
   canonicalPath="/sitemap"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -23,7 +34,7 @@ import angelNumbers from '../data/angel-numbers.json';
         Indivitualzodiologist Sitemap
       </h1>
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Every psychological archetype profile, daily horoscope, astrology guide, tarot reading, and angel number page—organized for effortless exploration.
+        Every psychological archetype profile, daily horoscope, astrology guide, 78-card tarot reading, compatibility pair, and angel number page—organized for effortless exploration.
       </p>
     </div>
   </section>
@@ -40,17 +51,19 @@ import angelNumbers from '../data/angel-numbers.json';
           </h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
             <li><a href="/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Homepage</a></li>
-            <li><a href="/archetype-quiz" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Archetype Quiz</a></li>
-            <li><a href="/daily-tarot" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Daily 3-Card Tarot</a></li>
-            <li><a href="/yes-no-tarot" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Yes / No Tarot</a></li>
-            <li><a href="/past-lover-tarot-reading" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Past Lover Tarot Reading</a></li>
-            <li><a href="/mysterious-lover-tarot-reading" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Mysterious Lover Tarot Reading</a></li>
-            <li><a href="/love-compatibility" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Love Compatibility</a></li>
-            <li><a href="/work-compatibility" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Work Compatibility</a></li>
-            <li><a href="/archetype-guide" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Archetype Guide</a></li>
-            <li><a href="/about" class="text-[#20174d] font-medium hover:text-[#5c31f6]">About Us</a></li>
-            <li><a href="/privacy-policy" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Privacy Policy</a></li>
-            <li><a href="/terms-and-conditions" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Terms &amp; Conditions</a></li>
+            <li><a href="/archetype-quiz/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Archetype Quiz</a></li>
+            <li><a href="/daily-tarot/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Daily 3-Card Tarot</a></li>
+            <li><a href="/yes-no-tarot/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Yes / No Tarot</a></li>
+            <li><a href="/tarot-cheat-sheet/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">78-Card Tarot Cheat Sheet</a></li>
+            <li><a href="/past-lover-tarot-reading/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Past Lover Tarot Reading</a></li>
+            <li><a href="/mysterious-lover-tarot-reading/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Mysterious Lover Tarot Reading</a></li>
+            <li><a href="/love-compatibility/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Love Compatibility</a></li>
+            <li><a href="/work-compatibility/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Work Compatibility</a></li>
+            <li><a href="/archetype-guide/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Archetype Guide</a></li>
+            <li><a href="/about/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">About Us</a></li>
+            <li><a href="/privacy-policy/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Terms &amp; Conditions</a></li>
+            <li><a href="/llms.txt" class="text-[#20174d] font-medium hover:text-[#5c31f6]">AI Knowledge File (llms.txt)</a></li>
           </ul>
         </div>
 
@@ -159,6 +172,22 @@ import angelNumbers from '../data/angel-numbers.json';
               <li>
                 <a href={`/tarot-card-meanings/${c.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
                   {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <!-- 78 Zodiac Compatibility Pairs -->
+        <div class="surface-card p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d]">78 Zodiac Compatibility Pairs</h2>
+            <a href="/love-compatibility/" class="text-xs font-bold text-[#5c31f6] hover:underline">Calculator →</a>
+          </div>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 text-xs">
+            {compatibilityPairs.map((pair) => (
+              <li>
+                <a href={`/love-compatibility/${pair.slug}/`} class="text-[#51596b] hover:text-[#5c31f6]">
+                  {pair.label}
                 </a>
               </li>
             ))}

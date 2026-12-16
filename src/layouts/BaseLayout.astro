@@ -2,6 +2,12 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { SEO_CONFIG } from '../config/seo';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
 
 export interface Props {
   title: string;
@@ -9,9 +15,14 @@ export interface Props {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
-  schemaType?: 'WebSite' | 'Article';
+  schemaType?: 'WebSite' | 'Article' | 'WebApplication';
   publishedDate?: string;
+  modifiedDate?: string;
+  keywords?: string[];
+  noindex?: boolean;
   breadcrumbs?: { name: string; path: string }[];
+  faqs?: FaqItem[];
+  alternates?: { lang: string; path: string }[];
 }
 
 const {
@@ -22,94 +33,211 @@ const {
   ogImage,
   schemaType = 'WebSite',
   publishedDate,
+  modifiedDate,
+  keywords = [],
+  noindex = false,
   breadcrumbs = [],
+  faqs = [],
+  alternates = [],
 } = Astro.props;
 
-const siteUrl = 'https://indivitualzodiologist.com';
-const cleanPath = (canonicalPath ?? Astro.url.pathname).replace(/\/+$/, '') || '/';
-const canonicalUrl = cleanPath === '/' ? `${siteUrl}/` : `${siteUrl}${cleanPath}`;
-const absoluteOgImage = ogImage
-  ? ogImage.startsWith('http')
-    ? ogImage
-    : `${siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
-  : null;
-const fullTitle = title.includes('Indivitualzodiologist')
-  ? title
-  : `${title} | Indivitualzodiologist`;
+const siteUrl = SEO_CONFIG.siteUrl;
 
-const websiteSchema = {
+function toCanonicalUrl(rawPath: string): string {
+  const clean = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '');
+  if (!clean || clean === '/') return `${siteUrl}/`;
+  const prefixed = clean.startsWith('/') ? clean : `/${clean}`;
+  return `${siteUrl}${prefixed}/`;
+}
+
+const canonicalUrl = toCanonicalUrl(canonicalPath ?? Astro.url.pathname);
+const resolvedOgImage = ogImage || SEO_CONFIG.defaultOgImage;
+const absoluteOgImage = resolvedOgImage.startsWith('http')
+  ? resolvedOgImage
+  : `${siteUrl}${resolvedOgImage.startsWith('/') ? resolvedOgImage : `/${resolvedOgImage}`}`;
+
+function trimDescription(raw: string, maxLen: number = 158): string {
+  const normalized = raw.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= maxLen) return normalized;
+  const sliced = normalized.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cut = lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced;
+  return cut.replace(/[,;:\-—\s]+$/, '') + '.';
+}
+
+const metaDescription = trimDescription(description, 158);
+const fullTitle =
+  title.includes(SEO_CONFIG.siteName) || title.length > 44
+    ? title
+    : `${title} | ${SEO_CONFIG.siteName}`;
+
+const robotsDirective = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const todayDate = new Date().toISOString().slice(0, 10);
+
+const orgId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
+
+const graphNodes: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: SEO_CONFIG.siteName,
+    url: `${siteUrl}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: SEO_CONFIG.logoUrl,
+    },
+    description: SEO_CONFIG.brandDescription,
+    knowsAbout: SEO_CONFIG.knowsAbout,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: SEO_CONFIG.siteName,
+    url: `${siteUrl}/`,
+    description: SEO_CONFIG.brandDescription,
+    inLanguage: SEO_CONFIG.defaultLang,
+    publisher: { '@id': orgId },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${siteUrl}/tarot-card-meanings/?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+
+if (schemaType === 'Article') {
+  graphNodes.push({
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    headline: title,
+    description,
+    url: canonicalUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+    image: absoluteOgImage,
+    inLanguage: SEO_CONFIG.defaultLang,
+    datePublished: publishedDate ?? '2026-01-01',
+    dateModified: modifiedDate ?? todayDate,
+    ...(keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
+    author: {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: `${SEO_CONFIG.siteName} Editorial`,
+      url: `${siteUrl}/about/`,
+    },
+    publisher: { '@id': orgId },
+  });
+}
+
+if (schemaType === 'WebApplication') {
+  graphNodes.push({
+    '@type': 'WebApplication',
+    '@id': `${canonicalUrl}#app`,
+    name: title,
+    description,
+    url: canonicalUrl,
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: { '@id': orgId },
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  graphNodes.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: toCanonicalUrl(crumb.path),
+    })),
+  });
+}
+
+if (faqs.length > 0) {
+  graphNodes.push({
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+const structuredDataGraph = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Indivitualzodiologist',
-  url: siteUrl,
-  description:
-    'Explore daily horoscopes, the 12 Jungian psychological archetypes, interactive tarot readings, zodiac compatibility, and angel numbers.',
+  '@graph': graphNodes,
 };
-
-const articleSchema =
-  schemaType === 'Article'
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: title,
-        description,
-        url: canonicalUrl,
-        ...(absoluteOgImage ? { image: absoluteOgImage } : {}),
-        datePublished: publishedDate ?? '2026-01-01',
-        dateModified: new Date().toISOString().slice(0, 10),
-        author: {
-          '@type': 'Organization',
-          name: 'Indivitualzodiologist Editorial',
-          url: siteUrl,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Indivitualzodiologist',
-          url: siteUrl,
-        },
-      }
-    : null;
-
-const breadcrumbSchema =
-  breadcrumbs.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: breadcrumbs.map((crumb, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: crumb.name,
-          item: crumb.path === '/' ? `${siteUrl}/` : `${siteUrl}${crumb.path}`,
-        })),
-      }
-    : null;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={SEO_CONFIG.defaultLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
+    <meta name="robots" content={robotsDirective} />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#20174d" />
 
+    <!-- International SEO (Hreflang) -->
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="en" href={canonicalUrl} />
+        <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+        {alternates.map((alt) => (
+          <link rel="alternate" hreflang={alt.lang} href={toCanonicalUrl(alt.path)} />
+        ))}
+      </>
+    )}
+
+    <!-- Webmaster Verification (Configured via PUBLIC_* env vars) -->
+    {SEO_CONFIG.googleSiteVerification && (
+      <meta name="google-site-verification" content={SEO_CONFIG.googleSiteVerification} />
+    )}
+    {SEO_CONFIG.bingSiteVerification && (
+      <meta name="msvalidate.01" content={SEO_CONFIG.bingSiteVerification} />
+    )}
+
     <!-- Open Graph -->
-    <meta property="og:site_name" content="Indivitualzodiologist" />
+    <meta property="og:site_name" content={SEO_CONFIG.siteName} />
+    <meta property="og:locale" content={SEO_CONFIG.defaultLocale} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
-    {absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
-    {absoluteOgImage && <meta property="og:image:alt" content={title} />}
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:alt" content={title} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    {absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- AI Discovery Hint -->
+    <link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="/llms.txt" />
 
     <!-- Preconnect & Google Fonts (Fraunces + Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -119,13 +247,25 @@ const breadcrumbSchema =
       rel="stylesheet"
     />
 
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-    {articleSchema && (
-      <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-    )}
-    {breadcrumbSchema && (
-      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <!-- Unified Schema.org @graph JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredDataGraph)} />
+
+    <!-- Optional GA4 Analytics (Zero JS shipped when PUBLIC_GA4_ID is not set) -->
+    {SEO_CONFIG.ga4MeasurementId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SEO_CONFIG.ga4MeasurementId}`}></script>
+        <script
+          is:inline
+          define:vars={{ gaId: SEO_CONFIG.ga4MeasurementId }}
+        >
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', gaId, { anonymize_ip: true });
+        </script>
+      </>
     )}
   </head>
   <body class="min-h-screen flex flex-col bg-white text-[#51596b] selection:bg-[#ebecff] selection:text-[#20174d]">

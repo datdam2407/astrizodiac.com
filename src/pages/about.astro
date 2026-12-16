@@ -3,9 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="About Indivitualzodiologist — Archetypes, Astrology & Modern Self-Discovery"
-  description="Learn about Indivitualzodiologist’s mission to combine Carl Jung’s 12 psychological archetypes, reflective astrology, and modern tarot into fast, free self-discovery tools."
+  title="About Indivitualzodiologist — Editorial Methodology & Mission"
+  description="Learn how Indivitualzodiologist researches Carl Jung’s 12 psychological archetypes, traditional astrology, and the 1909 Rider-Waite-Smith Tarot deck into free, private tools."
   canonicalPath="/about"
+  schemaType="Article"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'About Us', path: '/about' },
@@ -13,12 +14,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Our Mission</span>
+      <span class="eyebrow-label block mb-2">Mission &amp; Editorial Standards</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         About Indivitualzodiologist
       </h1>
       <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
-        Thoughtful, grounded self-discovery blending depth psychology, zodiac symbolism, and reflective tarot—built for clarity, privacy, and zero paywalls.
+        Thoughtful, grounded self-discovery blending depth psychology, zodiac symbolism, and the classic 1909 Rider-Waite-Smith Tarot—built for clarity, privacy, and zero paywalls.
       </p>
     </div>
   </section>
@@ -27,18 +28,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="surface-card p-7 sm:p-10 space-y-6 text-[#51596b] leading-relaxed">
       <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Why We Built Indivitualzodiologist</h2>
       <p>
-        Most astrology and tarot websites overwhelm readers with clutter, pop-ups, and vague predictions. Indivitualzodiologist was designed as a calm editorial sanctuary where timeless symbolic systems—the 12 Jungian psychological archetypes, the zodiac wheel, tarot spreads, and numerology—serve practical reflection and personal growth.
+        Most astrology and tarot websites overwhelm readers with clutter, pop-ups, and vague predictions. Indivitualzodiologist was designed as a calm editorial sanctuary where timeless symbolic systems—the 12 Jungian psychological archetypes, the zodiac wheel, all 78 cards of the 1909 Rider-Waite-Smith Tarot deck, and numerology—serve practical reflection and personal growth.
       </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Editorial Methodology &amp; Source Integrity</h2>
+      <ul class="space-y-2.5 text-sm sm:text-base">
+        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Jungian Archetype Framework:</strong> Grounded in Carl Jung’s analytical psychology and the 12 universal motivational archetypes (Caregiver, Creator, Explorer, Hero, Innocent, Jester, Lover, Magician, Member, Outlaw, Ruler, and Sage).</span></li>
+        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>1909 Rider-Waite-Smith Tarot Archive:</strong> All 78 card illustrations use verified public-domain 1909 Pamela Colman Smith artwork paired with original upright, reversed, love, wealth, and symbolism commentary.</span></li>
+        <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Classical Element &amp; Aspect Astrology:</strong> Zodiac guides and all 78 compatibility pairings synthesize traditional elements (Fire, Earth, Air, Water), modalities (Cardinal, Fixed, Mutable), planetary rulerships, and Ptolemaic aspects (0°–180°).</span></li>
+      </ul>
 
       <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Privacy-First &amp; Instant by Architecture</h2>
       <p>
-        Every quiz answer, tarot draw, and compatibility calculation runs directly inside your browser. We never sell your personal questions or lock basic self-discovery tools behind expensive subscriptions.
+        Every quiz answer, tarot draw, and compatibility calculation runs directly inside your browser. Static editorial pages ship 0 KB of unnecessary JavaScript, ensuring fast load times on every device without trackers or paywalls.
       </p>
 
       <div class="pt-4 border-t border-[#20174d]/8 flex flex-wrap gap-3">
-        <a href="/archetype-quiz" class="btn-cta-gradient px-6 py-3 text-sm">Take the Archetype Quiz →</a>
-        <a href="/horoscope" class="px-5 py-3 rounded-full border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
-          Read Today's Horoscope
+        <a href="/archetype-quiz/" class="btn-cta-gradient px-6 py-3 text-sm">Take the Archetype Quiz →</a>
+        <a href="/tarot-cheat-sheet/" class="px-5 py-3 rounded-full border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          78-Card Tarot Cheat Sheet
+        </a>
+        <a href="/horoscope/" class="px-5 py-3 rounded-full border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          Today's Horoscope
         </a>
       </div>
     </div>

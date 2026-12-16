@@ -1,0 +1,19 @@
+# Clean 301 Redirects for Shorthand, Legacy & Common Typo URLs
+/tarot /tarot-card-meanings/ 301
+/tarot-cards /tarot-card-meanings/ 301
+/tarot-meanings /tarot-card-meanings/ 301
+/horoscopes /horoscope/ 301
+/daily-horoscope /horoscope/ 301
+/archetypes /12-archetypes/ 301
+/archetype /12-archetypes/ 301
+/quiz /archetype-quiz/ 301
+/compatibility /love-compatibility/ 301
+/zodiac /zodiac-sign/ 301
+/zodiac-signs /zodiac-sign/ 301
+/angel-numbers /angel-number/ 301
+/planets /planet/ 301
+/elements /element/ 301
+/house /houses/ 301
+/modality /modalities/ 301
+/privacy /privacy-policy/ 301
+/terms /terms-and-conditions/ 301

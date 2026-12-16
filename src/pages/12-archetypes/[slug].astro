@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
+import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import archetypes from '../../data/archetypes.json';
+import { ARCHETYPE_TO_TAROT } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
   return archetypes.map((archetype) => ({
@@ -12,6 +14,22 @@ export function getStaticPaths() {
 
 const { archetype } = Astro.props;
 const others = archetypes.filter((a) => a.slug !== archetype.slug);
+const tarotMatch = ARCHETYPE_TO_TAROT[archetype.slug];
+
+const faqs = [
+  {
+    question: `What is ${archetype.title} archetype's core desire and motto?`,
+    answer: `${archetype.title}'s guiding motto is "${archetype.motto}" Its core desire is: ${archetype.coreDesire}`,
+  },
+  {
+    question: `What is ${archetype.title}'s shadow side?`,
+    answer: `Under stress, ${archetype.title}'s shadow manifests as: ${archetype.shadow} Recognizing these early patterns—such as ${archetype.shadowTraits.slice(0, 2).join(' and ').toLowerCase()}—unlocks healthy balance.`,
+  },
+  {
+    question: `What careers suit ${archetype.title} psychological archetype?`,
+    answer: archetype.careerPath,
+  },
+];
 ---
 
 <BaseLayout
@@ -20,6 +38,8 @@ const others = archetypes.filter((a) => a.slug !== archetype.slug);
   canonicalPath={`/12-archetypes/${archetype.slug}`}
   ogType="article"
   schemaType="Article"
+  keywords={[`${archetype.title} archetype`, 'Jungian archetypes', `${archetype.name} shadow traits`, '12 psychological archetypes']}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: '12 Archetypes', path: '/12-archetypes' },
@@ -31,14 +51,14 @@ const others = archetypes.filter((a) => a.slug !== archetype.slug);
       <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center gap-2">
         <a href="/" class="hover:text-[#5c31f6]">Home</a>
         <span>/</span>
-        <a href="/12-archetypes" class="hover:text-[#5c31f6]">12 Archetypes</a>
+        <a href="/12-archetypes/" class="hover:text-[#5c31f6]">12 Archetypes</a>
         <span>/</span>
         <span class="text-[#20174d]">{archetype.name}</span>
       </nav>
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 text-[#5c31f6] flex items-center justify-center shrink-0">
-          <ArchetypeEmblem slug={archetype.slug} class="w-9 h-9" />
+        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 flex items-center justify-center shrink-0">
+          <ArchetypeEmblem slug={archetype.slug} colored={true} class="w-9 h-9" />
         </div>
         <div>
           <span class="eyebrow-label block mb-1">Jungian Archetype · {archetype.group}</span>
@@ -59,25 +79,25 @@ const others = archetypes.filter((a) => a.slug !== archetype.slug);
 
       <p class="text-[#51596b] text-base leading-relaxed">{archetype.description}</p>
 
-      <!-- Core Archetype Anatomy -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Core Archetype Anatomy (Featured Snippet Definition List) -->
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="rounded-xl border border-[#20174d]/8 p-4">
-          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Core Desire</span>
-          <p class="text-sm text-[#20174d] font-medium mt-1">{archetype.coreDesire}</p>
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Core Desire</dt>
+          <dd class="text-sm text-[#20174d] font-medium mt-1">{archetype.coreDesire}</dd>
         </div>
         <div class="rounded-xl border border-[#20174d]/8 p-4">
-          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Greatest Fear</span>
-          <p class="text-sm text-[#20174d] font-medium mt-1">{archetype.greatestFear}</p>
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Greatest Fear</dt>
+          <dd class="text-sm text-[#20174d] font-medium mt-1">{archetype.greatestFear}</dd>
         </div>
         <div class="rounded-xl border border-[#20174d]/8 p-4">
-          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Life Strategy</span>
-          <p class="text-sm text-[#20174d] font-medium mt-1">{archetype.strategy}</p>
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Life Strategy</dt>
+          <dd class="text-sm text-[#20174d] font-medium mt-1">{archetype.strategy}</dd>
         </div>
         <div class="rounded-xl border border-[#20174d]/8 p-4">
-          <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Highest Gift</span>
-          <p class="text-sm text-[#20174d] font-medium mt-1">{archetype.gift}</p>
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Highest Gift</dt>
+          <dd class="text-sm text-[#20174d] font-medium mt-1">{archetype.gift}</dd>
         </div>
-      </div>
+      </dl>
 
       <!-- Strengths & Shadow Traits -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -117,11 +137,26 @@ const others = archetypes.filter((a) => a.slug !== archetype.slug);
         <p class="text-sm sm:text-base text-white/90 leading-relaxed">{archetype.growthAdvice}</p>
       </div>
 
+      {tarotMatch && (
+        <a
+          href={`/tarot-card-meanings/${tarotMatch.slug}/`}
+          class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between"
+        >
+          <div>
+            <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Mirror Tarot Archetype</span>
+            <strong class="font-editorial text-lg text-[#20174d]">{tarotMatch.name} Tarot Card Meaning</strong>
+          </div>
+          <span class="text-xs font-bold text-[#5c31f6]">Explore Card →</span>
+        </a>
+      )}
+
+      <SeoFaqSection title={`${archetype.title} FAQ`} faqs={faqs} compact={true} />
+
       <div class="pt-4 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
-        <a href={`/daily-archetypes/${archetype.slug}`} class="btn-cta-gradient px-6 py-3 text-sm">
+        <a href={`/daily-archetypes/${archetype.slug}/`} class="btn-cta-gradient px-6 py-3 text-sm">
           Read Today's {archetype.name} Message →
         </a>
-        <a href="/archetype-quiz" class="text-sm font-bold text-[#5c31f6] hover:underline">
+        <a href="/archetype-quiz/" class="text-sm font-bold text-[#5c31f6] hover:underline">
           Verify Your Archetype with the Quiz →
         </a>
       </div>
@@ -132,7 +167,7 @@ const others = archetypes.filter((a) => a.slug !== archetype.slug);
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
         {others.map((a) => (
           <a
-            href={`/12-archetypes/${a.slug}`}
+            href={`/12-archetypes/${a.slug}/`}
             class="px-3.5 py-2.5 rounded-xl bg-[#f7f7ff] hover:bg-[#ebecff] text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors"
           >
             {a.title}

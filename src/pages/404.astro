@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404)"
+  description="The page you requested could not be found on Indivitualzodiologist. Explore daily horoscopes, the 12 archetypes, or all 78 Rider-Waite tarot meanings."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="bg-hero-lavender py-20 sm:py-28">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+      <span class="eyebrow-label block mb-3">404 · Off the Star Chart</span>
+      <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        This Constellation Wasn't Found
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        The link you followed may have moved or been mistyped. Use the destinations below to jump directly into your reading.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a href="/" class="btn-cta-gradient px-7 py-3.5 text-sm">
+          Return to Homepage →
+        </a>
+        <a href="/horoscope/" class="px-5 py-3 rounded-full bg-white border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          Daily Horoscope
+        </a>
+        <a href="/tarot-card-meanings/" class="px-5 py-3 rounded-full bg-white border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          78 Tarot Cards
+        </a>
+        <a href="/archetype-quiz/" class="px-5 py-3 rounded-full bg-white border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          Archetype Quiz
+        </a>
+        <a href="/sitemap/" class="px-5 py-3 rounded-full bg-white border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          Browse Sitemap
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

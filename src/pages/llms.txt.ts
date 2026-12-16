@@ -1,0 +1,69 @@
+import type { APIRoute } from 'astro';
+import zodiacSigns from '../data/zodiac-signs.json';
+import archetypes from '../data/archetypes.json';
+import angelNumbers from '../data/angel-numbers.json';
+import { allTarotCards } from '../data/tarot/index';
+import { SEO_CONFIG } from '../config/seo';
+
+export const prerender = true;
+
+export const GET: APIRoute = () => {
+  const base = SEO_CONFIG.siteUrl;
+  const lines = [
+    `# ${SEO_CONFIG.siteName}`,
+    '',
+    `> ${SEO_CONFIG.brandDescription}`,
+    '',
+    '## Core Tools & Interactive Readings',
+    `- [Homepage](${base}/): Interactive Horoscope widget, Tarot Card of the Day, and 12 Archetypes overview`,
+    `- [Free Psychological Archetype Quiz](${base}/archetype-quiz/): 10-question Jungian assessment across all 12 archetypes`,
+    `- [Daily 3-Card Tarot Reading](${base}/daily-tarot/): Interactive Past, Present, and Future spread using the 78-card 1909 Rider-Waite deck`,
+    `- [Yes / No Tarot Oracle](${base}/yes-no-tarot/): Single-card Yes, No, or Maybe tarot draw`,
+    `- [Past Lover Tarot Reading](${base}/past-lover-tarot-reading/): Major Arcana love closure spread`,
+    `- [Mysterious Lover Tarot Reading](${base}/mysterious-lover-tarot-reading/): Major Arcana secret admirer spread`,
+    `- [Zodiac Love Compatibility Calculator](${base}/love-compatibility/): All 144 sign combinations with chemistry and aspect breakdown`,
+    `- [Zodiac Work Compatibility Calculator](${base}/work-compatibility/): Workplace and co-founder synergy across all 144 sign pairs`,
+    `- [Printable 78-Card Tarot Cheat Sheet](${base}/tarot-cheat-sheet/): Quick-reference table of all 78 Rider-Waite 1909 cards`,
+    '',
+    '## Daily Horoscopes (12 Zodiac Signs)',
+    `- [All Daily Horoscopes](${base}/horoscope/)`,
+    ...zodiacSigns.map((s) => `- [${s.name} Daily Horoscope (${s.dateRange})](${base}/horoscope/${s.slug}/)`),
+    '',
+    '## Zodiac Sign Guides & Astrology Foundations',
+    `- [All 12 Zodiac Signs](${base}/zodiac-sign/)`,
+    `- [Planets in Astrology](${base}/planet/)`,
+    `- [Four Elements (Fire, Earth, Air, Water)](${base}/element/)`,
+    `- [Modalities (Cardinal, Fixed, Mutable)](${base}/modalities/)`,
+    `- [12 Astrological Houses](${base}/houses/)`,
+    ...zodiacSigns.map((s) => `- [${s.name} Sign Traits](${base}/zodiac-sign/${s.slug}/): ${s.element} · ${s.modality} · Ruled by ${s.rulingPlanet}`),
+    '',
+    '## 12 Jungian Psychological Archetypes',
+    `- [Complete Archetype Guide](${base}/archetype-guide/)`,
+    `- [All 12 Archetypes](${base}/12-archetypes/)`,
+    `- [Daily Archetype Guidance](${base}/daily-archetypes/)`,
+    ...archetypes.map((a) => `- [${a.title}](${base}/12-archetypes/${a.slug}/): ${a.tagline}`),
+    '',
+    `## 78-Card 1909 Rider-Waite-Smith Tarot Library (${allTarotCards.length} Cards)`,
+    `- [All 78 Tarot Card Meanings](${base}/tarot-card-meanings/)`,
+    ...allTarotCards.map(
+      (c) =>
+        `- [${c.name} (${c.suit})](${base}/tarot-card-meanings/${c.slug}/): Yes/No = ${c.yesNo}; Upright: ${c.keywordsUpright.join(', ')}`
+    ),
+    '',
+    '## Angel Numbers',
+    `- [All Angel Number Meanings](${base}/angel-number/)`,
+    ...angelNumbers.map((n) => `- [${n.number} Angel Number](${base}/angel-number/${n.number}/): ${n.title}`),
+    '',
+    '## Extended Knowledge File',
+    `- [Full Structured Knowledge Summary](${base}/llms-full.txt)`,
+    `- [HTML Sitemap](${base}/sitemap/)`,
+    `- [XML Sitemap](${base}/sitemap-index.xml)`,
+    '',
+  ];
+
+  return new Response(lines.join('\n'), {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  });
+};

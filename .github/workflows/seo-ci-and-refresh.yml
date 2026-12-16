@@ -1,0 +1,37 @@
+name: SEO Audit CI & Daily Horoscope Refresh
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Daily UTC refresh at 00:05 UTC to rotate daily horoscopes, daily archetypes, and XML sitemap lastmod
+    - cron: '5 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  seo-build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Run automated SEO audit
+        run: npm run seo:audit
+
+      - name: Trigger Cloudflare Pages Daily Deploy Hook (Scheduled Refresh Only)
+        if: github.event_name == 'schedule' && secrets.CLOUDFLARE_DEPLOY_HOOK_URL != ''
+        run: curl -fsS -X POST "${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}"

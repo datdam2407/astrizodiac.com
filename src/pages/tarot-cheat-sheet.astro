@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+import { allTarotCards, SUIT_META } from '../data/tarot/index';
+
+const faqs = [
+  {
+    question: 'How many cards are in the classic Rider-Waite-Smith Tarot deck?',
+    answer:
+      'The complete 1909 Rider-Waite-Smith Tarot deck contains 78 cards: 22 Major Arcana cards (0 The Fool through XXI The World) and 56 Minor Arcana cards divided equally across four suits—Wands (Fire), Cups (Water), Swords (Air), and Pentacles (Earth).',
+  },
+  {
+    question: 'How do I use this 78-card Tarot cheat sheet for readings?',
+    answer:
+      'Look up any drawn card by suit or keyword in the table below to check its element, Yes/No oracle value, and upright or reversed core themes. Click any card name to open its full multi-paragraph Love, Wealth, and 1909 symbolism guide.',
+  },
+  {
+    question: 'Can I print or bookmark this Tarot meanings reference chart?',
+    answer:
+      'Yes. Click the Print / Save PDF button at the top of the page to generate a clean, ink-friendly printout of all 78 Tarot card meanings for personal study or journaling.',
+  },
+];
+---
+
+<BaseLayout
+  title="Complete 78-Card Tarot Meanings Cheat Sheet (Printable Reference)"
+  description="Bookmark or print our complete 78-card 1909 Rider-Waite Tarot cheat sheet: upright & reversed keywords, elements, suits, and Yes/No values in one clean table."
+  canonicalPath="/tarot-cheat-sheet"
+  ogType="article"
+  ogImage="/assets/cards/the-magician.jpg"
+  schemaType="Article"
+  keywords={['tarot cheat sheet', '78 tarot cards meanings chart', 'printable tarot meanings', 'yes no tarot chart', 'rider waite meanings list']}
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Tarot Card Meanings', path: '/tarot-card-meanings' },
+    { name: '78-Card Tarot Cheat Sheet', path: '/tarot-cheat-sheet' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6 print:bg-white print:py-4">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Free Study Resource · Linkable Reference</span>
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        The Complete 78-Card Tarot Meanings Cheat Sheet
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Every card in the 1909 Rider-Waite-Smith Tarot deck in one clean, printable reference chart—including Suit, Element, Yes/No answer, Upright keywords, and Reversed themes.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3 print:hidden">
+        <button
+          id="print-cheat-sheet"
+          type="button"
+          class="btn-cta-gradient px-6 py-3 text-sm cursor-pointer"
+        >
+          Print / Save PDF Chart
+        </button>
+        <a
+          href="/tarot-card-meanings/"
+          class="px-6 py-3 rounded-full bg-white border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]"
+        >
+          Visual 78-Card Gallery →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Suit Quick-Jump Chips -->
+    <div class="flex flex-wrap items-center justify-center gap-2 mb-8 print:hidden">
+      {SUIT_META.map((meta) => (
+        <a
+          href={`#suit-${meta.key}`}
+          class="px-4 py-2 rounded-full bg-[#efedff] text-[#20174d] hover:bg-[#5c31f6] hover:text-white text-xs sm:text-sm font-bold transition-colors"
+        >
+          {meta.suit} ({meta.count})
+        </a>
+      ))}
+    </div>
+
+    <!-- Structured Semantic Reference Table (Featured Snippet & Citation Friendly) -->
+    <div class="space-y-10">
+      {SUIT_META.map((meta) => {
+        const cards = allTarotCards.filter((c) => c.suit === meta.suit);
+        return (
+          <div id={`suit-${meta.key}`} class="scroll-mt-24 surface-card overflow-hidden">
+            <div class="px-6 py-5 bg-[#f7f6ff] border-b border-[#e6e2ff] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="eyebrow-label block">{meta.element}</span>
+                <h2 class="font-editorial text-2xl font-bold text-[#20174d]">{meta.suit} ({meta.count} Cards)</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-[#51596b] max-w-md">{meta.description}</p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-[#20174d]/10 bg-white text-[0.72rem] uppercase tracking-wider text-[#6b748a]">
+                    <th class="py-3 px-4 font-bold">Card</th>
+                    <th class="py-3 px-3 font-bold">Element</th>
+                    <th class="py-3 px-3 font-bold">Yes / No</th>
+                    <th class="py-3 px-4 font-bold">Upright Meanings</th>
+                    <th class="py-3 px-4 font-bold">Reversed Meanings</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#20174d]/6">
+                  {cards.map((card) => (
+                    <tr class="hover:bg-[#f9f9ff] transition-colors">
+                      <td class="py-3 px-4 font-bold text-[#20174d] whitespace-nowrap">
+                        <a href={`/tarot-card-meanings/${card.slug}/`} class="inline-flex items-center gap-2.5 hover:text-[#5c31f6]">
+                          <img
+                            src={`/assets/cards/${card.slug}.webp`}
+                            alt={card.name}
+                            width="28"
+                            height="48"
+                            loading="lazy"
+                            decoding="async"
+                            class="w-7 h-12 object-cover rounded border border-[#dcd6ff] shrink-0 print:hidden"
+                          />
+                          <span>{card.name}</span>
+                        </a>
+                      </td>
+                      <td class="py-3 px-3 text-xs font-semibold text-[#51596b] whitespace-nowrap">{card.element}</td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        <span
+                          class:list={[
+                            'text-xs font-bold px-2.5 py-0.5 rounded-full',
+                            card.yesNo === 'Yes'
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : card.yesNo === 'No'
+                              ? 'bg-rose-100 text-rose-800'
+                              : 'bg-amber-100 text-amber-800',
+                          ]}
+                        >
+                          {card.yesNo}
+                        </span>
+                      </td>
+                      <td class="py-3 px-4 text-xs sm:text-sm text-[#20174d]">{card.keywordsUpright.join(', ')}</td>
+                      <td class="py-3 px-4 text-xs sm:text-sm text-[#6b748a]">{card.keywordsReversed.join(', ')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="max-w-4xl mx-auto mt-10 print:hidden">
+      <SeoFaqSection title="Tarot Cheat Sheet FAQ" faqs={faqs} compact={true} />
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('print-cheat-sheet')?.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</BaseLayout>

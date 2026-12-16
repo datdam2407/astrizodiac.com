@@ -24,9 +24,12 @@ import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
         Explore the complete 1909 Rider-Waite-Smith Tarot deck—from The Fool to the King of Pentacles. Filter by suit or search keywords to uncover card symbolism, upright &amp; reversed love, and wealth guidance.
       </p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="/daily-tarot" class="btn-cta-gradient px-6 py-3 text-sm">Draw Daily 3-Card Tarot →</a>
-        <a href="/yes-no-tarot" class="px-6 py-3 rounded-full bg-white border border-[#20174d]/14 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+        <a href="/daily-tarot/" class="btn-cta-gradient px-6 py-3 text-sm">Draw Daily 3-Card Tarot →</a>
+        <a href="/yes-no-tarot/" class="px-6 py-3 rounded-full bg-white border border-[#20174d]/14 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
           Try Yes / No Tarot
+        </a>
+        <a href="/tarot-cheat-sheet/" class="px-6 py-3 rounded-full bg-white border border-[#20174d]/14 text-sm font-semibold text-[#5c31f6] hover:border-[#5c31f6]">
+          Printable 78-Card Cheat Sheet
         </a>
       </div>
     </div>
@@ -253,5 +256,11 @@ import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
       const allBtn = document.querySelector('[data-suit-filter="all"]') as HTMLElement | null;
       allBtn?.click();
     });
+
+    const initialQ = new URLSearchParams(window.location.search).get('q');
+    if (initialQ && searchInput) {
+      searchInput.value = initialQ;
+      applyFilters();
+    }
   </script>
 </BaseLayout>

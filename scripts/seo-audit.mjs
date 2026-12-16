@@ -1,0 +1,260 @@
+#!/usr/bin/env node
+/**
+ * Automated Technical, On-Page, Image, Schema & AI SEO Auditor for Indivitualzodiologist
+ * Run via: npm run seo:audit (after npm run build)
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIST_DIR = path.resolve('dist');
+const SITE_URL = 'https://indivitualzodiologist.com';
+
+if (!fs.existsSync(DIST_DIR)) {
+  console.error('dist/ directory not found. Run `npm run build` first.');
+  process.exit(1);
+}
+
+const htmlFiles = [];
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.name.endsWith('.html')) htmlFiles.push(full);
+  }
+}
+walk(DIST_DIR);
+
+// Parse sitemap-0.xml URLs
+const sitemapPath = path.join(DIST_DIR, 'sitemap-0.xml');
+const sitemapUrls = new Set();
+if (fs.existsSync(sitemapPath)) {
+  const xml = fs.readFileSync(sitemapPath, 'utf8');
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    sitemapUrls.add(m[1]);
+  }
+}
+
+const issues = [];
+const warnings = [];
+const titles = new Map();
+const descriptions = new Map();
+const inboundCounts = new Map();
+
+let totalLinks = 0;
+let totalImages = 0;
+let schemaValidPages = 0;
+let faqPages = 0;
+let ogImagePages = 0;
+let hreflangPages = 0;
+let zeroJsPages = 0;
+
+function normalizeRoute(filePath) {
+  const rel = '/' + path.relative(DIST_DIR, filePath);
+  if (rel === '/index.html') return '/';
+  if (rel === '/404.html') return '/404';
+  return rel.replace(/\/index\.html$/, '/');
+}
+
+for (const file of htmlFiles) {
+  inboundCounts.set(normalizeRoute(file), 0);
+}
+
+for (const file of htmlFiles) {
+  const route = normalizeRoute(file);
+  const is404 = route === '/404';
+  const html = fs.readFileSync(file, 'utf8');
+
+  // 1. Title check
+  const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+  if (!titleMatch) {
+    issues.push(`[TITLE] Missing <title> on ${route}`);
+  } else {
+    const title = titleMatch[1].trim();
+    if (!is404) {
+      if (titles.has(title)) issues.push(`[TITLE] Duplicate title "${title}" on ${route} and ${titles.get(title)}`);
+      else titles.set(title, route);
+      if (title.length < 25 || title.length > 82) {
+        warnings.push(`[TITLE] Length ${title.length} chars on ${route}: "${title}"`);
+      }
+    }
+  }
+
+  // 2. Meta description check
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+  if (!descMatch || !descMatch[1].trim()) {
+    issues.push(`[META] Missing meta description on ${route}`);
+  } else if (!is404) {
+    const desc = descMatch[1].trim();
+    if (descriptions.has(desc)) {
+      issues.push(`[META] Duplicate meta description on ${route} and ${descriptions.get(desc)}`);
+    } else {
+      descriptions.set(desc, route);
+    }
+    if (desc.length < 95 || desc.length > 190) {
+      warnings.push(`[META] Description length ${desc.length} chars on ${route}`);
+    }
+  }
+
+  // 3. Single H1 check
+  const h1Matches = [...html.matchAll(/<h1\b[^>]*>/gi)];
+  if (h1Matches.length !== 1) {
+    issues.push(`[H1] Expected exactly 1 <h1> on ${route}, found ${h1Matches.length}`);
+  }
+
+  // 4. Canonical check + XML Sitemap parity
+  const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+  if (!canonicalMatch) {
+    issues.push(`[CANONICAL] Missing canonical link on ${route}`);
+  } else if (!is404) {
+    const canonical = canonicalMatch[1];
+    const expected = `${SITE_URL}${route}`;
+    if (canonical !== expected) {
+      issues.push(`[CANONICAL] Mismatch on ${route}: got "${canonical}", expected "${expected}"`);
+    }
+    if (sitemapUrls.size > 0 && !sitemapUrls.has(canonical)) {
+      issues.push(`[SITEMAP] Canonical "${canonical}" missing from sitemap-0.xml`);
+    }
+  }
+
+  // 5. Hreflang & OG image checks
+  if (!is404 && /rel="alternate"\s+hreflang="en"/i.test(html) && /hreflang="x-default"/i.test(html)) {
+    hreflangPages++;
+  } else if (!is404) {
+    issues.push(`[HREFLANG] Missing en/x-default hreflang on ${route}`);
+  }
+
+  if (/property="og:image"\s+content="https:\/\/indivitualzodiologist\.com\/assets\//i.test(html)) {
+    ogImagePages++;
+  } else {
+    issues.push(`[OG] Missing og:image on ${route}`);
+  }
+
+  // 6. JSON-LD Structured Data check
+  const ldScripts = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (ldScripts.length === 0) {
+    issues.push(`[SCHEMA] Missing JSON-LD on ${route}`);
+  } else {
+    let validAll = true;
+    for (const s of ldScripts) {
+      try {
+        const parsed = JSON.parse(s[1]);
+        const str = JSON.stringify(parsed);
+        if (str.includes('"FAQPage"')) faqPages++;
+      } catch (err) {
+        validAll = false;
+        issues.push(`[SCHEMA] Invalid JSON-LD on ${route}: ${err.message}`);
+      }
+    }
+    if (validAll) schemaValidPages++;
+  }
+
+  // 7. Executable JS check
+  const execScripts = [...html.matchAll(/<script\b([^>]*)>/gi)].filter(
+    (m) => !/application\/ld\+json/i.test(m[1])
+  );
+  if (execScripts.length === 0) zeroJsPages++;
+
+  // 8. Image SEO check (alt, width, height)
+  const imgs = [...html.matchAll(/<img\b([^>]*)>/gi)];
+  for (const im of imgs) {
+    totalImages++;
+    const attrs = im[1];
+    if (!/\balt="[^"]+"/i.test(attrs)) issues.push(`[IMG] Missing alt on ${route}`);
+    if (!/\bwidth="\d+"/i.test(attrs) || !/\bheight="\d+"/i.test(attrs)) {
+      warnings.push(`[IMG] Missing explicit width/height on ${route}`);
+    }
+  }
+
+  // 9. Internal links, anchors & inbound link graph
+  const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
+  for (const raw of hrefs) {
+    if (raw.includes('${')) continue;
+    totalLinks++;
+    const [urlPart, hashPart] = raw.split('#');
+    const clean = urlPart.split('?')[0];
+    if (clean === '/llms.txt' || clean === '/llms-full.txt' || clean === '/sitemap-index.xml' || clean === '/robots.txt') {
+      if (!fs.existsSync(path.join(DIST_DIR, clean))) {
+        issues.push(`[LINK] Broken special file ${raw} on ${route}`);
+      }
+      continue;
+    }
+
+    const normalizedTarget = clean === '/' ? '/' : clean.replace(/\/+$/, '') + '/';
+    let targetFile = clean === '/' ? path.join(DIST_DIR, 'index.html') : path.join(DIST_DIR, clean);
+    if (!fs.existsSync(targetFile) || fs.statSync(targetFile).isDirectory()) {
+      targetFile = path.join(DIST_DIR, clean, 'index.html');
+    }
+    if (!fs.existsSync(targetFile)) {
+      issues.push(`[LINK] 404 link "${raw}" on ${route}`);
+      continue;
+    }
+    if (inboundCounts.has(normalizedTarget) && normalizedTarget !== route) {
+      inboundCounts.set(normalizedTarget, (inboundCounts.get(normalizedTarget) || 0) + 1);
+    }
+    if (hashPart) {
+      const targetHtml = fs.readFileSync(targetFile, 'utf8');
+      if (!targetHtml.includes(`id="${hashPart}"`)) {
+        issues.push(`[ANCHOR] Missing #${hashPart} in ${raw} (linked from ${route})`);
+      }
+    }
+  }
+}
+
+// 10. Check orphan pages (indexable pages with 0 inbound internal links)
+const orphans = [];
+for (const [r, count] of inboundCounts.entries()) {
+  if (r !== '/' && r !== '/404' && count === 0) {
+    orphans.push(r);
+  }
+}
+if (orphans.length > 0) {
+  issues.push(`[ORPHAN] ${orphans.length} orphan page(s) with 0 inbound links: ${orphans.slice(0, 10).join(', ')}`);
+}
+
+// 11. Required Technical & AI SEO files
+const requiredFiles = [
+  'robots.txt',
+  'sitemap-index.xml',
+  'sitemap-0.xml',
+  'llms.txt',
+  'llms-full.txt',
+  '_headers',
+  '_redirects',
+  '404.html',
+  'assets/og-default.jpg',
+];
+for (const rf of requiredFiles) {
+  if (!fs.existsSync(path.join(DIST_DIR, rf))) {
+    issues.push(`[FILE] Missing required SEO file: dist/${rf}`);
+  }
+}
+
+const indexableCount = htmlFiles.length - (inboundCounts.has('/404') ? 1 : 0);
+
+console.log('\n=== INDIVITUALZODIOLOGIST AUTOMATED SEO AUDIT ===');
+console.log(`Total HTML Pages:           ${htmlFiles.length} (${indexableCount} indexable + 404)`);
+console.log(`XML Sitemap URLs:           ${sitemapUrls.size}`);
+console.log(`Valid JSON-LD Pages:        ${schemaValidPages}/${htmlFiles.length}`);
+console.log(`FAQPage Rich Result Pages:  ${faqPages}`);
+console.log(`Hreflang (en + x-default):  ${hreflangPages}/${indexableCount}`);
+console.log(`OG Image Coverage:          ${ogImagePages}/${htmlFiles.length}`);
+console.log(`Zero-JS Static Pages:       ${zeroJsPages}/${htmlFiles.length}`);
+console.log(`Total Internal Links:       ${totalLinks}`);
+console.log(`Total Audited <img> Tags:   ${totalImages}`);
+console.log(`Orphan Pages:               ${orphans.length}`);
+console.log(`Critical Issues:            ${issues.length}`);
+console.log(`Advisory Warnings:          ${warnings.length}`);
+
+if (warnings.length > 0) {
+  console.log('\nTop Advisory Warnings:');
+  warnings.slice(0, 10).forEach((w) => console.log('  !', w));
+}
+
+if (issues.length > 0) {
+  console.error('\nCRITICAL SEO ISSUES:');
+  issues.slice(0, 25).forEach((e) => console.error('  ✗', e));
+  process.exit(1);
+}
+
+console.log('\n✓ SEO AUDIT PASSED WITH 0 CRITICAL ISSUES.\n');

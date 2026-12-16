@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ZodiacIcon from '../../components/ZodiacIcon.astro';
+import SeoFaqSection from '../../components/SeoFaqSection.astro';
+import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
+import zodiacSigns from '../../data/zodiac-signs.json';
+import compatibilityData from '../../data/compatibility.json';
+import { getCanonicalPairSlug } from '../../utils/seoLinks';
+
+type SignData = (typeof zodiacSigns)[number];
+type ElementKey = keyof typeof compatibilityData.elementMatrix;
+type AspectKey = keyof typeof compatibilityData.aspectModifiers;
+type CuratedKey = keyof typeof compatibilityData.curatedPairs;
+
+const elementOrder: Record<string, number> = { Fire: 0, Earth: 1, Air: 2, Water: 3 };
+const aspectMap: Record<number, AspectKey> = {
+  0: 'conjunction',
+  1: 'semisextile',
+  2: 'sextile',
+  3: 'square',
+  4: 'trine',
+  5: 'quincunx',
+  6: 'opposition',
+};
+
+function clamp(val: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, Math.round(val)));
+}
+
+export function getStaticPaths() {
+  const paths = [];
+  for (let i = 0; i < zodiacSigns.length; i++) {
+    for (let j = i; j < zodiacSigns.length; j++) {
+      const s1 = zodiacSigns[i];
+      const s2 = zodiacSigns[j];
+      const pair = getCanonicalPairSlug(s1.slug, s2.slug);
+      paths.push({
+        params: { pair },
+        props: { s1, s2, idx1: i, idx2: j, pair },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  s1: SignData;
+  s2: SignData;
+  idx1: number;
+  idx2: number;
+  pair: string;
+}
+
+const { s1, s2, idx1, idx2, pair } = Astro.props;
+
+const elemKey = (
+  elementOrder[s1.element] <= elementOrder[s2.element]
+    ? `${s1.element}-${s2.element}`
+    : `${s2.element}-${s1.element}`
+) as ElementKey;
+
+const elemProfile = compatibilityData.elementMatrix[elemKey];
+const steps = Math.min(Math.abs(idx1 - idx2), 12 - Math.abs(idx1 - idx2));
+const aspectKey = aspectMap[steps] ?? 'sextile';
+const aspect = compatibilityData.aspectModifiers[aspectKey];
+
+const sortedCuratedKey = [s1.slug, s2.slug].sort().join('-') as CuratedKey;
+const curated = compatibilityData.curatedPairs[sortedCuratedKey] ?? null;
+
+const loveHash = (idx1 * 13 + idx2 * 7 + 3) % 5;
+const workHash = (idx1 * 13 + idx2 * 7 + 11) % 5;
+const curatedBoost = curated ? 2 : 0;
+
+const loveScore = clamp(elemProfile.loveBase + aspect.loveDelta + curatedBoost + (loveHash - 2), 62, 99);
+const workScore = clamp(elemProfile.workBase + aspect.workDelta + curatedBoost + (workHash - 2), 62, 99);
+
+const subScores = [
+  { label: 'Emotional Chemistry', val: clamp(loveScore + ((idx1 + idx2) % 7) - 3, 60, 99) },
+  { label: 'Communication Flow', val: clamp(loveScore + ((idx1 * 3 + idx2) % 9) - 4, 60, 99) },
+  { label: 'Trust & Loyalty', val: clamp(loveScore + ((idx1 + idx2 * 2) % 7) - 2, 62, 99) },
+  { label: 'Long-Term Potential', val: clamp(loveScore + ((idx1 * 2 + idx2 * 3) % 7) - 3, 60, 99) },
+];
+
+const pairTitle = `${s1.name} and ${s2.name}`;
+const headline = curated ? curated.headline : elemProfile.archetypeTitle;
+
+const relatedPairs = zodiacSigns
+  .filter((other) => other.slug !== s2.slug)
+  .slice(0, 6)
+  .map((other) => ({
+    label: `${s1.name} & ${other.name}`,
+    slug: getCanonicalPairSlug(s1.slug, other.slug),
+  }));
+
+const faqs = [
+  {
+    question: `Are ${pairTitle} compatible in love?`,
+    answer: `${pairTitle} score ${loveScore}% in romantic compatibility under our ${s1.element} + ${s2.element} (${aspect.label}) synastry model. ${elemProfile.loveSummary}`,
+  },
+  {
+    question: `What is the biggest strength of a ${pairTitle} relationship?`,
+    answer: `Key strengths between ${pairTitle} include ${elemProfile.loveStrengths.join('; ').toLowerCase()}.`,
+  },
+  {
+    question: `How well do ${pairTitle} work together professionally?`,
+    answer: `In career and team collaboration, ${pairTitle} score ${workScore}%. ${elemProfile.workSummary}`,
+  },
+];
+---
+
+<BaseLayout
+  title={`${pairTitle} Compatibility: Love (${loveScore}%), Work & Synastry`}
+  description={`Explore ${pairTitle} zodiac compatibility: ${loveScore}% love score, ${workScore}% work synergy, ${s1.element} + ${s2.element} dynamics, strengths, friction points, and astrologer advice.`}
+  canonicalPath={`/love-compatibility/${pair}`}
+  ogType="article"
+  schemaType="Article"
+  keywords={[
+    `${s1.name} and ${s2.name} compatibility`,
+    `${s1.name} ${s2.name} love match`,
+    `${s1.name} ${s2.name} soulmates`,
+    'zodiac compatibility',
+  ]}
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Love Compatibility', path: '/love-compatibility' },
+    { name: pairTitle, path: `/love-compatibility/${pair}` },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center justify-center gap-2">
+        <a href="/" class="hover:text-[#5c31f6]">Home</a>
+        <span>/</span>
+        <a href="/love-compatibility/" class="hover:text-[#5c31f6]">Compatibility</a>
+        <span>/</span>
+        <span class="text-[#20174d]">{pairTitle}</span>
+      </nav>
+
+      <div class="flex items-center justify-center gap-4 mb-5">
+        <div class="w-16 h-16 rounded-2xl bg-white border border-[#e6e2ff] shadow-sm flex items-center justify-center">
+          <ZodiacIcon sign={s1.slug} colored={true} class="w-11 h-11" />
+        </div>
+        <span class="w-9 h-9 rounded-full bg-[#efedff] text-[#5c31f6] font-bold flex items-center justify-center text-sm" aria-hidden="true">
+          ♥
+        </span>
+        <div class="w-16 h-16 rounded-2xl bg-white border border-[#e6e2ff] shadow-sm flex items-center justify-center">
+          <ZodiacIcon sign={s2.slug} colored={true} class="w-11 h-11" />
+        </div>
+      </div>
+
+      <span class="eyebrow-label block mb-2">{s1.element} + {s2.element} · {aspect.label}</span>
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        {pairTitle} Compatibility
+      </h1>
+      <p class="text-[#5c31f6] font-semibold mt-2 text-base sm:text-lg">{headline}</p>
+    </div>
+  </section>
+
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
+    <!-- Featured Snippet Quick Summary Box -->
+    <div class="surface-card p-6 sm:p-9 space-y-6">
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8 text-center sm:text-left">
+        <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Love Score</dt>
+          <dd class="font-editorial text-3xl font-bold text-[#5c31f6] mt-0.5">{loveScore}%</dd>
+        </div>
+        <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Work Synergy</dt>
+          <dd class="font-editorial text-3xl font-bold text-[#20174d] mt-0.5">{workScore}%</dd>
+        </div>
+        <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Elements</dt>
+          <dd class="font-bold text-[#20174d] mt-1.5 text-sm">{s1.element} + {s2.element}</dd>
+        </div>
+        <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Aspect</dt>
+          <dd class="font-bold text-[#20174d] mt-1.5 text-sm">{aspect.label.split(' (')[0]}</dd>
+        </div>
+      </dl>
+
+      <div>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">
+          {pairTitle} Romantic Chemistry
+        </h2>
+        <p class="text-[#51596b] leading-relaxed text-base">{elemProfile.loveSummary}</p>
+        <p class="text-sm text-[#6b748a] mt-2.5 leading-relaxed">{aspect.note}</p>
+      </div>
+
+      {curated && (
+        <div class="rounded-xl bg-[#efedff]/70 border border-[#5c31f6]/18 p-4 text-sm text-[#20174d] font-medium">
+          <strong class="text-[#5c31f6]">Signature Pairing Highlight:</strong> {curated.customNote}
+        </div>
+      )}
+
+      <!-- Sub-Score Bars -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {subScores.map((m) => (
+          <div class="rounded-xl border border-[#20174d]/8 p-4 bg-white">
+            <div class="flex items-center justify-between text-xs font-bold text-[#20174d] mb-2">
+              <span>{m.label}</span>
+              <span class="text-[#5c31f6]">{m.val}%</span>
+            </div>
+            <div class="h-2 rounded-full bg-[#ebecff] overflow-hidden">
+              <div class="h-full rounded-full bg-[#5c31f6]" style={`width: ${m.val}%`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Strengths & Growth Edges -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">
+            Relationship Strengths
+          </h3>
+          <ul class="space-y-2 text-sm text-[#20174d]">
+            {elemProfile.loveStrengths.map((item) => (
+              <li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">
+            Friction &amp; Growth Points
+          </h3>
+          <ul class="space-y-2 text-sm text-[#51596b]">
+            {elemProfile.loveFriction.map((item) => (
+              <li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Work Compatibility Section -->
+      <div class="pt-4 border-t border-[#20174d]/8 space-y-3">
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+          {pairTitle} Work &amp; Collaboration ({workScore}%)
+        </h2>
+        <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{elemProfile.workSummary}</p>
+        <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
+          <strong>Workplace Tip:</strong> {elemProfile.workAdvice}
+        </p>
+      </div>
+
+      <!-- Astrologer Advice -->
+      <div class="rounded-2xl bg-[#20174d] text-white p-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1.5">
+          Relationship Advice for {pairTitle}
+        </span>
+        <p class="text-sm sm:text-base text-white/90 leading-relaxed">{elemProfile.loveAdvice}</p>
+      </div>
+
+      <!-- Cross-Links to Both Signs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div class="rounded-xl border border-[#20174d]/10 p-4 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#6b748a] block">{s1.dateRange}</span>
+            <strong class="font-editorial text-lg text-[#20174d]">{s1.name} Guides</strong>
+          </div>
+          <div class="flex flex-col text-right text-xs font-bold gap-1">
+            <a href={`/horoscope/${s1.slug}/`} class="text-[#5c31f6] hover:underline">Daily Horoscope →</a>
+            <a href={`/zodiac-sign/${s1.slug}/`} class="text-[#20174d] hover:text-[#5c31f6]">Sign Traits</a>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[#20174d]/10 p-4 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#6b748a] block">{s2.dateRange}</span>
+            <strong class="font-editorial text-lg text-[#20174d]">{s2.name} Guides</strong>
+          </div>
+          <div class="flex flex-col text-right text-xs font-bold gap-1">
+            <a href={`/horoscope/${s2.slug}/`} class="text-[#5c31f6] hover:underline">Daily Horoscope →</a>
+            <a href={`/zodiac-sign/${s2.slug}/`} class="text-[#20174d] hover:text-[#5c31f6]">Sign Traits</a>
+          </div>
+        </div>
+      </div>
+
+      <SeoFaqSection title={`${pairTitle} Compatibility FAQ`} faqs={faqs} compact={true} />
+    </div>
+
+    <!-- Related Pairs -->
+    <div class="surface-card p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-editorial text-xl font-bold text-[#20174d]">More {s1.name} Compatibility Guides</h2>
+        <a href={`/love-compatibility/?s1=${s1.slug}&s2=${s2.slug}`} class="text-xs font-bold text-[#5c31f6] hover:underline">
+          Interactive Calculator →
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        {relatedPairs.map((rp) => (
+          <a
+            href={`/love-compatibility/${rp.slug}/`}
+            class="px-3.5 py-2.5 rounded-xl bg-[#f7f6ff] hover:bg-[#efedff] text-xs font-bold text-[#20174d] hover:text-[#5c31f6] transition-colors"
+          >
+            {rp.label} →
+          </a>
+        ))}
+      </div>
+    </div>
+  </article>
+
+  <DiscoverUniverse />
+</BaseLayout>

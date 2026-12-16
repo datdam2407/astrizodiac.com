@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
-import { allTarotCards, type TarotCard } from '../../data/tarot/index';
+import SeoFaqSection from '../../components/SeoFaqSection.astro';
+import { allTarotCards, tarotBySuit, type TarotCard } from '../../data/tarot/index';
+import { findSignInAstrology } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
   return allTarotCards.map((card, idx) => {
@@ -21,15 +23,50 @@ interface Props {
 }
 
 const { card, prevCard, nextCard } = Astro.props;
+
+const matchedSignSlug = findSignInAstrology(card.astrology);
+const matchedSignName = matchedSignSlug
+  ? matchedSignSlug.charAt(0).toUpperCase() + matchedSignSlug.slice(1)
+  : null;
+
+const suitCards = tarotBySuit[card.suit];
+const idxInSuit = suitCards.findIndex((c) => c.slug === card.slug);
+const relatedSuitCards = [1, 2, 3, 4]
+  .map((offset) => suitCards[(idxInSuit + offset) % suitCards.length])
+  .filter((c) => c.slug !== card.slug);
+
+const faqs = [
+  {
+    question: `Is ${card.name} a Yes or No in Tarot?`,
+    answer: `${card.name} is generally a "${card.yesNo}" card in a Yes/No Tarot reading. ${card.yesNoExplanation}`,
+  },
+  {
+    question: `What does ${card.name} mean in love and relationships?`,
+    answer: `Upright, ${card.name} represents ${card.keywordsUpright.slice(0, 3).join(', ').toLowerCase()} in romance. ${card.loveUpright[0]} Reversed, it highlights ${card.keywordsReversed.slice(0, 2).join(' and ').toLowerCase()}.`,
+  },
+  {
+    question: `What does ${card.name} signify for career and finances?`,
+    answer: `In wealth and career readings, upright ${card.name} points toward practical growth: ${card.wealthUpright[0]}`,
+  },
+];
 ---
 
 <BaseLayout
-  title={`${card.name} Tarot Card Meaning: Love, Wealth & Symbolism`}
-  description={`Explore the ${card.name} tarot card meaning (${card.suit}): 1909 Rider-Waite symbolism, upright and reversed love, wealth & career advice, and Yes/No oracle value (${card.yesNo}).`}
+  title={`${card.name} Tarot Card Meaning: Love, Wealth & Yes/No`}
+  description={`Complete ${card.name} (${card.suit}) tarot card meaning: 1909 Rider-Waite symbolism, upright & reversed love, career & wealth advice, and Yes/No answer (${card.yesNo}).`}
   canonicalPath={`/tarot-card-meanings/${card.slug}`}
   ogType="article"
   ogImage={`/assets/cards/${card.slug}.jpg`}
   schemaType="Article"
+  keywords={[
+    `${card.name} tarot meaning`,
+    `${card.name} love`,
+    `${card.name} reversed`,
+    `${card.name} yes or no`,
+    card.suit,
+    'Rider-Waite Tarot',
+  ]}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Tarot Card Meanings', path: '/tarot-card-meanings' },
@@ -91,7 +128,8 @@ const { card, prevCard, nextCard } = Astro.props;
           </div>
 
           <p class="text-xs font-semibold text-[#6b748a] mt-3">
-            Element: <strong class="text-[#20174d]">{card.element}</strong> · Correspondence: <strong class="text-[#20174d]">{card.astrology}</strong>
+            Element: <a href="/element/" class="font-bold text-[#20174d] hover:text-[#5c31f6]">{card.element}</a>
+            {' · '}Correspondence: <strong class="text-[#20174d]">{card.astrology}</strong>
           </p>
 
           <!-- Compact Upright & Reversed Keywords -->
@@ -118,18 +156,18 @@ const { card, prevCard, nextCard } = Astro.props;
     </div>
   </section>
 
-  <!-- 2. BREADCRUMB + COLLAPSIBLE TOC + EDITORIAL BODY -->
+  <!-- 2. BREADCRUMB + COLLAPSIBLE TOC + QUICK FACTS + EDITORIAL BODY -->
   <div class="max-w-[760px] mx-auto px-4 sm:px-6 pt-8 pb-16">
     <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-semibold text-[#6b748a] mb-6 flex flex-wrap items-center gap-2">
       <a href="/" class="text-[#5c31f6] hover:underline">Home</a>
       <span aria-hidden="true">›</span>
-      <a href="/tarot-card-meanings" class="text-[#5c31f6] hover:underline">Tarot Card Meanings</a>
+      <a href="/tarot-card-meanings/" class="text-[#5c31f6] hover:underline">Tarot Card Meanings</a>
       <span aria-hidden="true">›</span>
       <span class="text-[#20174d]">{card.name}</span>
     </nav>
 
     <!-- 3. Collapsible Table of Contents -->
-    <details class="toc surface-card p-5 sm:p-6 mb-10 border border-[#e6e2ff]" open>
+    <details class="toc surface-card p-5 sm:p-6 mb-8 border border-[#e6e2ff]" open>
       <summary class="cursor-pointer flex items-center justify-between font-editorial text-lg font-bold text-[#20174d]">
         <span>In this article</span>
         <svg class="w-4 h-4 text-[#5c31f6]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -144,6 +182,37 @@ const { card, prevCard, nextCard } = Astro.props;
         <li><a href="#wealth-rev" class="hover:text-[#5c31f6]">Wealth — Reversed</a></li>
       </ol>
     </details>
+
+    <!-- Quick Reference Fact Table (Featured Snippet & AI Overview Optimization) -->
+    <div class="rounded-2xl bg-[#f7f6ff] border border-[#e6e2ff] p-5 mb-10">
+      <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#5c31f6] mb-3">
+        {card.name} At a Glance
+      </h2>
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+        <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Suit / Arcana</dt>
+          <dd class="font-bold text-[#20174d] mt-0.5">{card.suit}</dd>
+        </div>
+        <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Element</dt>
+          <dd class="font-bold text-[#20174d] mt-0.5"><a href="/element/" class="hover:text-[#5c31f6]">{card.element}</a></dd>
+        </div>
+        <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Yes / No</dt>
+          <dd class="font-bold text-[#5c31f6] mt-0.5">{card.yesNo}</dd>
+        </div>
+        <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Astrology</dt>
+          <dd class="font-bold text-[#20174d] mt-0.5">
+            {matchedSignSlug && matchedSignName ? (
+              <a href={`/zodiac-sign/${matchedSignSlug}/`} class="text-[#5c31f6] hover:underline">{card.astrology}</a>
+            ) : (
+              card.astrology
+            )}
+          </dd>
+        </div>
+      </dl>
+    </div>
 
     <!-- 4. Editorial Reading Body -->
     <div class="space-y-11 text-[1.04rem] leading-[1.78] text-[#51596b]">
@@ -208,8 +277,61 @@ const { card, prevCard, nextCard } = Astro.props;
       </div>
     </div>
 
+    <!-- FAQ Section (Paired with FAQPage JSON-LD) -->
+    <SeoFaqSection title={`${card.name} FAQ`} faqs={faqs} compact={true} />
+
+    <!-- Automated Topic Cluster Internal Linking -->
+    <section class="mt-10 pt-8 border-t border-[#20174d]/10">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d]">
+          More Cards in {card.suit}
+        </h2>
+        <a href="/tarot-cheat-sheet/" class="text-xs font-bold text-[#5c31f6] hover:underline">
+          78-Card Cheat Sheet →
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {relatedSuitCards.map((rel) => (
+          <a
+            href={`/tarot-card-meanings/${rel.slug}/`}
+            class="surface-card surface-card-hover p-2.5 text-center group"
+          >
+            <div class="aspect-[2/3.4] rounded-lg overflow-hidden bg-[#f7f6ff] mb-2">
+              <picture>
+                <source srcset={`/assets/cards/${rel.slug}.webp`} type="image/webp" />
+                <img
+                  src={`/assets/cards/${rel.slug}.jpg`}
+                  alt={`${rel.name} Tarot Card`}
+                  width="480"
+                  height="816"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform"
+                />
+              </picture>
+            </div>
+            <span class="font-editorial text-xs sm:text-sm font-bold text-[#20174d] group-hover:text-[#5c31f6] block leading-snug">
+              {rel.name}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      {matchedSignSlug && matchedSignName && (
+        <div class="mt-5 rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <span class="text-[#20174d]">
+            <strong>Astrology Connection:</strong> {card.name} resonates with <strong>{matchedSignName}</strong>.
+          </span>
+          <div class="flex items-center gap-3 text-xs font-bold">
+            <a href={`/horoscope/${matchedSignSlug}/`} class="text-[#5c31f6] hover:underline">{matchedSignName} Horoscope →</a>
+            <a href={`/zodiac-sign/${matchedSignSlug}/`} class="text-[#20174d] hover:text-[#5c31f6] underline">{matchedSignName} Traits</a>
+          </div>
+        </div>
+      )}
+    </section>
+
     <!-- 5. Related Tarot Action Cards (.related-tarot) -->
-    <div class="related-tarot mt-12 pt-8 border-t border-[#20174d]/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="related-tarot mt-10 pt-8 border-t border-[#20174d]/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
       <a
         href="/daily-tarot/"
         class="surface-card surface-card-hover p-5 flex items-center gap-4 group"

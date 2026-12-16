@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CompatibilityCalculator from '../../components/CompatibilityCalculator.astro';
+import ZodiacIcon from '../../components/ZodiacIcon.astro';
+import zodiacSigns from '../../data/zodiac-signs.json';
+import { getCanonicalPairSlug } from '../../utils/seoLinks';
+
+const allPairs: { slug: string; s1: (typeof zodiacSigns)[number]; s2: (typeof zodiacSigns)[number] }[] = [];
+for (let i = 0; i < zodiacSigns.length; i++) {
+  for (let j = i; j < zodiacSigns.length; j++) {
+    allPairs.push({
+      slug: getCanonicalPairSlug(zodiacSigns[i].slug, zodiacSigns[j].slug),
+      s1: zodiacSigns[i],
+      s2: zodiacSigns[j],
+    });
+  }
+}
+---
+
+<BaseLayout
+  title="Zodiac Love Compatibility Calculator (All 78 Unique Sign Pairs)"
+  description="Test romantic zodiac compatibility across all 144 sign combinations and browse 78 dedicated zodiac pair guides with chemistry scores, element synastry, and advice."
+  canonicalPath="/love-compatibility"
+  schemaType="WebApplication"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Love Compatibility', path: '/love-compatibility' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Romantic Synastry Calculator</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Zodiac Love Compatibility
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        Compare any two signs interactively below—or browse all 78 dedicated zodiac match guides covering emotional chemistry, communication, trust, and workplace synergy.
+      </p>
+      <div class="mt-6">
+        <a href="/work-compatibility/" class="text-sm font-bold text-[#5c31f6] hover:underline">
+          Looking for Career &amp; Team Synergy? Switch to Work Compatibility →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CompatibilityCalculator mode="love" />
+
+  <!-- Programmatic SEO Directory of All 78 Unique Zodiac Pair Guides -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="surface-card p-6 sm:p-9">
+      <div class="mb-6">
+        <span class="eyebrow-label block mb-1">Complete Synastry Index</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Browse All 78 Zodiac Sign Compatibility Guides
+        </h2>
+        <p class="text-sm text-[#51596b] mt-1.5">
+          Every unique combination of the 12 zodiac signs with dedicated Love &amp; Work compatibility scores, astrological aspects, strengths, and FAQs.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+        {allPairs.map((pair) => (
+          <a
+            href={`/love-compatibility/${pair.slug}/`}
+            class="rounded-xl bg-[#f7f6ff] hover:bg-[#efedff] border border-[#e6e2ff] hover:border-[#5c31f6]/40 px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors"
+          >
+            <span class="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+              <ZodiacIcon sign={pair.s1.slug} colored={true} class="w-4 h-4" />
+              <ZodiacIcon sign={pair.s2.slug} colored={true} class="w-4 h-4" />
+            </span>
+            <span class="truncate">{pair.s1.name} &amp; {pair.s2.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

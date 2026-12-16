@@ -3,11 +3,61 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const todayIso = new Date().toISOString();
+
 export default defineConfig({
   site: 'https://indivitualzodiologist.com',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  compressHTML: true,
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      serialize(item) {
+        const url = item.url;
+        item.lastmod = todayIso;
+
+        if (url === 'https://indivitualzodiologist.com/') {
+          item.changefreq = 'daily';
+          item.priority = 1.0;
+        } else if (url.includes('/horoscope/') || url.includes('/daily-archetypes/')) {
+          item.changefreq = 'daily';
+          item.priority = 0.9;
+        } else if (
+          url.endsWith('/archetype-quiz/') ||
+          url.endsWith('/daily-tarot/') ||
+          url.endsWith('/yes-no-tarot/') ||
+          url.endsWith('/love-compatibility/') ||
+          url.endsWith('/work-compatibility/') ||
+          url.endsWith('/tarot-card-meanings/') ||
+          url.endsWith('/tarot-cheat-sheet/') ||
+          url.endsWith('/12-archetypes/') ||
+          url.endsWith('/zodiac-sign/') ||
+          url.endsWith('/angel-number/')
+        ) {
+          item.changefreq = 'weekly';
+          item.priority = 0.9;
+        } else if (
+          url.includes('/tarot-card-meanings/') ||
+          url.includes('/love-compatibility/') ||
+          url.includes('/12-archetypes/') ||
+          url.includes('/zodiac-sign/') ||
+          url.includes('/angel-number/')
+        ) {
+          item.changefreq = 'monthly';
+          item.priority = 0.8;
+        } else if (url.includes('/privacy-policy/') || url.includes('/terms-and-conditions/')) {
+          item.changefreq = 'yearly';
+          item.priority = 0.3;
+        } else {
+          item.changefreq = 'weekly';
+          item.priority = 0.7;
+        }
+
+        return item;
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
