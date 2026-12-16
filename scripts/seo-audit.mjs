@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Automated Technical, On-Page, Image, Schema & AI SEO Auditor for Indivitualzodiologist
+ * Automated Technical, On-Page, Image, Schema & AI SEO Auditor for AstriZodiac
  * Run via: npm run seo:audit (after npm run build)
  */
 
@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.resolve('dist');
-const SITE_URL = 'https://indivitualzodiologist.netlify.app';
+const SITE_URL = 'https://astrizodiac.com';
 
 if (!fs.existsSync(DIST_DIR)) {
   console.error('dist/ directory not found. Run `npm run build` first.');
@@ -232,7 +232,7 @@ for (const rf of requiredFiles) {
 
 const indexableCount = htmlFiles.length - (inboundCounts.has('/404') ? 1 : 0);
 
-console.log('\n=== INDIVITUALZODIOLOGIST AUTOMATED SEO AUDIT ===');
+console.log('\n=== ASTRIZODIAC AUTOMATED SEO AUDIT ===');
 console.log(`Total HTML Pages:           ${htmlFiles.length} (${indexableCount} indexable + 404)`);
 console.log(`XML Sitemap URLs:           ${sitemapUrls.size}`);
 console.log(`Valid JSON-LD Pages:        ${schemaValidPages}/${htmlFiles.length}`);

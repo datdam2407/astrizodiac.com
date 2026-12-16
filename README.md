@@ -1,4 +1,4 @@
-# Indivitualzodiologist (`indivitualzodiologist.com`)
+# AstriZodiac (`astrizodiac.com`)
 
 A zero-cost, ultra-fast Astro SSG + Tailwind CSS v4 web application for **Jungian psychological archetypes, daily horoscopes, interactive tarot readings, zodiac compatibility, and angel numbers**.
 

@@ -8,7 +8,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const USER_AGENT = 'IndivitualzodiologistBot/1.0 (https://indivitualzodiologist.com)';
+const USER_AGENT = 'AstriZodiacBot/1.0 (https://astrizodiac.com)';
 const OUT_DIR = path.resolve('public/assets/cards');
 const MIN_BYTES = 5120; // > 5 KB
 const POLITE_DELAY_MS = 250;

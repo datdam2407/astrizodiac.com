@@ -1,3 +1,7 @@
+# Force 301 redirect from Netlify subdomain to Primary Custom Domain (prevents duplicate SEO indexing)
+https://astrizodiac.netlify.app/* https://astrizodiac.com/:splat 301!
+http://astrizodiac.netlify.app/* https://astrizodiac.com/:splat 301!
+
 # Clean 301 Redirects for Shorthand, Legacy & Common Typo URLs
 /tarot /tarot-card-meanings/ 301
 /tarot-cards /tarot-card-meanings/ 301

@@ -1,4 +1,4 @@
-# Indivitualzodiologist — Search Engine & AI Citation Crawler Policy
+# AstriZodiac — Search Engine & AI Citation Crawler Policy
 User-agent: *
 Allow: /
 Disallow: /404
@@ -22,5 +22,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://indivitualzodiologist.netlify.app/sitemap-index.xml
-# AI Knowledge Directory: https://indivitualzodiologist.netlify.app/llms.txt
+Sitemap: https://astrizodiac.com/sitemap-index.xml
+# AI Knowledge Directory: https://astrizodiac.com/llms.txt

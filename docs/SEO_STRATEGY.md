@@ -1,6 +1,6 @@
-# Chiến Lược & Kiến Trúc Tối Ưu SEO Toàn Diện — Indivitualzodiologist
+# Chiến Lược & Kiến Trúc Tối Ưu SEO Toàn Diện — AstriZodiac
 
-Tài liệu này ánh xạ đầy đủ **12 trụ cột SEO** từ cấu trúc thư mục SEO của bạn sang các hạng mục kỹ thuật, nội dung, AI SEO và tự động hóa đã được triển khai trực tiếp trong mã nguồn `indivitualzodiologist.com`.
+Tài liệu này ánh xạ đầy đủ **12 trụ cột SEO** từ cấu trúc thư mục SEO của bạn sang các hạng mục kỹ thuật, nội dung, AI SEO và tự động hóa đã được triển khai trực tiếp trong mã nguồn `astrizodiac.com`.
 
 ---
 
@@ -52,7 +52,7 @@ Chỉ cần thêm các biến môi trường sau trong **Cloudflare Pages → Se
 - `PUBLIC_BING_VERIFICATION` — Mã xác minh thẻ meta Bing Webmaster Tools (`msvalidate.01`)
 
 Sau khi deploy:
-1. Gửi `https://indivitualzodiologist.com/sitemap-index.xml` lên **Google Search Console** và **Bing Webmaster Tools**.
+1. Gửi `https://astrizodiac.com/sitemap-index.xml` lên **Google Search Console** và **Bing Webmaster Tools**.
 2. Kiểm tra định kỳ bằng Ahrefs / Semrush / Screaming Frog hoặc chạy trực tiếp `npm run seo:audit`.
 
 ## 10. Tự Động Hóa SEO (SEO Automation)
