@@ -5,9 +5,9 @@ import zodiacSigns from '../data/zodiac-signs.json';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
-<header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#20174d]/8">
+<header class="sticky top-0 z-40 w-full bg-white border-b border-[#20174d]/10 shadow-[0_2px_14px_rgba(8,26,68,0.05)]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-[74px] gap-4">
+    <div class="flex items-center justify-between h-[72px] gap-3">
       <!-- Brand Logo Wordmark -->
       <a href="/" class="flex items-center gap-2.5 shrink-0 group" aria-label="Indivitualzodiologist Home">
         <svg viewBox="0 0 36 36" class="w-9 h-9 shrink-0" fill="none" aria-hidden="true">
@@ -203,10 +203,13 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
         <!-- Compatibility Dropdown -->
         <div class="nav-item">
           <a
-            href="/love-compatibility"
+            href="/love-compatibility/"
             class:list={[
               'inline-flex items-center gap-1 px-3 py-2 text-[0.9rem] font-semibold rounded-lg transition-colors',
-              currentPath === '/love-compatibility' || currentPath === '/work-compatibility'
+              currentPath.startsWith('/love-compatibility') ||
+              currentPath === '/work-compatibility' ||
+              currentPath === '/friendship-compatibility' ||
+              currentPath === '/pet-compatibility'
                 ? 'text-[#5c31f6] bg-[#ebecff]/60'
                 : 'text-[#20174d] hover:text-[#5c31f6] hover:bg-[#ebecff]/40',
             ]}
@@ -216,10 +219,12 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
               <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-          <div class="nav-dropdown absolute left-0 top-full pt-3 w-56">
+          <div class="nav-dropdown absolute left-0 top-full pt-3 w-60">
             <div class="bg-white rounded-2xl border border-[#20174d]/10 shadow-[0_18px_48px_rgba(8,26,68,0.16)] p-2.5 flex flex-col gap-0.5">
-              <a href="/love-compatibility" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Love Compatibility</a>
-              <a href="/work-compatibility" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Work Compatibility</a>
+              <a href="/love-compatibility/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Love Compatibility</a>
+              <a href="/friendship-compatibility/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Friendship Compatibility</a>
+              <a href="/work-compatibility/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Work Compatibility</a>
+              <a href="/pet-compatibility/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Pet Compatibility</a>
             </div>
           </div>
         </div>
@@ -227,7 +232,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
         <!-- Learn Dropdown -->
         <div class="nav-item">
           <a
-            href="/angel-number"
+            href="/angel-number/"
             class:list={[
               'inline-flex items-center gap-1 px-3 py-2 text-[0.9rem] font-semibold rounded-lg transition-colors',
               currentPath.startsWith('/angel-number')
@@ -242,98 +247,141 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
           </a>
           <div class="nav-dropdown absolute right-0 top-full pt-3 w-56">
             <div class="bg-white rounded-2xl border border-[#20174d]/10 shadow-[0_18px_48px_rgba(8,26,68,0.16)] p-2.5 flex flex-col gap-0.5">
-              <a href="/angel-number" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Angel Numbers</a>
-              <a href="/archetype-guide" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Archetype Guide</a>
-              <a href="/sitemap" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Full Sitemap</a>
+              <a href="/angel-number/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Angel Numbers</a>
+              <a href="/archetype-guide/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Archetype Guide</a>
+              <a href="/sitemap/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Full Sitemap</a>
             </div>
           </div>
         </div>
       </nav>
 
       <!-- Right CTA + Zero-JS Native Mobile Menu -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
         <a
-          href="/archetype-quiz"
+          href="/archetype-quiz/"
           class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 text-sm btn-cta-gradient whitespace-nowrap"
         >
           Discover Your Pattern
         </a>
 
-        <!-- Zero-JS Accessible Mobile Drawer -->
-        <details class="xl:hidden relative">
+        <!-- Zero-JS Accessible Full-Height Mobile Drawer (header has no backdrop-filter so fixed positions to true viewport) -->
+        <details class="xl:hidden group relative">
           <summary
             aria-label="Toggle navigation menu"
-            class="cursor-pointer inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#20174d]/12 text-[#20174d] hover:bg-[#ebecff]/60 transition-colors"
+            class="cursor-pointer inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#20174d]/14 bg-[#f9f8ff] text-[#20174d] hover:bg-[#ebecff]/70 active:scale-95 transition-all select-none"
           >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <!-- Hamburger Icon (closed) -->
+            <svg class="w-5 h-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <!-- Close Icon (open) -->
+            <svg class="w-5 h-5 hidden group-open:block text-[#5c31f6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6l-12 12" />
             </svg>
           </summary>
 
-          <div class="fixed inset-x-0 top-[74px] bottom-0 z-50 bg-white overflow-y-auto border-t border-[#20174d]/10 px-5 py-6 shadow-2xl">
-            <div class="max-w-lg mx-auto space-y-4">
+          <div class="fixed left-0 right-0 top-[72px] h-[calc(100dvh-72px)] z-50 bg-white overflow-y-auto overscroll-contain border-t border-[#20174d]/10 px-4 py-5 pb-24 shadow-2xl">
+            <div class="max-w-lg mx-auto space-y-5">
+              <!-- Primary Mobile Quiz CTA -->
               <a
-                href="/archetype-quiz"
-                class="block w-full text-center py-3 px-5 btn-cta-gradient text-sm"
+                href="/archetype-quiz/"
+                class="flex items-center justify-center w-full min-h-[48px] py-3.5 px-5 btn-cta-gradient text-sm"
               >
-                Discover Your Pattern — Free Archetype Quiz →
+                Take the Free Archetype Quiz →
               </a>
 
-              <div class="divide-y divide-[#20174d]/8">
-                <details class="py-3" open>
-                  <summary class="cursor-pointer flex items-center justify-between font-bold text-[#20174d]">
-                    <span>Archetypes</span>
-                    <span class="text-[#5c31f6] text-xs">▾</span>
+              <!-- Thumb-Friendly Quick Shortcuts -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <a href="/horoscope/" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#f5f3ff] border border-[#5c31f6]/12 text-[#20174d] font-semibold text-sm active:bg-[#ebecff]">
+                  <span class="w-8 h-8 rounded-lg bg-white text-[#5c31f6] flex items-center justify-center shadow-2xs" aria-hidden="true">☀️</span>
+                  <span>Horoscope</span>
+                </a>
+                <a href="/daily-tarot/" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#f5f3ff] border border-[#5c31f6]/12 text-[#20174d] font-semibold text-sm active:bg-[#ebecff]">
+                  <span class="w-8 h-8 rounded-lg bg-white text-[#5c31f6] flex items-center justify-center shadow-2xs" aria-hidden="true">🃏</span>
+                  <span>Daily Tarot</span>
+                </a>
+                <a href="/love-compatibility/" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#f5f3ff] border border-[#5c31f6]/12 text-[#20174d] font-semibold text-sm active:bg-[#ebecff]">
+                  <span class="w-8 h-8 rounded-lg bg-white text-[#5c31f6] flex items-center justify-center shadow-2xs" aria-hidden="true">💞</span>
+                  <span>Compatibility</span>
+                </a>
+                <a href="/zodiac-sign/" class="flex items-center gap-2.5 p-3 rounded-xl bg-[#f5f3ff] border border-[#5c31f6]/12 text-[#20174d] font-semibold text-sm active:bg-[#ebecff]">
+                  <span class="w-8 h-8 rounded-lg bg-white text-[#5c31f6] flex items-center justify-center shadow-2xs" aria-hidden="true">✨</span>
+                  <span>Zodiac Signs</span>
+                </a>
+              </div>
+
+              <!-- Accordion Categories -->
+              <div class="divide-y divide-[#20174d]/10 border-t border-[#20174d]/10">
+                <details class="py-2">
+                  <summary class="cursor-pointer min-h-[46px] flex items-center justify-between font-bold text-[0.98rem] text-[#20174d] select-none">
+                    <span>Horoscope &amp; Astrology</span>
+                    <span class="text-[#5c31f6] text-xs px-2 py-1 rounded-md bg-[#f5f3ff]">▾</span>
                   </summary>
-                  <div class="mt-3 pl-2 space-y-2 text-sm">
-                    <a href="/archetype-guide" class="block py-1 font-semibold text-[#5c31f6]">Archetype Guide</a>
-                    <a href="/12-archetypes" class="block py-1 font-semibold text-[#20174d]">All 12 Archetypes</a>
+                  <div class="mt-2 pb-2 pl-1 grid grid-cols-2 gap-2 text-sm">
+                    <a href="/horoscope/" class="col-span-2 flex items-center min-h-[42px] px-3 rounded-lg bg-[#f9f8ff] font-semibold text-[#5c31f6]">Today's Daily Horoscope →</a>
+                    <a href="/zodiac-sign/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Zodiac Signs</a>
+                    <a href="/planet/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Planets</a>
+                    <a href="/element/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Elements</a>
+                    <a href="/modalities/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Modalities</a>
+                    <a href="/houses/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Houses</a>
+                  </div>
+                </details>
+
+                <details class="py-2">
+                  <summary class="cursor-pointer min-h-[46px] flex items-center justify-between font-bold text-[0.98rem] text-[#20174d] select-none">
+                    <span>Tarot Readings &amp; 78 Cards</span>
+                    <span class="text-[#5c31f6] text-xs px-2 py-1 rounded-md bg-[#f5f3ff]">▾</span>
+                  </summary>
+                  <div class="mt-2 pb-2 pl-1 space-y-1 text-sm">
+                    <a href="/tarot-card-meanings/" class="flex items-center min-h-[42px] px-3 rounded-lg bg-[#f9f8ff] font-semibold text-[#5c31f6]">Explore All 78 Card Meanings →</a>
+                    <a href="/daily-tarot/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Daily 3-Card Tarot</a>
+                    <a href="/yes-no-tarot/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Yes / No Tarot</a>
+                    <a href="/past-lover-tarot-reading/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Past Lover Tarot</a>
+                    <a href="/mysterious-lover-tarot-reading/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Mysterious Lover Tarot</a>
+                    <a href="/tarot-cheat-sheet/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">78-Card Cheat Sheet</a>
+                  </div>
+                </details>
+
+                <details class="py-2" open>
+                  <summary class="cursor-pointer min-h-[46px] flex items-center justify-between font-bold text-[0.98rem] text-[#20174d] select-none">
+                    <span>Compatibility</span>
+                    <span class="text-[#5c31f6] text-xs px-2 py-1 rounded-md bg-[#f5f3ff]">▾</span>
+                  </summary>
+                  <div class="mt-2 pb-2 pl-1 grid grid-cols-2 gap-2 text-sm">
+                    <a href="/love-compatibility/" class="flex items-center min-h-[42px] px-3 rounded-lg bg-[#fff0f6] font-semibold text-[#b82274]">💖 Love Match</a>
+                    <a href="/friendship-compatibility/" class="flex items-center min-h-[42px] px-3 rounded-lg bg-[#f5f3ff] font-semibold text-[#5c31f6]">🤝 Friendship</a>
+                    <a href="/work-compatibility/" class="flex items-center min-h-[42px] px-3 rounded-lg bg-[#eef4ff] font-semibold text-[#20174d]">💼 Work Match</a>
+                    <a href="/pet-compatibility/" class="flex items-center min-h-[42px] px-3 rounded-lg bg-[#ecfdf5] font-semibold text-[#047857]">🐾 Pet Match</a>
+                  </div>
+                </details>
+
+                <details class="py-2">
+                  <summary class="cursor-pointer min-h-[46px] flex items-center justify-between font-bold text-[0.98rem] text-[#20174d] select-none">
+                    <span>12 Psychological Archetypes</span>
+                    <span class="text-[#5c31f6] text-xs px-2 py-1 rounded-md bg-[#f5f3ff]">▾</span>
+                  </summary>
+                  <div class="mt-2 pb-2 pl-1 space-y-2 text-sm">
+                    <div class="flex gap-2">
+                      <a href="/archetype-guide/" class="flex-1 text-center py-2.5 px-3 rounded-lg bg-[#f9f8ff] font-semibold text-[#5c31f6]">Archetype Guide</a>
+                      <a href="/daily-archetypes/" class="flex-1 text-center py-2.5 px-3 rounded-lg bg-[#f9f8ff] font-semibold text-[#20174d]">Daily Readings</a>
+                    </div>
                     <div class="grid grid-cols-3 gap-1.5 pt-1">
                       {archetypes.map((a) => (
-                        <a href={`/12-archetypes/${a.slug}`} class="py-1 text-xs text-[#51596b] hover:text-[#5c31f6]">{a.name}</a>
+                        <a href={`/12-archetypes/${a.slug}/`} class="flex items-center justify-center min-h-[38px] px-2 rounded-lg border border-[#20174d]/8 text-xs font-medium text-[#51596b] hover:border-[#5c31f6] hover:text-[#5c31f6]">{a.name}</a>
                       ))}
                     </div>
-                    <a href="/daily-archetypes" class="block pt-2 py-1 font-semibold text-[#20174d]">Daily Archetypes</a>
                   </div>
                 </details>
 
-                <details class="py-3">
-                  <summary class="cursor-pointer flex items-center justify-between font-bold text-[#20174d]">
-                    <span>Horoscope & Astrology</span>
-                    <span class="text-[#5c31f6] text-xs">▾</span>
+                <details class="py-2">
+                  <summary class="cursor-pointer min-h-[46px] flex items-center justify-between font-bold text-[0.98rem] text-[#20174d] select-none">
+                    <span>Learn &amp; Directory</span>
+                    <span class="text-[#5c31f6] text-xs px-2 py-1 rounded-md bg-[#f5f3ff]">▾</span>
                   </summary>
-                  <div class="mt-3 pl-2 space-y-1.5 text-sm">
-                    <a href="/horoscope" class="block py-1 font-semibold text-[#5c31f6]">Today's Daily Horoscope</a>
-                    <a href="/zodiac-sign" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Zodiac Signs</a>
-                    <a href="/planet" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Planets</a>
-                    <a href="/element" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Elements</a>
-                    <a href="/modalities" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Modalities</a>
-                    <a href="/houses" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Houses</a>
-                  </div>
-                </details>
-
-                <details class="py-3">
-                  <summary class="cursor-pointer flex items-center justify-between font-bold text-[#20174d]">
-                    <span>Tarot Readings</span>
-                    <span class="text-[#5c31f6] text-xs">▾</span>
-                  </summary>
-                  <div class="mt-3 pl-2 space-y-1.5 text-sm">
-                    <a href="/daily-tarot" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Daily 3-Card Tarot</a>
-                    <a href="/yes-no-tarot" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Yes / No Tarot</a>
-                    <a href="/tarot-card-meanings" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">78 Card Meanings</a>
-                  </div>
-                </details>
-
-                <details class="py-3">
-                  <summary class="cursor-pointer flex items-center justify-between font-bold text-[#20174d]">
-                    <span>Compatibility & Learn</span>
-                    <span class="text-[#5c31f6] text-xs">▾</span>
-                  </summary>
-                  <div class="mt-3 pl-2 space-y-1.5 text-sm">
-                    <a href="/love-compatibility" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Love Compatibility</a>
-                    <a href="/work-compatibility" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Work Compatibility</a>
-                    <a href="/angel-number" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Angel Numbers</a>
-                    <a href="/sitemap" class="block py-1 text-[#51596b] hover:text-[#5c31f6]">Sitemap</a>
+                  <div class="mt-2 pb-2 pl-1 space-y-1 text-sm">
+                    <a href="/angel-number/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Angel Numbers</a>
+                    <a href="/about/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">About Us</a>
+                    <a href="/sitemap/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Full Sitemap</a>
                   </div>
                 </details>
               </div>

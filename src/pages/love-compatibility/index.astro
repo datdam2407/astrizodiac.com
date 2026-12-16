@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CompatibilityCalculator from '../../components/CompatibilityCalculator.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
+import NewsletterModal from '../../components/NewsletterModal.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
 
@@ -19,7 +20,7 @@ for (let i = 0; i < zodiacSigns.length; i++) {
 
 <BaseLayout
   title="Zodiac Love Compatibility Calculator (All 78 Unique Sign Pairs)"
-  description="Test romantic zodiac compatibility across all 144 sign combinations and browse 78 dedicated zodiac pair guides with chemistry scores, element synastry, and advice."
+  description="Test romantic zodiac compatibility across all 144 sign combinations with 6-dimension scores, communication style, conflict repair, date ideas, and 78 pair guides."
   canonicalPath="/love-compatibility"
   schemaType="WebApplication"
   breadcrumbs={[
@@ -27,18 +28,29 @@ for (let i = 0; i < zodiacSigns.length; i++) {
     { name: 'Love Compatibility', path: '/love-compatibility' },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
+  <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Romantic Synastry Calculator</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         Zodiac Love Compatibility
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
-        Compare any two signs interactively below—or browse all 78 dedicated zodiac match guides covering emotional chemistry, communication, trust, and workplace synergy.
+      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
+        Compare any two signs interactively below for 6-dimension romantic chemistry, communication flow, conflict patterns, and date ideas—or explore Friendship, Work &amp; Pet matches.
       </p>
-      <div class="mt-6">
-        <a href="/work-compatibility/" class="text-sm font-bold text-[#5c31f6] hover:underline">
-          Looking for Career &amp; Team Synergy? Switch to Work Compatibility →
+
+      <!-- 4-Category Compatibility Switcher -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <span class="px-4 py-2 rounded-full bg-[#5c31f6] text-white text-xs sm:text-sm font-bold shadow-xs">
+          💖 Love
+        </span>
+        <a href="/friendship-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          🤝 Friendship
+        </a>
+        <a href="/work-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          💼 Work
+        </a>
+        <a href="/pet-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          🐾 Pet
         </a>
       </div>
     </div>
@@ -47,7 +59,7 @@ for (let i = 0; i < zodiacSigns.length; i++) {
   <CompatibilityCalculator mode="love" />
 
   <!-- Programmatic SEO Directory of All 78 Unique Zodiac Pair Guides -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
     <div class="surface-card p-6 sm:p-9">
       <div class="mb-6">
         <span class="eyebrow-label block mb-1">Complete Synastry Index</span>
@@ -55,7 +67,7 @@ for (let i = 0; i < zodiacSigns.length; i++) {
           Browse All 78 Zodiac Sign Compatibility Guides
         </h2>
         <p class="text-sm text-[#51596b] mt-1.5">
-          Every unique combination of the 12 zodiac signs with dedicated Love &amp; Work compatibility scores, astrological aspects, strengths, and FAQs.
+          Every unique combination of the 12 zodiac signs with dedicated Love, Friendship &amp; Work compatibility scores, astrological aspects, strengths, and FAQs.
         </p>
       </div>
 
@@ -75,4 +87,9 @@ for (let i = 0; i < zodiacSigns.length; i++) {
       </div>
     </div>
   </section>
+
+  <NewsletterModal
+    heading="Join our Newsletter!"
+    description="Receive weekly love astrology forecasts, Venus transit alerts, and personalized daily horoscopes."
+  />
 </BaseLayout>

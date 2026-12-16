@@ -3,132 +3,582 @@
     "Fire-Fire": {
       "loveBase": 88,
       "workBase": 82,
+      "friendshipBase": 93,
       "archetypeTitle": "Wildfire & Momentum",
+      "friendshipTitle": "Fearless Adventure Crew",
       "loveSummary": "Electric chemistry, shared courage, and bold adventure define this vibrant match. Both partners inspire each other to dream bigger—the key to lasting peace is taking turns holding the spotlight.",
       "workSummary": "Fast execution, visionary pitches, and infectious team momentum. Pair your high-octane drive with clear ownership lanes so ambition turns into shipped outcomes rather than competing agendas.",
-      "loveStrengths": ["Unstoppable passion and spontaneity", "Mutual courage and honest directness", "Shared enthusiasm for growth and travel"],
-      "loveFriction": ["Competing egos during heated debates", "Impatience when routines slow down"],
-      "workStrengths": ["Rapid prototyping and bold launches", "High resilience under tight deadlines", "Inspiring leadership presence"],
-      "workFriction": ["Overlapping authority if roles aren't defined", "Skipping tedious QA details in favor of speed"],
+      "friendshipSummary": "Pure adrenaline, big laughs, and zero boredom. Two Fire friends hype each other up for bold leaps, spontaneous road trips, and unapologetic ambition—and forgive quickly after fiery debates.",
+      "communicationStyle": "Direct, animated, and refreshingly unfiltered. Neither of you holds grudges silently; you say what you mean fast and appreciate candor over passive hints.",
+      "conflictStyle": "Arguments ignite fast and burn hot, usually over pride or impatience—but once both feel heard, the storm clears just as quickly with genuine warmth.",
+      "sharedValues": "Courage, personal freedom, big dreams, loyalty in public, and living life at full volume.",
+      "idealDateIdeas": [
+        "Spontaneous weekend road trip or sunset rooftop adventure",
+        "Friendly competition—bowling, go-karting, or live sports/concerts",
+        "Cooking a bold, spicy dinner together with loud music playing"
+      ],
+      "idealHangoutIdeas": [
+        "Last-minute hiking, festivals, or live comedy nights",
+        "Brainstorming wild side-hustles or travel bucket lists over espresso",
+        "High-energy group workouts or outdoor sports challenges"
+      ],
+      "idealWorkProjects": [
+        "Product launches, growth sprints, and investor pitches",
+        "Brand turnarounds that demand fearless executive momentum",
+        "High-visibility campaigns and live events"
+      ],
+      "loveStrengths": [
+        "Unstoppable passion and spontaneity",
+        "Mutual courage and honest directness",
+        "Shared enthusiasm for growth and travel"
+      ],
+      "loveFriction": [
+        "Competing egos during heated debates",
+        "Impatience when routines slow down"
+      ],
+      "workStrengths": [
+        "Rapid prototyping and bold launches",
+        "High resilience under tight deadlines",
+        "Inspiring leadership presence"
+      ],
+      "workFriction": [
+        "Overlapping authority if roles aren't defined",
+        "Skipping tedious QA details in favor of speed"
+      ],
+      "friendshipStrengths": [
+        "Unmatched hype-squad energy and courage",
+        "Instant bounce-back after blunt disagreements",
+        "Unforgettable spontaneous memories"
+      ],
+      "friendshipFriction": [
+        "Talking over each other when both are excited",
+        "Friendly rivalry tipping into ego clashes"
+      ],
       "loveAdvice": "Celebrate each other's wins loudly and pause for ten calm breaths before debating pride-sensitive topics.",
-      "workAdvice": "Divide strategic domains clearly and partner with an Earth or Air reviewer for fine-grained logistics."
+      "workAdvice": "Divide strategic domains clearly and partner with an Earth or Air reviewer for fine-grained logistics.",
+      "friendshipAdvice": "Take turns letting one friend play captain for the day—your generosity shines brightest when neither competes for the mic."
     },
     "Fire-Air": {
       "loveBase": 91,
       "workBase": 89,
+      "friendshipBase": 94,
       "archetypeTitle": "Spark & Oxygen",
+      "friendshipTitle": "Electric Idea Partners",
       "loveSummary": "Air fans Fire into luminous brilliance! This lively pairing thrives on witty conversation, social adventure, creative brainstorming, and mutual freedom without suffocating control.",
       "workSummary": "One of the zodiac's strongest innovation duos: Air architects brilliant concepts and communication strategies while Fire ignites decisive launch energy.",
-      "loveStrengths": ["Effortless mental and romantic spark", "Respect for personal autonomy and growth", "Vibrant social life and shared curiosity"],
-      "loveFriction": ["Moving so fast that tender feelings go unspoken", "Restlessness if emotional grounding is neglected"],
-      "workStrengths": ["Visionary ideation paired with rapid execution", "Persuasive storytelling and market momentum", "Adaptable problem-solving"],
-      "workFriction": ["Chasing too many exciting ideas simultaneously", "Underestimating operational maintenance"],
+      "friendshipSummary": "Effortless banter, marathon late-night talks, and endless curiosity. Air sparks brilliant ideas while Fire says 'let's actually do it tonight'—making you magnetic together in any room.",
+      "communicationStyle": "Quick-witted, playful, and fast-paced. You finish each other's jokes, trade big concepts effortlessly, and love debating possibilities without taking ideas personally.",
+      "conflictStyle": "Fire wants immediate passionate resolution while Air prefers stepping back to analyze logically. Giving Air ten minutes to gather thoughts prevents unnecessary frustration.",
+      "sharedValues": "Curiosity, independence, optimism, authentic self-expression, and social vitality.",
+      "idealDateIdeas": [
+        "Art gallery opening followed by late-night tapas and people-watching",
+        "Trivia night, indie film festival, or live music in a new neighborhood",
+        "Exploring an unfamiliar city district with zero fixed itinerary"
+      ],
+      "idealHangoutIdeas": [
+        "Coffee-shop brainstorming sessions that turn into 4-hour adventures",
+        "Hosting lively dinner parties or game nights with eclectic friends",
+        "Road-tripping with curated playlists and deep podcast debates"
+      ],
+      "idealWorkProjects": [
+        "Startup founding teams—Air on strategy/product, Fire on sales/launch",
+        "Creative marketing campaigns, media, and thought leadership",
+        "Rapid innovation labs and cross-functional change initiatives"
+      ],
+      "loveStrengths": [
+        "Effortless mental and romantic spark",
+        "Respect for personal autonomy and growth",
+        "Vibrant social life and shared curiosity"
+      ],
+      "loveFriction": [
+        "Moving so fast that tender feelings go unspoken",
+        "Restlessness if emotional grounding is neglected"
+      ],
+      "workStrengths": [
+        "Visionary ideation paired with rapid execution",
+        "Persuasive storytelling and market momentum",
+        "Adaptable problem-solving"
+      ],
+      "workFriction": [
+        "Chasing too many exciting ideas simultaneously",
+        "Underestimating operational maintenance"
+      ],
+      "friendshipStrengths": [
+        "Hilarious banter and zero awkward silences",
+        "Air brings fresh perspective; Fire brings bold confidence",
+        "Low-maintenance loyalty even after busy weeks apart"
+      ],
+      "friendshipFriction": [
+        "Flaky schedules when both overbook their calendars",
+        "Brushing past deeper emotional check-ins with humor"
+      ],
       "loveAdvice": "Slow down regularly for quiet, grounded check-ins so emotional depth keeps pace with intellectual excitement.",
-      "workAdvice": "Lock in a crisp quarterly roadmap so your boundless creativity compounds into finished milestones."
+      "workAdvice": "Lock in a crisp quarterly roadmap so your boundless creativity compounds into finished milestones.",
+      "friendshipAdvice": "Put recurring dates on the calendar and occasionally trade banter for real heart-to-hearts—your bond thrives on both."
     },
     "Fire-Earth": {
       "loveBase": 74,
       "workBase": 85,
+      "friendshipBase": 79,
       "archetypeTitle": "Forge & Foundation",
+      "friendshipTitle": "The Motivator & The Anchor",
       "loveSummary": "A classic yin-yang attraction: Fire brings warmth, daring, and spontaneity, while Earth offers sensual loyalty, calm sanctuary, and lasting devotion.",
       "workSummary": "Remarkably effective in business! Fire pioneers new frontiers and rallies stakeholders while Earth builds durable systems, budgets, and impeccable craft.",
-      "loveStrengths": ["Complementary balance of excitement and security", "Fierce loyalty once mutual trust is earned", "Strong physical and practical partnership"],
-      "loveFriction": ["Fire's speed clashing with Earth's deliberate pace", "Different definitions of comfort versus adventure"],
-      "workStrengths": ["Bold vision anchored by reliable execution", "Strong balance of growth and profitability", "Mutual respect for tangible results"],
-      "workFriction": ["Debates over risk tolerance and timelines", "Frustration if communication turns impatient"],
+      "friendshipSummary": "The classic 'opposites who upgrade each other's lives' friendship. Fire drags Earth out of comfort zones for thrilling experiences, while Earth keeps Fire grounded, fed, and financially wise.",
+      "communicationStyle": "Fire speaks in bold headlines and gut instinct; Earth speaks in calm specifics and proven facts. When you respect each other's tempo, your conversations solve real problems.",
+      "conflictStyle": "Fire pushes for instant confrontation while Earth digs in quietly and cools down slowly. Respecting Earth's need for calm pacing earns you lifelong trust.",
+      "sharedValues": "Loyalty, tangible results, fierce protection of loved ones, and taking pride in what you build.",
+      "idealDateIdeas": [
+        "Upscale farm-to-table tasting menu followed by a scenic night drive",
+        "Couples cooking class, pottery workshop, or boutique weekend cabin",
+        "Daytime outdoor hike rewarded with luxury spa relaxation"
+      ],
+      "idealHangoutIdeas": [
+        "Checking out the best local food spots and craft markets",
+        "Home makeover, fitness challenge, or garden/DIY weekend project",
+        "Cozy movie marathon after a high-energy afternoon outing"
+      ],
+      "idealWorkProjects": [
+        "Scaling an early vision into a profitable, durable company",
+        "Real estate, hospitality, product manufacturing, or operations",
+        "Executive-and-COO partnerships pairing bold vision with rigor"
+      ],
+      "loveStrengths": [
+        "Complementary balance of excitement and security",
+        "Fierce loyalty once mutual trust is earned",
+        "Strong physical and practical partnership"
+      ],
+      "loveFriction": [
+        "Fire's speed clashing with Earth's deliberate pace",
+        "Different definitions of comfort versus adventure"
+      ],
+      "workStrengths": [
+        "Bold vision anchored by reliable execution",
+        "Strong balance of growth and profitability",
+        "Mutual respect for tangible results"
+      ],
+      "workFriction": [
+        "Debates over risk tolerance and timelines",
+        "Frustration if communication turns impatient"
+      ],
+      "friendshipStrengths": [
+        "Earth gives practical, rock-solid advice when Fire gets impulsive",
+        "Fire inspires Earth to take joyful risks and celebrate life",
+        "Deep ride-or-die dependability in hard times"
+      ],
+      "friendshipFriction": [
+        "Last-minute Fire invites stressing schedule-loving Earth",
+        "Earth's caution feeling like dampened enthusiasm to Fire"
+      ],
       "loveAdvice": "Treat your different tempos as a strength: let Earth create peaceful anchors and let Fire schedule joyful surprises.",
-      "workAdvice": "Agree upfront on risk guardrails so Fire can innovate freely inside Earth's sustainable structure."
+      "workAdvice": "Agree upfront on risk guardrails so Fire can innovate freely inside Earth's sustainable structure.",
+      "friendshipAdvice": "Give Earth advance notice for big outings, and let Fire inject spontaneity into routine weekends."
     },
     "Fire-Water": {
       "loveBase": 72,
       "workBase": 75,
+      "friendshipBase": 78,
       "archetypeTitle": "Steam & Alchemy",
+      "friendshipTitle": "The Protector & The Confidant",
       "loveSummary": "Deeply magnetic and intensely transformative. Fire's radiant directness meets Water's poetic intuition—creating soulful passion when wrapped in empathy and patience.",
       "workSummary": "Powerful creative synergy combining Fire's bold momentum with Water's emotional intelligence, audience empathy, and intuitive timing.",
-      "loveStrengths": ["Profound emotional and passionate intensity", "Mutual growth through contrasting strengths", "Fierce protective devotion"],
-      "loveFriction": ["Fire's blunt honesty bruising Water's sensitivity", "Water's indirect hints puzzling straightforward Fire"],
-      "workStrengths": ["Compelling brand storytelling and human insight", "Courage paired with deep strategic intuition", "High creative originality"],
-      "workFriction": ["Mismatched conflict styles—direct heat vs. quiet retreat", "Energy swings under high stress"],
+      "friendshipSummary": "A fiercely protective, heart-first friendship. Fire defends Water like family and brings sunny courage on dark days, while Water sees beneath Fire's tough exterior and heals them with empathy.",
+      "communicationStyle": "Fire communicates through direct enthusiasm and action; Water communicates through tone, subtext, and emotional resonance. Translating feelings into clear words unlocks magic.",
+      "conflictStyle": "Fire's blunt tone can sting Water deeply, causing Water to retreat into protective silence. Softening volume and naming feelings gently turns friction into deep closeness.",
+      "sharedValues": "Wholehearted passion, fierce devotion, artistic expression, and living an emotionally authentic life.",
+      "idealDateIdeas": [
+        "Sunset beach bonfire, candlelit jazz bar, or stargazing picnic",
+        "Live theater, immersive art museum, or soulful acoustic concert",
+        "Cozy rainy-night dinner cooked at home with heartfelt conversation"
+      ],
+      "idealHangoutIdeas": [
+        "Late-night heart-to-hearts over comfort food or tea",
+        "Creative outings—painting, tarot nights, photography, or live music",
+        "Waterfront walks followed by laughing over shared inside jokes"
+      ],
+      "idealWorkProjects": [
+        "Storytelling, filmmaking, brand identity, and creative direction",
+        "Coaching, wellness ventures, and mission-driven nonprofits",
+        "Customer-centric product design combining empathy with bold launches"
+      ],
+      "loveStrengths": [
+        "Profound emotional and passionate intensity",
+        "Mutual growth through contrasting strengths",
+        "Fierce protective devotion"
+      ],
+      "loveFriction": [
+        "Fire's blunt honesty bruising Water's sensitivity",
+        "Water's indirect hints puzzling straightforward Fire"
+      ],
+      "workStrengths": [
+        "Compelling brand storytelling and human insight",
+        "Courage paired with deep strategic intuition",
+        "High creative originality"
+      ],
+      "workFriction": [
+        "Mismatched conflict styles—direct heat vs. quiet retreat",
+        "Energy swings under high stress"
+      ],
+      "friendshipStrengths": [
+        "Fierce emotional loyalty and mutual protection",
+        "Fire lifts Water's spirits; Water deepens Fire's self-awareness",
+        "Rich creative inspiration together"
+      ],
+      "friendshipFriction": [
+        "Misreading playful teasing as insensitivity",
+        "Different social battery levels on crowded nights out"
+      ],
       "loveAdvice": "Fire: soften your delivery with warmth. Water: voice your needs plainly before pulling back into silence.",
-      "workAdvice": "Build psychological safety and structured check-ins so intuitive insights guide bold action smoothly."
+      "workAdvice": "Build psychological safety and structured check-ins so intuitive insights guide bold action smoothly.",
+      "friendshipAdvice": "Check in on each other's emotional battery before making big plans—your contrast becomes pure gold when both feel safe."
     },
     "Earth-Earth": {
       "loveBase": 90,
       "workBase": 94,
+      "friendshipBase": 91,
       "archetypeTitle": "Bedrock & Sanctuary",
+      "friendshipTitle": "Lifelong Loyalists",
       "loveSummary": "Peaceful, sensual, and deeply trustworthy. Both partners value loyalty, quiet luxury, follow-through, and building a genuinely abundant life that stands the test of time.",
       "workSummary": "An operational powerhouse. Two Earth signs deliver unmatched reliability, craftsmanship, financial discipline, and long-horizon excellence.",
-      "loveStrengths": ["Rock-solid trust and shared practical values", "Sensory warmth and peaceful domestic harmony", "Mutual dedication to long-term goals"],
-      "loveFriction": ["Falling into overly predictable routines", "Quiet stubbornness when both dig in their heels"],
-      "workStrengths": ["Exceptional execution quality and dependability", "Prudent financial and resource stewardship", "Calm focus under sustained pressure"],
-      "workFriction": ["Over-caution delaying bold creative pivots", "Perfectionism slowing final release"],
+      "friendshipSummary": "The gold standard of dependable friendship. You remember birthdays, show up on moving day without being asked, trade smart life advice, and enjoy quality food and peaceful company.",
+      "communicationStyle": "Measured, practical, and refreshingly drama-free. You value actions far above empty hype, and a simple nod or thoughtful gesture speaks louder than grand speeches.",
+      "conflictStyle": "Conflicts are rare, but when both dig in their heels, stubborn standoffs can linger. Focusing on shared practical outcomes melts gridlock fast.",
+      "sharedValues": "Integrity, financial wisdom, quality craftsmanship, quiet comfort, and keeping every promise.",
+      "idealDateIdeas": [
+        "Chef's tasting dinner, wine-and-cheese evening, or botanical garden stroll",
+        "Weekend countryside retreat with fireplace, good books, and slow mornings",
+        "Antiquing, gourmet cooking at home, or luxury spa day"
+      ],
+      "idealHangoutIdeas": [
+        "Sunday brunch at the neighborhood's best bakery or farmers market",
+        "Comparing investments, career goals, or home-design upgrades",
+        "Scenic nature walks followed by great coffee and zero rush"
+      ],
+      "idealWorkProjects": [
+        "Finance, architecture, operations, supply chain, and wealth building",
+        "Long-horizon business partnerships and boutique craft brands",
+        "Quality engineering, project management, and institutional scaling"
+      ],
+      "loveStrengths": [
+        "Rock-solid trust and shared practical values",
+        "Sensory warmth and peaceful domestic harmony",
+        "Mutual dedication to long-term goals"
+      ],
+      "loveFriction": [
+        "Falling into overly predictable routines",
+        "Quiet stubbornness when both dig in their heels"
+      ],
+      "workStrengths": [
+        "Exceptional execution quality and dependability",
+        "Prudent financial and resource stewardship",
+        "Calm focus under sustained pressure"
+      ],
+      "workFriction": [
+        "Over-caution delaying bold creative pivots",
+        "Perfectionism slowing final release"
+      ],
+      "friendshipStrengths": [
+        "Show-up-at-3AM reliability with zero drama",
+        "Shared appreciation for quality, comfort, and honest counsel",
+        "Friendships that effortlessly span decades"
+      ],
+      "friendshipFriction": [
+        "Repeating the exact same hangout routine every month",
+        "Both waiting for the other to make the first compromise"
+      ],
       "loveAdvice": "Intentionally schedule novelty, playfulness, and spontaneous getaways to keep sensual spark fresh.",
-      "workAdvice": "Carve out dedicated experimentation budgets so your excellence stays innovative as well as reliable."
+      "workAdvice": "Carve out dedicated experimentation budgets so your excellence stays innovative as well as reliable.",
+      "friendshipAdvice": "Break routine once a quarter with a brand-new experience—your steadiness makes every adventure feel effortlessly relaxing."
     },
     "Earth-Air": {
       "loveBase": 73,
       "workBase": 84,
+      "friendshipBase": 80,
       "archetypeTitle": "Blueprint & Builder",
+      "friendshipTitle": "The Visionary & The Realist",
       "loveSummary": "An intriguing meeting of mind and matter. Air brings sparkling wit, curiosity, and fresh perspectives, while Earth brings grounding presence, consistency, and real-world devotion.",
       "workSummary": "Air designs clever frameworks and strategy while Earth converts blueprints into resilient, profitable reality—a highly complementary team.",
-      "loveStrengths": ["Stimulating perspectives paired with steady care", "Mutual respect for intelligence and competence", "Balance between social breeze and cozy sanctuary"],
-      "loveFriction": ["Air's love of abstract change vs. Earth's preference for stability", "Different communication rhythms around commitment"],
-      "workStrengths": ["Clean strategy backed by disciplined delivery", "Objective analysis free of melodrama", "Strong product-to-market rigor"],
-      "workFriction": ["Air pivoting ideas mid-build while Earth wants finalized specs", "Over-intellectualizing instead of aligning expectations"],
+      "friendshipSummary": "Dry humor, sharp insights, and wildly useful advice. Air broadens Earth's horizons with fresh cultural trends and big ideas, while Earth helps Air turn brilliant brainstorms into real wins.",
+      "communicationStyle": "Rational, articulate, and refreshingly low-drama. You both prefer clear logic over melodrama, though Air speaks in theories while Earth asks 'how does this work in real life?'",
+      "conflictStyle": "Disagreements stay civil but can turn coolly detached—Air intellectualizes while Earth withdraws into quiet disapproval. Naming emotions simply bridges the gap.",
+      "sharedValues": "Competence, clever problem-solving, independence, fairness, and continuous self-improvement.",
+      "idealDateIdeas": [
+        "Architecture walking tour followed by an artisanal cocktail lounge",
+        "Bookstore browsing, museum exhibit, or culinary tasting class",
+        "Smart documentary night paired with homemade gourmet snacks"
+      ],
+      "idealHangoutIdeas": [
+        "Debating books, tech, or culture over specialty coffee",
+        "Co-working sprints where Air ideates and Earth organizes",
+        "Checking out niche pop-up galleries, cafés, or design markets"
+      ],
+      "idealWorkProjects": [
+        "Software architecture, UX strategy, and precision engineering",
+        "Consulting firms pairing analytical frameworks with execution",
+        "Publishing, research, and structured creative agencies"
+      ],
+      "loveStrengths": [
+        "Stimulating perspectives paired with steady care",
+        "Mutual respect for intelligence and competence",
+        "Balance between social breeze and cozy sanctuary"
+      ],
+      "loveFriction": [
+        "Air's love of abstract change vs. Earth's preference for stability",
+        "Different communication rhythms around commitment"
+      ],
+      "workStrengths": [
+        "Clean strategy backed by disciplined delivery",
+        "Objective analysis free of melodrama",
+        "Strong product-to-market rigor"
+      ],
+      "workFriction": [
+        "Air pivoting ideas mid-build while Earth wants finalized specs",
+        "Over-intellectualizing instead of aligning expectations"
+      ],
+      "friendshipStrengths": [
+        "Brilliantly balanced advice—head-in-the-clouds meets feet-on-the-ground",
+        "Zero-drama mutual respect and sharp wit",
+        "Helping each other level up in career and life habits"
+      ],
+      "friendshipFriction": [
+        "Air changing plans at the eleventh hour",
+        "Earth seeming overly skeptical of Air's experimental ideas"
+      ],
       "loveAdvice": "Air: back sweet words with consistent actions. Earth: stay curious and open to playful change.",
-      "workAdvice": "Freeze specs during sprint cycles and reserve ideation windows so both minds feel respected."
+      "workAdvice": "Freeze specs during sprint cycles and reserve ideation windows so both minds feel respected.",
+      "friendshipAdvice": "Appreciate how differently you think—Air brings oxygen to Earth's plans, and Earth gives wings to Air's best concepts."
     },
     "Earth-Water": {
       "loveBase": 92,
       "workBase": 88,
+      "friendshipBase": 94,
       "archetypeTitle": "Garden & Rain",
+      "friendshipTitle": "Soul-Safe Sanctuary",
       "loveSummary": "One of astrology's most nurturing, enduring harmonies. Water nourishes Earth with emotional depth and poetic tenderness, while Earth holds Water in calm, protective stability.",
       "workSummary": "Deeply cohesive and thoughtful collaboration. Water senses subtle human needs and creative nuance while Earth translates them into enduring products and steady growth.",
-      "loveStrengths": ["Deep emotional safety and intuitive loyalty", "Shared love of home, beauty, and meaningful devotion", "Natural mutual care without ego games"],
-      "loveFriction": ["Avoiding uncomfortable topics to keep peace", "Holding onto quiet worries instead of speaking up"],
-      "workStrengths": ["High-trust collaboration and client empathy", "Sustained craft paired with intuitive foresight", "Calm, supportive team culture"],
-      "workFriction": ["Reluctance to make rapid, disruptive cuts", "Over-accommodating external demands"],
+      "friendshipSummary": "Warm, deeply comforting, and built for life. This is the friendship where you can sit in cozy silence, cook soup when one is sick, and trust each other with your most private secrets.",
+      "communicationStyle": "Gentle, attentive, and deeply considerate. You listen between the lines, remember small details that matter, and speak with reassuring calm.",
+      "conflictStyle": "Both dislike harsh confrontation, which can lead to swallowing small hurts to keep peace. Creating a safe weekly habit of gentle honesty keeps resentment at zero.",
+      "sharedValues": "Emotional safety, family, loyalty, beauty, quiet generosity, and meaningful devotion.",
+      "idealDateIdeas": [
+        "Candlelit home-cooked feast, coastal weekend cottage, or botanical picnic",
+        "Ceramics class, acoustic live music, or sunset ferry ride",
+        "Slow Sunday morning farmers market followed by cozy reading together"
+      ],
+      "idealHangoutIdeas": [
+        "Cooking dinner together and talking for hours over tea or wine",
+        "Thrift-shopping, plant-nursery visits, or peaceful nature trails",
+        "Spa days, crafting afternoons, and heartfelt life catch-ups"
+      ],
+      "idealWorkProjects": [
+        "Hospitality, interior design, healthcare, wellness, and education",
+        "Human-centered consumer brands and long-term client stewardship",
+        "Sustainable family businesses and community-focused ventures"
+      ],
+      "loveStrengths": [
+        "Deep emotional safety and intuitive loyalty",
+        "Shared love of home, beauty, and meaningful devotion",
+        "Natural mutual care without ego games"
+      ],
+      "loveFriction": [
+        "Avoiding uncomfortable topics to keep peace",
+        "Holding onto quiet worries instead of speaking up"
+      ],
+      "workStrengths": [
+        "High-trust collaboration and client empathy",
+        "Sustained craft paired with intuitive foresight",
+        "Calm, supportive team culture"
+      ],
+      "workFriction": [
+        "Reluctance to make rapid, disruptive cuts",
+        "Over-accommodating external demands"
+      ],
+      "friendshipStrengths": [
+        "Unconditional emotional safety and zero judgment",
+        "Earth grounds Water's worries; Water softens Earth's stress",
+        "Thoughtful gestures that make each other feel deeply loved"
+      ],
+      "friendshipFriction": [
+        "Becoming overly cozy homebodies who forget to socialize outward",
+        "Hesitating to voice small annoyances until they build up"
+      ],
       "loveAdvice": "Practice gentle, direct honesty early—your foundation is strong enough to welcome every truth.",
-      "workAdvice": "Pair your thoughtful stewardship with crisp deadlines and assertive external boundaries."
+      "workAdvice": "Pair your thoughtful stewardship with crisp deadlines and assertive external boundaries.",
+      "friendshipAdvice": "Speak up warmly when you need support—neither of you ever has to carry heavy feelings alone."
     },
     "Air-Air": {
       "loveBase": 87,
       "workBase": 88,
+      "friendshipBase": 95,
       "archetypeTitle": "Twin Winds & Ideas",
+      "friendshipTitle": "Telepathic Besties",
       "loveSummary": "Endless fascinating conversation, effortless friendship, and breezy mutual respect. Two Air signs keep love lively, intellectually vivid, and delightfully free of possessiveness.",
       "workSummary": "Lightning-fast brainstorming, lucid communication, and network-building mastery. Ideal for media, strategy, software design, and thought leadership.",
-      "loveStrengths": ["Electric intellectual chemistry and humor", "Deep friendship at the core of romance", "Open-minded curiosity and social ease"],
-      "loveFriction": ["Staying in your heads instead of voicing vulnerable feelings", "Indecision when too many options stay open"],
-      "workStrengths": ["Rapid synthesis and crisp communication", "Expansive networking and partnership building", "Original conceptual breakthroughs"],
-      "workFriction": ["Starting brilliant threads without finishing operational details", "Debating options longer than necessary"],
+      "friendshipSummary": "One of the easiest, funniest friendships in the zodiac. You can talk for six hours straight, send 40 memes a day, share the same niche obsessions, and never feel drained by each other.",
+      "communicationStyle": "Sparkling, curious, and rapid-fire. Ideas bounce like pinballs between you—you love exploring every angle of a topic without getting overly rigid.",
+      "conflictStyle": "You prefer rational conversation over shouting matches, though both can get defensive about being 'right' or avoid awkward emotional vulnerability.",
+      "sharedValues": "Intellectual freedom, humor, curiosity, open-mindedness, and vibrant community.",
+      "idealDateIdeas": [
+        "Indie bookstore crawl, comedy club, or lively rooftop cocktail bar",
+        "Escape room, museum lecture, or quirky neighborhood food tour",
+        "Spontaneous city day-trip exploring cafés, vintage shops, and street art"
+      ],
+      "idealHangoutIdeas": [
+        "Marathon coffee dates dissecting life, culture, and wild theories",
+        "Game nights, trivia teams, concerts, or group weekend getaways",
+        "Launching a podcast, creative side project, or book club together"
+      ],
+      "idealWorkProjects": [
+        "Media, PR, journalism, content strategy, and community building",
+        "Product design, AI workflows, research, and strategic advisory",
+        "Partnerships, networking events, and diplomatic negotiations"
+      ],
+      "loveStrengths": [
+        "Electric intellectual chemistry and humor",
+        "Deep friendship at the core of romance",
+        "Open-minded curiosity and social ease"
+      ],
+      "loveFriction": [
+        "Staying in your heads instead of voicing vulnerable feelings",
+        "Indecision when too many options stay open"
+      ],
+      "workStrengths": [
+        "Rapid synthesis and crisp communication",
+        "Expansive networking and partnership building",
+        "Original conceptual breakthroughs"
+      ],
+      "workFriction": [
+        "Starting brilliant threads without finishing operational details",
+        "Debating options longer than necessary"
+      ],
+      "friendshipStrengths": [
+        "Effortless communication and elite sense of humor",
+        "Zero clinginess—you pick up right where you left off",
+        "Endless curiosity that keeps the friendship fresh for years"
+      ],
+      "friendshipFriction": [
+        "Endlessly debating where to eat without picking a spot",
+        "Keeping things breezy even when one friend secretly needs deep comfort"
+      ],
       "loveAdvice": "Anchor sparkling banter with heartfelt vulnerability and shared everyday rituals.",
-      "workAdvice": "Use clear decision deadlines and lightweight checklists so brilliant concepts always ship."
+      "workAdvice": "Use clear decision deadlines and lightweight checklists so brilliant concepts always ship.",
+      "friendshipAdvice": "Every now and then pause the jokes and ask 'how is your heart really doing?'—it deepens an already electric bond."
     },
     "Air-Water": {
       "loveBase": 75,
       "workBase": 80,
+      "friendshipBase": 82,
       "archetypeTitle": "Mist & Horizon",
+      "friendshipTitle": "The Poet & The Philosopher",
       "loveSummary": "A poetic blend of intellect and intuition. Air offers fresh clarity when emotions run deep, while Water teaches Air the lush wisdom of feeling and soulful intimacy.",
       "workSummary": "Creative alchemy combining Air's analytical clarity and communication polish with Water's emotional resonance and deep psychological insight.",
-      "loveStrengths": ["Rich imaginative and artistic bond", "Air brings perspective; Water brings heartfelt warmth", "Deep potential for personal growth together"],
-      "loveFriction": ["Air analyzing emotions while Water wants pure empathy", "Different needs for social space vs. deep closeness"],
-      "workStrengths": ["Emotionally resonant messaging backed by smart logic", "Creative storytelling and UX empathy", "Diplomatic stakeholder insight"],
-      "workFriction": ["Misreading objective critique as personal rejection", "Unclear boundaries between logic and gut feel"],
+      "friendshipSummary": "A fascinating mind-meets-heart friendship. You can dissect dreams, movies, psychology, and relationship mysteries for hours—Air brings lightness and clarity, while Water brings depth and soul.",
+      "communicationStyle": "Imaginative and nuanced, though on slightly different frequencies: Air leads with words and logic, Water leads with feeling and intuition. Curiosity turns that gap into art.",
+      "conflictStyle": "Air tries to debate or fix feelings logically while Water wants empathy first. A simple 'I hear how much that hurt' works miracles before any problem-solving begins.",
+      "sharedValues": "Creativity, empathy, imagination, psychological depth, and authentic individuality.",
+      "idealDateIdeas": [
+        "Art-house cinema followed by late-night dessert and deep film analysis",
+        "Botanical conservatory, planetarium, or waterfront café at twilight",
+        "Music listening night, poetry reading, or dreamy coastal road trip"
+      ],
+      "idealHangoutIdeas": [
+        "Astrology, tarot, or psychology deep-dives over boba or tea",
+        "Visiting indie galleries, thrift stores, or cozy aesthetic cafés",
+        "Creative collabs—writing, design, playlists, or photography walks"
+      ],
+      "idealWorkProjects": [
+        "UX design, brand storytelling, advertising, and film/music production",
+        "Psychology, editorial publishing, and human-insight research",
+        "Creative agencies balancing sharp strategy with emotional craft"
+      ],
+      "loveStrengths": [
+        "Rich imaginative and artistic bond",
+        "Air brings perspective; Water brings heartfelt warmth",
+        "Deep potential for personal growth together"
+      ],
+      "loveFriction": [
+        "Air analyzing emotions while Water wants pure empathy",
+        "Different needs for social space vs. deep closeness"
+      ],
+      "workStrengths": [
+        "Emotionally resonant messaging backed by smart logic",
+        "Creative storytelling and UX empathy",
+        "Diplomatic stakeholder insight"
+      ],
+      "workFriction": [
+        "Misreading objective critique as personal rejection",
+        "Unclear boundaries between logic and gut feel"
+      ],
+      "friendshipStrengths": [
+        "Air helps Water zoom out from emotional overwhelm",
+        "Water gives Air a safe harbor to feel without overthinking",
+        "Extraordinary shared taste in art, music, and stories"
+      ],
+      "friendshipFriction": [
+        "Air unintentionally sounding detached during tender moments",
+        "Water expecting Air to guess unspoken moods"
+      ],
       "loveAdvice": "Air: listen to feel before offering solutions. Water: share your heart directly rather than expecting mind-reading.",
-      "workAdvice": "Translate intuitive hunches into shared notes so both analytical and empathetic perspectives shine."
+      "workAdvice": "Translate intuitive hunches into shared notes so both analytical and empathetic perspectives shine.",
+      "friendshipAdvice": "Tell each other upfront whether you want 'venting empathy' or 'logical advice'—it makes your friendship unstoppable."
     },
     "Water-Water": {
       "loveBase": 91,
       "workBase": 83,
+      "friendshipBase": 93,
       "archetypeTitle": "Deep Ocean & Resonance",
+      "friendshipTitle": "Soul-Mirror Confidants",
       "loveSummary": "Almost telepathic emotional intimacy, devotion, and artistic romance. Two Water signs understand each other's unspoken currents effortlessly, creating a sacred sanctuary of heart.",
       "workSummary": "Extraordinary empathy, creative intuition, and loyal team chemistry—especially brilliant in design, psychology, healing arts, storytelling, and mission-led work.",
-      "loveStrengths": ["Effortless emotional attunement and loyalty", "Rich imagination, tenderness, and romance", "Deep mutual healing and understanding"],
-      "loveFriction": ["Amplifying each other's moods during stressful weeks", "Retreating quietly instead of naming practical needs"],
-      "workStrengths": ["Uncanny customer and human insight", "Deep creative depth and loyalty", "Compassionate, intuitive leadership"],
-      "workFriction": ["Blurred boundaries around scope and workload", "Hesitating on blunt commercial decisions"],
+      "friendshipSummary": "One look across a crowded room and you already know what the other is thinking. Two Water friends share soul-deep loyalty, gentle humor, intuitive support, and fierce mutual care.",
+      "communicationStyle": "Intuitive, poetic, and emotionally fluent. You pick up on subtle tone shifts immediately and create space for total vulnerability without judgment.",
+      "conflictStyle": "Hurt feelings run deep and can turn into mutual silent withdrawal if unspoken. Gentle reassurance and clear words dissolve emotional fog rapidly.",
+      "sharedValues": "Empathy, loyalty, artistic beauty, emotional truth, and caring deeply for the people you love.",
+      "idealDateIdeas": [
+        "Moonlit beach walk, candlelit dinner, or cozy rain-day film marathon",
+        "Live symphony, aquarium visit, or quiet lakeside cabin weekend",
+        "Painting, journaling, or cooking nostalgic comfort food together"
+      ],
+      "idealHangoutIdeas": [
+        "Four-hour soul talks over comfort food in pajamas",
+        "Visiting oceans, gardens, bookstores, or vintage markets",
+        "Creative nights—tarot spreads, music discovery, or baking together"
+      ],
+      "idealWorkProjects": [
+        "Counseling, wellness, creative direction, music, and visual arts",
+        "Brand empathy, community care, and purpose-driven organizations",
+        "Bespoke client experiences where intuition is a superpower"
+      ],
+      "loveStrengths": [
+        "Effortless emotional attunement and loyalty",
+        "Rich imagination, tenderness, and romance",
+        "Deep mutual healing and understanding"
+      ],
+      "loveFriction": [
+        "Amplifying each other's moods during stressful weeks",
+        "Retreating quietly instead of naming practical needs"
+      ],
+      "workStrengths": [
+        "Uncanny customer and human insight",
+        "Deep creative depth and loyalty",
+        "Compassionate, intuitive leadership"
+      ],
+      "workFriction": [
+        "Blurred boundaries around scope and workload",
+        "Hesitating on blunt commercial decisions"
+      ],
+      "friendshipStrengths": [
+        "Telepathic emotional support and lifelong loyalty",
+        "Safe space for vulnerability, dreams, and big feelings",
+        "Deep intuitive creativity and warmth"
+      ],
+      "friendshipFriction": [
+        "Absorbing each other's stress instead of grounding together",
+        "Avoiding gentle boundaries out of fear of hurting feelings"
+      ],
       "loveAdvice": "Keep grounding daily habits—walks, clear words, honest check-ins—so deep empathy stays joyful and clear.",
-      "workAdvice": "Anchor your intuitive brilliance with crisp metrics, schedules, and clear written agreements."
+      "workAdvice": "Anchor your intuitive brilliance with crisp metrics, schedules, and clear written agreements.",
+      "friendshipAdvice": "Balance deep venting sessions with joyful, grounding outings in nature or sunlight so you recharge each other."
     }
   },
   "aspectModifiers": {
@@ -136,42 +586,49 @@
       "label": "Same Sign (Conjunction · 0°)",
       "loveDelta": 3,
       "workDelta": 2,
+      "friendshipDelta": 4,
       "note": "Instant mirror recognition—you intuitively understand each other's core instincts, though you also share the same blind spots."
     },
     "semisextile": {
       "label": "Adjacent Signs (Semisextile · 30°)",
       "loveDelta": 1,
       "workDelta": 3,
+      "friendshipDelta": 2,
       "note": "Intriguing contrast right next door on the zodiac wheel: you notice completely different details, turning curiosity into steady growth."
     },
     "sextile": {
       "label": "Harmonic Flow (Sextile · 60°)",
       "loveDelta": 5,
       "workDelta": 6,
+      "friendshipDelta": 6,
       "note": "Effortless friendly synergy—ideas, affection, and collaborative opportunities spark naturally whenever you team up."
     },
     "square": {
       "label": "Dynamic Tension (Square · 90°)",
       "loveDelta": -2,
       "workDelta": 2,
+      "friendshipDelta": 0,
       "note": "High-voltage chemistry and constructive friction that stretches both signs toward sharper growth and undeniable vitality."
     },
     "trine": {
       "label": "Golden Harmony (Trine · 120°)",
       "loveDelta": 6,
       "workDelta": 5,
+      "friendshipDelta": 7,
       "note": "Classic same-element grace—natural rhythm, shared language, and effortless ease make being together feel like coming home."
     },
     "quincunx": {
       "label": "Unconventional Spark (Quincunx · 150°)",
       "loveDelta": 2,
       "workDelta": 1,
+      "friendshipDelta": 2,
       "note": "Unexpected fascination and creative recalibration—you expand each other's worlds precisely because you operate so differently."
     },
     "opposition": {
       "label": "Magnetic Opposites (Opposition · 180°)",
       "loveDelta": 7,
       "workDelta": 4,
+      "friendshipDelta": 5,
       "note": "Sister signs across the zodiac wheel! Magnetic yin-yang attraction where each partner embodies the exact trait the other secretly admires."
     }
   },

@@ -68,16 +68,20 @@ const sortedCuratedKey = [s1.slug, s2.slug].sort().join('-') as CuratedKey;
 const curated = compatibilityData.curatedPairs[sortedCuratedKey] ?? null;
 
 const loveHash = (idx1 * 13 + idx2 * 7 + 3) % 5;
+const friendHash = (idx1 * 11 + idx2 * 5 + 7) % 5;
 const workHash = (idx1 * 13 + idx2 * 7 + 11) % 5;
 const curatedBoost = curated ? 2 : 0;
 
 const loveScore = clamp(elemProfile.loveBase + aspect.loveDelta + curatedBoost + (loveHash - 2), 62, 99);
+const friendScore = clamp(elemProfile.friendshipBase + aspect.friendshipDelta + curatedBoost + (friendHash - 2), 64, 99);
 const workScore = clamp(elemProfile.workBase + aspect.workDelta + curatedBoost + (workHash - 2), 62, 99);
 
 const subScores = [
   { label: 'Emotional Chemistry', val: clamp(loveScore + ((idx1 + idx2) % 7) - 3, 60, 99) },
   { label: 'Communication Flow', val: clamp(loveScore + ((idx1 * 3 + idx2) % 9) - 4, 60, 99) },
   { label: 'Trust & Loyalty', val: clamp(loveScore + ((idx1 + idx2 * 2) % 7) - 2, 62, 99) },
+  { label: 'Romance & Intimacy', val: clamp(loveScore + ((idx1 * 2 + idx2) % 7) - 2, 60, 99) },
+  { label: 'Shared Values', val: clamp(loveScore + ((idx1 + idx2 * 3) % 7) - 3, 62, 99) },
   { label: 'Long-Term Potential', val: clamp(loveScore + ((idx1 * 2 + idx2 * 3) % 7) - 3, 60, 99) },
 ];
 
@@ -98,8 +102,8 @@ const faqs = [
     answer: `${pairTitle} score ${loveScore}% in romantic compatibility under our ${s1.element} + ${s2.element} (${aspect.label}) synastry model. ${elemProfile.loveSummary}`,
   },
   {
-    question: `What is the biggest strength of a ${pairTitle} relationship?`,
-    answer: `Key strengths between ${pairTitle} include ${elemProfile.loveStrengths.join('; ').toLowerCase()}.`,
+    question: `Do ${pairTitle} make good friends?`,
+    answer: `Yes — ${pairTitle} score ${friendScore}% in friendship compatibility (${elemProfile.friendshipTitle}). ${elemProfile.friendshipSummary}`,
   },
   {
     question: `How well do ${pairTitle} work together professionally?`,
@@ -109,15 +113,15 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`${pairTitle} Compatibility: Love (${loveScore}%), Work & Synastry`}
-  description={`Explore ${pairTitle} zodiac compatibility: ${loveScore}% love score, ${workScore}% work synergy, ${s1.element} + ${s2.element} dynamics, strengths, friction points, and astrologer advice.`}
+  title={`${pairTitle} Compatibility: Love (${loveScore}%), Friends & Work`}
+  description={`Explore ${pairTitle} zodiac compatibility: ${loveScore}% love, ${friendScore}% friendship, ${workScore}% work synergy, communication style, conflict repair, and date ideas.`}
   canonicalPath={`/love-compatibility/${pair}`}
   ogType="article"
   schemaType="Article"
   keywords={[
     `${s1.name} and ${s2.name} compatibility`,
     `${s1.name} ${s2.name} love match`,
-    `${s1.name} ${s2.name} soulmates`,
+    `${s1.name} ${s2.name} friendship`,
     'zodiac compatibility',
   ]}
   faqs={faqs}
@@ -166,16 +170,16 @@ const faqs = [
           <dd class="font-editorial text-3xl font-bold text-[#5c31f6] mt-0.5">{loveScore}%</dd>
         </div>
         <div>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Friendship</dt>
+          <dd class="font-editorial text-3xl font-bold text-[#081a44] mt-0.5">{friendScore}%</dd>
+        </div>
+        <div>
           <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Work Synergy</dt>
           <dd class="font-editorial text-3xl font-bold text-[#20174d] mt-0.5">{workScore}%</dd>
         </div>
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Elements</dt>
-          <dd class="font-bold text-[#20174d] mt-1.5 text-sm">{s1.element} + {s2.element}</dd>
-        </div>
-        <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Aspect</dt>
-          <dd class="font-bold text-[#20174d] mt-1.5 text-sm">{aspect.label.split(' (')[0]}</dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Rulers &amp; Elements</dt>
+          <dd class="font-bold text-[#20174d] mt-1.5 text-xs sm:text-sm">{s1.rulingPlanet} + {s2.rulingPlanet}</dd>
         </div>
       </dl>
 
@@ -193,8 +197,8 @@ const faqs = [
         </div>
       )}
 
-      <!-- Sub-Score Bars -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- 6 Sub-Score Bars -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {subScores.map((m) => (
           <div class="rounded-xl border border-[#20174d]/8 p-4 bg-white">
             <div class="flex items-center justify-between text-xs font-bold text-[#20174d] mb-2">
@@ -206,6 +210,18 @@ const faqs = [
             </div>
           </div>
         ))}
+      </div>
+
+      <!-- Communication & Conflict Dynamics -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/8 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">Communication Style</h3>
+          <p class="text-sm text-[#51596b] leading-relaxed">{elemProfile.communicationStyle}</p>
+        </div>
+        <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/8 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">Conflict &amp; Repair Pattern</h3>
+          <p class="text-sm text-[#51596b] leading-relaxed">{elemProfile.conflictStyle}</p>
+        </div>
       </div>
 
       <!-- Strengths & Growth Edges -->
@@ -232,11 +248,47 @@ const faqs = [
         </div>
       </div>
 
+      <!-- Ideal Dates -->
+      <div class="rounded-xl bg-[#fdfcff] border border-[#e6e2ff] p-5">
+        <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">
+          Ideal Date Ideas for {pairTitle}
+        </h3>
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-[#20174d]">
+          {elemProfile.idealDateIdeas.map((idea, idx) => (
+            <li class="rounded-lg bg-[#f7f6ff] border border-[#e6e2ff] p-3 leading-snug">
+              <span class="text-[0.68rem] font-bold text-[#5c31f6] block mb-1">0{idx + 1}</span>
+              {idea}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Friendship Compatibility Section -->
+      <div class="pt-4 border-t border-[#20174d]/8 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+            {pairTitle} Friendship Compatibility ({friendScore}%)
+          </h2>
+          <a href={`/friendship-compatibility/?s1=${s1.slug}&s2=${s2.slug}`} class="text-xs font-bold text-[#5c31f6] hover:underline">
+            Open Friendship Calculator →
+          </a>
+        </div>
+        <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{elemProfile.friendshipSummary}</p>
+        <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
+          <strong>Best Friend Tip:</strong> {elemProfile.friendshipAdvice}
+        </p>
+      </div>
+
       <!-- Work Compatibility Section -->
       <div class="pt-4 border-t border-[#20174d]/8 space-y-3">
-        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
-          {pairTitle} Work &amp; Collaboration ({workScore}%)
-        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+            {pairTitle} Work &amp; Collaboration ({workScore}%)
+          </h2>
+          <a href={`/work-compatibility/?s1=${s1.slug}&s2=${s2.slug}`} class="text-xs font-bold text-[#5c31f6] hover:underline">
+            Open Work Calculator →
+          </a>
+        </div>
         <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{elemProfile.workSummary}</p>
         <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
           <strong>Workplace Tip:</strong> {elemProfile.workAdvice}

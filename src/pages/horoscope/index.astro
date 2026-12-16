@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
+import NewsletterModal from '../../components/NewsletterModal.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
 import { getDailyItem, getFormattedUtcDate } from '../../utils/dailyRotation';
 
@@ -70,4 +71,8 @@ const signsWithDaily = zodiacSigns.map((sign) => ({
   </section>
 
   <DiscoverUniverse />
+  <NewsletterModal
+    heading="Get Tomorrow's Horoscope in Your Inbox"
+    description="Receive your sign's daily love, career, and cosmic energy forecast every morning—free."
+  />
 </BaseLayout>

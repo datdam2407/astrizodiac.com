@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterModal from '../components/NewsletterModal.astro';
 import { tarotToolCards } from '../data/tarot/index';
 ---
 
@@ -121,6 +122,11 @@ import { tarotToolCards } from '../data/tarot/index';
       </a>
     </div>
   </section>
+
+  <NewsletterModal
+    heading="Join our Newsletter!"
+    description="Get daily tarot prompts, personalized horoscopes, and new-moon spreads delivered free every week."
+  />
 
   <script define:vars={{ tarotCards: tarotToolCards }}>
     const spreads = {

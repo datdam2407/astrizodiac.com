@@ -1,0 +1,284 @@
+{
+  "petTypes": [
+    {
+      "slug": "dog",
+      "name": "Dog",
+      "emoji": "🐶",
+      "tagline": "Loyal Adventure & Heart-First Companion",
+      "elementScores": { "Fire": 95, "Earth": 91, "Air": 84, "Water": 90 },
+      "energyLevel": "Medium to High",
+      "careRhythm": "Daily walks, active play, structured affection, and steady routine",
+      "bondStyle": "Dogs mirror your emotional state and thrive on shared rituals—whether trail runs for Fire signs or cozy couch evenings for Earth and Water signs."
+    },
+    {
+      "slug": "cat",
+      "name": "Cat",
+      "emoji": "🐱",
+      "tagline": "Intuitive Sanctuary & Independent Grace",
+      "elementScores": { "Fire": 81, "Earth": 94, "Air": 91, "Water": 96 },
+      "energyLevel": "Calm with Playful Bursts",
+      "careRhythm": "Respectful boundaries, cozy sunlit perches, interactive wand play, and quiet devotion",
+      "bondStyle": "Cats reward patience and subtle emotional attunement. They love choosing you on their own terms and bring serene, meditative energy into a home."
+    },
+    {
+      "slug": "bird",
+      "name": "Bird (Parrot / Parakeet)",
+      "emoji": "🦜",
+      "tagline": "Witty Chatter & Clever Social Spirit",
+      "elementScores": { "Fire": 88, "Earth": 76, "Air": 96, "Water": 82 },
+      "energyLevel": "Curious & Expressive",
+      "careRhythm": "Daily vocal interaction, puzzle toys, bright daylight space, and mental enrichment",
+      "bondStyle": "Birds bond deeply through voice, mimicry, and clever play—making them extraordinary matches for expressive, communicative signs."
+    },
+    {
+      "slug": "rabbit",
+      "name": "Rabbit / Guinea Pig",
+      "emoji": "🐰",
+      "tagline": "Gentle Affection & Cozy Routine",
+      "elementScores": { "Fire": 75, "Earth": 93, "Air": 83, "Water": 94 },
+      "energyLevel": "Gentle & Playful",
+      "careRhythm": "Quiet floor-level bonding, fresh greens, gentle handling, and calm spaces",
+      "bondStyle": "Small furry companions flourish in tender, predictable homes where trust is built softly through fresh treats and calm presence."
+    },
+    {
+      "slug": "fish-reptile",
+      "name": "Aquarium Fish / Turtle / Reptile",
+      "emoji": "🐠",
+      "tagline": "Zen Aesthetics & Mindful Observation",
+      "elementScores": { "Fire": 74, "Earth": 90, "Air": 88, "Water": 95 },
+      "energyLevel": "Tranquil & Low-Noise",
+      "careRhythm": "Precision habitat care, soothing water/light design, and serene observation",
+      "bondStyle": "Aquatic and reptile companions turn your home into a living sanctuary—ideal for signs who love aesthetic habitats, calm focus, and peaceful rituals."
+    },
+    {
+      "slug": "horse",
+      "name": "Horse / Outdoor Companion",
+      "emoji": "🐴",
+      "tagline": "Noble Freedom & Spirit-Level Trust",
+      "elementScores": { "Fire": 96, "Earth": 92, "Air": 85, "Water": 87 },
+      "energyLevel": "High & Spirited",
+      "careRhythm": "Open-air movement, confident leadership, grooming rituals, and mutual respect",
+      "bondStyle": "Horses respond to calm confidence and authentic emotional presence, creating an unforgettable bond of freedom and grounded trust."
+    }
+  ],
+  "humanSignGuides": {
+    "aries": {
+      "ownerStyle": "Energetic Trailblazer & Playful Coach",
+      "idealPetEnergy": "Bold, athletic, curious, and always ready for the next outdoor mission.",
+      "topPetTypes": ["Dog", "Horse", "Bird"],
+      "topDogBreeds": ["Australian Shepherd", "Boxer", "Jack Russell Terrier", "Vizsla"],
+      "topCatBreeds": ["Bengal", "Abyssinian", "Savannah"],
+      "smallPetPicks": ["Energetic Conure Parrot", "Ferret"],
+      "bondingRitual": "Morning runs, agility games, fetch sessions, and teaching high-energy tricks.",
+      "careStrength": "You bring boundless enthusiasm, fierce protection, and fearless advocacy for your pet's health.",
+      "watchOut": "Avoid rushing slow-warming or shy pets—give them patient decompression time after exciting outings.",
+      "bestPetSigns": ["leo", "sagittarius", "gemini", "aquarius"]
+    },
+    "taurus": {
+      "ownerStyle": "Devoted Nurturer & Comfort Connoisseur",
+      "idealPetEnergy": "Affectionate, tactile, calm, food-motivated, and happiest lounging beside you.",
+      "topPetTypes": ["Dog", "Cat", "Rabbit"],
+      "topDogBreeds": ["Cavalier King Charles Spaniel", "English Bulldog", "Golden Retriever", "Basset Hound"],
+      "topCatBreeds": ["Ragdoll", "British Shorthair", "Persian"],
+      "smallPetPicks": ["Holland Lop Rabbit", "Guinea Pig Pair"],
+      "bondingRitual": "Slow brushing sessions, gourmet homemade pet treats, and cozy sofa naps.",
+      "careStrength": "Rock-solid consistency—your pet never misses a meal, vet checkup, or plush cozy bed.",
+      "watchOut": "Watch those extra treats! Your generosity with snacks can quickly turn into a chubby companion.",
+      "bestPetSigns": ["virgo", "capricorn", "cancer", "pisces"]
+    },
+    "gemini": {
+      "ownerStyle": "Clever Communicator & Enrichment Curator",
+      "idealPetEnergy": "Smart, vocal, expressive, mischievous, and eager to learn new tricks.",
+      "topPetTypes": ["Bird", "Cat", "Dog"],
+      "topDogBreeds": ["Border Collie", "Poodle", "Corgi", "Papillon"],
+      "topCatBreeds": ["Siamese", "Oriental Shorthair", "Cornish Rex"],
+      "smallPetPicks": ["African Grey / Budgie", "Clever Pet Rats"],
+      "bondingRitual": "Puzzle feeders, talking to your pet throughout the day, and rotating novel toys.",
+      "careStrength": "You keep your companion mentally stimulated, entertained, and socially confident.",
+      "watchOut": "Pets love predictable feeding and walk times even when your own social calendar changes.",
+      "bestPetSigns": ["libra", "aquarius", "aries", "leo"]
+    },
+    "cancer": {
+      "ownerStyle": "Soulful Caretaker & Protective Homebody",
+      "idealPetEnergy": "Cuddly, emotionally intuitive, devoted, and happiest curled close at home.",
+      "topPetTypes": ["Cat", "Dog", "Rabbit"],
+      "topDogBreeds": ["Golden Retriever", "Pomeranian", "Bichon Frise", "Labrador Retriever"],
+      "topCatBreeds": ["Maine Coon", "Scottish Fold", "Ragdoll"],
+      "smallPetPicks": ["Mini Rex Rabbit", "Betta Aquascape"],
+      "bondingRitual": "Evening cuddle rituals, gentle baby talk, and creating a cozy nest in every room.",
+      "careStrength": "You sense the tiniest shift in your pet's mood or appetite before anyone else notices.",
+      "watchOut": "Encourage gentle independence so your beloved companion does not develop separation anxiety.",
+      "bestPetSigns": ["pisces", "scorpio", "taurus", "virgo"]
+    },
+    "leo": {
+      "ownerStyle": "Proud Champion & Warm-Hearted Entertainer",
+      "idealPetEnergy": "Charismatic, affectionate, confident, and thrilled to soak up adoration.",
+      "topPetTypes": ["Dog", "Horse", "Cat"],
+      "topDogBreeds": ["Pomeranian", "Golden Retriever", "Samoyed", "Dachshund"],
+      "topCatBreeds": ["Maine Coon", "Norwegian Forest Cat", "Turkish Angora"],
+      "smallPetPicks": ["Sun Conure", "Show-Stopping Fancy Goldfish"],
+      "bondingRitual": "Playful photoshoots, sunny park strolls where everyone says hi, and lavish praise.",
+      "careStrength": "Your pet feels like absolute royalty—spoiled with love, warmth, and top-tier care.",
+      "watchOut": "Remember that grooming-heavy breeds need daily brushing behind the glamorous looks!",
+      "bestPetSigns": ["aries", "sagittarius", "libra", "gemini"]
+    },
+    "virgo": {
+      "ownerStyle": "Mindful Steward & Precision Caretaker",
+      "idealPetEnergy": "Clean, intelligent, trainable, well-mannered, and appreciative of calm order.",
+      "topPetTypes": ["Cat", "Dog", "Aquarium Fish / Turtle / Reptile"],
+      "topDogBreeds": ["Shiba Inu", "Poodle", "Greyhound", "Shetland Sheepdog"],
+      "topCatBreeds": ["Russian Blue", "Chartreux", "Domestic Shorthair"],
+      "smallPetPicks": ["Planted Freshwater Aquarium", "Litter-Trained House Rabbit"],
+      "bondingRitual": "Positive-reinforcement training, impeccably balanced nutrition, and quiet grooming routines.",
+      "careStrength": "You research the best ingredients, track health milestones, and raise remarkably calm pets.",
+      "watchOut": "Let go of perfection over shedding hair or muddy paws—messy zoomies are part of pure joy.",
+      "bestPetSigns": ["taurus", "capricorn", "cancer", "scorpio"]
+    },
+    "libra": {
+      "ownerStyle": "Graceful Companion & Harmony Maker",
+      "idealPetEnergy": "Sweet-natured, sociable, charming, and thriving in peaceful aesthetic spaces.",
+      "topPetTypes": ["Cat", "Dog", "Bird"],
+      "topDogBreeds": ["Cavalier King Charles Spaniel", "Bichon Frise", "Whippet", "Bernese Mountain Dog"],
+      "topCatBreeds": ["Birman", "Ragdoll", "Turkish Van"],
+      "smallPetPicks": ["Pair of Lovebirds", "Lionhead Rabbit"],
+      "bondingRitual": "Matching cozy accessories, calm café patio visits, and gentle affection.",
+      "careStrength": "You create a serene, loving household where pets feel peaceful and socially adored.",
+      "watchOut": "Stay firm on gentle boundaries during training—saying 'no' kindly actually helps pets feel secure.",
+      "bestPetSigns": ["gemini", "aquarius", "leo", "sagittarius"]
+    },
+    "scorpio": {
+      "ownerStyle": "Fiercely Loyal Guardian & Intuitive Whisperer",
+      "idealPetEnergy": "Deeply bonded, soulful, watchful, and fiercely devoted to their chosen human.",
+      "topPetTypes": ["Cat", "Dog", "Aquarium Fish / Turtle / Reptile"],
+      "topDogBreeds": ["Doberman", "German Shepherd", "Rottweiler", "Black Labrador"],
+      "topCatBreeds": ["Bombay", "Sphynx", "Russian Blue"],
+      "smallPetPicks": ["Bearded Dragon / Gecko", "Midnight Betta Aquarium"],
+      "bondingRitual": "Quiet eye-contact trust building, late-night companionship, and one-on-one adventures.",
+      "careStrength": "Once you adopt a rescue or shy animal, your patience transforms them into your soulmate.",
+      "watchOut": "Socialize protective dogs early so their fierce devotion to you stays relaxed around guests.",
+      "bestPetSigns": ["cancer", "pisces", "virgo", "capricorn"]
+    },
+    "sagittarius": {
+      "ownerStyle": "Free-Spirited Explorer & Joyful Adventurer",
+      "idealPetEnergy": "Upbeat, adaptable, outdoorsy, and excited for road trips and wide-open trails.",
+      "topPetTypes": ["Dog", "Horse", "Bird"],
+      "topDogBreeds": ["Siberian Husky", "Australian Cattle Dog", "Labrador Retriever", "Beagle"],
+      "topCatBreeds": ["Abyssinian", "Bengal", "Savannah"],
+      "smallPetPicks": ["Cockatiel", "Red-Eared Slider Turtle"],
+      "bondingRitual": "Weekend trail hikes, beach trips, car-window breezes, and playful roughhousing.",
+      "careStrength": "You give your pet a huge, exciting world full of fresh scents, laughter, and vitality.",
+      "watchOut": "Line up a trusted pet sitter or pet-friendly travel plan before booking spontaneous flights!",
+      "bestPetSigns": ["aries", "leo", "aquarius", "libra"]
+    },
+    "capricorn": {
+      "ownerStyle": "Dependable Leader & Long-Term Protector",
+      "idealPetEnergy": "Noble, composed, intelligent, loyal, and thriving on respectful structure.",
+      "topPetTypes": ["Dog", "Cat", "Horse"],
+      "topDogBreeds": ["German Shepherd", "Akita", "Rhodesian Ridgeback", "Schnauzer"],
+      "topCatBreeds": ["British Shorthair", "Norwegian Forest Cat", "Chartreux"],
+      "smallPetPicks": ["Tortoise (Lifelong Companion)", "Structured Marine Aquarium"],
+      "bondingRitual": "Structured walks, mastery-level obedience training, and quiet evening loyalty beside your desk.",
+      "careStrength": "You take lifetime pet stewardship seriously—reliable, disciplined, and deeply protective.",
+      "watchOut": "Schedule pure, goofy playtime every day so work deadlines don't crowd out lighthearted bonding.",
+      "bestPetSigns": ["taurus", "virgo", "scorpio", "pisces"]
+    },
+    "aquarius": {
+      "ownerStyle": "Quirky Best Friend & Unconventional Rescuer",
+      "idealPetEnergy": "Unique, independent, quirky, clever, and full of surprising personality.",
+      "topPetTypes": ["Cat", "Bird", "Aquarium Fish / Turtle / Reptile"],
+      "topDogBreeds": ["Basenji", "Italian Greyhound", "Mixed-Breed Shelter Rescue", "Corgi"],
+      "topCatBreeds": ["Sphynx", "Devon Rex", "Tuxedo Rescue Cat"],
+      "smallPetPicks": ["Axolotl / Chameleon", "Talking Parakeet"],
+      "bondingRitual": "Teaching quirky tricks, building clever DIY playscapes, and respecting independent space.",
+      "careStrength": "You love unusual or overlooked shelter pets for exactly who they are—zero judgment, pure heart.",
+      "watchOut": "Don't forget simple physical cuddles—even independent pets crave warm daily check-ins.",
+      "bestPetSigns": ["gemini", "libra", "sagittarius", "aries"]
+    },
+    "pisces": {
+      "ownerStyle": "Dreamy Empath & Gentle Healer",
+      "idealPetEnergy": "Tender, sensitive, soulful, and comforted by soft voices and tranquil vibes.",
+      "topPetTypes": ["Cat", "Aquarium Fish / Turtle / Reptile", "Rabbit"],
+      "topDogBreeds": ["Cocker Spaniel", "Maltese", "Havanese", "Golden Retriever"],
+      "topCatBreeds": ["Ragdoll", "Himalayan", "Birman"],
+      "smallPetPicks": ["Tranquil Reef / Planted Tank", "Angora Rabbit"],
+      "bondingRitual": "Soft music, gentle petting, peaceful walks near water, and intuitive heart connection.",
+      "careStrength": "You radiate calming magic that soothes anxious or rescue animals almost immediately.",
+      "watchOut": "Use phone reminders for routine grooming, water changes, or flea-med dates when daydreaming.",
+      "bestPetSigns": ["cancer", "scorpio", "taurus", "capricorn"]
+    }
+  },
+  "petSignTraits": {
+    "aries": {
+      "petArchetype": "The Fearless Zoomie Champion",
+      "temperament": "Bold, eager, vocal, and first to greet everyone at the door. Needs brisk daily play to stay angelic.",
+      "affectionStyle": "Enthusiastic full-body greetings, playful nudges, and fierce loyalty.",
+      "trainingTip": "Keep sessions short (5–8 minutes), upbeat, and game-based so boredom never sets in."
+    },
+    "taurus": {
+      "petArchetype": "The Plush Cushion Connoisseur",
+      "temperament": "Calm, affectionate, comfort-loving, and deeply motivated by tasty treats and cozy blankets.",
+      "affectionStyle": "Heavy leaning cuddles, slow blinks, and sleeping right against your feet.",
+      "trainingTip": "Use high-value healthy treats and gentle patience—never rush or pull stubborn Taurus paws."
+    },
+    "gemini": {
+      "petArchetype": "The Curious Trickster",
+      "temperament": "Alert, chattering, endlessly observant, and fascinated by windows, puzzles, and visitors.",
+      "affectionStyle": "Follows you from room to room and 'talks' back whenever you speak to them.",
+      "trainingTip": "Rotate toys weekly and teach fun mental tricks to keep that bright mind happily busy."
+    },
+    "cancer": {
+      "petArchetype": "The Devoted Shadow",
+      "temperament": "Tender, sensitive to household mood, home-loving, and deeply bonded to their core family.",
+      "affectionStyle": "Sensing when you feel down and immediately curling into your lap for comfort.",
+      "trainingTip": "Use soft, warm praise—harsh voices make a Cancer pet retreat into their shell."
+    },
+    "leo": {
+      "petArchetype": "The Charismatic Centerpiece",
+      "temperament": "Sunny, playful, theatrical, and thrilled to strut through the park collecting compliments.",
+      "affectionStyle": "Big dramatic welcomes, sunny belly rolls, and sitting right in the spotlight.",
+      "trainingTip": "Cheerful applause and enthusiastic praise work even faster than snacks!"
+    },
+    "virgo": {
+      "petArchetype": "The Polite Perfectionist",
+      "temperament": "Observant, tidy, routine-loving, and surprisingly quick to learn household rules.",
+      "affectionStyle": "Quietly sitting beside you while you work and offering gentle, respectful check-ins.",
+      "trainingTip": "Consistent schedules and clear hand cues turn Virgo pets into model companions."
+    },
+    "libra": {
+      "petArchetype": "The Charming Socialite",
+      "temperament": "Sweet-tempered, peace-loving, friendly with guests, and happiest in harmonious rooms.",
+      "affectionStyle": "Soft leans, gentle paw taps, and loving balanced company over solo time.",
+      "trainingTip": "Pair friendly social outings with calm positive reinforcement—they thrive on harmony."
+    },
+    "scorpio": {
+      "petArchetype": "The Soulful Guardian",
+      "temperament": "Intense, deeply perceptive, selective with strangers, and unshakably loyal to their human.",
+      "affectionStyle": "Piercing loving stares, quiet protection, and sleeping right next to you every night.",
+      "trainingTip": "Build trust through calm consistency—once earned, a Scorpio pet's devotion is total."
+    },
+    "sagittarius": {
+      "petArchetype": "The Happy Explorer",
+      "temperament": "Optimistic, goofy, energetic, and obsessed with new trails, car rides, and fresh smells.",
+      "affectionStyle": "Big bouncy play bows, joyful tail wags, and eager companionship outdoors.",
+      "trainingTip": "Practice rock-solid recall training early so curiosity never leads them off-trail!"
+    },
+    "capricorn": {
+      "petArchetype": "The Wise Old Soul",
+      "temperament": "Composed, dignified, dependable, and often acts wiser than their age even as a youngster.",
+      "affectionStyle": "Steady protective presence—always keeping one calm eye on where you are.",
+      "trainingTip": "Give them a 'job' like carrying a toy or mastering structured cues; they love purpose."
+    },
+    "aquarius": {
+      "petArchetype": "The Quirky Original",
+      "temperament": "Clever, delightfully weird, independent, and full of funny habits nobody else has.",
+      "affectionStyle": "Showing love in adorable, unexpected ways right on their own creative schedule.",
+      "trainingTip": "Encourage problem-solving games and respect their autonomy while keeping daily rituals fun."
+    },
+    "pisces": {
+      "petArchetype": "The Gentle Dreamer",
+      "temperament": "Soft-hearted, imaginative, sleepy in sunbeams, and deeply attuned to peaceful energy.",
+      "affectionStyle": "Melting into warm cuddles, gentle purrs or sighs, and calming your nervous system.",
+      "trainingTip": "Use serene, patient guidance and peaceful spaces—loud chaos overwhelms Pisces pets."
+    }
+  }
+}

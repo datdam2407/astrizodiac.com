@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
+import NewsletterModal from '../../components/NewsletterModal.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
+import encyclopedia from '../../data/zodiac-encyclopedia.json';
 import {
   SIGN_TO_TAROT,
   SIGN_TO_ARCHETYPE,
@@ -17,33 +19,49 @@ export function getStaticPaths() {
 }
 
 const { sign } = Astro.props;
+const extra = encyclopedia[sign.slug as keyof typeof encyclopedia];
+const deepParagraphs = extra.deepPersonality.split('\n\n');
 const compatibleList = zodiacSigns.filter((s) => sign.compatibleSigns.includes(s.slug));
 const tarotMatch = SIGN_TO_TAROT[sign.slug];
 const archMatch = SIGN_TO_ARCHETYPE[sign.slug];
 
 const faqs = [
   {
-    question: `What are ${sign.name}'s dates, element, and ruling planet?`,
-    answer: `${sign.name} spans ${sign.dateRange}. It is a ${sign.modality} ${sign.element} sign ruled by ${sign.rulingPlanet}, naturally associated with the ${sign.house}.`,
+    question: `What are ${sign.name}'s dates, element, ruling planet, and birthstone?`,
+    answer: `${sign.name} spans ${sign.dateRange}. It is a ${sign.modality} ${sign.element} sign ruled by ${sign.rulingPlanet} (${sign.house}). Its traditional birthstone is ${extra.birthstone}, lucky day is ${extra.luckyDay}, and astrological motto is "${extra.motto}".`,
+  },
+  {
+    question: `What are the 3 decans of ${sign.name}?`,
+    answer: `${sign.name} is divided into three 10-degree decans: 1st Decan (${extra.decans[0].dates}, sub-ruled by ${extra.decans[0].subRuler} — ${extra.decans[0].title}), 2nd Decan (${extra.decans[1].dates}, sub-ruled by ${extra.decans[1].subRuler} — ${extra.decans[1].title}), and 3rd Decan (${extra.decans[2].dates}, sub-ruled by ${extra.decans[2].subRuler} — ${extra.decans[2].title}).`,
   },
   {
     question: `Which zodiac signs are most compatible with ${sign.name}?`,
-    answer: `${sign.name} shares the strongest natural harmony with ${compatibleList.map((m) => m.name).join(', ')}. You can explore detailed Love and Work chemistry for every ${sign.name} pairing in our compatibility guides.`,
+    answer: `${sign.name} shares the strongest natural harmony with ${compatibleList.map((m) => m.name).join(', ')}, and shares an opposite sister-sign axis with ${extra.oppositeSignName}.`,
   },
   {
-    question: `What are ${sign.name}'s greatest strengths and challenges?`,
-    answer: `${sign.name}'s signature strengths include ${sign.strengths.join(', ').toLowerCase()}, while common growth edges involve ${sign.challenges.slice(0, 2).join(' and ').toLowerCase()}.`,
+    question: `What is ${sign.name}'s secret desire and greatest life lesson?`,
+    answer: `${sign.name}'s deepest desire is ${extra.secretDesire.toLowerCase()} Their central life lesson involves ${extra.lifeLesson.toLowerCase()}`,
+  },
+  {
+    question: `What body part and wellness focus belong to ${sign.name} in astrology?`,
+    answer: `Traditional medical astrology associates ${sign.name} with the ${extra.bodyPart.toLowerCase()}. ${extra.healthWellness}`,
   },
 ];
 ---
 
 <BaseLayout
-  title={`${sign.name} Zodiac Sign: Dates, Traits, Love & Compatibility`}
-  description={`Complete guide to ${sign.name} (${sign.dateRange}): ${sign.element} element, ${sign.modality} modality, ruling planet ${sign.rulingPlanet}, strengths, career, and best matches.`}
+  title={`${sign.name} Zodiac Sign: Complete Guide, Decans, Traits & Love`}
+  description={`Deep ${sign.name} (${sign.dateRange}) astrology guide: 3 decans, birthstone (${extra.birthstone}), mythology, personality, love, friendship, career, money, wellness & matches.`}
   canonicalPath={`/zodiac-sign/${sign.slug}`}
   ogType="article"
   schemaType="Article"
-  keywords={[`${sign.name} zodiac sign`, `${sign.name} personality traits`, `${sign.name} compatibility`, `${sign.name} dates`]}
+  keywords={[
+    `${sign.name} zodiac sign`,
+    `${sign.name} personality traits`,
+    `${sign.name} decans`,
+    `${sign.name} compatibility`,
+    `${sign.name} birthstone`,
+  ]}
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -51,7 +69,31 @@ const faqs = [
     { name: sign.name, path: `/zodiac-sign/${sign.slug}` },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
+  <!-- Mobile-Friendly 12-Sign Quick Switcher Strip -->
+  <div class="bg-[#f7f6ff] border-b border-[#e6e2ff] py-2.5 px-4 overflow-x-auto no-scrollbar">
+    <div class="max-w-7xl mx-auto flex items-center gap-2 min-w-max">
+      {zodiacSigns.map((s) => {
+        const isCurrent = s.slug === sign.slug;
+        return (
+          <a
+            href={`/zodiac-sign/${s.slug}/`}
+            class:list={[
+              'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors',
+              isCurrent
+                ? 'bg-[#5c31f6] text-white shadow-xs'
+                : 'bg-white text-[#20174d] border border-[#e6e2ff] hover:border-[#5c31f6]',
+            ]}
+          >
+            <ZodiacIcon sign={s.slug} colored={!isCurrent} class="w-4 h-4" />
+            {s.name}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center gap-2">
         <a href="/" class="hover:text-[#5c31f6]">Home</a>
@@ -62,135 +104,342 @@ const faqs = [
       </nav>
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 flex items-center justify-center shrink-0">
-          <ZodiacIcon sign={sign.slug} colored={true} class="w-11 h-11" />
+        <div class="w-18 h-18 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 flex items-center justify-center shrink-0">
+          <ZodiacIcon sign={sign.slug} colored={true} class="w-12 h-12" />
         </div>
         <div>
-          <span class="eyebrow-label block mb-1">{sign.dateRange} · {sign.house}</span>
+          <span class="eyebrow-label block mb-1">{sign.dateRange} · {sign.house} · Motto: “{extra.motto}”</span>
           <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
             {sign.name} Zodiac Sign
           </h1>
-          <p class="text-[#5c31f6] font-semibold mt-1">{sign.tagline}</p>
+          <p class="text-[#5c31f6] font-semibold mt-1 text-base">{sign.tagline}</p>
         </div>
+      </div>
+
+      <!-- In-Page Quick Jump Pills (Zero JS) -->
+      <div class="mt-6 flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1">
+        <a href="#correspondences" class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/12 text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Quick Facts</a>
+        <a href="#personality" class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/12 text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Personality &amp; Myth</a>
+        <a href="#decans" class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/12 text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">3 Decans</a>
+        <a href="#relationships" class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/12 text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Love, Friends &amp; Family</a>
+        <a href="#career-wellness" class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/12 text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Career, Money &amp; Health</a>
+        <a href="#compatibility" class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/12 text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Compatibility</a>
       </div>
     </div>
   </section>
 
-  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
-    <div class="surface-card p-6 sm:p-9">
-      <!-- Quick Fact Strip (Featured Snippet Structure) -->
-      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-12 space-y-7">
+    <!-- 1. Comprehensive Symbolic Correspondences Card -->
+    <section id="correspondences" class="scroll-mt-24 surface-card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
         <div>
-          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Element</dt>
-          <dd class="font-bold text-[#20174d] mt-1"><a href="/element/" class="hover:text-[#5c31f6]">{sign.element}</a></dd>
+          <span class="eyebrow-label block">Astrological Profile</span>
+          <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+            {sign.name} Symbols &amp; Correspondences
+          </h2>
         </div>
-        <div>
-          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Modality</dt>
-          <dd class="font-bold text-[#20174d] mt-1"><a href="/modalities/" class="hover:text-[#5c31f6]">{sign.modality}</a></dd>
-        </div>
-        <div>
-          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Ruling Planet</dt>
-          <dd class="font-bold text-[#20174d] mt-1"><a href="/planet/" class="hover:text-[#5c31f6]">{sign.rulingPlanet}</a></dd>
-        </div>
-        <div>
-          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Lucky Numbers</dt>
-          <dd class="font-bold text-[#5c31f6] mt-1">{sign.luckyNumbers.join(', ')}</dd>
-        </div>
-      </dl>
-
-      <div class="mt-6 space-y-6">
-        <div>
-          <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">Essence &amp; Personality</h2>
-          <p class="text-[#51596b] leading-relaxed">{sign.summary}</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
-            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">Core Strengths</h3>
-            <ul class="space-y-2 text-sm text-[#20174d]">
-              {sign.strengths.map((item) => (
-                <li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>{item}</span></li>
-              ))}
-            </ul>
-          </div>
-          <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
-            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">Growth Edges</h3>
-            <ul class="space-y-2 text-sm text-[#51596b]">
-              {sign.challenges.map((item) => (
-                <li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>{item}</span></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-          <div>
-            <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">{sign.name} in Love</h2>
-            <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{sign.loveProfile}</p>
-          </div>
-          <div>
-            <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">{sign.name} in Career</h2>
-            <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{sign.careerProfile}</p>
-          </div>
-        </div>
-
-        <!-- Programmatic Compatibility Pair Links -->
-        <div class="pt-4 border-t border-[#20174d]/8">
-          <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-3">Most Compatible Signs for {sign.name}</h2>
-          <div class="flex flex-wrap gap-2.5">
-            {compatibleList.map((match) => (
-              <a
-                href={`/love-compatibility/${getCanonicalPairSlug(sign.slug, match.slug)}/`}
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ebecff] text-[#20174d] text-sm font-semibold hover:bg-[#5c31f6] hover:text-white transition-colors"
-              >
-                <span>{match.symbol}</span>
-                {sign.name} &amp; {match.name} Match →
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <!-- Cross-Cluster Topic Links (Tarot + Archetype) -->
-        {(tarotMatch || archMatch) && (
-          <div class="pt-4 border-t border-[#20174d]/8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {tarotMatch && (
-              <a
-                href={`/tarot-card-meanings/${tarotMatch.slug}/`}
-                class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between"
-              >
-                <div>
-                  <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Major Arcana Tarot Card</span>
-                  <strong class="font-editorial text-lg text-[#20174d]">{tarotMatch.name}</strong>
-                </div>
-                <span class="text-xs font-bold text-[#5c31f6]">Explore →</span>
-              </a>
-            )}
-            {archMatch && (
-              <a
-                href={`/12-archetypes/${archMatch.slug}/`}
-                class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between"
-              >
-                <div>
-                  <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Resonant Jungian Archetype</span>
-                  <strong class="font-editorial text-lg text-[#20174d]">{archMatch.name}</strong>
-                </div>
-                <span class="text-xs font-bold text-[#5c31f6]">Explore →</span>
-              </a>
-            )}
-          </div>
-        )}
+        <a href={`/horoscope/${sign.slug}/`} class="text-xs font-bold text-[#5c31f6] hover:underline">
+          Read Today's {sign.name} Horoscope →
+        </a>
       </div>
 
-      <SeoFaqSection title={`${sign.name} FAQ`} faqs={faqs} compact={true} />
+      <dl class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Element</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm"><a href="/element/" class="hover:text-[#5c31f6]">{sign.element}</a></dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Modality</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm"><a href="/modalities/" class="hover:text-[#5c31f6]">{sign.modality}</a></dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Ruling Planet</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm"><a href="/planet/" class="hover:text-[#5c31f6]">{sign.rulingPlanet}</a></dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Polarity</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm">{sign.polarity}</dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Birthstone</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm">{extra.birthstone}</dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Lucky Day</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm">{extra.luckyDay}</dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Power Color</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm">{sign.luckyColor}</dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Lucky Numbers</dt>
+          <dd class="font-bold text-[#5c31f6] mt-1 text-sm">{sign.luckyNumbers.join(', ')}</dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Flower</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm">{extra.flower}</dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Body Area</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm">{extra.bodyPart}</dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Spirit Animal</dt>
+          <dd class="font-bold text-[#20174d] mt-1 text-sm">{extra.spiritAnimal}</dd>
+        </div>
+        <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-3.5">
+          <dt class="text-[0.66rem] font-bold uppercase tracking-wider text-[#6b748a]">Sister Sign (Opposite)</dt>
+          <dd class="font-bold text-[#5c31f6] mt-1 text-sm">
+            <a href={`/zodiac-sign/${extra.oppositeSign}/`} class="hover:underline">{extra.oppositeSignName} →</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
 
-      <div class="mt-8 pt-6 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
+    <!-- 2. Personality, Mythology, Shadow & Secret Desire -->
+    <section id="personality" class="scroll-mt-24 surface-card p-5 sm:p-9 space-y-6">
+      <div>
+        <span class="eyebrow-label block mb-1">Core Psychology &amp; Origin</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] mb-3">
+          {sign.name} Personality &amp; Inner World
+        </h2>
+        <p class="text-[#20174d] font-medium text-base leading-relaxed mb-3">{sign.summary}</p>
+        {deepParagraphs.map((para) => (
+          <p class="text-[#51596b] text-base leading-[1.8] mb-3 last:mb-0">{para}</p>
+        ))}
+      </div>
+
+      <!-- Mythological Origin Callout -->
+      <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
+        <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1.5">
+          Mythology &amp; Celestial Origin of {sign.name}
+        </h3>
+        <p class="text-sm text-[#51596b] leading-relaxed">{extra.mythology}</p>
+      </div>
+
+      <!-- Secret Desire & Karmic Life Lesson -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[#20174d] text-white p-5">
+          <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1.5">
+            {sign.name}'s Secret Desire
+          </span>
+          <p class="text-sm text-white/90 leading-relaxed">{extra.secretDesire}</p>
+        </div>
+        <div class="rounded-xl bg-[#f4f2ff] border border-[#5c31f6]/18 p-5">
+          <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#5c31f6] block mb-1.5">
+            Greatest Life Lesson
+          </span>
+          <p class="text-sm text-[#20174d] font-medium leading-relaxed">{extra.lifeLesson}</p>
+        </div>
+      </div>
+
+      <!-- Strengths vs Growth Edges -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">Core Strengths</h3>
+          <ul class="space-y-2 text-sm text-[#20174d]">
+            {sign.strengths.map((item) => (
+              <li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">Challenges &amp; Growth Edges</h3>
+          <ul class="space-y-2 text-sm text-[#51596b]">
+            {sign.challenges.map((item) => (
+              <li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Shadow & Evolution + Likes/Dislikes -->
+      <div class="rounded-xl border border-[#20174d]/10 p-5">
+        <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1.5">Shadow Patterns &amp; Personal Evolution</h3>
+        <p class="text-sm text-[#51596b] leading-relaxed">{extra.shadowAndGrowth}</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 p-4">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">What {sign.name} Loves</h3>
+          <ul class="space-y-1.5 text-sm text-emerald-950">
+            {extra.likes.map((item) => (
+              <li class="flex gap-2"><span>✓</span><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-xl bg-rose-50/70 border border-rose-200/80 p-4">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-rose-800 mb-2">Biggest Pet Peeves</h3>
+          <ul class="space-y-1.5 text-sm text-rose-950">
+            {extra.dislikes.map((item) => (
+              <li class="flex gap-2"><span>✕</span><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The 3 Decans of [Sign] -->
+    <section id="decans" class="scroll-mt-24 surface-card p-5 sm:p-9">
+      <span class="eyebrow-label block mb-1">10-Degree Sub-Ruler Nuance</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] mb-2">
+        The 3 Decans of {sign.name}
+      </h2>
+      <p class="text-sm text-[#51596b] mb-6 leading-relaxed">
+        Every zodiac sign spans 30 degrees of the ecliptic, divided into three 10-degree <strong>decans</strong>. Depending on your exact birthday within {sign.dateRange}, a secondary planetary ruler flavors your {sign.name} traits:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {extra.decans.map((d) => (
+          <div class="rounded-2xl bg-[#f9f8ff] border border-[#e6e2ff] p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6] block">{d.decan}</span>
+              <h3 class="font-editorial text-xl font-bold text-[#20174d] mt-1">{d.title}</h3>
+              <p class="text-xs font-semibold text-[#6b748a] mt-0.5">{d.dates} · Sub-ruler: <strong class="text-[#20174d]">{d.subRuler}</strong></p>
+              <p class="text-sm text-[#51596b] mt-3 leading-relaxed">{d.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. Love, Friendship & Family -->
+    <section id="relationships" class="scroll-mt-24 surface-card p-5 sm:p-9 space-y-6">
+      <div>
+        <span class="eyebrow-label block mb-1">Heart &amp; Social Bonds</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          {sign.name} in Love, Friendship &amp; Family
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-xl bg-[#fff5fa] border border-[#d83692]/18 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#b82274] block mb-2">💖 Love &amp; Romance</span>
+          <p class="text-sm text-[#51596b] leading-relaxed">{sign.loveProfile}</p>
+        </div>
+        <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/18 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] block mb-2">🤝 Friendship Style</span>
+          <p class="text-sm text-[#51596b] leading-relaxed">{extra.friendshipProfile}</p>
+        </div>
+        <div class="rounded-xl bg-[#f8fafc] border border-[#20174d]/10 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#20174d] block mb-2">🏡 Family &amp; Home</span>
+          <p class="text-sm text-[#51596b] leading-relaxed">{extra.familyHomeProfile}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Career, Money & Health/Wellness -->
+    <section id="career-wellness" class="scroll-mt-24 surface-card p-5 sm:p-9 space-y-6">
+      <div>
+        <span class="eyebrow-label block mb-1">Purpose, Prosperity &amp; Vitality</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          {sign.name} Career, Money &amp; Wellness
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] block mb-2">💼 Career &amp; Calling</span>
+          <p class="text-sm text-[#51596b] leading-relaxed">{sign.careerProfile}</p>
+        </div>
+        <div class="rounded-xl bg-[#f0fdf4] border border-emerald-200 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-2">💰 Money Habits</span>
+          <p class="text-sm text-[#51596b] leading-relaxed">{extra.moneyHabits}</p>
+        </div>
+        <div class="rounded-xl bg-[#f0f9ff] border border-sky-200 p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-800 block mb-2">🌿 Health &amp; Wellness</span>
+          <p class="text-sm text-[#51596b] leading-relaxed">{extra.healthWellness}</p>
+        </div>
+      </div>
+
+      <!-- Famous Personalities -->
+      <div class="pt-4 border-t border-[#20174d]/8">
+        <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-3">
+          Famous {sign.name} Icons &amp; Personalities
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          {extra.famousPeople.map((person) => (
+            <span class="px-3.5 py-1.5 rounded-full bg-[#ebeff5] text-[#20174d] text-xs sm:text-sm font-semibold">
+              {person}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Compatibility, Tarot & Archetype Cross-Cluster -->
+    <section id="compatibility" class="scroll-mt-24 surface-card p-5 sm:p-9 space-y-6">
+      <div>
+        <span class="eyebrow-label block mb-1">Synastry &amp; Connections</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] mb-3">
+          Most Compatible Signs for {sign.name}
+        </h2>
+        <div class="flex flex-wrap gap-2.5">
+          {compatibleList.map((match) => (
+            <a
+              href={`/love-compatibility/${getCanonicalPairSlug(sign.slug, match.slug)}/`}
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ebecff] text-[#20174d] text-sm font-semibold hover:bg-[#5c31f6] hover:text-white transition-colors"
+            >
+              <span>{match.symbol}</span>
+              {sign.name} &amp; {match.name} Match →
+            </a>
+          ))}
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+          <a href={`/love-compatibility/?s1=${sign.slug}`} class="px-3.5 py-2 rounded-lg bg-[#fff0f6] text-[#b82274] hover:opacity-85">💖 Test {sign.name} Love Match</a>
+          <a href={`/friendship-compatibility/?s1=${sign.slug}`} class="px-3.5 py-2 rounded-lg bg-[#f5f3ff] text-[#5c31f6] hover:opacity-85">🤝 Test {sign.name} Friendship</a>
+          <a href={`/work-compatibility/?s1=${sign.slug}`} class="px-3.5 py-2 rounded-lg bg-[#eef4ff] text-[#20174d] hover:opacity-85">💼 Test {sign.name} Work Match</a>
+          <a href="/pet-compatibility/" class="px-3.5 py-2 rounded-lg bg-[#ecfdf5] text-[#047857] hover:opacity-85">🐾 Best Pets for {sign.name}</a>
+        </div>
+      </div>
+
+      <!-- Cross-Cluster Topic Links (Tarot + Archetype) -->
+      {(tarotMatch || archMatch) && (
+        <div class="pt-5 border-t border-[#20174d]/8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {tarotMatch && (
+            <a
+              href={`/tarot-card-meanings/${tarotMatch.slug}/`}
+              class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between"
+            >
+              <div>
+                <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Major Arcana Tarot Card</span>
+                <strong class="font-editorial text-lg text-[#20174d]">{tarotMatch.name}</strong>
+              </div>
+              <span class="text-xs font-bold text-[#5c31f6]">Explore →</span>
+            </a>
+          )}
+          {archMatch && (
+            <a
+              href={`/12-archetypes/${archMatch.slug}/`}
+              class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between"
+            >
+              <div>
+                <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Resonant Jungian Archetype</span>
+                <strong class="font-editorial text-lg text-[#20174d]">{archMatch.name}</strong>
+              </div>
+              <span class="text-xs font-bold text-[#5c31f6]">Explore →</span>
+            </a>
+          )}
+        </div>
+      )}
+
+      <SeoFaqSection title={`${sign.name} Zodiac Sign FAQs`} faqs={faqs} compact={true} />
+
+      <div class="mt-6 pt-6 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
         <a href={`/horoscope/${sign.slug}/`} class="btn-cta-gradient px-6 py-3 text-sm">
           Read Today's {sign.name} Horoscope →
         </a>
-        <a href={`/love-compatibility/?s1=${sign.slug}`} class="text-sm font-bold text-[#5c31f6] hover:underline">
-          Test All 12 {sign.name} Matches →
+        <a href="/zodiac-sign/" class="text-sm font-bold text-[#5c31f6] hover:underline">
+          ← Browse All 12 Zodiac Signs
         </a>
       </div>
-    </div>
+    </section>
   </article>
+
+  <NewsletterModal
+    heading={`Join our ${sign.name} Newsletter!`}
+    description={`Get daily ${sign.name} horoscopes, transit alerts for ${sign.rulingPlanet}, and monthly astrology forecasts free.`}
+  />
 </BaseLayout>

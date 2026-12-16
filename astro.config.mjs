@@ -28,7 +28,9 @@ export default defineConfig({
           url.endsWith('/daily-tarot/') ||
           url.endsWith('/yes-no-tarot/') ||
           url.endsWith('/love-compatibility/') ||
+          url.endsWith('/friendship-compatibility/') ||
           url.endsWith('/work-compatibility/') ||
+          url.endsWith('/pet-compatibility/') ||
           url.endsWith('/tarot-card-meanings/') ||
           url.endsWith('/tarot-cheat-sheet/') ||
           url.endsWith('/12-archetypes/') ||

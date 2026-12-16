@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
+import NewsletterModal from '../../components/NewsletterModal.astro';
 import archetypes from '../../data/archetypes.json';
 ---
 
@@ -23,8 +24,8 @@ import archetypes from '../../data/archetypes.json';
         Each archetype captures a universal pattern of motivation, longing, gift, and shadow. Discover which pattern shapes your choices—or take the 3-minute quiz.
       </p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="/archetype-quiz" class="btn-cta-gradient px-7 py-3 text-sm">Take Free Archetype Quiz →</a>
-        <a href="/daily-archetypes" class="px-6 py-3 rounded-full bg-white border border-[#20174d]/14 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+        <a href="/archetype-quiz/" class="btn-cta-gradient px-7 py-3 text-sm">Take Free Archetype Quiz →</a>
+        <a href="/daily-archetypes/" class="px-6 py-3 rounded-full bg-white border border-[#20174d]/14 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
           Read Daily Archetypes
         </a>
       </div>
@@ -34,7 +35,7 @@ import archetypes from '../../data/archetypes.json';
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {archetypes.map((arch) => (
-        <a href={`/12-archetypes/${arch.slug}`} class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
+        <a href={`/12-archetypes/${arch.slug}/`} class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center group-hover:bg-[#5c31f6] group-hover:text-white transition-colors">
@@ -56,4 +57,9 @@ import archetypes from '../../data/archetypes.json';
       ))}
     </div>
   </section>
+
+  <NewsletterModal
+    heading="Join our Newsletter!"
+    description="Receive weekly Jungian archetype reflections, shadow-work prompts, and daily zodiac forecasts directly in your inbox."
+  />
 </BaseLayout>

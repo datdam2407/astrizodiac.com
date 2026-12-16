@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ZodiacIcon from '../components/ZodiacIcon.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+import NewsletterModal from '../components/NewsletterModal.astro';
+import zodiacSigns from '../data/zodiac-signs.json';
+import petData from '../data/pet-compatibility.json';
+import compatibilityData from '../data/compatibility.json';
+
+const faqs = [
+  {
+    question: 'Which pet is best for my zodiac sign?',
+    answer:
+      'Fire signs (Aries, Leo, Sagittarius) thrive with energetic dogs, horses, or playful parrots; Earth signs (Taurus, Virgo, Capricorn) bond deeply with affectionate dogs, calm cats, and rabbits; Air signs (Gemini, Libra, Aquarius) love witty birds, clever cats, and quirky rescues; Water signs (Cancer, Scorpio, Pisces) connect soulfully with intuitive cats, devoted dogs, and serene aquariums.',
+  },
+  {
+    question: "Can I check compatibility with my pet's zodiac sign too?",
+    answer:
+      "Yes! Choose your own zodiac sign and optionally select your pet's birth sign (or adoption month) in the calculator above to reveal your pet's Sun-sign temperament, affection style, training tips, and human-pet synastry score.",
+  },
+  {
+    question: 'Does pet astrology help with pet bonding and training?',
+    answer:
+      'Viewing your companion through elemental temperament highlights practical care habits—like giving Fire-sign pets lively daily play bursts, Earth-sign pets cozy predictable meal schedules, Air-sign pets puzzle toys, and Water-sign pets gentle reassurance.',
+  },
+];
+---
+
+<BaseLayout
+  title="Zodiac Pet Compatibility Calculator — Best Pets & Pet Sign Match"
+  description="Discover the best pets, dog & cat breeds, care routines, and zodiac bond score for your sign—plus decode your pet's own zodiac sign personality and training style."
+  canonicalPath="/pet-compatibility"
+  schemaType="WebApplication"
+  keywords={[
+    'zodiac pet compatibility',
+    'best pet for my zodiac sign',
+    'dog zodiac sign personality',
+    'cat astrology compatibility',
+  ]}
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Pet Compatibility', path: '/pet-compatibility' },
+  ]}
+>
+  <section class="bg-hero-lavender py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Animal Companions &amp; Pet Astrology</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Zodiac Pet Compatibility
+      </h1>
+      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
+        Find out which pets and breeds harmonize best with your zodiac energy—or check your bond score with your dog, cat, or companion's own zodiac sign.
+      </p>
+
+      <!-- 4-Category Compatibility Switcher -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <a href="/love-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          💖 Love
+        </a>
+        <a href="/friendship-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          🤝 Friendship
+        </a>
+        <a href="/work-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          💼 Work
+        </a>
+        <span class="px-4 py-2 rounded-full bg-[#5c31f6] text-white text-xs sm:text-sm font-bold shadow-xs">
+          🐾 Pet
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Pet Compatibility Calculator -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-14">
+    <div class="surface-card p-5 sm:p-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div>
+          <label for="pet-human-sign" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+            1. Your Zodiac Sign
+          </label>
+          <select
+            id="pet-human-sign"
+            class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+          >
+            {zodiacSigns.map((s, idx) => (
+              <option value={s.slug} selected={idx === 0}>
+                {s.symbol} {s.name} ({s.element})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="pet-type-select" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+            2. Pet Type
+          </label>
+          <select
+            id="pet-type-select"
+            class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+          >
+            {petData.petTypes.map((p, idx) => (
+              <option value={p.slug} selected={idx === 0}>
+                {p.emoji} {p.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="pet-zodiac-sign" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+            3. Pet's Zodiac Sign (Optional)
+          </label>
+          <select
+            id="pet-zodiac-sign"
+            class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+          >
+            <option value="any">✨ Unknown / Show Best Pet Signs</option>
+            {zodiacSigns.map((s) => (
+              <option value={s.slug}>
+                {s.symbol} {s.name} Pet ({s.dateRange})
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <!-- Live Pet Output -->
+      <div class="mt-8 pt-7 border-t border-[#20174d]/10 space-y-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div>
+            <span id="pet-eyebrow" class="eyebrow-label block mb-1.5"></span>
+            <h2 id="pet-headline" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] leading-snug"></h2>
+            <p id="pet-owner-style" class="text-sm font-semibold text-[#5c31f6] mt-1"></p>
+          </div>
+          <div class="w-full md:w-auto shrink-0 bg-[#f7f7ff] border border-[#5c31f6]/18 rounded-2xl px-6 py-4 text-center min-w-[152px]">
+            <span class="block text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6]">Pet Bond Score</span>
+            <span id="pet-score" class="font-editorial text-4xl font-bold text-[#20174d]">--%</span>
+            <span id="pet-energy-badge" class="block text-[0.72rem] font-semibold text-[#6b748a] mt-0.5"></span>
+          </div>
+        </div>
+
+        <!-- Meter -->
+        <div class="h-3 w-full rounded-full bg-[#ebecff] overflow-hidden">
+          <div
+            id="pet-meter-bar"
+            class="h-full rounded-full transition-all duration-500"
+            style="width: 0%; background: linear-gradient(63.09deg, #5c31f6, #6169f6 50%, #bf8cfe);"
+          ></div>
+        </div>
+
+        <p id="pet-bond-summary" class="text-[#51596b] text-base leading-relaxed"></p>
+
+        <!-- 4 Sub-Score Bars -->
+        <div id="pet-subscores" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+        <!-- Pet Sign Profile Card (Shown when user selects a Pet Zodiac Sign) -->
+        <div id="pet-sign-profile-card" class="hidden rounded-2xl bg-[#f5f3ff] border border-[#5c31f6]/20 p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="eyebrow-label block">Your Pet's Sun-Sign Personality</span>
+              <h3 id="pet-sign-archetype" class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d] mt-0.5"></h3>
+            </div>
+            <span id="pet-sign-aspect" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-[#5c31f6] border border-[#5c31f6]/20"></span>
+          </div>
+          <p id="pet-sign-temperament" class="text-sm text-[#51596b] leading-relaxed"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="rounded-xl bg-white p-3.5 border border-[#20174d]/8">
+              <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6] block mb-1">Affection Style</span>
+              <p id="pet-sign-affection" class="text-xs sm:text-sm text-[#20174d] leading-relaxed"></p>
+            </div>
+            <div class="rounded-xl bg-white p-3.5 border border-[#20174d]/8">
+              <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6] block mb-1">Training &amp; Bonding Tip</span>
+              <p id="pet-sign-training" class="text-xs sm:text-sm text-[#20174d] leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breed Picks & Care Dynamics -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2.5">Best Dog Breeds</h3>
+            <ul id="pet-dog-breeds" class="space-y-1.5 text-sm text-[#20174d]"></ul>
+          </div>
+          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2.5">Best Cat Breeds</h3>
+            <ul id="pet-cat-breeds" class="space-y-1.5 text-sm text-[#20174d]"></ul>
+          </div>
+          <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/8 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2.5">Small &amp; Unique Pets</h3>
+            <ul id="pet-small-picks" class="space-y-1.5 text-sm text-[#20174d]"></ul>
+            <p class="mt-3 pt-3 border-t border-[#20174d]/8 text-xs text-[#6b748a]">
+              Best Pet Signs: <strong id="pet-best-signs" class="text-[#5c31f6]"></strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Bonding Ritual, Strength & Watch-Out -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-[#ecfdf5]/75 border border-emerald-200 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1.5">Your Pet-Parent Superpower</span>
+            <p id="pet-care-strength" class="text-sm text-emerald-950 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl bg-[#fff7ed] border border-amber-200 p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900 block mb-1.5">Care Watch-Out</span>
+            <p id="pet-watch-out" class="text-sm text-amber-950 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#20174d] text-white p-5 sm:p-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1.5">
+            Signature Daily Bonding Ritual
+          </span>
+          <p id="pet-bonding-ritual" class="text-sm sm:text-base text-white/90 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Static SEO Directory: Best Pets for All 12 Zodiac Signs -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="surface-card p-6 sm:p-9">
+      <div class="mb-6">
+        <span class="eyebrow-label block mb-1">12-Sign Companion Guide</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Best Pets for Every Zodiac Sign
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {zodiacSigns.map((sign) => {
+          const guide = petData.humanSignGuides[sign.slug as keyof typeof petData.humanSignGuides];
+          return (
+            <div class="rounded-xl bg-[#f9f8ff] border border-[#e6e2ff] p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2.5 mb-2">
+                  <ZodiacIcon sign={sign.slug} colored={true} class="w-7 h-7 shrink-0" />
+                  <div>
+                    <h3 class="font-editorial text-lg font-bold text-[#20174d] leading-tight">{sign.name}</h3>
+                    <span class="text-[0.7rem] font-semibold text-[#5c31f6]">{guide.topPetTypes.join(' · ')}</span>
+                  </div>
+                </div>
+                <p class="text-xs text-[#51596b] leading-relaxed">{guide.idealPetEnergy}</p>
+              </div>
+              <p class="text-[0.72rem] text-[#6b748a] mt-3 pt-2.5 border-t border-[#20174d]/8">
+                Top Picks: <strong class="text-[#20174d]">{guide.topDogBreeds[0]}</strong>, <strong class="text-[#20174d]">{guide.topCatBreeds[0]}</strong>
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+    <SeoFaqSection title="Zodiac Pet Compatibility FAQs" faqs={faqs} compact={true} />
+  </div>
+
+  <NewsletterModal
+    heading="Join our Newsletter!"
+    description="Get weekly zodiac guidance, compatibility deep-dives, and daily horoscopes delivered free to your inbox."
+  />
+
+  <script define:vars={{ zodiacSigns, petData, compatibilityData }}>
+    const humanSelect = document.getElementById('pet-human-sign');
+    const petTypeSelect = document.getElementById('pet-type-select');
+    const petSignSelect = document.getElementById('pet-zodiac-sign');
+
+    const elementOrder = { Fire: 0, Earth: 1, Air: 2, Water: 3 };
+    function getElementPairKey(e1, e2) {
+      return elementOrder[e1] <= elementOrder[e2] ? `${e1}-${e2}` : `${e2}-${e1}`;
+    }
+    function getAspectKey(idx1, idx2) {
+      const raw = Math.abs(idx1 - idx2);
+      const steps = Math.min(raw, 12 - raw);
+      const map = { 0: 'conjunction', 1: 'semisextile', 2: 'sextile', 3: 'square', 4: 'trine', 5: 'quincunx', 6: 'opposition' };
+      return map[steps] || 'sextile';
+    }
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, Math.round(v)));
+    }
+
+    function renderPetCompatibility() {
+      const humanSlug = humanSelect && 'value' in humanSelect ? String(humanSelect.value) : 'aries';
+      const petTypeSlug = petTypeSelect && 'value' in petTypeSelect ? String(petTypeSelect.value) : 'dog';
+      const petSignSlug = petSignSelect && 'value' in petSignSelect ? String(petSignSelect.value) : 'any';
+
+      const humanIdx = zodiacSigns.findIndex((s) => s.slug === humanSlug);
+      const humanSign = zodiacSigns[humanIdx] || zodiacSigns[0];
+      const petType = petData.petTypes.find((p) => p.slug === petTypeSlug) || petData.petTypes[0];
+      const guide = petData.humanSignGuides[humanSign.slug];
+
+      let baseScore = petType.elementScores[humanSign.element] || 85;
+      const isTopMatch = guide.topPetTypes.some((t) => t.toLowerCase().includes(petType.name.split(' ')[0].toLowerCase()));
+      if (isTopMatch) baseScore += 3;
+
+      const petSignCard = document.getElementById('pet-sign-profile-card');
+      let finalScore = clamp(baseScore, 70, 99);
+
+      if (petSignSlug !== 'any') {
+        const petIdx = zodiacSigns.findIndex((s) => s.slug === petSignSlug);
+        const petSign = zodiacSigns[petIdx];
+        const petTrait = petData.petSignTraits[petSignSlug];
+        if (petSign && petTrait) {
+          const elemKey = getElementPairKey(humanSign.element, petSign.element);
+          const elemFriend = compatibilityData.elementMatrix[elemKey]?.friendshipBase || 84;
+          const aspectKey = getAspectKey(humanIdx, petIdx);
+          const aspect = compatibilityData.aspectModifiers[aspectKey];
+          finalScore = clamp((baseScore + elemFriend + aspect.friendshipDelta) / 2 + 2, 72, 99);
+
+          petSignCard?.classList.remove('hidden');
+          const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+          setT('pet-sign-archetype', `${petSign.name} ${petType.name}: ${petTrait.petArchetype}`);
+          setT('pet-sign-aspect', `${humanSign.element} + ${petSign.element} · ${aspect.label.split(' (')[0]}`);
+          setT('pet-sign-temperament', petTrait.temperament);
+          setT('pet-sign-affection', petTrait.affectionStyle);
+          setT('pet-sign-training', petTrait.trainingTip);
+        }
+      } else {
+        petSignCard?.classList.add('hidden');
+      }
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('pet-eyebrow', `${humanSign.element} Sign + ${petType.emoji} ${petType.name}`);
+      setText('pet-headline', `${humanSign.name} & ${petType.name} Compatibility`);
+      setText('pet-owner-style', `Owner Archetype: ${guide.ownerStyle}`);
+      setText('pet-score', `${finalScore}%`);
+      setText('pet-energy-badge', petType.energyLevel);
+      setText('pet-bond-summary', `${guide.idealPetEnergy} ${petType.bondStyle}`);
+      setText('pet-care-strength', guide.careStrength);
+      setText('pet-watch-out', guide.watchOut);
+      setText('pet-bonding-ritual', `${guide.bondingRitual} Care rhythm: ${petType.careRhythm}.`);
+
+      const bestSignNames = guide.bestPetSigns
+        .map((slug) => zodiacSigns.find((z) => z.slug === slug)?.name || slug)
+        .join(', ');
+      setText('pet-best-signs', bestSignNames);
+
+      const meter = document.getElementById('pet-meter-bar');
+      if (meter) meter.style.width = `${finalScore}%`;
+
+      const subMetrics = [
+        { label: 'Emotional Bond', val: clamp(finalScore + 2, 70, 99) },
+        { label: 'Energy Match', val: clamp(finalScore - 2 + (isTopMatch ? 4 : 0), 68, 99) },
+        { label: 'Care Rhythm Fit', val: clamp(finalScore - 1, 68, 99) },
+        { label: 'Daily Joy', val: clamp(finalScore + 3, 72, 99) },
+      ];
+
+      const subEl = document.getElementById('pet-subscores');
+      if (subEl) {
+        subEl.innerHTML = subMetrics
+          .map(
+            (m) => `
+            <div class="rounded-xl border border-[#20174d]/8 p-3.5 bg-white">
+              <div class="flex items-center justify-between text-xs font-bold text-[#20174d] mb-2">
+                <span>${m.label}</span>
+                <span class="text-[#5c31f6]">${m.val}%</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#ebecff] overflow-hidden">
+                <div class="h-full rounded-full bg-[#5c31f6]" style="width: ${m.val}%"></div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      const renderList = (id, items) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = items.map((i) => `<li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>${i}</span></li>`).join('');
+      };
+
+      renderList('pet-dog-breeds', guide.topDogBreeds);
+      renderList('pet-cat-breeds', guide.topCatBreeds);
+      renderList('pet-small-picks', guide.smallPetPicks);
+    }
+
+    humanSelect?.addEventListener('change', renderPetCompatibility);
+    petTypeSelect?.addEventListener('change', renderPetCompatibility);
+    petSignSelect?.addEventListener('change', renderPetCompatibility);
+    renderPetCompatibility();
+  </script>
+</BaseLayout>

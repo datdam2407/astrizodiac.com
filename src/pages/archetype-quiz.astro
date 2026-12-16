@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import archetypes from '../data/archetypes.json';
+import zodiacSigns from '../data/zodiac-signs.json';
 
 const quizQuestions = [
   {
@@ -108,7 +109,7 @@ const quizQuestions = [
 
 <BaseLayout
   title="Free Psychological Archetype Quiz (12 Jungian Archetypes)"
-  description="Take our free 10-question Jungian archetype quiz to uncover your dominant psychological archetype, core desire, hidden strengths, and shadow patterns."
+  description="Take our free 10-question Jungian archetype quiz to uncover your dominant psychological archetype, core desire, hidden strengths, and receive your full report by email."
   canonicalPath="/archetype-quiz"
   schemaType="WebApplication"
   breadcrumbs={[
@@ -116,13 +117,13 @@ const quizQuestions = [
     { name: 'Archetype Quiz', path: '/archetype-quiz' },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
+  <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Interactive Self-Discovery Assessment</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         Discover Your Dominant Psychological Archetype
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
         Answer 10 intuitive questions honestly—go with your immediate instinct rather than how you think you “should” answer.
       </p>
     </div>
@@ -130,9 +131,9 @@ const quizQuestions = [
 
   <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
     <!-- Quiz Container -->
-    <div id="quiz-card" class="surface-card p-6 sm:p-10">
+    <div id="quiz-card" class="surface-card p-5 sm:p-10">
       <!-- Progress Bar -->
-      <div class="mb-8">
+      <div class="mb-7">
         <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-2">
           <span id="quiz-step-label">Question 1 of 10</span>
           <span id="quiz-percent-label" class="text-[#5c31f6]">10%</span>
@@ -148,81 +149,162 @@ const quizQuestions = [
 
       <!-- Question View -->
       <div id="quiz-question-view">
-        <h2 id="quiz-question-text" class="font-editorial text-2xl sm:text-[1.7rem] font-bold text-[#20174d] leading-snug mb-6">
+        <h2 id="quiz-question-text" class="font-editorial text-xl sm:text-[1.7rem] font-bold text-[#20174d] leading-snug mb-5 sm:mb-6">
           {quizQuestions[0].question}
         </h2>
 
         <div id="quiz-options" class="space-y-3"></div>
 
-        <div class="mt-8 flex items-center justify-between pt-4 border-t border-[#20174d]/8">
+        <div class="mt-7 flex items-center justify-between pt-4 border-t border-[#20174d]/8">
           <button
             id="quiz-prev-btn"
             type="button"
             disabled
-            class="px-4 py-2 text-sm font-semibold text-[#51596b] hover:text-[#20174d] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            class="min-h-[44px] px-4 py-2 text-sm font-semibold text-[#51596b] hover:text-[#20174d] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             ← Previous
           </button>
-          <span class="text-xs text-[#6b748a]">Instant private scoring · Zero signup required</span>
+          <span class="text-xs text-[#6b748a]">100% Free · Takes 90 seconds</span>
         </div>
       </div>
 
-      <!-- Result View (Hidden Until Completion) -->
+      <!-- Basic Result Preview + Email Gate for Full Detailed Report -->
       <div id="quiz-result-view" class="hidden">
-        <div class="text-center pb-7 border-b border-[#20174d]/10">
-          <span class="eyebrow-label block mb-2">Your Primary Archetype</span>
+        <!-- Basic Snapshot -->
+        <div class="text-center pb-6 border-b border-[#20174d]/10">
+          <span class="eyebrow-label block mb-2">Your Archetype Snapshot</span>
           <h2 id="result-title" class="font-editorial text-3xl sm:text-4xl font-bold text-[#20174d]"></h2>
-          <p id="result-tagline" class="text-[#5c31f6] font-semibold mt-1.5"></p>
+          <p id="result-tagline" class="text-[#5c31f6] font-semibold mt-1.5 text-sm sm:text-base"></p>
           <p id="result-motto" class="italic text-sm text-[#6b748a] mt-2"></p>
         </div>
 
-        <p id="result-description" class="text-[#51596b] leading-relaxed mt-6 text-base"></p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
-            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">Core Desire &amp; Gift</h3>
-            <p id="result-desire" class="text-sm text-[#20174d] font-medium"></p>
-            <p id="result-gift" class="text-sm text-[#51596b] mt-2"></p>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/14 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Core Desire</h3>
+            <p id="result-desire" class="text-sm text-[#20174d] font-medium leading-relaxed"></p>
           </div>
-          <div class="rounded-xl bg-[#ebeff5]/70 border border-[#20174d]/8 p-5">
-            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">Shadow &amp; Growth Edge</h3>
-            <p id="result-shadow" class="text-sm text-[#20174d] font-medium"></p>
-            <p id="result-advice" class="text-sm text-[#51596b] mt-2"></p>
+          <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/10 p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">Secondary Resonance</h3>
+            <p id="result-secondary" class="text-sm text-[#5c31f6] font-semibold"></p>
+            <p class="text-xs text-[#6b748a] mt-1">Influences how your primary pattern expresses itself in love &amp; career.</p>
           </div>
         </div>
 
-        <div class="mt-6 rounded-xl border border-[#20174d]/10 p-5">
-          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-3">Your Key Strengths</h3>
+        <div class="mt-4 rounded-xl border border-[#20174d]/10 p-5">
+          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-3">Top Natural Strengths (Preview)</h3>
           <ul id="result-strengths" class="flex flex-wrap gap-2"></ul>
         </div>
 
-        <div class="mt-5 rounded-xl bg-[#ebecff]/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
-          <div>
-            <span class="font-bold text-[#20174d]">Secondary Resonance: </span>
-            <span id="result-secondary" class="text-[#5c31f6] font-semibold"></span>
+        <!-- Locked Deep Insights Preview + Email Lead Form -->
+        <div class="mt-7 rounded-2xl bg-gradient-to-br from-[#f4f2ff] via-[#f9f8ff] to-white border-2 border-[#5c31f6]/25 p-5 sm:p-7 shadow-[0_12px_32px_rgba(92,49,246,0.1)]">
+          <div class="flex items-start gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-[#5c31f6] text-white flex items-center justify-center shrink-0 text-lg" aria-hidden="true">✉️</span>
+            <div>
+              <span class="eyebrow-label block">Full Personalized Analysis</span>
+              <h3 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d] leading-snug mt-0.5">
+                Get Your Complete Archetype Report by Email
+              </h3>
+            </div>
           </div>
-          <a id="result-secondary-link" href="/12-archetypes" class="text-xs font-bold text-[#20174d] hover:text-[#5c31f6] underline">
-            Explore Secondary Profile →
-          </a>
+
+          <p class="text-sm text-[#51596b] leading-relaxed">
+            You are viewing your basic snapshot. Enter your email below and our astrology &amp; psychology team will send your full, hand-curated report directly to your inbox:
+          </p>
+
+          <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#20174d] font-medium">
+            <li class="flex items-center gap-2"><span class="text-[#5c31f6]">✓</span> Full 12-Archetype Score Breakdown</li>
+            <li class="flex items-center gap-2"><span class="text-[#5c31f6]">✓</span> Hidden Shadow Patterns &amp; Triggers</li>
+            <li class="flex items-center gap-2"><span class="text-[#5c31f6]">✓</span> Love, Relationship &amp; Career Alignment</li>
+            <li class="flex items-center gap-2"><span class="text-[#5c31f6]">✓</span> Personalized Growth Roadmap &amp; Prompts</li>
+          </ul>
+
+          <form id="quiz-email-form" novalidate class="mt-5 space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="quiz-lead-name" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">
+                  Your First Name (Optional)
+                </label>
+                <input
+                  id="quiz-lead-name"
+                  name="name"
+                  type="text"
+                  autocomplete="given-name"
+                  placeholder="Alex"
+                  class="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="quiz-lead-sign" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">
+                  Zodiac Sign (Optional)
+                </label>
+                <select
+                  id="quiz-lead-sign"
+                  name="zodiacSign"
+                  class="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                >
+                  <option value="">Select sign for extra accuracy...</option>
+                  {zodiacSigns.map((s) => (
+                    <option value={s.name}>{s.symbol} {s.name}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="quiz-lead-email" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">
+                Email Address *
+              </label>
+              <input
+                id="quiz-lead-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/20 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+              />
+            </div>
+
+            <p id="quiz-lead-status" role="status" aria-live="polite" class="text-sm font-medium hidden"></p>
+
+            <button
+              id="quiz-lead-submit"
+              type="submit"
+              class="btn-cta-gradient w-full min-h-[50px] px-6 py-3.5 text-sm sm:text-base cursor-pointer disabled:opacity-65"
+            >
+              Send Me My Detailed Archetype Report →
+            </button>
+
+            <p class="text-[0.75rem] text-[#6b748a] text-center">
+              100% Free · Private &amp; never sold. Read our <a href="/privacy-policy/" class="underline hover:text-[#5c31f6]">Privacy Policy</a>.
+            </p>
+          </form>
+
+          <!-- Confirmation State after Email Submit -->
+          <div id="quiz-lead-success" class="hidden mt-5 rounded-xl bg-emerald-50 border border-emerald-200 p-5 text-center space-y-2">
+            <p class="text-base font-bold text-emerald-900">✨ Request Received!</p>
+            <p id="quiz-lead-success-msg" class="text-sm text-emerald-800 leading-relaxed"></p>
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <a id="result-daily-link" href="/daily-archetypes/" class="text-xs font-bold text-[#5c31f6] hover:underline">
+                Read Today's Archetype Guidance →
+              </a>
+              <a href="/horoscope/" class="text-xs font-bold text-[#20174d] hover:text-[#5c31f6] hover:underline">
+                Check Today's Horoscope →
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <a id="result-profile-link" href="/12-archetypes" class="btn-cta-gradient px-7 py-3.5 text-sm sm:text-base w-full sm:w-auto text-center">
-            Read Full Archetype Profile →
-          </a>
-          <a
-            id="result-daily-link"
-            href="/daily-archetypes"
-            class="px-6 py-3.5 rounded-full border border-[#20174d]/16 text-[#20174d] font-semibold text-sm hover:border-[#5c31f6] hover:text-[#5c31f6] w-full sm:w-auto text-center transition-colors"
-          >
-            Read Today's Guidance
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#20174d]/8">
+          <a id="result-profile-link" href="/12-archetypes/" class="text-sm font-semibold text-[#5c31f6] hover:underline">
+            Browse General Archetype Overview →
           </a>
           <button
             id="quiz-retake-btn"
             type="button"
-            class="px-5 py-3 text-sm font-semibold text-[#6b748a] hover:text-[#20174d] cursor-pointer"
+            class="min-h-[42px] px-4 py-2 text-sm font-semibold text-[#6b748a] hover:text-[#20174d] cursor-pointer"
           >
-            Retake Quiz
+            ↺ Retake Quiz
           </button>
         </div>
       </div>
@@ -230,8 +312,16 @@ const quizQuestions = [
   </section>
 
   <script define:vars={{ quizQuestions, archetypes }}>
+    /**
+     * Temporary recipient inbox for manual detailed quiz report delivery.
+     * Swap this email anytime without changing quiz logic.
+     */
+    const QUIZ_REPORT_RECIPIENT = 'datdam2407@gmail.com';
+    const QUIZ_REPORT_ENDPOINT = `https://formsubmit.co/ajax/${QUIZ_REPORT_RECIPIENT}`;
+
     let currentIndex = 0;
     const answers = new Array(quizQuestions.length).fill(null);
+    let latestResultPayload = null;
 
     const stepLabel = document.getElementById('quiz-step-label');
     const percentLabel = document.getElementById('quiz-percent-label');
@@ -242,6 +332,15 @@ const quizQuestions = [
     const optionsEl = document.getElementById('quiz-options');
     const prevBtn = document.getElementById('quiz-prev-btn');
     const retakeBtn = document.getElementById('quiz-retake-btn');
+
+    const leadForm = document.getElementById('quiz-email-form');
+    const leadNameInput = document.getElementById('quiz-lead-name');
+    const leadSignSelect = document.getElementById('quiz-lead-sign');
+    const leadEmailInput = document.getElementById('quiz-lead-email');
+    const leadStatusEl = document.getElementById('quiz-lead-status');
+    const leadSubmitBtn = document.getElementById('quiz-lead-submit');
+    const leadSuccessBox = document.getElementById('quiz-lead-success');
+    const leadSuccessMsg = document.getElementById('quiz-lead-success-msg');
 
     function renderQuestion() {
       const q = quizQuestions[currentIndex];
@@ -260,7 +359,7 @@ const quizQuestions = [
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = [
-          'w-full text-left px-5 py-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5',
+          'w-full min-h-[56px] text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3 active:scale-[0.99]',
           isSelected
             ? 'border-[#5c31f6] bg-[#ebecff]/60 text-[#20174d] shadow-xs'
             : 'border-[#20174d]/12 bg-white hover:border-[#5c31f6]/50 hover:bg-[#f7f7ff] text-[#20174d]',
@@ -268,7 +367,7 @@ const quizQuestions = [
 
         const letter = String.fromCharCode(65 + idx);
         btn.innerHTML = `
-          <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${
+          <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold mt-0.5 ${
             isSelected ? 'bg-[#5c31f6] text-white' : 'bg-[#ebecff] text-[#5c31f6]'
           }">${letter}</span>
           <span class="text-sm sm:text-base font-medium leading-relaxed">${opt.text}</span>
@@ -294,9 +393,11 @@ const quizQuestions = [
         totals[a.slug] = 0;
       });
 
+      const answerSummary = [];
       answers.forEach((optIdx, qIdx) => {
         if (optIdx === null) return;
         const chosen = quizQuestions[qIdx].options[optIdx];
+        answerSummary.push(`Q${qIdx + 1}: ${chosen.text}`);
         Object.entries(chosen.scores).forEach(([slug, pts]) => {
           totals[slug] = (totals[slug] || 0) + Number(pts);
         });
@@ -305,6 +406,15 @@ const quizQuestions = [
       const ranked = [...archetypes].sort((a, b) => (totals[b.slug] || 0) - (totals[a.slug] || 0));
       const primary = ranked[0];
       const secondary = ranked[1];
+      const tertiary = ranked[2];
+
+      latestResultPayload = {
+        primary,
+        secondary,
+        tertiary,
+        scoreBreakdown: ranked.map((a) => `${a.name}: ${totals[a.slug] || 0} pts`).join(' | '),
+        answersText: answerSummary.join('\n'),
+      };
 
       if (stepLabel) stepLabel.textContent = 'Assessment Complete';
       if (percentLabel) percentLabel.textContent = '100%';
@@ -312,6 +422,9 @@ const quizQuestions = [
 
       questionView?.classList.add('hidden');
       resultView?.classList.remove('hidden');
+      leadForm?.classList.remove('hidden');
+      leadSuccessBox?.classList.add('hidden');
+      if (leadStatusEl) leadStatusEl.classList.add('hidden');
 
       const setText = (id, val) => {
         const el = document.getElementById(id);
@@ -321,16 +434,13 @@ const quizQuestions = [
       setText('result-title', primary.title);
       setText('result-tagline', primary.tagline);
       setText('result-motto', `“${primary.motto}”`);
-      setText('result-description', primary.description);
       setText('result-desire', primary.coreDesire);
-      setText('result-gift', `Gift: ${primary.gift}`);
-      setText('result-shadow', `Shadow: ${primary.shadow}`);
-      setText('result-advice', primary.growthAdvice);
       setText('result-secondary', `${secondary.title} — ${secondary.tagline}`);
 
       const strengthsEl = document.getElementById('result-strengths');
       if (strengthsEl) {
         strengthsEl.innerHTML = primary.strengths
+          .slice(0, 3)
           .map(
             (s) =>
               `<li class="px-3 py-1 rounded-full bg-[#ebecff] text-[#20174d] text-xs font-semibold">${s}</li>`
@@ -340,11 +450,78 @@ const quizQuestions = [
 
       const profileLink = document.getElementById('result-profile-link');
       const dailyLink = document.getElementById('result-daily-link');
-      const secondaryLink = document.getElementById('result-secondary-link');
-      if (profileLink) profileLink.setAttribute('href', `/12-archetypes/${primary.slug}`);
-      if (dailyLink) dailyLink.setAttribute('href', `/daily-archetypes/${primary.slug}`);
-      if (secondaryLink) secondaryLink.setAttribute('href', `/12-archetypes/${secondary.slug}`);
+      if (profileLink) profileLink.setAttribute('href', `/12-archetypes/${primary.slug}/`);
+      if (dailyLink) dailyLink.setAttribute('href', `/daily-archetypes/${primary.slug}/`);
+
+      document.getElementById('quiz-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+
+    leadForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!latestResultPayload) return;
+
+      const email = leadEmailInput && 'value' in leadEmailInput ? String(leadEmailInput.value).trim() : '';
+      const name = leadNameInput && 'value' in leadNameInput ? String(leadNameInput.value).trim() : '';
+      const zodiacSign = leadSignSelect && 'value' in leadSignSelect ? String(leadSignSelect.value) : '';
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailRegex.test(email)) {
+        if (leadStatusEl) {
+          leadStatusEl.textContent = 'Please enter a valid email address so we can send your report.';
+          leadStatusEl.className = 'text-sm font-medium text-red-600';
+        }
+        leadEmailInput?.focus();
+        return;
+      }
+
+      if (leadSubmitBtn && 'disabled' in leadSubmitBtn) {
+        leadSubmitBtn.disabled = true;
+        leadSubmitBtn.textContent = 'Sending Your Quiz Details...';
+      }
+      if (leadStatusEl) leadStatusEl.classList.add('hidden');
+
+      try {
+        const res = await fetch(QUIZ_REPORT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `Archetype Quiz Report Request: ${latestResultPayload.primary.title} (${email})`,
+            _template: 'table',
+            _captcha: 'false',
+            user_email: email,
+            user_name: name || 'Not provided',
+            zodiac_sign: zodiacSign || 'Not provided',
+            primary_archetype: `${latestResultPayload.primary.title} (${latestResultPayload.primary.tagline})`,
+            secondary_archetype: latestResultPayload.secondary.title,
+            third_archetype: latestResultPayload.tertiary.title,
+            full_12_archetype_scores: latestResultPayload.scoreBreakdown,
+            quiz_answers: latestResultPayload.answersText,
+            submitted_at: new Date().toISOString(),
+          }),
+        });
+
+        if (!res.ok) throw new Error('Failed to send quiz report request');
+
+        leadForm.classList.add('hidden');
+        if (leadSuccessMsg) {
+          leadSuccessMsg.textContent = `We have received your ${latestResultPayload.primary.title} quiz results for ${email}. Our team will send your full detailed archetype report to your inbox shortly.`;
+        }
+        leadSuccessBox?.classList.remove('hidden');
+      } catch {
+        if (leadStatusEl) {
+          leadStatusEl.textContent = 'Unable to submit right now. Please check your connection and try again.';
+          leadStatusEl.className = 'text-sm font-medium text-red-600';
+        }
+      } finally {
+        if (leadSubmitBtn && 'disabled' in leadSubmitBtn) {
+          leadSubmitBtn.disabled = false;
+          leadSubmitBtn.textContent = 'Send Me My Detailed Archetype Report →';
+        }
+      }
+    });
 
     prevBtn?.addEventListener('click', () => {
       if (currentIndex > 0) {
@@ -356,8 +533,10 @@ const quizQuestions = [
     retakeBtn?.addEventListener('click', () => {
       currentIndex = 0;
       answers.fill(null);
+      latestResultPayload = null;
       resultView?.classList.add('hidden');
       questionView?.classList.remove('hidden');
+      if (leadForm && 'reset' in leadForm) leadForm.reset();
       renderQuestion();
     });
 

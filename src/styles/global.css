@@ -11,16 +11,16 @@
   --color-lavender-soft: #ebecff;
   --color-ice-soft: #ebeff5;
 
-  --font-serif: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
+  --font-serif: "Lora", "Lora Fallback", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", "Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 /* Fallback font metrics to prevent layout shift (CLS = 0) while Google Fonts swap */
 @font-face {
-  font-family: "Fraunces Fallback";
+  font-family: "Lora Fallback";
   src: local("Georgia"), local("Times New Roman");
-  size-adjust: 105%;
-  ascent-override: 96%;
+  size-adjust: 100%;
+  ascent-override: 98%;
   descent-override: 24%;
   line-gap-override: 0%;
 }
@@ -42,12 +42,14 @@
     background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgba(92, 49, 246, 0.12);
+    text-size-adjust: 100%;
   }
 
   h1, h2, h3, h4, .font-editorial {
     font-family: var(--font-serif);
     color: var(--color-indigo-deep);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   a {
@@ -58,6 +60,15 @@
     outline: 2px solid var(--color-violet-mystic);
     outline-offset: 2px;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Signature Individualogist-matched surfaces & gradients */

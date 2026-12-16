@@ -1,0 +1,554 @@
+{
+  "aries": {
+    "motto": "I Am",
+    "oppositeSign": "libra",
+    "oppositeSignName": "Libra",
+    "birthstone": "Diamond & Bloodstone",
+    "luckyDay": "Tuesday",
+    "metal": "Iron",
+    "flower": "Thistle & Honeysuckle",
+    "bodyPart": "Head, Face, Brain & Eyes",
+    "spiritAnimal": "Mountain Ram & Peregrine Falcon",
+    "mythology": "In Greek mythology, Aries represents Chrysomallos, the winged golden-fleeced ram sent to rescue Phrixus and Helle. As the vernal equinox sign opening the astrological year, Aries embodies the primal spark of spring—life pushing boldly through frozen ground.",
+    "deepPersonality": "Aries radiates unmistakable presence the moment they walk into a room. Ruled by Mars, the planet of courage and kinetic drive, Aries learns through direct lived experience rather than watching from the sidelines. Beneath their fierce independence lives a surprisingly tender, idealistic heart that fights hardest for the underdogs and the people they love.\n\nBecause Aries operates on instinctive honesty, they rarely play passive-aggressive games. You always know where you stand with an Aries: their warmth is immediate, their loyalty is fierce, and even when anger flares, it usually clears as quickly as a summer thunderstorm.",
+    "secretDesire": "To live a life of fearless authenticity where they lead the charge, break new ground, and never feel fenced in by mediocrity.",
+    "lifeLesson": "Learning that strategic patience and mindful collaboration amplify courage rather than diluting it.",
+    "shadowAndGrowth": "Under chronic stress or boredom, Aries can tip into impulsiveness, defensiveness, or starting ten exciting chapters without finishing the seventh. Mature Aries channels that same Martian flame into disciplined mastery, calm protective leadership, and listening before leaping.",
+    "friendshipProfile": "An Aries friend is the first person to hype up your wildest dream, defend your name in a crowded room, and drag you out for an unforgettable spontaneous night. They bond through shared adventures, candid laughter, and zero-drama honesty.",
+    "familyHomeProfile": "At home, Aries loves open space, bright natural light, bold accent colors, and functional gear ready for action. In family life, they naturally step into the protector role—fiercely devoted, playful with kids, and happiest when everyone keeps moving forward.",
+    "moneyHabits": "Aries earns boldly through initiative, sales, entrepreneurship, or high-stakes leadership. Their biggest financial test is impulse spending on exciting gear or sudden trips; automated savings and clear wealth targets turn their earning power into lasting prosperity.",
+    "healthWellness": "Traditional medical astrology links Aries to the head, sinuses, and adrenal system. High-output movement—running, boxing, HIIT, or brisk trail hikes—keeps excess Martian tension from showing up as headaches, jaw clenching, or restless sleep.",
+    "likes": ["Bold new challenges", "Direct, unfiltered honesty", "Active outdoor adventures", "Friendly competition"],
+    "dislikes": ["Slow bureaucracy", "Passive-aggressive hints", "Being micromanaged", "Stagnant routines"],
+    "famousPeople": ["Lady Gaga", "Leonardo da Vinci", "Maya Angelou", "Robert Downey Jr.", "Emma Watson"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Mar 21 – Mar 30",
+        "subRuler": "Mars",
+        "title": "The Pure Pioneer",
+        "description": "Double-Mars intensity grants fearless initiative, rapid decision-making, athletic stamina, and magnetic directness."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Mar 31 – Apr 9",
+        "subRuler": "Sun",
+        "title": "The Radiant Leader",
+        "description": "Solar warmth adds Leo-like charisma, generous showmanship, creative pride, and inspiring leadership presence."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Apr 10 – Apr 19",
+        "subRuler": "Jupiter",
+        "title": "The Visionary Explorer",
+        "description": "Jupiterian optimism blends Sagittarian curiosity with Aries courage, fueling big-picture travel, teaching, and bold philosophy."
+      }
+    ]
+  },
+  "taurus": {
+    "motto": "I Have",
+    "oppositeSign": "scorpio",
+    "oppositeSignName": "Scorpio",
+    "birthstone": "Emerald & Rose Quartz",
+    "luckyDay": "Friday",
+    "metal": "Copper",
+    "flower": "Rose, Poppy & Foxglove",
+    "bodyPart": "Throat, Neck, Vocal Cords & Thyroid",
+    "spiritAnimal": "White Bull & Honeybee",
+    "mythology": "Taurus recalls the majestic white bull of ancient Crete and the sacred Earth-mother traditions of spring fertility. Positioned at the height of mid-spring, Taurus anchors Aries' spark into blooming orchards, tactile beauty, and enduring abundance.",
+    "deepPersonality": "Taurus experiences the world through all five senses—the aroma of fresh espresso, the weave of soft linen, the resonance of a rich melody, and the quiet comfort of a promise kept. Ruled by Venus, Taurus possesses an innate eye for beauty, craftsmanship, and value that transcends passing trends.\n\nAlthough others sometimes mistake their calm tempo for passivity, Taurus carries quiet, immovable strength. Once they commit to a person, craft, or dream, their patience outlasts every obstacle in the room.",
+    "secretDesire": "To build an abundant, peaceful sanctuary filled with enduring beauty, sensory pleasure, and deeply trustworthy love.",
+    "lifeLesson": "Trusting that graceful change and letting go of outgrown comforts open the door to even richer security.",
+    "shadowAndGrowth": "When threatened by sudden instability, Taurus can dig in with legendary stubbornness, cling to comfort zones, or overindulge to soothe nerves. Evolved Taurus balances sensual groundedness with flexible curiosity and generous serenity.",
+    "friendshipProfile": "Taurus is the ride-or-die friend who remembers your favorite pastry, shows up with a toolbox when you move apartments, and offers calm, realistic counsel without ever gossiping behind your back.",
+    "familyHomeProfile": "Home is Taurus' sacred temple—expect plush textiles, delicious home-cooked meals, thriving houseplants, and warm lighting. They anchor family traditions and create lasting emotional and financial stability for everyone they love.",
+    "moneyHabits": "Few signs understand compound value like Taurus. They love quality luxury over cheap clutter, excel at steady investing and tangible assets like real estate or craft businesses, and sleep best with a healthy emergency reserve.",
+    "healthWellness": "Medical astrology associates Taurus with the throat, neck, and metabolism. Singing, gentle neck/shoulder stretching, gardening, whole-food nourishment, and unhurried nature walks keep Taurean vitality thriving.",
+    "likes": ["Fine food & artisan coffee", "Nature, gardens & tactile fabrics", "Loyalty & calm reliability", "Music & timeless art"],
+    "dislikes": ["Sudden chaos or rushing", "Shoddy craftsmanship", "Broken promises", "Unnecessary melodrama"],
+    "famousPeople": ["Audrey Hepburn", "William Shakespeare", "Adele", "Dwayne Johnson", "David Beckham"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Apr 20 – Apr 29",
+        "subRuler": "Venus",
+        "title": "The Pure Aesthete",
+        "description": "Double-Venus charm intensifies sensory artistry, soothing warmth, culinary taste, and romantic devotion."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Apr 30 – May 10",
+        "subRuler": "Mercury",
+        "title": "The Practical Strategist",
+        "description": "Mercurial agility sharpens business acumen, witty conversation, craftsmanship, and detail-oriented problem solving."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "May 11 – May 20",
+        "subRuler": "Saturn",
+        "title": "The Master Builder",
+        "description": "Saturnian discipline brings formidable patience, executive resilience, and a talent for building generational wealth."
+      }
+    ]
+  },
+  "gemini": {
+    "motto": "I Think",
+    "oppositeSign": "sagittarius",
+    "oppositeSignName": "Sagittarius",
+    "birthstone": "Agate, Pearl & Citrine",
+    "luckyDay": "Wednesday",
+    "metal": "Quicksilver (Mercury)",
+    "flower": "Lavender & Lily of the Valley",
+    "bodyPart": "Lungs, Arms, Hands & Nervous System",
+    "spiritAnimal": "Hummingbird & Fox",
+    "mythology": "Gemini honors the celestial twins Castor and Pollux, symbolizing duality, brotherhood, and the bridge between mortal curiosity and immortal ideas. Appearing at late spring as pollination peaks, Gemini cross-pollinates minds, stories, and communities.",
+    "deepPersonality": "Ruled by Mercury, planet of intellect and language, Gemini carries a kaleidoscope mind that spots hidden connections seconds before anyone else. Their legendary 'twin' nature isn't duplicity—it's emotional and mental versatility: they can genuinely appreciate two sides of an argument while cracking a joke that puts everyone at ease.\n\nLifelong learners by instinct, Gemini thrives on fresh books, vibrant neighborhoods, witty banter, and varied projects. Give them room to explore, and they bring sparkling curiosity and youthfulness to every stage of life.",
+    "secretDesire": "To understand how the world works from every angle and share ideas that spark genuine delight and connection.",
+    "lifeLesson": "Moving from scattered curiosity to deep presence—discovering how rich life becomes when you linger long enough to master what you love.",
+    "shadowAndGrowth": "Under mental overload, Gemini can slip into nervous overthinking, indecisiveness, or skimming the surface to avoid heavy emotions. Mature Gemini pairs lightning-fast wit with heartfelt listening and focused follow-through.",
+    "friendshipProfile": "Your Gemini friend is the ultimate social connector—sending hilarious voice notes at midnight, recommending the best new café, and turning an ordinary errand into a story you retell for years.",
+    "familyHomeProfile": "A Gemini home overflows with books, conversation nooks, clever gadgets, and ever-evolving decor. They keep family gatherings lively, bridge generational gaps effortlessly, and thrive on playful curiosity.",
+    "moneyHabits": "Gemini often builds multiple income streams—writing, media, consulting, trading, or digital products. Keeping finances streamlined with simple budgets prevents scattered impulse subscriptions or shiny-object spending.",
+    "healthWellness": "Medical astrology links Gemini to the lungs, shoulders, hands, and nervous system. Breathwork, brisk walks, screen-free evenings, journaling, and calming magnesium-rich routines help quiet a racing mind.",
+    "likes": ["Witty banter & clever books", "Spontaneous city explorations", "Learning new skills fast", "Vibrant social variety"],
+    "dislikes": ["Monotonous repetition", "Being ignored or silenced", "Rigid dogma", "Feeling intellectually trapped"],
+    "famousPeople": ["Marilyn Monroe", "Johnny Depp", "Kendrick Lamar", "Angelina Jolie", "Paul McCartney"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "May 21 – May 31",
+        "subRuler": "Mercury",
+        "title": "The Quick-Witted Communicator",
+        "description": "Double-Mercury brilliance delivers razor-sharp verbal agility, storytelling flair, and unstoppable curiosity."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Jun 1 – Jun 10",
+        "subRuler": "Venus",
+        "title": "The Charming Diplomat",
+        "description": "Venusian grace adds artistic taste, social magnetism, romantic playfulness, and a gift for harmony."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Jun 11 – Jun 20",
+        "subRuler": "Uranus",
+        "title": "The Original Innovator",
+        "description": "Uranian spark fuels unconventional breakthroughs, humanitarian vision, and fearless intellectual independence."
+      }
+    ]
+  },
+  "cancer": {
+    "motto": "I Feel",
+    "oppositeSign": "capricorn",
+    "oppositeSignName": "Capricorn",
+    "birthstone": "Ruby & Moonstone",
+    "luckyDay": "Monday",
+    "metal": "Silver",
+    "flower": "White Rose & Acanthus",
+    "bodyPart": "Chest, Stomach & Digestive System",
+    "spiritAnimal": "Sea Crab & Swan",
+    "mythology": "Cancer is linked to Karkinos, the steadfast crab placed among the stars by Hera for its fierce loyalty, and marks the Summer Solstice—the pinnacle of solar light turning toward nurturing warmth and emotional roots.",
+    "deepPersonality": "Ruled by the ever-changing Moon, Cancer possesses extraordinary emotional radar. Like the crab carrying both a protective shell and a soft interior, Cancer moves carefully with strangers at first—testing whether an environment feels safe—before opening into one of the warmest, funniest, and most devoted souls you will ever meet.\n\nDo not underestimate Cancer's cardinal drive: beneath their gentle demeanor lies sharp business intuition, fierce protective courage, and an uncanny memory for details, flavors, and unspoken feelings.",
+    "secretDesire": "To create a deeply loving, emotionally secure sanctuary where their chosen family flourishes without fear.",
+    "lifeLesson": "Establishing loving boundaries so caring for others never comes at the cost of abandoning their own emotional needs.",
+    "shadowAndGrowth": "When hurt or unappreciated, Cancer can retreat into a silent shell, cling to past grievances, or resort to indirect guilt. Evolved Cancer voices vulnerability cleanly, forgives wisely, and radiates nurturing strength.",
+    "friendshipProfile": "Cancer is the friend who brings homemade soup when you're sick, remembers your big interview date, and offers an intuitive hug that makes you feel completely understood without explaining a word.",
+    "familyHomeProfile": "Family, heritage, and sanctuary sit at the center of Cancer's universe. Their homes feel instantaneously welcoming—warm kitchens, heirloom photos, cozy throws, and memories woven into every corner.",
+    "moneyHabits": "Security-minded and intuitive, Cancer excels at saving, real estate, hospitality, and building generational cushions. Emotional retail therapy during stressful weeks is their main pitfall—checking in on feelings first keeps budgets thriving.",
+    "healthWellness": "Medical astrology links Cancer to the stomach, chest, and circadian rhythms. Warm nourishing meals, hydration, restful sleep synced with lunar calm, and swimming or time near water restore their energy fast.",
+    "likes": ["Cozy home-cooked meals", "Waterfront escapes & moonlight", "Deep family traditions", "Heartfelt one-on-one talks"],
+    "dislikes": ["Cold emotional insensitivity", "Criticism of loved ones", "Chaotic unstable spaces", "Shallow small talk"],
+    "famousPeople": ["Princess Diana", "Frida Kahlo", "Tom Hanks", "Ariana Grande", "Lionel Messi"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Jun 21 – Jul 1",
+        "subRuler": "Moon",
+        "title": "The Pure Nurturer",
+        "description": "Double-Moon intuition heightens empathy, domestic artistry, deep loyalty, and vivid emotional memory."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Jul 2 – Jul 12",
+        "subRuler": "Pluto",
+        "title": "The Intuitive Strategist",
+        "description": "Plutonian depth brings Scorpio-like resilience, quiet magnetic power, and fierce emotional courage."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Jul 13 – Jul 22",
+        "subRuler": "Neptune",
+        "title": "The Poetic Dreamer",
+        "description": "Neptunian grace enhances artistic imagination, spiritual compassion, and soothing creative talent."
+      }
+    ]
+  },
+  "leo": {
+    "motto": "I Will",
+    "oppositeSign": "aquarius",
+    "oppositeSignName": "Aquarius",
+    "birthstone": "Peridot & Ruby",
+    "luckyDay": "Sunday",
+    "metal": "Gold",
+    "flower": "Sunflower & Marigold",
+    "bodyPart": "Heart, Upper Back & Spine",
+    "spiritAnimal": "Lion & Golden Eagle",
+    "mythology": "Leo commemorates the legendary Nemean Lion whose golden pelt symbolized invincibility and royal solar vigor. Ruling midsummer at the Sun's brightest warmth, Leo embodies creative sovereignty, play, and wholehearted generosity.",
+    "deepPersonality": "Ruled by the Sun itself, Leo brings unmistakable warmth, dignity, and dramatic flair wherever they go. Contrary to shallow stereotypes about craving attention, healthy Leo's true gift is radiant generosity—they love lighting up the room so everyone around them feels braver, celebrated, and alive.\n\nFiercely loyal and big-hearted, Leo leads from the heart chakra. They take deep pride in their craft, protect their inner circle like royalty, and possess a childlike delight for romance, celebration, and creative expression.",
+    "secretDesire": "To shine unapologetically in their creative calling, be deeply admired for who they truly are, and uplift everyone they love.",
+    "lifeLesson": "Rooting self-worth in quiet inner radiance rather than external applause, while sharing the spotlight generously.",
+    "shadowAndGrowth": "When feeling overlooked or wounded in pride, Leo can grow overly dramatic, stubborn, or validation-hungry. Mature Leo embodies true solar nobility: humble in strength, lavish in encouragement, and unstoppable in creative vision.",
+    "friendshipProfile": "Leo is the ultimate cheerleader friend—hosting unforgettable birthday dinners, hyping your outfits, defending your honor fiercely, and bringing infectious laughter to every gathering.",
+    "familyHomeProfile": "Leo's home feels sunny, expressive, and welcoming—bold statement art, warm golden textures, and a living room built for hosting family feasts and joyful celebrations.",
+    "moneyHabits": "Leo loves living generously and investing in statement quality, experiences, and gifting loved ones. Pairing their natural charisma for high-income roles with disciplined wealth automation keeps royal taste sustainable.",
+    "healthWellness": "Medical astrology connects Leo to the heart, circulation, and upper spine. Cardio vitality, posture-strengthening movement like yoga or swimming, sunshine, and joyful play protect Leo's radiant stamina.",
+    "likes": ["Creative self-expression", "Lavish celebrations & theater", "Warm sincere appreciation", "Sunny adventures & bold style"],
+    "dislikes": ["Petty jealousy or stinginess", "Being ignored or disrespected", "Dull dreary environments", "Disloyalty"],
+    "famousPeople": ["Barack Obama", "Madonna", "Jennifer Lopez", "Coco Chanel", "Roger Federer"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Jul 23 – Aug 1",
+        "subRuler": "Sun",
+        "title": "The Pure Sovereign",
+        "description": "Double-Solar brilliance amplifies confidence, warm charisma, bold creative authority, and noble generosity."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Aug 2 – Aug 12",
+        "subRuler": "Jupiter",
+        "title": "The Grand Visionary",
+        "description": "Jupiterian expansion adds philosophical humor, adventurous spirit, big-hearted optimism, and magnetic luck."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Aug 13 – Aug 22",
+        "subRuler": "Mars",
+        "title": "The Fearless Champion",
+        "description": "Martian fire sharpens competitive drive, heroic courage, executive stamina, and passionate intensity."
+      }
+    ]
+  },
+  "virgo": {
+    "motto": "I Analyze",
+    "oppositeSign": "pisces",
+    "oppositeSignName": "Pisces",
+    "birthstone": "Sapphire & Peridot",
+    "luckyDay": "Wednesday",
+    "metal": "Quicksilver & Nickel",
+    "flower": "Buttercup, Morning Glory & Chrysanthemum",
+    "bodyPart": "Digestive Tract, Intestines & Spleen",
+    "spiritAnimal": "Fox & Honeybee",
+    "mythology": "Virgo depicts Astraea, the celestial maiden of justice and harvest holding a sheaf of wheat (the bright star Spica). Appearing at late summer's harvest, Virgo separates wheat from chaff—refining raw potential into nourishing mastery.",
+    "deepPersonality": "Ruled by Mercury in its earthy, discerning expression, Virgo sees patterns, nuances, and quiet solutions that escape almost everyone else. Far from being cold perfectionists, Virgo's attention to detail is actually their deepest love language: when a Virgo notices how you take your tea or fixes a flaw before it costs you time, that is devotion in action.\n\nWitty, grounded, and refreshingly modest, Virgo thrives on meaningful craft, clean aesthetics, lifelong learning, and tangible service that genuinely improves everyday life.",
+    "secretDesire": "To master their craft, bring calm order out of chaos, and be deeply appreciated for the quiet care they pour into the world.",
+    "lifeLesson": "Embracing 'whole and human' over 'flawless'—turning their keen discernment toward self-compassion as much as excellence.",
+    "shadowAndGrowth": "Under high anxiety, Virgo can spiral into harsh self-criticism, nitpicking loved ones, or analysis paralysis. Evolved Virgo radiates serene competence, dry humor, healing wisdom, and gracious acceptance.",
+    "friendshipProfile": "Virgo is the friend you call when you need an honest resume edit, a calm crisis plan, or a deeply attentive listener who actually remembers every detail of your story weeks later.",
+    "familyHomeProfile": "Expect serene minimalism, clever storage, fresh herbs, crisp linens, and thoughtful touches in a Virgo home. They show family love through practical reliability, wellness care, and steady daily support.",
+    "moneyHabits": "Virgo is naturally budget-savvy, value-conscious, and sharp at spotting hidden fees or smart investments. Reminding themselves it's okay to enjoy hard-earned comforts balances prudent saving with joy.",
+    "healthWellness": "Medical astrology links Virgo to digestion and gut-brain harmony. Clean whole foods, herbal teas, steady sleep schedules, daily walks, and mindful stress release keep Virgo's sensitive system glowing.",
+    "likes": ["Clean thoughtful design", "Animals & serene nature", "Helpful craft & good books", "Healthy daily rituals"],
+    "dislikes": ["Sloppy carelessness", "Rude inconsiderate behavior", "Unnecessary chaos", "Empty bragging"],
+    "famousPeople": ["Beyoncé", "Keanu Reeves", "Zendaya", "Freddie Mercury", "Warren Buffett"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Aug 23 – Sep 1",
+        "subRuler": "Mercury",
+        "title": "The Pure Analyst",
+        "description": "Double-Mercury precision creates razor-sharp intellect, editorial mastery, wit, and effortless problem-solving."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Sep 2 – Sep 12",
+        "subRuler": "Saturn",
+        "title": "The Disciplined Craftsperson",
+        "description": "Saturnian structure adds executive ambition, quiet resilience, financial wisdom, and enduring reliability."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Sep 13 – Sep 22",
+        "subRuler": "Venus",
+        "title": "The Refined Aesthete",
+        "description": "Venusian softness brings artistic eye, sensual elegance, diplomatic warmth, and gentle romantic grace."
+      }
+    ]
+  },
+  "libra": {
+    "motto": "I Balance",
+    "oppositeSign": "aries",
+    "oppositeSignName": "Aries",
+    "birthstone": "Opal & Tourmaline",
+    "luckyDay": "Friday",
+    "metal": "Copper",
+    "flower": "Rose, Hydrangea & Cosmos",
+    "bodyPart": "Kidneys, Lower Back & Skin",
+    "spiritAnimal": "Dove & Grey Wolf",
+    "mythology": "Libra is the only inanimate symbol on the zodiac wheel—the golden Scales of Justice held by Themis and Astraea. Beginning on the Autumn Equinox when day and night stand in exact equilibrium, Libra governs partnership, beauty, and moral fairness.",
+    "deepPersonality": "Ruled by Venus in its airy, social expression, Libra brings effortless grace, cultural refinement, and diplomatic intelligence to every conversation. They are natural bridge-builders who intuitively see all sides of an issue, disarming tension with charm, fairness, and sharp intellectual balance.\n\nBeneath Libra's polite exterior lives a cardinal strategist with strong convictions about justice and aesthetics. They flourish in harmonious partnerships—romantic, creative, and collaborative—where mutual respect and shared beauty elevate daily life.",
+    "secretDesire": "To experience deep, balanced partnership, surround themselves with timeless beauty, and create fairness in an imbalanced world.",
+    "lifeLesson": "Honoring their own decisive voice even when saying 'no' momentarily ruffles the peace.",
+    "shadowAndGrowth": "When trying too hard to please everyone, Libra can stall in chronic indecision, suppress true feelings, or tolerate unfair dynamics to avoid conflict. Mature Libra pairs velvet diplomacy with steel-backed boundaries.",
+    "friendshipProfile": "Libra is the stylish, charming friend who turns every dinner into an aesthetic occasion, introduces you to fascinating people, and gives balanced, compassionate advice without harsh judgment.",
+    "familyHomeProfile": "A Libra home feels like a curated boutique sanctuary—balanced symmetry, soft lighting, fresh flowers, curated playlists, and artful hospitality that makes every guest feel instantly cherished.",
+    "moneyHabits": "Libra appreciates art, fine dining, fashion, and beautiful gifts, and thrives professionally in partnerships, law, design, or luxury brands. Setting clear monthly splurge caps keeps aesthetic joy financially effortless.",
+    "healthWellness": "Medical astrology rules the kidneys, lower back, and skin under Libra. Abundant hydration, gentle pilates or core work for lumbar support, peaceful surroundings, and restorative rest keep Libra radiant.",
+    "likes": ["Art, music & timeless aesthetics", "Fairness & sparkling dialogue", "Romantic shared experiences", "Peaceful harmonious rooms"],
+    "dislikes": ["Cruelty or unfairness", "Harsh loud conflict", "Cluttered ugly spaces", "Feeling rushed into snap choices"],
+    "famousPeople": ["Serena Williams", "John Lennon", "Bruno Mars", "Will Smith", "Kim Kardashian"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Sep 23 – Oct 2",
+        "subRuler": "Venus",
+        "title": "The Pure Harmonizer",
+        "description": "Double-Venus radiance intensifies romantic magnetism, artistic taste, gentle poise, and effortless charm."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Oct 3 – Oct 12",
+        "subRuler": "Saturn / Uranus",
+        "title": "The Progressive Diplomat",
+        "description": "Aquarian-tinted intellect adds independent thinking, social-justice passion, and inventive originality."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Oct 13 – Oct 22",
+        "subRuler": "Mercury",
+        "title": "The Articulate Strategist",
+        "description": "Mercurial fluency brings quick wit, persuasive negotiation skills, storytelling grace, and lively social curiosity."
+      }
+    ]
+  },
+  "scorpio": {
+    "motto": "I Transform",
+    "oppositeSign": "taurus",
+    "oppositeSignName": "Taurus",
+    "birthstone": "Topaz, Citrine & Obsidian",
+    "luckyDay": "Tuesday",
+    "metal": "Plutonium & Iron",
+    "flower": "Dark Red Geranium & Chrysanthemum",
+    "bodyPart": "Reproductive System & Regenerative Core",
+    "spiritAnimal": "Scorpion, Eagle & Phoenix",
+    "mythology": "Scorpio embodies the mythic scorpion sent to humble Orion—and in esoteric astrology evolves through three totems: the guarded Scorpion, the far-seeing Eagle, and the reborn Phoenix rising luminous from transformation.",
+    "deepPersonality": "Co-ruled by traditional Mars (strategic courage) and modern Pluto (rebirth and hidden truth), Scorpio lives life beneath the surface. Shallow small talk rarely interests them; Scorpio wants to know what truly drives your soul, what shaped your scars, and what you stand for when the lights go out.\n\nMagnetic, observant, and intensely loyal, Scorpio guards their privacy carefully until trust is proven. Once you earn a seat inside Scorpio's inner circle, you gain a fearless protector, profound confidant, and lifelong ally capable of extraordinary emotional healing.",
+    "secretDesire": "To experience raw, unbreakable emotional truth, master their inner power, and love without masks or betrayal.",
+    "lifeLesson": "Releasing control and old armor—discovering that true invincibility comes from trust, forgiveness, and vulnerability.",
+    "shadowAndGrowth": "When wounded or betrayed, Scorpio can slip into secrecy, hyper-vigilance, or holding grudges long after a storm has passed. Evolved Scorpio transforms pain into alchemy—radiating calm depth, wisdom, and fierce compassion.",
+    "friendshipProfile": "Scorpio doesn't collect fifty casual acquaintances—they keep a tight circle of ride-or-die friends whose secrets they guard to the grave and whose battles they fight without hesitation.",
+    "familyHomeProfile": "Scorpio treasures a private, atmospheric sanctuary—rich textures, moody evening lighting, quiet corners for reflection, and fiercely protected family loyalty behind closed doors.",
+    "moneyHabits": "Shrewd, private, and strategic, Scorpio has a natural instinct for investing, psychology-driven business, inheritance/shared assets, and long-term leverage. Transparency around shared finances builds trust in partnerships.",
+    "healthWellness": "Medical astrology links Scorpio to detoxification and deep restorative cycles. Intense cathartic exercise, hydration, sauna or swimming, deep sleep, and emotional journaling keep stored stress flowing cleanly.",
+    "likes": ["Authentic soul-level honesty", "Mysteries, psychology & research", "Fierce unwavering loyalty", "Atmospheric nights & deep music"],
+    "dislikes": ["Betrayal or fake flattery", "Superficial gossip", "Intrusive nosiness", "Passive manipulation"],
+    "famousPeople": ["Marie Curie", "Leonardo DiCaprio", "Pablo Picasso", "Anne Hathaway", "Ryan Gosling"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Oct 23 – Nov 1",
+        "subRuler": "Pluto / Mars",
+        "title": "The Pure Alchemist",
+        "description": "Double-Pluto/Mars power brings piercing perception, magnetic presence, iron willpower, and transformative depth."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Nov 2 – Nov 11",
+        "subRuler": "Neptune",
+        "title": "The Mystic Visionary",
+        "description": "Neptunian resonance softens Scorpio's edge with poetic empathy, artistic brilliance, and psychic intuition."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Nov 12 – Nov 21",
+        "subRuler": "Moon",
+        "title": "The Devoted Protector",
+        "description": "Lunar warmth amplifies nurturing loyalty, family devotion, emotional eloquence, and protective tenderness."
+      }
+    ]
+  },
+  "sagittarius": {
+    "motto": "I Seek",
+    "oppositeSign": "gemini",
+    "oppositeSignName": "Gemini",
+    "birthstone": "Turquoise, Tanzanite & Blue Topaz",
+    "luckyDay": "Thursday",
+    "metal": "Tin",
+    "flower": "Narcissus & Carnation",
+    "bodyPart": "Hips, Thighs & Liver",
+    "spiritAnimal": "Wild Horse & Snowy Owl",
+    "mythology": "Sagittarius depicts Chiron, the wise centaur archer aiming his golden arrow skyward—symbolizing the bridge between grounded vitality and the highest quests for wisdom, travel, and philosophical truth.",
+    "deepPersonality": "Ruled by expansive Jupiter, planet of luck, wisdom, and horizons, Sagittarius carries an inextinguishable thirst for meaning and adventure. Whether crossing continents, diving into a bold new philosophy, or turning a rainy Tuesday into an unforgettable story, Sagittarius refuses to live a small, boxed-in life.\n\nCandid, funny, and refreshingly optimistic, Sagittarius uplifts everyone they meet with infectious faith that tomorrow holds something extraordinary. Give them honesty and room to roam, and they repay you with boundless generosity and sparkling joy.",
+    "secretDesire": "To roam freely across physical and intellectual frontiers, discover universal truth, and live a life overflowing with bold stories.",
+    "lifeLesson": "Learning that deep commitment and everyday follow-through create freedom rather than taking it away.",
+    "shadowAndGrowth": "When feeling trapped or restless, Sagittarius can become tactlessly blunt, overpromise, or bolt right before intimacy deepens. Evolved Sagittarius pairs fearless candor with warm empathy and grounded wisdom.",
+    "friendshipProfile": "Sagittarius is the friend who turns a casual coffee into a spontaneous road trip, makes you laugh until your ribs ache, and reminds you how huge and hopeful the world really is.",
+    "familyHomeProfile": "A Sagittarius home feels airy, eclectic, and story-filled—travel mementos, big bookshelves, sunny windows, and an open-door hospitality where friends from every walk of life feel welcome.",
+    "moneyHabits": "Jupiter often brings lucky breaks and bold earning potential, though Sagittarius loves spending freely on travel, courses, and treating friends. Automating savings before booking flights turns optimism into lasting wealth.",
+    "healthWellness": "Medical astrology links Sagittarius to the hips, thighs, and liver. Hiking, cycling, hip-opening yoga, fresh outdoor air, and mindful moderation after celebratory feasts keep their vitality soaring.",
+    "likes": ["International travel & wide skies", "Deep philosophy & big laughs", "Spontaneous outdoor adventures", "Honest open-minded dialogue"],
+    "dislikes": ["Clinginess or suffocating rules", "Narrow-minded cynicism", "Petty micromanagement", "Dishonesty"],
+    "famousPeople": ["Taylor Swift", "Walt Disney", "Bruce Lee", "Jane Austen", "Brad Pitt"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Nov 22 – Dec 1",
+        "subRuler": "Jupiter",
+        "title": "The Pure Philosopher",
+        "description": "Double-Jupiter radiance fuels grand optimism, humor, wanderlust, teaching gifts, and fearless truth-seeking."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Dec 2 – Dec 11",
+        "subRuler": "Mars",
+        "title": "The Bold Adventurer",
+        "description": "Martian vitality adds Aries-like courage, athletic dynamism, entrepreneurial grit, and fiery passion."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Dec 12 – Dec 21",
+        "subRuler": "Sun",
+        "title": "The Radiant Storyteller",
+        "description": "Solar flair blends Leo warmth and showmanship with Sagittarian vision—creating captivating leaders and artists."
+      }
+    ]
+  },
+  "capricorn": {
+    "motto": "I Build",
+    "oppositeSign": "cancer",
+    "oppositeSignName": "Cancer",
+    "birthstone": "Garnet & Onyx",
+    "luckyDay": "Saturday",
+    "metal": "Lead",
+    "flower": "Pansy, Carnation & Ivy",
+    "bodyPart": "Knees, Bones, Joints & Teeth",
+    "spiritAnimal": "Mountain Goat & Sea-Goat",
+    "mythology": "Capricorn's ancient emblem is the mythic Sea-Goat (Pricus)—half mountain climber, half oceanic swimmer—marking the Winter Solstice when darkness peaks and steady endurance begins climbing back toward the light.",
+    "deepPersonality": "Ruled by Saturn, planet of time, mastery, and legacy, Capricorn plays the long game better than any sign in the zodiac. While others chase fleeting trends, Capricorn quietly studies the summit, builds rock-solid foundations, and climbs steadily through every storm until excellence is undeniable.\n\nBeneath Capricorn's composed, capable exterior beats a surprisingly dry, hilarious sense of humor and a deeply tender heart. Like fine wine, Capricorns famously grow lighter, warmer, and more playful with every decade as early responsibilities bear golden fruit.",
+    "secretDesire": "To earn genuine mastery and respect, build an enduring legacy, and provide unwavering security for the people they love.",
+    "lifeLesson": "Knowing they are worthy of rest, tenderness, and unconditional love—not only for what they achieve or carry for others.",
+    "shadowAndGrowth": "Under prolonged pressure, Capricorn can slip into workaholism, quiet pessimism, or emotional stoicism that keeps loved ones at arm's length. Mature Capricorn blends towering integrity with warmth, humor, and relaxed grace.",
+    "friendshipProfile": "Capricorn may not text hourly, but when life gets serious, they are the first friend in your corner with a smart strategy, fierce loyalty, and wickedly dry humor that cuts straight through stress.",
+    "familyHomeProfile": "Capricorn values heritage, timeless architecture, clean classic taste, and dependable family rituals. They often become the quiet pillar everyone leans on during milestones and tough seasons alike.",
+    "moneyHabits": "The zodiac's premier wealth architect: Capricorn thinks in five- and ten-year horizons, values quality investments over flash, and builds enduring prosperity through patience and discipline.",
+    "healthWellness": "Medical astrology rules the knees, bones, joints, and skin under Capricorn. Strength training, joint mobility, calcium- and collagen-rich foods, and scheduled guilt-free rest protect their remarkable longevity.",
+    "likes": ["Timeless craftsmanship & mastery", "Clear goals & earned respect", "Dry intelligent humor", "Peaceful mountain or classic retreats"],
+    "dislikes": ["Flakiness & broken commitments", "Wasted time or laziness", "Loud performative drama", "Cutting corners"],
+    "famousPeople": ["Michelle Obama", "Martin Luther King Jr.", "Denzel Washington", "Dolly Parton", "Isaac Newton"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Dec 22 – Dec 31",
+        "subRuler": "Saturn",
+        "title": "The Pure Architect",
+        "description": "Double-Saturn resolve delivers extraordinary discipline, executive gravity, dry wit, and enduring mastery."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Jan 1 – Jan 10",
+        "subRuler": "Venus",
+        "title": "The Cultured Builder",
+        "description": "Venusian refinement adds Taurean sensuality, aesthetic appreciation, warm charm, and lucrative creative taste."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Jan 11 – Jan 19",
+        "subRuler": "Mercury",
+        "title": "The Strategic Polymath",
+        "description": "Mercurial clarity sharpens analytical precision, persuasive communication, and agile problem-solving."
+      }
+    ]
+  },
+  "aquarius": {
+    "motto": "I Know",
+    "oppositeSign": "leo",
+    "oppositeSignName": "Leo",
+    "birthstone": "Amethyst & Garnet",
+    "luckyDay": "Saturday",
+    "metal": "Uranium & Aluminum",
+    "flower": "Orchid & Bird of Paradise",
+    "bodyPart": "Ankles, Calves & Circulatory System",
+    "spiritAnimal": "Snowy Owl & Dolphin",
+    "mythology": "Aquarius represents Ganymede, the celestial Water-Bearer pouring living waves of wisdom and renewal down to humanity—an Air sign symbolizing collective progress, invention, and intellectual awakening.",
+    "deepPersonality": "Co-ruled by traditional Saturn (structural vision) and modern Uranus (lightning-bolt originality), Aquarius lives slightly ahead of the rest of the calendar. They question outdated conventions not to be contrarian, but because they can vividly see a freer, smarter, more humane future.\n\nWarmly humanitarian yet fiercely protective of their personal independence, Aquarius thrives on eclectic friendships, cutting-edge ideas, meaningful causes, and partners who love their delightful quirks without trying to tame them.",
+    "secretDesire": "To stay radically true to their own unique blueprint while sparking ideas or communities that genuinely uplift humanity.",
+    "lifeLesson": "Bridging brilliant big-picture detachment with warm, intimate presence in their closest one-on-one relationships.",
+    "shadowAndGrowth": "When feeling emotionally crowded, Aquarius can retreat into cool intellectual detachment or fixed stubbornness around their ideas. Mature Aquarius fuses visionary genius with heartfelt vulnerability and loyal devotion.",
+    "friendshipProfile": "Aquarius is the brilliant, non-judgmental friend who celebrates your weirdest traits, introduces you to niche music and future-forward ideas, and treats friends like chosen family.",
+    "familyHomeProfile": "Expect quirky originality in an Aquarius home—clean modern lines mixed with unexpected vintage finds, smart tech, cozy creative studios, and welcoming space for late-night debates.",
+    "moneyHabits": "Aquarius cares less about status symbols than freedom and impact. They excel in tech, science, creative entrepreneurship, and community-led ventures—thriving financially when they pair big visions with steady systems.",
+    "healthWellness": "Medical astrology links Aquarius to the ankles, lower legs, and circulation. Brisk walking, dance, stretching, regular breaks from glowing screens, and grounding time in nature recharge their electric nervous system.",
+    "likes": ["Original ideas & future tech", "Humanitarian causes & community", "Personal freedom & authenticity", "Stargazing & eclectic art"],
+    "dislikes": ["Rigid conformity & clichés", "Possessive control", "Unfair gatekeeping", "Predictable small talk"],
+    "famousPeople": ["Oprah Winfrey", "Wolfgang Amadeus Mozart", "Harry Styles", "Jennifer Aniston", "Abraham Lincoln"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Jan 20 – Jan 29",
+        "subRuler": "Uranus / Saturn",
+        "title": "The Pure Visionary",
+        "description": "Double-Uranian spark amplifies inventive genius, fierce independence, humanitarian ideals, and futuristic intuition."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Jan 30 – Feb 8",
+        "subRuler": "Mercury",
+        "title": "The Electric Communicator",
+        "description": "Mercurial agility blends Gemini wit with Aquarian originality—producing charismatic writers, speakers, and thinkers."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Feb 9 – Feb 18",
+        "subRuler": "Venus",
+        "title": "The Charming Idealist",
+        "description": "Venusian grace adds Libran warmth, artistic elegance, magnetic charm, and a gift for harmonious partnership."
+      }
+    ]
+  },
+  "pisces": {
+    "motto": "I Dream",
+    "oppositeSign": "virgo",
+    "oppositeSignName": "Virgo",
+    "birthstone": "Aquamarine & Amethyst",
+    "luckyDay": "Thursday",
+    "metal": "Platinum & Tin",
+    "flower": "Water Lily, Violet & Lotus",
+    "bodyPart": "Feet, Lymphatic System & Pineal Gland",
+    "spiritAnimal": "Koi Fish, Seahorse & Deer",
+    "mythology": "Pisces portrays two luminous fish swimming in opposite directions yet bound together by a silver cord—representing Aphrodite and Eros escaping chaos, and symbolizing the final sign of the zodiac weaving all twelve lessons into spiritual unity.",
+    "deepPersonality": "Co-ruled by traditional Jupiter (compassionate wisdom) and modern Neptune (imagination and mysticism), Pisces moves through life with an open heart and extraordinary intuitive sensitivity. As the twelfth and final zodiac sign, Pisces carries echoes of every sign before it—giving them rare artistic range, deep empathy, and timeless old-soul wisdom.\n\nCreative, tender, and subtly humorous, Pisces notices beauty in rain-slicked streets, haunting melodies, and unspoken kindness. Give them peaceful solitude to recharge, and they return with luminous art, healing presence, and soulful devotion.",
+    "secretDesire": "To experience unconditional soulful connection, translate invisible dreams into art or healing, and live in gentle peace.",
+    "lifeLesson": "Anchoring boundless empathy with clear, loving boundaries and grounded daily habits so their dreams materialize in the real world.",
+    "shadowAndGrowth": "When overwhelmed by harsh environments, Pisces can drift into escapism, people-pleasing, or absorbing other people's stress as their own. Evolved Pisces radiates serene creative mastery, psychic clarity, and compassionate strength.",
+    "friendshipProfile": "Pisces is the poetic, judgment-free friend who listens with their whole soul, sends you the exact song you didn't know you needed, and turns ordinary afternoons into dreamy, comforting memories.",
+    "familyHomeProfile": "A Pisces home feels like a soft coastal or candlelit sanctuary—dreamy fabrics, soothing music, lush plants, water elements, and cozy corners where family members can exhale and be wholly themselves.",
+    "moneyHabits": "Generous and intuitive, Pisces thrives when income aligns with purpose—art, music, design, therapy, film, or healing arts. Automated savings and periodic check-ins with a grounded planner keep finances peaceful.",
+    "healthWellness": "Medical astrology rules the feet, lymphatic flow, and sleep under Pisces. Restorative sleep, foot soaks or massage, swimming, gentle yoga, hydration, and quiet digital detoxes restore Pisces rapidly.",
+    "likes": ["Music, film & dreamy art", "Oceans, rain & quiet solitude", "Spirituality, tarot & poetry", "Deep compassionate kindness"],
+    "dislikes": ["Harsh cruelty or cynicism", "Cold rigid criticism", "Overstimulating noise", "Emotional dishonesty"],
+    "famousPeople": ["Albert Einstein", "Rihanna", "Steve Jobs", "Drew Barrymore", "Simone Biles"],
+    "decans": [
+      {
+        "decan": "1st Decan (0°–9°)",
+        "dates": "Feb 19 – Feb 28",
+        "subRuler": "Neptune / Jupiter",
+        "title": "The Pure Mystic",
+        "description": "Double-Neptunian grace heightens artistic inspiration, psychic sensitivity, compassion, and luminous imagination."
+      },
+      {
+        "decan": "2nd Decan (10°–19°)",
+        "dates": "Mar 1 – Mar 10",
+        "subRuler": "Moon",
+        "title": "The Soulful Nurturer",
+        "description": "Lunar depth brings Cancerian warmth, protective tenderness, heartfelt storytelling, and domestic devotion."
+      },
+      {
+        "decan": "3rd Decan (20°–29°)",
+        "dates": "Mar 11 – Mar 20",
+        "subRuler": "Pluto / Mars",
+        "title": "The Resilient Visionary",
+        "description": "Plutonian drive adds Scorpionic focus, quiet courage, magnetic allure, and determination to turn dreams into reality."
+      }
+    ]
+  }
+}

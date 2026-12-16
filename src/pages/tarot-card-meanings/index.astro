@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
+import NewsletterModal from '../../components/NewsletterModal.astro';
 import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
 ---
 
@@ -193,6 +194,10 @@ import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
   </section>
 
   <DiscoverUniverse />
+  <NewsletterModal
+    heading="Join our Newsletter!"
+    description="Receive daily Rider-Waite tarot pulls, full moon rituals, and personalized horoscopes straight to your inbox."
+  />
 
   <script>
     const pills = document.querySelectorAll('.suit-pill');

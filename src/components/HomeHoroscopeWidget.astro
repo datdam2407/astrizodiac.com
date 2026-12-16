@@ -239,7 +239,15 @@ const defaultSign =
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const slug = btn.getAttribute('data-sign-btn');
-      if (slug) selectSign(slug, true);
+      if (slug) {
+        selectSign(slug, true);
+        if (window.innerWidth < 1024) {
+          document.getElementById('featured-horoscope-card')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+          });
+        }
+      }
     });
   });
 

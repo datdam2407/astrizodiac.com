@@ -5,7 +5,7 @@ import CompatibilityCalculator from '../components/CompatibilityCalculator.astro
 
 <BaseLayout
   title="Zodiac Work Compatibility Calculator — Team & Co-Founder Synergy"
-  description="Explore workplace and co-founder zodiac compatibility across all 144 sign combinations with collaboration scores, leadership strengths, and communication tips."
+  description="Explore workplace and co-founder zodiac compatibility across all 144 sign combinations with 6-dimension synergy scores, communication style, and ideal projects."
   canonicalPath="/work-compatibility"
   schemaType="WebApplication"
   breadcrumbs={[
@@ -13,18 +13,29 @@ import CompatibilityCalculator from '../components/CompatibilityCalculator.astro
     { name: 'Work Compatibility', path: '/work-compatibility' },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
+  <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Career &amp; Collaboration Synastry</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         Zodiac Work Compatibility
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
-        Compare any two signs to decode how you collaborate on strategy, execution, leadership, and conflict resolution in the workplace.
+      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
+        Compare any two signs to decode how you collaborate on strategy, execution, leadership, communication, and conflict resolution in the workplace.
       </p>
-      <div class="mt-6">
-        <a href="/love-compatibility" class="text-sm font-bold text-[#5c31f6] hover:underline">
-          Checking Romantic Chemistry Instead? Switch to Love Compatibility →
+
+      <!-- 4-Category Compatibility Switcher -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+        <a href="/love-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          💖 Love
+        </a>
+        <a href="/friendship-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          🤝 Friendship
+        </a>
+        <span class="px-4 py-2 rounded-full bg-[#5c31f6] text-white text-xs sm:text-sm font-bold shadow-xs">
+          💼 Work
+        </span>
+        <a href="/pet-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
+          🐾 Pet
         </a>
       </div>
     </div>
