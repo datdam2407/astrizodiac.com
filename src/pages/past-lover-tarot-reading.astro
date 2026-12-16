@@ -2,12 +2,38 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LoveTarotOracle from '../components/LoveTarotOracle.astro';
 import DiscoverUniverse from '../components/DiscoverUniverse.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+
+const faqs = [
+  {
+    question: 'Why does the Past Lover Tarot reading use the 22 Major Arcana?',
+    answer:
+      'The 22 Major Arcana represent karmic turning points, core emotional lessons, and life-shaping transitions rather than fleeting day-to-day moods. Drawing from the Major Arcana highlights the deeper psychological chord still lingering between you and a former partner.',
+  },
+  {
+    question: 'Which Major Arcana cards suggest reconciliation versus healthy closure?',
+    answer:
+      'Cards like The Lovers, Temperance, The Star, and Judgement often reflect unfinished emotional warmth, mutual reflection, or a second chance built on honesty. Conversely, Death, The Tower, The Hermit, and The World typically emphasize completion—encouraging you to honor what you learned and step cleanly into your next chapter.',
+  },
+  {
+    question: 'Can a Past Lover Tarot card tell me whether I should text my ex?',
+    answer:
+      'Tarot illuminates the emotional atmosphere rather than making choices for you. If your card highlights calm communication and mutual growth, a grounded message may bring clarity; if it points to boundary repair or unresolved pain, prioritizing self-respect protects your peace.',
+  },
+  {
+    question: 'How often should I pull a Past Lover Tarot card?',
+    answer:
+      'Give each draw at least a few days to settle before pulling again. Re-pulling immediately out of anxiety tends to mirror your restlessness rather than offering fresh emotional insight.',
+  },
+];
 ---
 
 <BaseLayout
   title="Past Lover Tarot Reading — What Are They Thinking Right Now?"
-  description="Draw a free Major Arcana tarot card to uncover what your past lover is thinking right now, unfinished emotional chords, and whether closure or renewal serves you best."
+  description="Draw a free Major Arcana tarot card to uncover what your past lover is thinking right now, unfinished emotional chords, closure vs. renewal, and reflection tips."
   canonicalPath="/past-lover-tarot-reading"
+  schemaType="WebApplication"
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Past Lover Tarot Reading', path: '/past-lover-tarot-reading' },
@@ -26,5 +52,52 @@ import DiscoverUniverse from '../components/DiscoverUniverse.astro';
   </section>
 
   <LoveTarotOracle mode="past-lover" />
+
+  <!-- Deep Editorial Reading Guide Below Interactive Oracle -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
+    <div class="surface-card p-6 sm:p-10 space-y-6 text-[#51596b] leading-[1.8]">
+      <div>
+        <span class="eyebrow-label block mb-1">Love &amp; Closure Tarot Guide</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          How to Interpret Your Past Lover Tarot Draw
+        </h2>
+        <p class="mt-3 text-sm sm:text-base">
+          When a meaningful relationship ends—or fades without clear closure—it is completely natural to wonder what your former partner still feels, remembers, or regrets. Our <strong>Past Lover Tarot Reading</strong> draws exclusively from the 22 Major Arcana of the classic 1909 Rider-Waite-Smith deck to surface the deeper psychological pattern still active beneath the silence.
+        </p>
+        <p class="mt-3 text-sm sm:text-base">
+          Rather than feeding anxious guesswork, approach your card as an honest mirror of two dynamics at once: the emotional energy your past lover is currently carrying, and the boundary or healing insight that most serves <em>your</em> heart right now. Notice both the upright and reversed orientation—a reversed Major Arcana card often reveals unspoken nostalgia, pride blocking honest communication, or an old cycle asking to be released for good.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
+        <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/15 p-5">
+          <h3 class="font-editorial text-xl font-bold text-[#20174d] mb-2">Signs of Lingering Warmth &amp; Renewal</h3>
+          <p class="text-sm leading-relaxed">
+            When cards like <strong>The Lovers</strong>, <strong>The Sun</strong>, <strong>Temperance</strong>, or <strong>Judgement</strong> appear upright, they suggest fond memories, awakening self-awareness, and the potential for honest conversation—provided both people have genuinely grown since the separation.
+          </p>
+        </div>
+        <div class="rounded-xl bg-[#f4f6fa] border border-[#20174d]/10 p-5">
+          <h3 class="font-editorial text-xl font-bold text-[#20174d] mb-2">Signs of Completion &amp; Forward Healing</h3>
+          <p class="text-sm leading-relaxed">
+            Cards such as <strong>The Hermit</strong>, <strong>Death</strong>, <strong>The Tower</strong>, or <strong>The World</strong> signal that the chapter has fulfilled its purpose. They invite you to reclaim your energy, release "what-if" loops, and open space for a healthier future bond.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">
+          Three Grounding Questions to Ask After Your Draw
+        </h2>
+        <ol class="space-y-2.5 text-sm sm:text-base mt-3">
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span><strong>Am I missing who they truly were, or who I hoped they would become?</strong> Separating real actions from idealized memory brings instant clarity.</span></li>
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span><strong>What core pattern did this relationship teach me about my boundaries?</strong> Pair your card with your <a href="/love-compatibility/" class="text-[#5c31f6] font-semibold underline">Zodiac Love Compatibility</a> match to see elemental friction points clearly.</span></li>
+          <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span><strong>What small action restores my own peace today?</strong> Whether it is writing an unsent letter, journaling, or turning attention toward a new chapter, agency always belongs to you.</span></li>
+        </ol>
+      </div>
+
+      <SeoFaqSection title="Past Lover Tarot Frequently Asked Questions" faqs={faqs} compact={true} />
+    </div>
+  </article>
+
   <DiscoverUniverse />
 </BaseLayout>

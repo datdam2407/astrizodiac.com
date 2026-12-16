@@ -1,30 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SEO_CONFIG } from '../config/seo';
+
+const contactEmail = SEO_CONFIG.contactEmail;
 ---
 
 <BaseLayout
   title="Terms and Conditions — AstriZodiac"
-  description="Terms of use and self-reflection disclaimer for AstriZodiac.com horoscopes, archetypes, tarot readings, and compatibility tools."
+  description="Terms of use, self-reflection disclaimer, advertising notice, and support contact for AstriZodiac.com horoscopes, archetypes, tarot, and compatibility tools."
   canonicalPath="/terms-and-conditions"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Terms & Conditions', path: '/terms-and-conditions' },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
+  <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Legal</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d]">Terms &amp; Conditions</h1>
-      <p class="text-sm text-[#6b748a] mt-3">Last Updated: 2026</p>
+      <p class="text-sm text-[#6b748a] mt-3">Last Updated: December 16, 2026</p>
     </div>
   </section>
 
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
-    <div class="surface-card p-7 sm:p-10 space-y-5 text-sm sm:text-base text-[#51596b] leading-relaxed">
+    <div class="surface-card p-6 sm:p-10 space-y-5 text-sm sm:text-base text-[#51596b] leading-relaxed">
       <h2 class="font-editorial text-2xl font-bold text-[#20174d]">1. Acceptance of Terms</h2>
       <p>
         By accessing or using AstriZodiac.com, you agree to be bound by these Terms &amp; Conditions and our{' '}
-        <a href="/privacy-policy" class="text-[#5c31f6] underline">Privacy Policy</a>.
+        <a href="/privacy-policy/" class="text-[#5c31f6] underline">Privacy Policy</a>.
       </p>
 
       <h2 class="font-editorial text-2xl font-bold text-[#20174d]">2. Reflection &amp; Educational Purpose Only</h2>
@@ -32,14 +35,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         All horoscopes, Jungian archetype profiles, tarot readings, compatibility scores, and angel number guides published on AstriZodiac.com are intended solely for personal reflection, creative insight, and educational entertainment. Nothing on this website constitutes medical, psychological, legal, or financial advice.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">3. Intellectual Property</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">3. Intellectual Property &amp; Public-Domain Artwork</h2>
       <p>
-        All original copy, layout architecture, SVG artwork, and structured content on AstriZodiac.com remain the property of AstriZodiac and may not be bulk-scraped or republished commercially without permission.
+        All original editorial copy, layout architecture, SVG emblems, and structured content on AstriZodiac.com remain the property of AstriZodiac and may not be bulk-scraped or republished commercially without written permission. The classic 1909 Rider-Waite-Smith Tarot card illustrations featured in our library are in the public domain.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">4. Limitation of Liability</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">4. Advertising &amp; Third-Party Links</h2>
+      <p>
+        AstriZodiac.com may display advertisements served by third-party networks such as Google AdSense and may link to external informational resources. We are not responsible for the content, privacy practices, or offers of external websites linked from ads or references.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">5. Limitation of Liability</h2>
       <p>
         This site is provided “as is” without warranties of any kind. You remain solely responsible for decisions made in your personal, relational, or professional life.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">6. Contact Information</h2>
+      <p>
+        Questions regarding these Terms &amp; Conditions may be directed to{' '}
+        <a href={`mailto:${contactEmail}`} class="text-[#5c31f6] font-semibold underline">{contactEmail}</a>{' '}
+        or submitted through our <a href="/contact/" class="text-[#5c31f6] font-semibold underline">Contact page</a>.
       </p>
     </div>
   </article>

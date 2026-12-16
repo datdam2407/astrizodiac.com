@@ -86,6 +86,14 @@ const graphNodes: Record<string, unknown>[] = [
     '@id': orgId,
     name: SEO_CONFIG.siteName,
     url: `${siteUrl}/`,
+    email: SEO_CONFIG.contactEmail,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: SEO_CONFIG.contactEmail,
+      contactType: 'customer support',
+      url: `${siteUrl}/contact/`,
+      availableLanguage: ['English'],
+    },
     logo: {
       '@type': 'ImageObject',
       url: SEO_CONFIG.logoUrl,
@@ -249,6 +257,18 @@ const structuredDataGraph = {
 
     <!-- Unified Schema.org @graph JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredDataGraph)} />
+
+    <!-- Google AdSense Verification & Auto Ads / Google CMP Integration (excluded on 404/noindex pages) -->
+    {!noindex && SEO_CONFIG.adsenseClientId && (
+      <>
+        <meta name="google-adsense-account" content={SEO_CONFIG.adsenseClientId} />
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SEO_CONFIG.adsenseClientId}`}
+          crossorigin="anonymous"
+        ></script>
+      </>
+    )}
 
     <!-- Optional GA4 Analytics (Zero JS shipped when PUBLIC_GA4_ID is not set) -->
     {SEO_CONFIG.ga4MeasurementId && (

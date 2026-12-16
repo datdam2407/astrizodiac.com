@@ -311,12 +311,38 @@ const quizQuestions = [
     </div>
   </section>
 
+  <!-- Editorial Guide Below Interactive Quiz -->
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="surface-card p-6 sm:p-9 space-y-5 text-[#51596b] leading-[1.8]">
+      <span class="eyebrow-label block">About This Jungian Assessment</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        How the 12 Psychological Archetypes Quiz Works
+      </h2>
+      <p class="text-sm sm:text-base">
+        Inspired by Swiss psychiatrist <strong>Carl Jung’s</strong> framework of universal motivational patterns and later behavioral archetype research, this 10-question assessment evaluates how you instinctively respond to crossroads, leadership tension, emotional recharge, and personal meaning. Every answer contributes weighted points across all 12 archetypes—revealing both your <strong>Primary Archetype</strong> and your <strong>Secondary Resonance</strong>.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+        <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4">
+          <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1">Four Core Life Drives</h3>
+          <p class="text-sm leading-relaxed">
+            The 12 archetypes organize into four universal human motivations: <strong>Leave a Mark</strong> (Hero, Outlaw, Magician), <strong>Connect With Others</strong> (Lover, Jester, Member), <strong>Provide Structure</strong> (Caregiver, Creator, Ruler), and <strong>Seek Fulfillment</strong> (Innocent, Explorer, Sage).
+          </p>
+        </div>
+        <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/10 p-4">
+          <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1">Using Your Result</h3>
+          <p class="text-sm leading-relaxed">
+            Your dominant archetype highlights both your natural gifts and your predictable stress-time shadow patterns. You can also explore all <a href="/12-archetypes/" class="text-[#5c31f6] font-semibold underline">12 Archetype Profiles</a> or read our <a href="/archetype-guide/" class="text-[#5c31f6] font-semibold underline">Complete Archetype Guide</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
   <script define:vars={{ quizQuestions, archetypes }}>
     /**
-     * Temporary recipient inbox for manual detailed quiz report delivery.
-     * Swap this email anytime without changing quiz logic.
+     * Official support inbox for manual detailed quiz report delivery.
      */
-    const QUIZ_REPORT_RECIPIENT = 'datdam2407@gmail.com';
+    const QUIZ_REPORT_RECIPIENT = 'customersupport6868@gmail.com';
     const QUIZ_REPORT_ENDPOINT = `https://formsubmit.co/ajax/${QUIZ_REPORT_RECIPIENT}`;
 
     let currentIndex = 0;

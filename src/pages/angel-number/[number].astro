@@ -90,6 +90,19 @@ const faqs = [
         <p class="text-[#51596b] leading-relaxed">{item.careerFinance}</p>
       </div>
 
+      <!-- Deep Numerology & Synchronicity Context -->
+      <div class="pt-3 border-t border-[#20174d]/8 space-y-4">
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+          Why You Keep Seeing {item.number} Right Now
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] leading-[1.8]">
+          In both traditional Pythagorean numerology and Carl Jung’s concept of meaningful synchronicity, recurring sequences like <strong>{item.number}</strong> tend to catch your eye during transitional seasons—right when a decision, relationship shift, or career milestone is quietly taking shape. Its core numerology root (<strong>{item.numerologyRoot}</strong>) amplifies the themes of <strong>{item.keywords.join(', ').toLowerCase()}</strong>, serving as a gentle mindfulness bell rather than a rigid superstition.
+        </p>
+        <p class="text-sm sm:text-base text-[#51596b] leading-[1.8]">
+          Notice what you were thinking about or feeling the exact moment {item.number} appeared on a clock, receipt, order number, or street sign. Repeating numbers rarely demand dramatic overnight changes; instead, they nudge you to align your daily habits with your clearest values and stop second-guessing an intuitive truth you already sense.
+        </p>
+      </div>
+
       <div class="rounded-xl border border-[#20174d]/10 p-5">
         <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-3">What to Do When You See {item.number}</h2>
         <ul class="space-y-2.5 text-sm text-[#20174d]">
@@ -102,6 +115,19 @@ const faqs = [
             </li>
           ))}
         </ul>
+      </div>
+
+      <!-- Grounded Journal Prompts -->
+      <div class="rounded-2xl bg-[#f9f8ff] border border-[#e6e2ff] p-5 sm:p-6">
+        <span class="eyebrow-label block mb-1">Synchronicity Check-In</span>
+        <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-2.5">
+          3 Reflection Questions When {item.number} Appears
+        </h2>
+        <ol class="space-y-2 text-sm text-[#51596b] leading-relaxed">
+          <li><strong>1.</strong> What thought, conversation, or plan was running through my mind right before I noticed {item.number}?</li>
+          <li><strong>2.</strong> Where in my love life or work am I being invited to practice more {item.keywords[0].toLowerCase()}?</li>
+          <li><strong>3.</strong> What is one concrete, grounded step I can complete within the next 24 hours to honor this nudge?</li>
+        </ol>
       </div>
 
       <div class="rounded-2xl bg-[#20174d] text-white p-6">

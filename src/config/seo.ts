@@ -24,6 +24,11 @@ export const SEO_CONFIG = {
     'Angel Numbers',
     'Numerology',
   ],
+  // Official contact & support email across all forms, legal pages & Organization schema:
+  contactEmail: 'customersupport6868@gmail.com',
+  // Google AdSense Publisher / Client ID:
+  adsensePublisherId: 'pub-7172223551500704',
+  adsenseClientId: 'ca-pub-7172223551500704',
   // Google Analytics 4 Measurement ID (override via PUBLIC_GA4_ID env var if needed):
   ga4MeasurementId: import.meta.env.PUBLIC_GA4_ID || 'G-1HQ6WFT0G1',
   googleSiteVerification: import.meta.env.PUBLIC_GSC_VERIFICATION || '',

@@ -1,44 +1,115 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SEO_CONFIG } from '../config/seo';
+
+const contactEmail = SEO_CONFIG.contactEmail;
 ---
 
 <BaseLayout
-  title="Privacy Policy — AstriZodiac"
-  description="Read how AstriZodiac respects your privacy, processes client-side readings locally, and handles optional newsletter subscriptions."
+  title="Privacy Policy — AstriZodiac (Cookies, AdSense & GA4)"
+  description="Read AstriZodiac's full Privacy Policy covering local browser readings, Google AdSense advertising cookies, Google Analytics 4, EU/UK CMP & US state privacy rights."
   canonicalPath="/privacy-policy"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Privacy Policy', path: '/privacy-policy' },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
+  <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Legal &amp; Privacy</span>
+      <span class="eyebrow-label block mb-2">Legal, Cookies &amp; Privacy</span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d]">Privacy Policy</h1>
-      <p class="text-sm text-[#6b748a] mt-3">Last Updated: 2026</p>
+      <p class="text-sm text-[#6b748a] mt-3">Last Updated: December 16, 2026</p>
     </div>
   </section>
 
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
-    <div class="surface-card p-7 sm:p-10 space-y-5 text-sm sm:text-base text-[#51596b] leading-relaxed">
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">1. Client-Side Privacy</h2>
+    <div class="surface-card p-6 sm:p-10 space-y-5 text-sm sm:text-base text-[#51596b] leading-relaxed">
       <p>
-        Interactive readings on AstriZodiac.com—including the Psychological Archetype Quiz, Daily 3-Card Tarot, Yes/No Tarot, and Love &amp; Work Compatibility calculators—execute locally in your web browser. Your quiz answers, private tarot questions, and sign selections are not stored on our servers.
+        At <strong>AstriZodiac</strong> (accessible from <a href="https://astrizodiac.com/" class="text-[#5c31f6] underline">https://astrizodiac.com</a>), protecting your privacy is fundamental to our editorial mission. This Privacy Policy explains what information is collected when you visit AstriZodiac.com, how third-party partners such as Google Analytics and Google AdSense use cookies, and how you can exercise full control over your privacy preferences.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">2. Optional Newsletter Subscriptions</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">1. Client-Side Readings &amp; Interactive Tools</h2>
       <p>
-        If you voluntarily subscribe to our cosmic newsletter, we collect only the email address and optional zodiac sign you submit in order to deliver horoscope and archetype dispatches. We never sell or rent subscriber emails to third-party data brokers, and you may unsubscribe at any time via a single link.
+        Interactive self-discovery tools on AstriZodiac.com—including our Daily 3-Card Tarot spread, Yes/No Tarot oracle, Past Lover and Mysterious Lover readings, and Love, Friendship, Work, and Pet Compatibility calculators—execute locally inside your browser. Private tarot questions and zodiac selections entered into these calculators are not stored on our servers.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">3. Static Infrastructure &amp; Fonts</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">2. Google AdSense &amp; Third-Party Advertising Cookies</h2>
       <p>
-        This website is served as a fast static site. Standard web server logs (such as anonymized IP and user-agent headers for DDoS protection) and Google Fonts asset requests may be processed by our edge hosting and font providers in accordance with their respective privacy standards.
+        To keep our 240+ astrology, tarot, and psychological archetype guides 100% free with zero paywalls, AstriZodiac.com partners with <strong>Google AdSense</strong> (Publisher ID: <code>pub-7172223551500704</code>) to display advertisements.
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>
+          Third-party vendors, including Google, use cookies (such as Google advertising cookies and local storage technologies) to serve ads based on a user’s prior visits to AstriZodiac.com or other websites on the internet.
+        </li>
+        <li>
+          Google’s use of advertising cookies enables it and its partners to serve personalized or non-personalized ads to you based on your browsing activity and regional consent preferences.
+        </li>
+        <li>
+          You may opt out of personalized advertising at any time by visiting{' '}
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+            Google Ads Settings
+          </a>{' '}
+          or learn more about how Google uses data from partner sites at{' '}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+            Google Privacy &amp; Terms
+          </a>.
+        </li>
+        <li>
+          You may also opt out of interest-based advertising from participating third-party ad networks via{' '}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+            AboutAds.info
+          </a>{' '}
+          or{' '}
+          <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+            Your Online Choices (EU)
+          </a>.
+        </li>
+      </ul>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">3. Google Analytics 4 (Traffic Measurement)</h2>
+      <p>
+        We use <strong>Google Analytics 4 (GA4)</strong> with IP anonymization enabled (<code>anonymize_ip: true</code>) to understand aggregate, non-personally-identifiable site performance—such as which zodiac signs, tarot meanings, and interactive tools are most helpful to readers. Google Analytics uses first-party cookies to measure session patterns. You can opt out of Google Analytics across all websites using the official{' '}
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+          Google Analytics Opt-out Browser Add-on
+        </a>.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">4. Contact &amp; Updates</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">4. Consent Management (EEA, UK, Switzerland &amp; US State Privacy Rights)</h2>
       <p>
-        We may update this policy periodically to reflect improvements to our site. Continued use of AstriZodiac.com following updates signifies your acceptance of the revised policy.
+        We respect regional privacy laws worldwide, including the European Union General Data Protection Regulation (<strong>GDPR</strong>), UK GDPR, Swiss Federal Act on Data Protection (<strong>FADP</strong>), California Consumer Privacy Act / CPRA (<strong>CCPA/CPRA</strong>), and applicable US state privacy regulations:
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>
+          <strong>EEA, UK &amp; Switzerland Visitors:</strong> Where required, a Google-certified Consent Management Platform (CMP) aligned with the IAB Transparency and Consent Framework (TCF) prompts you to grant, customize, or decline consent for advertising and analytics cookies before personalized ads are served.
+        </li>
+        <li>
+          <strong>US Residents (CCPA/CPRA &amp; State Privacy Laws):</strong> You have the right to know what personal information we collect, request deletion of personal data you voluntarily submitted (such as newsletter or quiz emails), and opt out of personalized advertising or the "sale/sharing" of cross-context behavioral data.
+        </li>
+        <li>
+          <strong>Browser Controls:</strong> You can block or delete cookies at any time through your browser settings; core reading pages remain accessible even with cookies disabled.
+        </li>
+      </ul>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">5. Optional Newsletter, Archetype Quiz Reports &amp; Contact Forms</h2>
+      <p>
+        If you voluntarily subscribe to our newsletter, request a personalized Archetype Quiz report, or submit a message through our <a href="/contact/" class="text-[#5c31f6] underline">Contact page</a>, we collect only the information you explicitly provide (such as your email address, optional first name, optional zodiac sign, or quiz result summary). Submissions are relayed securely to our support inbox solely to fulfill your request. We never sell or rent your email address to data brokers, and you may request removal or unsubscribe at any time.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">6. Hosting Logs &amp; Web Fonts</h2>
+      <p>
+        AstriZodiac.com is delivered as a static website through global edge infrastructure (Netlify) and uses Google Fonts (Lora and Plus Jakarta Sans) for readable typography. Standard technical server logs (such as anonymized IP addresses and browser user-agent strings for security and DDoS mitigation) are processed according to our infrastructure providers' privacy policies.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">7. Children's Privacy</h2>
+      <p>
+        AstriZodiac.com is intended for a general audience aged 13 and older (and 16+ where required in the EEA). We do not knowingly collect personally identifiable information from children under 13. If you believe a child has submitted personal information to us, please email us immediately so we can delete it promptly.
+      </p>
+
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">8. Contact Us About Privacy</h2>
+      <p>
+        If you have any questions about this Privacy Policy, wish to exercise your GDPR/CCPA data access or deletion rights, or want to unsubscribe from emails, please contact us at{' '}
+        <a href={`mailto:${contactEmail}`} class="text-[#5c31f6] font-semibold underline">{contactEmail}</a>{' '}
+        or visit our <a href="/contact/" class="text-[#5c31f6] font-semibold underline">Contact page</a>. We may update this Privacy Policy periodically; continued use of AstriZodiac.com following updates signifies acceptance of the revised policy.
       </p>
     </div>
   </article>

@@ -1,13 +1,38 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
 import { tarotToolCards } from '../data/tarot/index';
+
+const faqs = [
+  {
+    question: 'How accurate is a one-card Yes or No Tarot reading?',
+    answer:
+      'A Yes or No Tarot draw is best used as a structured reflection tool rather than a rigid prediction. Each of the 78 Rider-Waite-Smith cards carries traditional affirmative (Yes), cautionary (No), or transitional (Maybe) symbolism that highlights overlooked timing, readiness, or hidden obstacles around your decision.',
+  },
+  {
+    question: 'What does a Reversed card mean in Yes or No Tarot?',
+    answer:
+      'When a card appears reversed (upside down), its energy is delayed, internalized, or blocked. In our oracle, an affirmative upright "Yes" card drawn reversed shifts to "Maybe"—signaling that the outcome is still possible once a specific obstacle, hesitation, or timing gap is resolved.',
+  },
+  {
+    question: 'Should I draw again if I get a No or Maybe answer?',
+    answer:
+      'Experienced tarot readers recommend sitting with your first draw rather than repeatedly reshuffling until you see a Yes. If you want deeper context behind a No or Maybe card, open our 3-Card Past/Present/Future spread or read the full card symbolism page linked right below your result.',
+  },
+  {
+    question: 'What kind of questions work best for Yes or No Tarot?',
+    answer:
+      'Specific, present-focused, and actionable questions work best—for example, "Is this a supportive week to pitch my project?" instead of vague, passive questions like "Will my life ever work out?" Avoid using tarot for medical, legal, or emergency financial choices.',
+  },
+];
 ---
 
 <BaseLayout
   title="Free Yes / No Tarot Reading — Instant One-Card Answer"
-  description="Ask a clear Yes or No question and draw a card from the complete 78-card Rider-Waite 1909 Tarot deck with smooth 3D flip animation for an instant Yes, No, or Maybe verdict."
+  description="Ask a clear Yes or No question and draw a card from the complete 78-card Rider-Waite 1909 Tarot deck for an instant Yes, No, or Maybe verdict with full interpretation."
   canonicalPath="/yes-no-tarot"
   schemaType="WebApplication"
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Yes / No Tarot', path: '/yes-no-tarot' },
@@ -25,7 +50,7 @@ import { tarotToolCards } from '../data/tarot/index';
     </div>
   </section>
 
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-12">
     <div class="surface-card p-6 sm:p-10">
       <div class="max-w-xl mx-auto mb-8">
         <label for="yesno-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
@@ -107,6 +132,74 @@ import { tarotToolCards } from '../data/tarot/index';
       </div>
     </div>
   </section>
+
+  <!-- Rich Editorial Guide Below Interactive Tool -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
+    <div class="surface-card p-6 sm:p-10 space-y-6 text-[#51596b] leading-[1.8]">
+      <div>
+        <span class="eyebrow-label block mb-1">Editorial Tarot Guide</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          How a Yes or No Tarot Reading Works
+        </h2>
+        <p class="mt-3 text-sm sm:text-base">
+          A single-card Yes or No Tarot reading distills the rich visual vocabulary of the 1909 Rider-Waite-Smith Tarot deck into one clear focal point. While traditional three-card or Celtic Cross spreads map out complex narratives over time, a one-card Yes/No pull is designed for moments when you feel stuck in circular overthinking and want a crisp mirror for your next step.
+        </p>
+        <p class="mt-3 text-sm sm:text-base">
+          Every card in the 78-card deck leans naturally toward affirmation, caution, or reflection. Radiant growth cards such as <strong>The Sun</strong>, <strong>The Star</strong>, <strong>Ace of Wands</strong>, <strong>Two of Cups</strong>, and <strong>Nine of Pentacles</strong> classically signal an open <strong>Yes</strong>—momentum, harmony, and fertile ground. Cards highlighting conflict, burnout, or illusion—such as <strong>The Tower</strong>, <strong>Three of Swords</strong>, <strong>Seven of Swords</strong>, or <strong>Ten of Wands</strong>—point toward a protective <strong>No</strong>, inviting you to pause before committing energy to an unaligned direction.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div class="rounded-xl bg-emerald-50/75 border border-emerald-200 p-5">
+          <h3 class="font-editorial text-lg font-bold text-emerald-950 mb-1.5">Yes Cards</h3>
+          <p class="text-sm text-emerald-900 leading-relaxed">
+            Signal open flow, clear alignment, and supportive timing. Look at the card's suit to see <em>how</em> to move forward: Wands call for bold action, Cups for heart-led honesty, Swords for crisp planning, and Pentacles for patient execution.
+          </p>
+        </div>
+        <div class="rounded-xl bg-amber-50/75 border border-amber-200 p-5">
+          <h3 class="font-editorial text-lg font-bold text-amber-950 mb-1.5">Maybe Cards</h3>
+          <p class="text-sm text-amber-900 leading-relaxed">
+            Appear with reflective cards like <strong>The Hermit</strong>, <strong>The Hanged Man</strong>, <strong>Two of Swords</strong>, or reversed affirmative cards. They indicate missing information, unfinished preparation, or a choice that still rests squarely in your hands.
+          </p>
+        </div>
+        <div class="rounded-xl bg-rose-50/75 border border-rose-200 p-5">
+          <h3 class="font-editorial text-lg font-bold text-rose-950 mb-1.5">No Cards</h3>
+          <p class="text-sm text-rose-900 leading-relaxed">
+            Never mean permanent failure—they act as a constructive stop sign. A "No" card highlights hidden friction, mismatched expectations, or premature timing so you can protect your energy and pivot toward a healthier path.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">
+          How to Ask Better Yes or No Tarot Questions
+        </h2>
+        <p class="text-sm sm:text-base">
+          The clarity of a tarot reading reflects the clarity of the question. Before tapping one of the five face-down cards above, take a slow breath and frame your question around choices you genuinely influence rather than fatalistic predictions:
+        </p>
+        <ul class="mt-3 space-y-2 text-sm sm:text-base">
+          <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Focus on a concrete timeframe:</strong> Ask <em>“Is this month the right time to launch my new offer?”</em> rather than <em>“Will I ever succeed?”</em></span></li>
+          <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Keep one decision per draw:</strong> Combine two separate dilemmas into one question and the symbolism becomes muddled.</span></li>
+          <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Notice your gut reaction to the card:</strong> Often, feeling instant relief at a “Yes” or unexpected disappointment at a “No” reveals what your intuition already knew before the card flipped.</span></li>
+        </ul>
+      </div>
+
+      <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Want Deeper Context Beyond Yes or No?</h3>
+          <p class="text-sm text-[#51596b] mt-1">
+            Explore our 3-Card Past, Present &amp; Future spread or browse all 78 classic Rider-Waite card meanings in our complete library.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="/daily-tarot/" class="btn-cta-gradient px-5 py-2.5 text-xs sm:text-sm">3-Card Daily Tarot →</a>
+          <a href="/tarot-cheat-sheet/" class="px-4 py-2.5 rounded-full bg-white border border-[#20174d]/15 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">78-Card Cheat Sheet</a>
+        </div>
+      </div>
+
+      <SeoFaqSection title="Yes / No Tarot Frequently Asked Questions" faqs={faqs} compact={true} />
+    </div>
+  </article>
 
   <script define:vars={{ tarotCards: tarotToolCards }}>
     const picker = document.getElementById('deck-picker');

@@ -130,11 +130,47 @@ const faqs = [
         </div>
       </div>
 
+      <!-- Deep Editorial Expansion: Everyday Expression & Psychological Dynamics -->
+      <div class="pt-4 border-t border-[#20174d]/8 space-y-4">
+        <span class="eyebrow-label block">In Everyday Life</span>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+          How {archetype.title} Shows Up Under Calm vs. Pressure
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] leading-[1.8]">
+          In Carl Jung’s analytical psychology, archetypes are not rigid personality boxes—they are dynamic inner energies that become louder or quieter depending on your current chapter of life. When {archetype.title} operates from a grounded, centered place within the <strong>{archetype.group}</strong> motivational quadrant, your life strategy (<em>{archetype.strategy.toLowerCase()}</em>) expresses effortlessly as {archetype.gift.toLowerCase()}. People around you immediately feel your signature traits: {archetype.strengths.slice(0, 3).join(', ').toLowerCase()}.
+        </p>
+        <p class="text-sm sm:text-base text-[#51596b] leading-[1.8]">
+          When stress, fatigue, or fear of <em>{archetype.greatestFear.toLowerCase()}</em> takes the wheel, that same motivational engine can overcorrect into its shadow side: {archetype.shadow.toLowerCase()} Recognizing the earliest behavioral warning signs—especially {archetype.shadowTraits[0].toLowerCase()} and {archetype.shadowTraits[1].toLowerCase()}—gives you immediate leverage to pause and choose a wiser response before burnout or relational tension builds.
+        </p>
+      </div>
+
+      <!-- Practical 3-Step Shadow Integration Practice -->
+      <div class="rounded-2xl bg-[#f9f8ff] border border-[#e6e2ff] p-5 sm:p-6 space-y-3">
+        <span class="eyebrow-label block">Practical Shadow Work</span>
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d]">
+          3 Ways to Integrate {archetype.title} Energy This Week
+        </h2>
+        <ol class="space-y-3 text-sm sm:text-base text-[#51596b]">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span><strong>Audit your core motivation:</strong> Before committing to a major obligation this week, ask whether you are acting from your true goal (<em>{archetype.goal.toLowerCase()}</em>) or reacting out of fear of {archetype.greatestFear.toLowerCase()}.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span><strong>Name your shadow early:</strong> When you catch yourself drifting into {archetype.shadowTraits[0].toLowerCase()}, pause for two minutes and write down what boundary, rest, or honest conversation you actually need.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span><strong>Channel your highest gift deliberately:</strong> Pick one small project or conversation today where your strength in <strong>{archetype.strengths[0].toLowerCase()}</strong> can make a clear, sustainable difference without overextending yourself.</span>
+          </li>
+        </ol>
+      </div>
+
       <div class="rounded-2xl bg-[#20174d] text-white p-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#d4b3ff] block mb-1.5">
           Path to Integration &amp; Growth
         </span>
-        <p class="text-sm sm:text-base text-white/90 leading-relaxed">{archetype.growthAdvice}</p>
+        <p class="text-sm sm:text-base text-white/95 leading-relaxed">{archetype.growthAdvice}</p>
       </div>
 
       {tarotMatch && (
