@@ -163,9 +163,27 @@ for (const file of htmlFiles) {
         if (str.includes('"FAQPage"')) faqPages++;
         if (str.includes('"@type":"Article"')) articleSchemaPages++;
         if (route === '/' && parsed['@type'] === 'Organization') {
-          const hasLogo = parsed.logo && parsed.logo['@type'] === 'ImageObject' && parsed.logo.url && parsed.logo.width && parsed.logo.height;
-          const hasContact = Array.isArray(parsed.contactPoint) && parsed.contactPoint.length > 0 && parsed.contactPoint[0].url;
-          if (parsed.name && parsed.url && parsed.description && hasLogo && hasContact) {
+          const hasLogo =
+            parsed.logo &&
+            parsed.logo['@type'] === 'ImageObject' &&
+            typeof parsed.logo.url === 'string' &&
+            parsed.logo.width &&
+            parsed.logo.height;
+          let logoFileExists = false;
+          if (hasLogo && parsed.logo.url.startsWith(SITE_URL + '/')) {
+            const logoRel = parsed.logo.url.slice(SITE_URL.length + 1);
+            const logoAbs = path.join(DIST_DIR, logoRel);
+            logoFileExists = fs.existsSync(logoAbs) && fs.statSync(logoAbs).size > 0;
+            if (!logoFileExists) {
+              issues.push(`[SCHEMA] Organization logo file missing in dist/: ${logoRel}`);
+            }
+          }
+          const hasContact =
+            Array.isArray(parsed.contactPoint) &&
+            parsed.contactPoint.length > 0 &&
+            parsed.contactPoint[0].url &&
+            parsed.contactPoint[0].contactType;
+          if (parsed.name && parsed.url && parsed.description && hasLogo && logoFileExists && hasContact) {
             homeOrgSchemaComplete = true;
           }
         }
@@ -194,17 +212,22 @@ for (const file of htmlFiles) {
     }
   }
 
-  // 9. Internal links, trailing-slash consistency, parameterized ?s1/?s2 check, anchors & inbound link graph
+  // 9. Explicit scan of ALL <a href> tags (relative or absolute internal) for ?s1= or ?s2=
+  for (const am of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+    const aHref = am[1];
+    if ((aHref.startsWith('/') || aHref.startsWith(SITE_URL)) && /[?&]s[12]=/i.test(aHref)) {
+      paramCompatLinks++;
+      if (paramCompatLinks <= 15) {
+        issues.push(`[PARAM] Parameterized ?s1/?s2 <a href> "${aHref}" on ${route}`);
+      }
+    }
+  }
+
+  // 10. Internal links, trailing-slash consistency, anchors & inbound link graph
   const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
   for (const raw of hrefs) {
     if (raw.includes('${')) continue;
     totalLinks++;
-    if (/[?&]s[12]=/i.test(raw)) {
-      paramCompatLinks++;
-      if (paramCompatLinks <= 15) {
-        issues.push(`[PARAM] Parameterized ?s1/?s2 internal link "${raw}" on ${route}`);
-      }
-    }
     const [urlPart, hashPart] = raw.split('#');
     const clean = urlPart.split('?')[0];
     if (clean === '/llms.txt' || clean === '/llms-full.txt' || clean === '/sitemap-index.xml' || clean === '/robots.txt') {
