@@ -390,9 +390,9 @@ const faqs = [
         </div>
 
         <div class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-          <a href={`/love-compatibility/?s1=${sign.slug}`} class="px-3.5 py-2 rounded-lg bg-[#fff0f6] text-[#b82274] hover:opacity-85">💖 Test {sign.name} Love Match</a>
-          <a href={`/friendship-compatibility/?s1=${sign.slug}`} class="px-3.5 py-2 rounded-lg bg-[#f5f3ff] text-[#5c31f6] hover:opacity-85">🤝 Test {sign.name} Friendship</a>
-          <a href={`/work-compatibility/?s1=${sign.slug}`} class="px-3.5 py-2 rounded-lg bg-[#eef4ff] text-[#20174d] hover:opacity-85">💼 Test {sign.name} Work Match</a>
+          <button type="button" data-compat-nav="/love-compatibility/" data-s1={sign.slug} aria-label={`Test ${sign.name} Love Match`} class="px-3.5 py-2 rounded-lg bg-[#fff0f6] text-[#b82274] hover:opacity-85 cursor-pointer border-0">💖 Test {sign.name} Love Match</button>
+          <button type="button" data-compat-nav="/friendship-compatibility/" data-s1={sign.slug} aria-label={`Test ${sign.name} Friendship Match`} class="px-3.5 py-2 rounded-lg bg-[#f5f3ff] text-[#5c31f6] hover:opacity-85 cursor-pointer border-0">🤝 Test {sign.name} Friendship</button>
+          <button type="button" data-compat-nav="/work-compatibility/" data-s1={sign.slug} aria-label={`Test ${sign.name} Work Match`} class="px-3.5 py-2 rounded-lg bg-[#eef4ff] text-[#20174d] hover:opacity-85 cursor-pointer border-0">💼 Test {sign.name} Work Match</button>
           <a href="/pet-compatibility/" class="px-3.5 py-2 rounded-lg bg-[#ecfdf5] text-[#047857] hover:opacity-85">🐾 Best Pets for {sign.name}</a>
         </div>
       </div>

@@ -7,6 +7,8 @@ export interface Props {
 }
 
 const { mode } = Astro.props;
+const defaultOne = zodiacSigns[0].slug;
+const defaultTwo = zodiacSigns[4].slug;
 const modeConfig = {
   love: {
     partnerLabel: "Partner's Zodiac Sign",
@@ -110,12 +112,17 @@ const modeConfig = {
           ></div>
         </div>
         <!-- Cross-Mode Score Strip (Love / Friendship / Work at a glance) -->
-        <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
-          <a
-            id="cross-love-link"
-            href="/love-compatibility/"
+        <div class="mt-4 grid grid-cols-3 gap-2.5 text-center" role="group" aria-label="Switch compatibility category">
+          <button
+            type="button"
+            id="cross-love-btn"
+            data-compat-nav="/love-compatibility/"
+            data-s1={defaultOne}
+            data-s2={defaultTwo}
+            aria-pressed={mode === 'love' ? 'true' : 'false'}
+            aria-label="View Love Compatibility score for selected signs"
             class:list={[
-              'rounded-xl px-2.5 py-2.5 border transition-colors',
+              'rounded-xl px-2.5 py-2.5 border transition-colors cursor-pointer text-center',
               mode === 'love'
                 ? 'bg-[#fff0f6] border-[#d83692]/35 text-[#9d174d]'
                 : 'bg-[#f9f8ff] border-[#20174d]/8 text-[#20174d] hover:border-[#5c31f6]/40',
@@ -123,12 +130,17 @@ const modeConfig = {
           >
             <span class="block text-[0.65rem] font-bold uppercase tracking-wider opacity-80">💖 Love</span>
             <span id="cross-love-score" class="font-editorial text-lg font-bold">--%</span>
-          </a>
-          <a
-            id="cross-friend-link"
-            href="/friendship-compatibility/"
+          </button>
+          <button
+            type="button"
+            id="cross-friend-btn"
+            data-compat-nav="/friendship-compatibility/"
+            data-s1={defaultOne}
+            data-s2={defaultTwo}
+            aria-pressed={mode === 'friendship' ? 'true' : 'false'}
+            aria-label="View Friendship Compatibility score for selected signs"
             class:list={[
-              'rounded-xl px-2.5 py-2.5 border transition-colors',
+              'rounded-xl px-2.5 py-2.5 border transition-colors cursor-pointer text-center',
               mode === 'friendship'
                 ? 'bg-[#efedff] border-[#5c31f6]/40 text-[#5c31f6]'
                 : 'bg-[#f9f8ff] border-[#20174d]/8 text-[#20174d] hover:border-[#5c31f6]/40',
@@ -136,12 +148,17 @@ const modeConfig = {
           >
             <span class="block text-[0.65rem] font-bold uppercase tracking-wider opacity-80">🤝 Friends</span>
             <span id="cross-friend-score" class="font-editorial text-lg font-bold">--%</span>
-          </a>
-          <a
-            id="cross-work-link"
-            href="/work-compatibility/"
+          </button>
+          <button
+            type="button"
+            id="cross-work-btn"
+            data-compat-nav="/work-compatibility/"
+            data-s1={defaultOne}
+            data-s2={defaultTwo}
+            aria-pressed={mode === 'work' ? 'true' : 'false'}
+            aria-label="View Work Compatibility score for selected signs"
             class:list={[
-              'rounded-xl px-2.5 py-2.5 border transition-colors',
+              'rounded-xl px-2.5 py-2.5 border transition-colors cursor-pointer text-center',
               mode === 'work'
                 ? 'bg-[#eef4ff] border-[#20174d]/35 text-[#081a44]'
                 : 'bg-[#f9f8ff] border-[#20174d]/8 text-[#20174d] hover:border-[#5c31f6]/40',
@@ -149,7 +166,7 @@ const modeConfig = {
           >
             <span class="block text-[0.65rem] font-bold uppercase tracking-wider opacity-80">💼 Work</span>
             <span id="cross-work-score" class="font-editorial text-lg font-bold">--%</span>
-          </a>
+          </button>
         </div>
       </div>
 
@@ -364,9 +381,13 @@ const modeConfig = {
     setText('cross-friend-score', `${friendScore}%`);
     setText('cross-work-score', `${workScore}%`);
 
-    document.getElementById('cross-love-link')?.setAttribute('href', `/love-compatibility/?s1=${s1.slug}&s2=${s2.slug}`);
-    document.getElementById('cross-friend-link')?.setAttribute('href', `/friendship-compatibility/?s1=${s1.slug}&s2=${s2.slug}`);
-    document.getElementById('cross-work-link')?.setAttribute('href', `/work-compatibility/?s1=${s1.slug}&s2=${s2.slug}`);
+    ['cross-love-btn', 'cross-friend-btn', 'cross-work-btn'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.setAttribute('data-s1', s1.slug);
+        btn.setAttribute('data-s2', s2.slug);
+      }
+    });
 
     const summary =
       mode === 'love'
@@ -494,12 +515,25 @@ const modeConfig = {
     document.getElementById('compat-full-guide-link')?.setAttribute('href', `/love-compatibility/${pairSlug}/`);
   }
 
+  function syncShareableUrl() {
+    if (!selectOne || !selectTwo || !('value' in selectOne) || !('value' in selectTwo)) return;
+    if (window.history && typeof window.history.replaceState === 'function') {
+      const nextUrl = `${window.location.pathname}?s1=${encodeURIComponent(selectOne.value)}&s2=${encodeURIComponent(selectTwo.value)}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }
+
   swapBtn?.addEventListener('click', () => {
     if (selectOne && selectTwo && 'value' in selectOne && 'value' in selectTwo) {
       const tmp = selectOne.value;
       selectOne.value = selectTwo.value;
       selectTwo.value = tmp;
       renderCompatibility();
+      syncShareableUrl();
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'compatibility_calculator',
+        action_detail: `swap:${selectOne.value}_vs_${selectTwo.value}`,
+      });
     }
   });
 
@@ -513,7 +547,14 @@ const modeConfig = {
     selectTwo.value = q2;
   }
 
-  const trackCompat = () => { renderCompatibility(); window.astriTrack?.('tool_interaction', { tool_name: 'compatibility_calculator', action_detail: `${selectOne?.value || ''}_vs_${selectTwo?.value || ''}` }); };
+  const trackCompat = () => {
+    renderCompatibility();
+    syncShareableUrl();
+    window.astriTrack?.('tool_interaction', {
+      tool_name: 'compatibility_calculator',
+      action_detail: `${selectOne?.value || ''}_vs_${selectTwo?.value || ''}`,
+    });
+  };
   selectOne?.addEventListener('change', trackCompat);
   selectTwo?.addEventListener('change', trackCompat);
   renderCompatibility();

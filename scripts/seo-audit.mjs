@@ -43,6 +43,7 @@ const inboundCounts = new Map();
 
 let totalLinks = 0;
 let missingSlashLinks = 0;
+let paramCompatLinks = 0;
 let totalImages = 0;
 let schemaValidPages = 0;
 let articleSchemaPages = 0;
@@ -51,6 +52,7 @@ let faqPages = 0;
 let ogImagePages = 0;
 let hreflangPages = 0;
 let zeroJsPages = 0;
+let homeOrgSchemaComplete = false;
 
 function decodeHtmlEntities(s) {
   return s
@@ -160,6 +162,13 @@ for (const file of htmlFiles) {
         const str = JSON.stringify(parsed);
         if (str.includes('"FAQPage"')) faqPages++;
         if (str.includes('"@type":"Article"')) articleSchemaPages++;
+        if (route === '/' && parsed['@type'] === 'Organization') {
+          const hasLogo = parsed.logo && parsed.logo['@type'] === 'ImageObject' && parsed.logo.url && parsed.logo.width && parsed.logo.height;
+          const hasContact = Array.isArray(parsed.contactPoint) && parsed.contactPoint.length > 0 && parsed.contactPoint[0].url;
+          if (parsed.name && parsed.url && parsed.description && hasLogo && hasContact) {
+            homeOrgSchemaComplete = true;
+          }
+        }
       } catch (err) {
         validAll = false;
         issues.push(`[SCHEMA] Invalid JSON-LD on ${route}: ${err.message}`);
@@ -185,11 +194,17 @@ for (const file of htmlFiles) {
     }
   }
 
-  // 9. Internal links, trailing-slash consistency, anchors & inbound link graph
+  // 9. Internal links, trailing-slash consistency, parameterized ?s1/?s2 check, anchors & inbound link graph
   const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
   for (const raw of hrefs) {
     if (raw.includes('${')) continue;
     totalLinks++;
+    if (/[?&]s[12]=/i.test(raw)) {
+      paramCompatLinks++;
+      if (paramCompatLinks <= 15) {
+        issues.push(`[PARAM] Parameterized ?s1/?s2 internal link "${raw}" on ${route}`);
+      }
+    }
     const [urlPart, hashPart] = raw.split('#');
     const clean = urlPart.split('?')[0];
     if (clean === '/llms.txt' || clean === '/llms-full.txt' || clean === '/sitemap-index.xml' || clean === '/robots.txt') {
@@ -227,6 +242,10 @@ for (const file of htmlFiles) {
   }
 }
 
+if (!homeOrgSchemaComplete) {
+  issues.push('[SCHEMA] Homepage missing complete standalone Organization JSON-LD (logo dimensions + contactPoint)');
+}
+
 // 10. Check orphan pages (indexable pages with 0 inbound internal links)
 const orphans = [];
 for (const [r, count] of inboundCounts.entries()) {
@@ -246,6 +265,7 @@ const requiredFiles = [
   'llms.txt',
   'llms-full.txt',
   'ads.txt',
+  'favicon-512x512.png',
   '_headers',
   '_redirects',
   '404.html',
@@ -263,6 +283,7 @@ console.log('\n=== ASTRIZODIAC AUTOMATED SEO AUDIT ===');
 console.log(`Total HTML Pages:           ${htmlFiles.length} (${indexableCount} indexable + 404)`);
 console.log(`XML Sitemap URLs:           ${sitemapUrls.size}`);
 console.log(`Valid JSON-LD Pages:        ${schemaValidPages}/${htmlFiles.length}`);
+console.log(`Home Organization Schema:   ${homeOrgSchemaComplete ? 'COMPLETE' : 'INCOMPLETE'}`);
 console.log(`Article Schema Pages:       ${articleSchemaPages}`);
 console.log(`ISO Machine-Date Pages:     ${machineDatePages}`);
 console.log(`FAQPage Rich Result Pages:  ${faqPages}`);
@@ -270,6 +291,7 @@ console.log(`Hreflang (en + x-default):  ${hreflangPages}/${indexableCount}`);
 console.log(`OG Image Coverage:          ${ogImagePages}/${htmlFiles.length}`);
 console.log(`Total Internal Links:       ${totalLinks}`);
 console.log(`Missing Trailing Slashes:   ${missingSlashLinks}`);
+console.log(`Parameterized ?s1/?s2 Link: ${paramCompatLinks}`);
 console.log(`Total Audited <img> Tags:   ${totalImages}`);
 console.log(`Orphan Pages:               ${orphans.length}`);
 console.log(`Critical Issues:            ${issues.length}`);

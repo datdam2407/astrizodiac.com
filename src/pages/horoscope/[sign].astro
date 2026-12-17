@@ -9,6 +9,7 @@ import {
   getFormattedUtcDate,
   getUtcDateWithOffset,
 } from '../../utils/dailyRotation';
+import { getCanonicalPairSlug } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
   return zodiacSigns.map((sign) => ({
@@ -396,7 +397,7 @@ const otherSignsForSelect = zodiacSigns.filter((s) => s.slug !== sign.slug);
                   <div class="flex flex-wrap gap-2">
                     {bestMatches.map((m) => (
                       <a
-                        href={`/love-compatibility/?s1=${sign.slug}&s2=${m.slug}`}
+                        href={`/love-compatibility/${getCanonicalPairSlug(sign.slug, m.slug)}/`}
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#dcd6ff] text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors"
                       >
                         <ZodiacIcon sign={m.slug} colored={true} class="w-4 h-4" />
@@ -413,7 +414,7 @@ const otherSignsForSelect = zodiacSigns.filter((s) => s.slug !== sign.slug);
                   <div class="flex flex-wrap gap-2">
                     {challengingMatches.map((m) => (
                       <a
-                        href={`/love-compatibility/?s1=${sign.slug}&s2=${m.slug}`}
+                        href={`/love-compatibility/${getCanonicalPairSlug(sign.slug, m.slug)}/`}
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#20174d]/10 text-xs font-bold text-[#51596b] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors"
                       >
                         <ZodiacIcon sign={m.slug} colored={true} class="w-4 h-4" />
@@ -442,25 +443,33 @@ const otherSignsForSelect = zodiacSigns.filter((s) => s.slug !== sign.slug);
                     class="flex-1 px-4 py-3 rounded-xl bg-white text-[#20174d] font-semibold text-sm focus:outline-none"
                   >
                     {otherSignsForSelect.map((other) => (
-                      <option value={other.slug}>
+                      <option
+                        value={other.slug}
+                        data-pair-slug={getCanonicalPairSlug(sign.slug, other.slug)}
+                      >
                         {sign.name} + {other.name} ({other.element})
                       </option>
                     ))}
                   </select>
-                  <a
+                  <button
+                    type="button"
                     id="horo-compat-love-go"
-                    href={`/love-compatibility/?s1=${sign.slug}&s2=${otherSignsForSelect[0].slug}`}
-                    class="btn-cta-gradient px-5 py-3 text-xs sm:text-sm text-center whitespace-nowrap"
+                    aria-label={`Check ${sign.name} love compatibility with selected sign`}
+                    class="btn-cta-gradient px-5 py-3 text-xs sm:text-sm text-center whitespace-nowrap cursor-pointer border-0"
                   >
                     Check Love Match →
-                  </a>
-                  <a
+                  </button>
+                  <button
+                    type="button"
                     id="horo-compat-work-go"
-                    href={`/work-compatibility/?s1=${sign.slug}&s2=${otherSignsForSelect[0].slug}`}
-                    class="px-5 py-3 rounded-full border border-white/25 text-white font-semibold text-xs sm:text-sm hover:bg-white/10 text-center whitespace-nowrap transition-colors"
+                    data-compat-nav="/work-compatibility/"
+                    data-s1={sign.slug}
+                    data-s2={otherSignsForSelect[0].slug}
+                    aria-label={`Check ${sign.name} work compatibility with selected sign`}
+                    class="px-5 py-3 rounded-full border border-white/25 text-white font-semibold text-xs sm:text-sm hover:bg-white/10 text-center whitespace-nowrap transition-colors cursor-pointer bg-transparent"
                   >
                     Work Match
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -575,16 +584,31 @@ const otherSignsForSelect = zodiacSigns.filter((s) => s.slug !== sign.slug);
     window.addEventListener('hashchange', syncFromHash);
     syncFromHash();
 
-    // Compatibility partner selector updater
+    // Compatibility partner selector updater (no parameterized <a> links for bots to crawl)
     const partnerSelect = document.getElementById('horo-compat-partner');
     const loveGo = document.getElementById('horo-compat-love-go');
     const workGo = document.getElementById('horo-compat-work-go');
 
     partnerSelect?.addEventListener('change', () => {
-      if (!('value' in partnerSelect)) return;
-      const partner = String(partnerSelect.value);
-      loveGo?.setAttribute('href', `/love-compatibility/?s1=${signSlug}&s2=${partner}`);
-      workGo?.setAttribute('href', `/work-compatibility/?s1=${signSlug}&s2=${partner}`);
+      if (!(partnerSelect instanceof HTMLSelectElement)) return;
+      const partner = partnerSelect.value;
+      workGo?.setAttribute('data-s2', partner);
+    });
+
+    loveGo?.addEventListener('click', () => {
+      if (!(partnerSelect instanceof HTMLSelectElement)) return;
+      const selectedOpt = partnerSelect.options[partnerSelect.selectedIndex];
+      const pairSlug = selectedOpt?.getAttribute('data-pair-slug');
+      const partner = partnerSelect.value;
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'horoscope_pair_jump',
+        action_detail: `${signSlug}_vs_${partner}`,
+      });
+      if (pairSlug) {
+        window.location.href = `/love-compatibility/${pairSlug}/`;
+      } else {
+        window.location.href = '/love-compatibility/';
+      }
     });
   </script>
 </BaseLayout>

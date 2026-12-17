@@ -271,9 +271,16 @@ const faqs = [
           <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
             {pairTitle} Friendship Compatibility ({friendScore}%)
           </h2>
-          <a href={`/friendship-compatibility/?s1=${s1.slug}&s2=${s2.slug}`} class="text-xs font-bold text-[#5c31f6] hover:underline">
+          <button
+            type="button"
+            data-compat-nav="/friendship-compatibility/"
+            data-s1={s1.slug}
+            data-s2={s2.slug}
+            aria-label={`Open Friendship Compatibility Calculator for ${pairTitle}`}
+            class="text-xs font-bold text-[#5c31f6] hover:underline cursor-pointer bg-transparent border-0 p-0"
+          >
             Open Friendship Calculator →
-          </a>
+          </button>
         </div>
         <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{elemProfile.friendshipSummary}</p>
         <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
@@ -287,9 +294,16 @@ const faqs = [
           <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
             {pairTitle} Work &amp; Collaboration ({workScore}%)
           </h2>
-          <a href={`/work-compatibility/?s1=${s1.slug}&s2=${s2.slug}`} class="text-xs font-bold text-[#5c31f6] hover:underline">
+          <button
+            type="button"
+            data-compat-nav="/work-compatibility/"
+            data-s1={s1.slug}
+            data-s2={s2.slug}
+            aria-label={`Open Work Compatibility Calculator for ${pairTitle}`}
+            class="text-xs font-bold text-[#5c31f6] hover:underline cursor-pointer bg-transparent border-0 p-0"
+          >
             Open Work Calculator →
-          </a>
+          </button>
         </div>
         <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{elemProfile.workSummary}</p>
         <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
@@ -337,7 +351,7 @@ const faqs = [
     <div class="surface-card p-6 sm:p-7">
       <div class="flex items-center justify-between mb-4">
         <h2 class="font-editorial text-xl font-bold text-[#20174d]">More {s1.name} Compatibility Guides</h2>
-        <a href={`/love-compatibility/?s1=${s1.slug}&s2=${s2.slug}`} class="text-xs font-bold text-[#5c31f6] hover:underline">
+        <a href="/love-compatibility/" class="text-xs font-bold text-[#5c31f6] hover:underline">
           Interactive Calculator →
         </a>
       </div>
