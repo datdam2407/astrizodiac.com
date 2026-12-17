@@ -185,10 +185,12 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
       </div>
     </div>
 
-    <!-- 2 Side-by-Side Quick-Access Tarot Cards Below -->
-    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-2xl mx-auto text-left">
+    <!-- 3 Quick-Access Tarot Tool Cards Below -->
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-4xl mx-auto text-left">
       <a
         href="/daily-tarot/"
+        data-track-related="home_tarot_tools"
+        data-track-label="Daily Tarot"
         class="bg-white rounded-[14px] border border-[#20174d]/6 shadow-[0_6px_24px_rgba(8,26,68,0.07)] hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(92,49,246,0.12)] hover:border-[#dcd6ff] transition-all p-5 flex items-center gap-4 group"
       >
         <div class="w-12 h-12 rounded-xl bg-[#f7f6ff] flex items-center justify-center shrink-0">
@@ -211,6 +213,8 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
 
       <a
         href="/yes-no-tarot/"
+        data-track-related="home_tarot_tools"
+        data-track-label="Yes / No Tarot"
         class="bg-white rounded-[14px] border border-[#20174d]/6 shadow-[0_6px_24px_rgba(8,26,68,0.07)] hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(92,49,246,0.12)] hover:border-[#dcd6ff] transition-all p-5 flex items-center gap-4 group"
       >
         <div class="w-12 h-12 rounded-xl bg-[#fff5f5] flex items-center justify-center shrink-0">
@@ -225,6 +229,29 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
           </h3>
           <p class="text-xs sm:text-sm text-[#6b748a] mt-0.5">
             Ask the cards a single question
+          </p>
+        </div>
+      </a>
+
+      <a
+        href="/tarot-birth-card-calculator/"
+        data-track-related="home_tarot_tools"
+        data-track-label="Tarot Birth Card Calculator"
+        class="bg-white rounded-[14px] border border-[#20174d]/6 shadow-[0_6px_24px_rgba(8,26,68,0.07)] hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(92,49,246,0.12)] hover:border-[#dcd6ff] transition-all p-5 flex items-center gap-4 group"
+      >
+        <div class="w-12 h-12 rounded-xl bg-[#f5f3ff] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 36 36" class="w-8 h-8" fill="none" aria-hidden="true">
+            <rect x="7" y="5" width="22" height="26" rx="4" fill="#efedff" stroke="#5c31f6" stroke-width="1.6" />
+            <circle cx="18" cy="18" r="6" stroke="#20174d" stroke-width="1.5" />
+            <path d="M18 11v14M11 18h14" stroke="#f4a124" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-editorial text-lg font-bold text-[#081a44] group-hover:text-[#5c31f6] transition-colors">
+            Tarot Birth Cards
+          </h3>
+          <p class="text-xs sm:text-sm text-[#6b748a] mt-0.5">
+            Find your 2 lifelong Soul cards
           </p>
         </div>
       </a>

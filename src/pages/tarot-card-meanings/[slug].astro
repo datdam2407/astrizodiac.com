@@ -333,19 +333,21 @@ const faqs = [
     </section>
 
     <!-- 5. Related Tarot Action Cards (.related-tarot) -->
-    <div class="related-tarot mt-10 pt-8 border-t border-[#20174d]/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="related-tarot mt-10 pt-8 border-t border-[#20174d]/10 grid grid-cols-1 sm:grid-cols-3 gap-4">
       <a
         href="/daily-tarot/"
-        class="surface-card surface-card-hover p-5 flex items-center gap-4 group"
+        data-track-related="tarot_card_cross_tool"
+        data-track-label="Daily Tarot"
+        class="surface-card surface-card-hover p-5 flex items-center gap-3.5 group"
       >
-        <span class="w-12 h-12 rounded-xl bg-[#efedff] text-2xl flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="w-11 h-11 rounded-xl bg-[#efedff] text-xl flex items-center justify-center shrink-0" aria-hidden="true">
           🃏
         </span>
         <div>
-          <h3 class="font-editorial text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
             Daily Tarot
           </h3>
-          <p class="text-xs sm:text-sm text-[#6b748a] mt-0.5">
+          <p class="text-xs text-[#6b748a] mt-0.5">
             3-card past/present/future spread
           </p>
         </div>
@@ -353,17 +355,38 @@ const faqs = [
 
       <a
         href="/yes-no-tarot/"
-        class="surface-card surface-card-hover p-5 flex items-center gap-4 group"
+        data-track-related="tarot_card_cross_tool"
+        data-track-label="Yes / No Tarot"
+        class="surface-card surface-card-hover p-5 flex items-center gap-3.5 group"
       >
-        <span class="w-12 h-12 rounded-xl bg-[#fff5f5] text-2xl flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="w-11 h-11 rounded-xl bg-[#fff5f5] text-xl flex items-center justify-center shrink-0" aria-hidden="true">
           ❓
         </span>
         <div>
-          <h3 class="font-editorial text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
             Yes / No Tarot
           </h3>
-          <p class="text-xs sm:text-sm text-[#6b748a] mt-0.5">
+          <p class="text-xs text-[#6b748a] mt-0.5">
             Draw one card for a clear answer
+          </p>
+        </div>
+      </a>
+
+      <a
+        href="/tarot-birth-card-calculator/"
+        data-track-related="tarot_card_cross_tool"
+        data-track-label="Tarot Birth Card Calculator"
+        class="surface-card surface-card-hover p-5 flex items-center gap-3.5 group"
+      >
+        <span class="w-11 h-11 rounded-xl bg-[#f5f3ff] text-xl flex items-center justify-center shrink-0" aria-hidden="true">
+          ✦
+        </span>
+        <div>
+          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+            Birth Cards
+          </h3>
+          <p class="text-xs text-[#6b748a] mt-0.5">
+            Find your 2 lifelong Soul cards
           </p>
         </div>
       </a>

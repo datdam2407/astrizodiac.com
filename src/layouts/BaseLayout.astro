@@ -16,6 +16,7 @@ export interface Props {
   ogType?: 'website' | 'article';
   ogImage?: string;
   schemaType?: 'WebSite' | 'Article' | 'WebApplication';
+  webAppName?: string;
   includeArticleSchema?: boolean;
   authorName?: string;
   publishedDate?: string;
@@ -34,6 +35,7 @@ const {
   ogType = 'website',
   ogImage,
   schemaType = 'WebSite',
+  webAppName,
   includeArticleSchema = false,
   authorName,
   publishedDate,
@@ -188,11 +190,12 @@ if (schemaType === 'WebApplication') {
   graphNodes.push({
     '@type': 'WebApplication',
     '@id': `${canonicalUrl}#app`,
-    name: title,
+    name: webAppName || title,
     description: metaDescription,
     url: canonicalUrl,
     applicationCategory: 'LifestyleApplication',
-    operatingSystem: 'All',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
     browserRequirements: 'Requires JavaScript',
     offers: {
       '@type': 'Offer',

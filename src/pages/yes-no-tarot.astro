@@ -1,132 +1,205 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
-import { tarotToolCards } from '../data/tarot/index';
+import { tarotToolCards, tarotBySuit, SUIT_META } from '../data/tarot/index';
 
-const faqs = [
+const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
+const MODIFIED_ISO = '2026-12-17T07:35:00Z';
+
+const questionExamples = [
   {
-    question: 'How accurate is a one-card Yes or No Tarot reading?',
-    answer:
-      'A Yes or No Tarot draw is best used as a structured reflection tool rather than a rigid prediction. Each of the 78 Rider-Waite-Smith cards carries traditional affirmative (Yes), cautionary (No), or transitional (Maybe) symbolism that highlights overlooked timing, readiness, or hidden obstacles around your decision.',
+    better: '“Is this month a supportive time to pitch my new project?”',
+    avoid: '“Will I ever be successful in life?”',
+    why: 'Anchors the pull to a concrete window and a choice you can actually act on.',
   },
   {
-    question: 'What does a Reversed card mean in Yes or No Tarot?',
-    answer:
-      'When a card appears reversed (upside down), its energy is delayed, internalized, or blocked. In our oracle, an affirmative upright "Yes" card drawn reversed shifts to "Maybe"—signaling that the outcome is still possible once a specific obstacle, hesitation, or timing gap is resolved.',
+    better: '“Would reaching out honestly today help clear the air between us?”',
+    avoid: '“Is my ex secretly obsessed with me right now?”',
+    why: 'Centers on your own agency instead of trying to mind-read someone else.',
   },
   {
-    question: 'Should I draw again if I get a No or Maybe answer?',
-    answer:
-      'Experienced tarot readers recommend sitting with your first draw rather than repeatedly reshuffling until you see a Yes. If you want deeper context behind a No or Maybe card, open our 3-Card Past/Present/Future spread or read the full card symbolism page linked right below your result.',
+    better: '“Is accepting this role aligned with my long-term growth?”',
+    avoid: '“Should I quit my job tomorrow or move abroad or go back to school?”',
+    why: 'Tests one clear fork in the road instead of stacking three decisions into one card.',
   },
   {
-    question: 'What kind of questions work best for Yes or No Tarot?',
+    better: '“Do I have the clarity I need to sign this agreement this week?”',
+    avoid: '“Will this medical treatment or stock pick work?”',
+    why: 'Uses tarot for self-reflection and pacing—never as a substitute for medical, legal, or financial experts.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What does a Maybe (Neutral) card mean in Yes or No Tarot?',
     answer:
-      'Specific, present-focused, and actionable questions work best—for example, "Is this a supportive week to pitch my project?" instead of vague, passive questions like "Will my life ever work out?" Avoid using tarot for medical, legal, or emergency financial choices.',
+      'A Maybe card—such as The Hermit, Justice, The Hanged Man, Two of Swords, or a reversed Yes card—signals that the outcome is still undecided. Missing facts, unexamined hesitation, or unfinished timing are in play, meaning your next deliberate step can still tip the scales.',
+  },
+  {
+    question: 'Can I ask the same Yes or No Tarot question twice?',
+    answer:
+      'Seasoned readers advise sitting with your first draw instead of reshuffling until you land on a Yes. Pulling repeatedly for the same dilemma adds anxiety rather than clarity. Wait until circumstances genuinely change, or pull a 3-Card Past/Present/Future spread for deeper context.',
+  },
+  {
+    question: 'Should I include reversed cards in a Yes or No reading?',
+    answer:
+      'Turning on Reversed Cards adds subtle timing nuance: an upright Yes card drawn reversed shifts into Maybe, warning of delays or inner blocks, while a reversed No card highlights a pattern you are already beginning to release. Beginners who want crisp, direct verdicts can toggle reversed cards off.',
+  },
+  {
+    question: 'Which Tarot cards are the strongest Yes and strongest No?',
+    answer:
+      'Across the 1909 Rider-Waite-Smith deck, The Sun, The World, The Star, Ace of Wands, Ten of Cups, and Nine of Pentacles are widely considered the clearest Yes cards. Conversely, The Tower, Three of Swords, Five of Cups, Seven of Swords, and Ten of Swords carry the firmest protective No signals.',
+  },
+  {
+    question: 'How accurate is a free one-card Yes or No Tarot reading?',
+    answer:
+      'One-card Yes or No Tarot works best as a reflective decision mirror rather than rigid fortune-telling. Paying attention both to the card’s traditional meaning and to your immediate gut reaction when the card flips often clarifies what your intuition already sensed.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Free Yes or No Tarot Reading: Instant 1-Card Answer"
-  description="Ask a clear Yes or No question and draw a card from the complete 78-card Rider-Waite 1909 Tarot deck for an instant Yes, No, or Maybe verdict with full interpretation."
-  canonicalPath="/yes-no-tarot"
+  title="Free Yes or No Tarot Reading: Instant 1-Card Pull"
+  description="Ask a clear Yes or No question and draw 1 card from the 78-card 1909 Rider-Waite Tarot deck for an instant Yes, No, or Maybe answer plus a full 78-card chart."
+  canonicalPath="/yes-no-tarot/"
   schemaType="WebApplication"
+  webAppName="AstriZodiac Free Yes or No Tarot Reading"
   includeArticleSchema={true}
+  publishedDate={PUBLISHED_ISO}
+  modifiedDate={MODIFIED_ISO}
+  keywords={[
+    'yes or no tarot',
+    'free yes no tarot reading',
+    'one card tarot pull',
+    'yes no tarot card list',
+    '78 tarot cards yes or no',
+  ]}
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Yes / No Tarot', path: '/yes-no-tarot/' },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Instant 78-Card Oracle</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
-        Yes or No Tarot Reading
-      </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
-        Hold one focused yes-or-no question in your mind, optionally type it below for clarity, and select a card to receive your instant guidance.
-      </p>
-    </div>
-  </section>
-
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-12">
-    <div class="surface-card p-6 sm:p-10">
-      <div class="max-w-xl mx-auto mb-8">
-        <label for="yesno-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
-          Your Question (Private — Never Stored)
-        </label>
-        <input
-          id="yesno-question"
-          type="text"
-          placeholder="e.g., Is now the right time to take this creative leap?"
-          class="w-full px-4 py-3.5 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
-        />
-      </div>
-
-      <!-- Clickable Card Fan Picker (5 mystery cards) -->
-      <div id="deck-picker" class="mb-8">
-        <p class="text-center text-sm font-semibold text-[#20174d] mb-5">
-          Choose the card that intuitively draws your attention:
+  <!-- Compact Above-the-Fold Hero + Interactive 1-Card Oracle -->
+  <section class="bg-hero-lavender pt-10 pb-12 sm:pt-12 sm:pb-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-7">
+        <span class="eyebrow-label block mb-2">Instant 78-Card 1909 Rider-Waite Oracle</span>
+        <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+          Yes or No Tarot Reading
+        </h1>
+        <p class="text-[#51596b] mt-3 text-base sm:text-lg leading-relaxed">
+          Focus on one clear yes-or-no question, choose whether to include reversed cards, and pull a card for your instant verdict.
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          {[0, 1, 2, 3, 4].map((idx) => (
-            <button
-              type="button"
-              data-pick={idx}
-              aria-label={`Choose mystery tarot card ${idx + 1}`}
-              class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-gradient-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] border-2 border-[#d8b15a]/55 shadow-[0_10px_24px_rgba(8,26,68,0.2)] hover:-translate-y-2 hover:border-[#f3d485] transition-all cursor-pointer flex items-center justify-center p-2"
-            >
-              <div class="w-full h-full rounded-lg border border-[#d8b15a]/35 flex flex-col items-center justify-center">
-                <svg class="w-10 h-10 text-[#f3d485]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3" />
-                  <path d="M24 8l3 13 13 3-13 3-3 13-3-13-13-3 13-3 3-13Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.3" />
-                </svg>
-                <span class="mt-2 text-[0.62rem] font-bold uppercase tracking-widest text-[#f7df99]">
-                  Card {idx + 1}
-                </span>
-              </div>
-            </button>
-          ))}
-        </div>
+        <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
       </div>
 
-      <!-- 3D Flip Reveal Area with Real Rider-Waite 1909 Card Art -->
-      <div id="yesno-result-area" class="hidden">
-        <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 items-center">
-          <div class="tarot-perspective w-[236px] h-[400px] mx-auto">
-            <div id="yesno-card-inner" class="tarot-card-inner">
-              <div class="tarot-card-face bg-[#0d1735] border-2 border-[#d8b15a]/65 flex items-center justify-center">
-                <span class="text-[#f7df99] text-xs font-bold uppercase tracking-widest">Revealing...</span>
-              </div>
-              <div id="yesno-card-front" class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_14px_34px_rgba(8,26,68,0.16)] p-3 flex flex-col justify-between text-center"></div>
-            </div>
+      <div class="surface-card p-5 sm:p-8 border border-[#5c31f6]/12">
+        <!-- Question Input + Reversed Toggle + Quick Draw -->
+        <div class="max-w-2xl mx-auto mb-7 space-y-4">
+          <div>
+            <label for="yesno-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+              Your Question (Optional &amp; Private — Never Stored)
+            </label>
+            <input
+              id="yesno-question"
+              type="text"
+              placeholder="e.g., Is this month a supportive time to take this creative leap?"
+              class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
+            />
           </div>
 
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center gap-3">
-              <span id="yesno-badge" class="px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider"></span>
-              <span id="yesno-orientation" class="text-xs font-semibold text-[#6b748a]"></span>
-            </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs sm:text-sm font-semibold text-[#20174d]">
+              <input
+                id="yesno-include-reversed"
+                type="checkbox"
+                checked
+                class="w-4 h-4 rounded accent-[#5c31f6] cursor-pointer"
+              />
+              <span>Include Reversed Cards (adds timing nuance)</span>
+            </label>
 
-            <p id="yesno-echo" class="text-xs italic text-[#6b748a] hidden"></p>
+            <button
+              id="yesno-quick-draw-btn"
+              type="button"
+              class="btn-cta-gradient px-5 py-2.5 text-xs sm:text-sm cursor-pointer border-0"
+            >
+              Shuffle &amp; Pull 1 Card →
+            </button>
+          </div>
+        </div>
 
-            <h2 id="yesno-card-name" class="font-editorial text-3xl font-bold text-[#20174d]"></h2>
-            <p id="yesno-verdict" class="text-base font-semibold text-[#20174d] leading-relaxed"></p>
-            <p id="yesno-meaning" class="text-sm text-[#51596b] leading-relaxed"></p>
-
-            <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-4 text-sm text-[#20174d]">
-              <strong>Actionable Guidance:</strong> <span id="yesno-advice"></span>
-            </div>
-
-            <div class="pt-2 flex flex-wrap items-center gap-4">
-              <button id="yesno-again-btn" type="button" class="btn-cta-gradient px-6 py-3 text-sm cursor-pointer">
-                Ask Another Question ↻
+        <!-- Clickable Card Fan Picker (5 mystery cards) -->
+        <div id="deck-picker" class="mb-2">
+          <p class="text-center text-sm font-semibold text-[#20174d] mb-4">
+            Or tap the face-down card that intuitively draws your eye:
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {[0, 1, 2, 3, 4].map((idx) => (
+              <button
+                type="button"
+                data-pick={idx}
+                aria-label={`Choose mystery tarot card ${idx + 1}`}
+                class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-gradient-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] border-2 border-[#d8b15a]/55 shadow-[0_10px_24px_rgba(8,26,68,0.2)] hover:-translate-y-2 hover:border-[#f3d485] transition-all cursor-pointer flex items-center justify-center p-2"
+              >
+                <div class="w-full h-full rounded-lg border border-[#d8b15a]/35 flex flex-col items-center justify-center">
+                  <svg class="w-10 h-10 text-[#f3d485]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3" />
+                    <path d="M24 8l3 13 13 3-13 3-3 13-3-13-13-3 13-3 3-13Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.3" />
+                  </svg>
+                  <span class="mt-2 text-[0.62rem] font-bold uppercase tracking-widest text-[#f7df99]">
+                    Card {idx + 1}
+                  </span>
+                </div>
               </button>
-              <a id="yesno-card-link" href="/tarot-card-meanings/" class="text-sm font-bold text-[#5c31f6] hover:underline">
-                Explore Full Card Meaning →
-              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- 3D Flip Reveal Area with Real Rider-Waite 1909 Card Art -->
+        <div id="yesno-result-area" class="hidden" aria-live="polite">
+          <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 items-center">
+            <div class="tarot-perspective w-[236px] h-[400px] mx-auto">
+              <div id="yesno-card-inner" class="tarot-card-inner">
+                <div class="tarot-card-face bg-[#0d1735] border-2 border-[#d8b15a]/65 flex items-center justify-center">
+                  <span class="text-[#f7df99] text-xs font-bold uppercase tracking-widest">Revealing...</span>
+                </div>
+                <div id="yesno-card-front" class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_14px_34px_rgba(8,26,68,0.16)] p-3 flex flex-col justify-between text-center"></div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span id="yesno-badge" class="px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider"></span>
+                <span id="yesno-orientation" class="text-xs font-semibold text-[#6b748a]"></span>
+              </div>
+
+              <p id="yesno-echo" class="text-xs italic text-[#6b748a] hidden"></p>
+
+              <h2 id="yesno-card-name" class="font-editorial text-3xl font-bold text-[#20174d]"></h2>
+              <p id="yesno-verdict" class="text-base font-semibold text-[#20174d] leading-relaxed"></p>
+              <p id="yesno-meaning" class="text-sm text-[#51596b] leading-relaxed"></p>
+
+              <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-4 text-sm text-[#20174d]">
+                <strong>Actionable Guidance:</strong> <span id="yesno-advice"></span>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <button id="yesno-again-btn" type="button" class="btn-cta-gradient px-6 py-3 text-sm cursor-pointer border-0">
+                  Ask Another Question ↻
+                </button>
+                <a
+                  id="yesno-card-link"
+                  href="/tarot-card-meanings/"
+                  data-track-related="yes_no_result"
+                  data-track-label="Explore Full Card Meaning"
+                  class="text-sm font-bold text-[#5c31f6] hover:underline"
+                >
+                  Explore Full Card Meaning →
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -134,72 +207,185 @@ const faqs = [
     </div>
   </section>
 
-  <!-- Rich Editorial Guide Below Interactive Tool -->
-  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
-    <div class="surface-card p-6 sm:p-10 space-y-6 text-[#51596b] leading-[1.8]">
+  <!-- Deep Static Editorial Guide + Complete 78-Card Yes/No/Maybe Reference -->
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
+    <!-- 1. How Yes, No & Maybe Work + Reversed Mechanics -->
+    <section class="surface-card p-6 sm:p-9 space-y-6 text-[#51596b] leading-[1.8]">
       <div>
         <span class="eyebrow-label block mb-1">Editorial Tarot Guide</span>
         <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
-          How a Yes or No Tarot Reading Works
+          How Yes, No &amp; Maybe Cards Work in the 1909 Rider-Waite Deck
         </h2>
         <p class="mt-3 text-sm sm:text-base">
-          A single-card Yes or No Tarot reading distills the rich visual vocabulary of the 1909 Rider-Waite-Smith Tarot deck into one clear focal point. While traditional three-card or Celtic Cross spreads map out complex narratives over time, a one-card Yes/No pull is designed for moments when you feel stuck in circular overthinking and want a crisp mirror for your next step.
+          A single-card Yes or No Tarot pull distills the 78-card visual language of the 1909 Rider-Waite-Smith deck into one crisp focal point. Whenever you feel caught in circular second-guessing, drawing one card interrupts mental noise and holds up a clear symbolic mirror—highlighting whether current conditions favor action, caution, or patient preparation.
         </p>
         <p class="mt-3 text-sm sm:text-base">
-          Every card in the 78-card deck leans naturally toward affirmation, caution, or reflection. Radiant growth cards such as <strong>The Sun</strong>, <strong>The Star</strong>, <strong>Ace of Wands</strong>, <strong>Two of Cups</strong>, and <strong>Nine of Pentacles</strong> classically signal an open <strong>Yes</strong>—momentum, harmony, and fertile ground. Cards highlighting conflict, burnout, or illusion—such as <strong>The Tower</strong>, <strong>Three of Swords</strong>, <strong>Seven of Swords</strong>, or <strong>Ten of Wands</strong>—point toward a protective <strong>No</strong>, inviting you to pause before committing energy to an unaligned direction.
+          Every card carries a baseline polarity rooted in traditional upright imagery. Expansive cards like <a href="/tarot-card-meanings/the-sun/" class="text-[#5c31f6] font-semibold hover:underline">The Sun</a>, <a href="/tarot-card-meanings/the-star/" class="text-[#5c31f6] font-semibold hover:underline">The Star</a>, <a href="/tarot-card-meanings/two-of-cups/" class="text-[#5c31f6] font-semibold hover:underline">Two of Cups</a>, and <a href="/tarot-card-meanings/nine-of-pentacles/" class="text-[#5c31f6] font-semibold hover:underline">Nine of Pentacles</a> signal an open <strong>Yes</strong>. Disruptive or draining cards like <a href="/tarot-card-meanings/the-tower/" class="text-[#5c31f6] font-semibold hover:underline">The Tower</a>, <a href="/tarot-card-meanings/three-of-swords/" class="text-[#5c31f6] font-semibold hover:underline">Three of Swords</a>, and <a href="/tarot-card-meanings/seven-of-swords/" class="text-[#5c31f6] font-semibold hover:underline">Seven of Swords</a> signal a protective <strong>No</strong>. When you enable <strong>Include Reversed Cards</strong> above, an upright Yes drawn upside down softens into a <strong>Maybe</strong>—indicating that your goal remains reachable once a delay, hesitation, or hidden detail is addressed—while a reversed No signals friction you are beginning to outgrow.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="rounded-xl bg-emerald-50/75 border border-emerald-200 p-5">
-          <h3 class="font-editorial text-lg font-bold text-emerald-950 mb-1.5">Yes Cards</h3>
+          <h3 class="font-editorial text-lg font-bold text-emerald-950 mb-1.5">YES — Green Light</h3>
           <p class="text-sm text-emerald-900 leading-relaxed">
-            Signal open flow, clear alignment, and supportive timing. Look at the card's suit to see <em>how</em> to move forward: Wands call for bold action, Cups for heart-led honesty, Swords for crisp planning, and Pentacles for patient execution.
+            Indicates open flow, genuine readiness, and supportive timing. Look to the card’s suit for how to proceed: Wands favor bold initiative, Cups favor heartfelt honesty, Swords favor clear agreements, and Pentacles favor steady execution.
           </p>
         </div>
         <div class="rounded-xl bg-amber-50/75 border border-amber-200 p-5">
-          <h3 class="font-editorial text-lg font-bold text-amber-950 mb-1.5">Maybe Cards</h3>
+          <h3 class="font-editorial text-lg font-bold text-amber-950 mb-1.5">MAYBE — Neutral / Wait</h3>
           <p class="text-sm text-amber-900 leading-relaxed">
-            Appear with reflective cards like <strong>The Hermit</strong>, <strong>The Hanged Man</strong>, <strong>Two of Swords</strong>, or reversed affirmative cards. They indicate missing information, unfinished preparation, or a choice that still rests squarely in your hands.
+            Appears with reflective cards like <a href="/tarot-card-meanings/the-hermit/" class="underline font-semibold">The Hermit</a>, <a href="/tarot-card-meanings/justice/" class="underline font-semibold">Justice</a>, or reversed Yes cards. Key information is still emerging, or the final outcome hinges directly on a boundary or choice you have not yet made.
           </p>
         </div>
         <div class="rounded-xl bg-rose-50/75 border border-rose-200 p-5">
-          <h3 class="font-editorial text-lg font-bold text-rose-950 mb-1.5">No Cards</h3>
+          <h3 class="font-editorial text-lg font-bold text-rose-950 mb-1.5">NO — Pause &amp; Protect</h3>
           <p class="text-sm text-rose-900 leading-relaxed">
-            Never mean permanent failure—they act as a constructive stop sign. A "No" card highlights hidden friction, mismatched expectations, or premature timing so you can protect your energy and pivot toward a healthier path.
+            Never a permanent sentence—a No card acts as a helpful stop sign. It warns of misaligned expectations, burnout, or premature timing so you can conserve your energy and redirect toward a stronger path.
           </p>
         </div>
       </div>
+    </section>
 
+    <!-- 2. How to Ask Effective Yes/No Questions -->
+    <section class="surface-card p-6 sm:p-9 space-y-5">
       <div>
-        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">
-          How to Ask Better Yes or No Tarot Questions
+        <span class="eyebrow-label block mb-1">Better Questions, Clearer Answers</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          How to Frame Effective Yes or No Tarot Questions
         </h2>
-        <p class="text-sm sm:text-base">
-          The clarity of a tarot reading reflects the clarity of the question. Before tapping one of the five face-down cards above, take a slow breath and frame your question around choices you genuinely influence rather than fatalistic predictions:
+        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+          The quality of any tarot pull mirrors the clarity of the question. Before tapping a card, narrow your prompt to one concrete timeframe and one decision within your control:
         </p>
-        <ul class="mt-3 space-y-2 text-sm sm:text-base">
-          <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Focus on a concrete timeframe:</strong> Ask <em>“Is this month the right time to launch my new offer?”</em> rather than <em>“Will I ever succeed?”</em></span></li>
-          <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Keep one decision per draw:</strong> Combine two separate dilemmas into one question and the symbolism becomes muddled.</span></li>
-          <li class="flex gap-2.5"><span class="text-[#5c31f6] font-bold">✦</span><span><strong>Notice your gut reaction to the card:</strong> Often, feeling instant relief at a “Yes” or unexpected disappointment at a “No” reveals what your intuition already knew before the card flipped.</span></li>
-        </ul>
       </div>
 
-      <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Want Deeper Context Beyond Yes or No?</h3>
-          <p class="text-sm text-[#51596b] mt-1">
-            Explore our 3-Card Past, Present &amp; Future spread or browse all 78 classic Rider-Waite card meanings in our complete library.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2.5 shrink-0">
-          <a href="/daily-tarot/" class="btn-cta-gradient px-5 py-2.5 text-xs sm:text-sm">3-Card Daily Tarot →</a>
-          <a href="/tarot-cheat-sheet/" class="px-4 py-2.5 rounded-full bg-white border border-[#20174d]/15 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">78-Card Cheat Sheet</a>
-        </div>
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[660px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+              <th class="py-3 pr-4 font-bold">Strong Yes/No Question</th>
+              <th class="py-3 px-4 font-bold">Question to Avoid</th>
+              <th class="py-3 pl-4 font-bold">Why It Works Better</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+            {questionExamples.map((ex) => (
+              <tr class="align-top">
+                <td class="py-3.5 pr-4 font-semibold text-emerald-900">{ex.better}</td>
+                <td class="py-3.5 px-4 text-rose-800">{ex.avoid}</td>
+                <td class="py-3.5 pl-4 leading-relaxed">{ex.why}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Complete 78-Card Yes / No / Maybe Lookup Chart -->
+    <section class="surface-card p-6 sm:p-9 space-y-6">
+      <div>
+        <span class="eyebrow-label block mb-1">Full Deck Directory</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Complete 78-Card Yes, No &amp; Maybe Tarot Reference Chart
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+          Looking up a card you drew from your own physical deck? Browse the complete upright Yes, No, and Maybe verdict for every card in the 1909 Rider-Waite-Smith Tarot deck, grouped by suit. Click any card for full love, wealth, and reversed guidance.
+        </p>
       </div>
 
-      <SeoFaqSection title="Yes / No Tarot Frequently Asked Questions" faqs={faqs} compact={true} />
-    </div>
+      <div class="space-y-7">
+        {SUIT_META.map((meta) => {
+          const cards = tarotBySuit[meta.suit];
+          return (
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#20174d]/10 pb-2">
+                <h3 class="font-editorial text-xl font-bold text-[#20174d]">
+                  {meta.suit} ({cards.length} Cards)
+                </h3>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">
+                  {meta.element}
+                </span>
+              </div>
+
+              <div class="overflow-x-auto -mx-2 px-2">
+                <table class="w-full min-w-[600px] text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-[#20174d]/10 text-[0.7rem] uppercase tracking-wider text-[#6b748a]">
+                      <th class="py-2 pr-3 font-bold">Card</th>
+                      <th class="py-2 px-3 font-bold">Upright Verdict</th>
+                      <th class="py-2 pl-3 font-bold">Core Upright Keywords</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#20174d]/6">
+                    {cards.map((card) => (
+                      <tr class="hover:bg-[#f9f8ff] transition-colors">
+                        <td class="py-2.5 pr-3 whitespace-nowrap">
+                          <a
+                            href={`/tarot-card-meanings/${card.slug}/`}
+                            data-track-related="yes_no_78_table"
+                            data-track-label={card.name}
+                            class="font-semibold text-[#20174d] hover:text-[#5c31f6] hover:underline"
+                          >
+                            {card.name}
+                          </a>
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                          <span
+                            class:list={[
+                              'inline-block text-xs font-bold px-2.5 py-0.5 rounded-full',
+                              card.yesNo === 'Yes'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : card.yesNo === 'No'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800',
+                            ]}
+                          >
+                            {card.yesNo}
+                          </span>
+                        </td>
+                        <td class="py-2.5 pl-3 text-xs sm:text-sm text-[#51596b]">
+                          {card.keywordsUpright.slice(0, 4).join(', ')}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 4. Cross-Tool Callout -->
+    <section class="surface-card p-6 sm:p-8 bg-[#f7f6ff] border border-[#e6e2ff] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="font-editorial text-xl font-bold text-[#20174d]">Want Deeper Context Beyond Yes or No?</h2>
+        <p class="text-sm text-[#51596b] mt-1">
+          Discover your lifelong Personality &amp; Soul cards or pull a 3-Card Past, Present &amp; Future spread.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a
+          href="/tarot-birth-card-calculator/"
+          data-track-related="yes_no_cross_tool"
+          data-track-label="Tarot Birth Card Calculator"
+          class="btn-cta-gradient px-5 py-2.5 text-xs sm:text-sm"
+        >
+          Tarot Birth Card Calculator →
+        </a>
+        <a
+          href="/daily-tarot/"
+          data-track-related="yes_no_cross_tool"
+          data-track-label="3-Card Daily Tarot"
+          class="px-4 py-2.5 rounded-full bg-white border border-[#20174d]/15 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]"
+        >
+          3-Card Daily Tarot
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. 5-Question FAQ Section -->
+    <SeoFaqSection title="Yes or No Tarot Frequently Asked Questions" eyebrow="Common Questions" faqs={faqs} compact={true} />
   </article>
 
   <script define:vars={{ tarotCards: tarotToolCards }}>
@@ -208,17 +394,24 @@ const faqs = [
     const cardInner = document.getElementById('yesno-card-inner');
     const cardFront = document.getElementById('yesno-card-front');
     const questionInput = document.getElementById('yesno-question');
+    const includeReversedEl = document.getElementById('yesno-include-reversed');
+    const quickDrawBtn = document.getElementById('yesno-quick-draw-btn');
     const againBtn = document.getElementById('yesno-again-btn');
 
-    function revealCard() {
+    function revealCard(triggerSource) {
       const card = tarotCards[Math.floor(Math.random() * tarotCards.length)];
-      const isReversed = Math.random() < 0.25;
+      const allowReversed = includeReversedEl && 'checked' in includeReversedEl ? Boolean(includeReversedEl.checked) : true;
+      const isReversed = allowReversed && Math.random() < 0.28;
+
       let answer = card.yesNo;
-      if (isReversed && answer === 'Yes') answer = 'Maybe';
+      if (isReversed) {
+        if (answer === 'Yes') answer = 'Maybe';
+        else if (answer === 'No') answer = 'Maybe';
+      }
 
       const badge = document.getElementById('yesno-badge');
       if (badge) {
-        badge.textContent = `Answer: ${answer}`;
+        badge.textContent = `Answer: ${answer.toUpperCase()}`;
         badge.className = 'px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider ';
         if (answer === 'Yes') badge.className += 'bg-emerald-100 text-emerald-800';
         else if (answer === 'No') badge.className += 'bg-rose-100 text-rose-800';
@@ -247,15 +440,22 @@ const faqs = [
       setText('yesno-card-name', card.name);
       setText(
         'yesno-verdict',
-        isReversed && card.yesNo === 'Yes'
-          ? `Maybe — ${card.name} appears reversed, suggesting timing or hidden conditions need gentle refinement before moving full speed ahead.`
+        isReversed
+          ? card.yesNo === 'Yes'
+            ? `Maybe — ${card.name} appears reversed, signaling a delay, inner hesitation, or unfinished detail before moving full speed ahead.`
+            : card.yesNo === 'No'
+            ? `Maybe (Leaning Caution) — ${card.name} reversed suggests the main obstacle is starting to loosen, though patience and honest boundaries remain essential.`
+            : `Maybe — ${card.name} reversed deepens the call to pause and gather clearer facts before committing.`
           : card.yesNoExplanation
       );
       setText('yesno-meaning', isReversed ? card.reversedLead : card.summary);
       setText('yesno-advice', card.advice);
 
       const linkEl = document.getElementById('yesno-card-link');
-      if (linkEl) linkEl.setAttribute('href', `/tarot-card-meanings/${card.slug}/`);
+      if (linkEl) {
+        linkEl.setAttribute('href', `/tarot-card-meanings/${card.slug}/`);
+        linkEl.setAttribute('data-track-label', card.name);
+      }
 
       if (cardFront) {
         cardFront.innerHTML = `
@@ -286,16 +486,27 @@ const faqs = [
       requestAnimationFrame(() => {
         setTimeout(() => cardInner?.classList.add('is-flipped'), 60);
       });
+
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'yes_no_tarot',
+        action_detail: `${triggerSource}:${card.slug}:${isReversed ? 'reversed' : 'upright'}:${answer.toLowerCase()}`,
+      });
     }
 
     document.querySelectorAll('.yesno-pick').forEach((btn) => {
-      btn.addEventListener('click', () => { revealCard(); window.astriTrack?.('tool_interaction', { tool_name: 'yes_no_tarot', action_detail: 'card_draw' }); });
+      btn.addEventListener('click', () => revealCard('card_draw'));
     });
+
+    quickDrawBtn?.addEventListener('click', () => revealCard('quick_draw'));
 
     againBtn?.addEventListener('click', () => {
       cardInner?.classList.remove('is-flipped');
       resultArea?.classList.add('hidden');
       picker?.classList.remove('hidden');
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'yes_no_tarot',
+        action_detail: 'reset',
+      });
     });
   </script>
 </BaseLayout>

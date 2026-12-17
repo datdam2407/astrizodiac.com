@@ -184,7 +184,10 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
             href="/tarot-card-meanings/"
             class:list={[
               'inline-flex items-center gap-1 px-3 py-2 text-[0.9rem] font-semibold rounded-lg transition-colors',
-              currentPath.startsWith('/tarot-card-meanings') || currentPath === '/daily-tarot' || currentPath === '/yes-no-tarot'
+              currentPath.startsWith('/tarot-card-meanings') ||
+              currentPath === '/daily-tarot' ||
+              currentPath === '/yes-no-tarot' ||
+              currentPath === '/tarot-birth-card-calculator'
                 ? 'text-[#5c31f6] bg-[#ebecff]/60'
                 : 'text-[#20174d] hover:text-[#5c31f6] hover:bg-[#ebecff]/40',
             ]}
@@ -200,6 +203,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
               <a href="/tarot-cheat-sheet/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">78-Card Cheat Sheet</a>
               <a href="/daily-tarot/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Daily 3-Card Tarot</a>
               <a href="/yes-no-tarot/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Yes / No Tarot</a>
+              <a href="/tarot-birth-card-calculator/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Tarot Birth Card Calculator</a>
               <a href="/past-lover-tarot-reading/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Past Lover Tarot</a>
               <a href="/mysterious-lover-tarot-reading/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Mysterious Lover Tarot</a>
             </div>
@@ -351,6 +355,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
                     <a href="/tarot-card-meanings/" class="flex items-center min-h-[42px] px-3 rounded-lg bg-[#f9f8ff] font-semibold text-[#5c31f6]">Explore All 78 Card Meanings →</a>
                     <a href="/daily-tarot/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Daily 3-Card Tarot</a>
                     <a href="/yes-no-tarot/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Yes / No Tarot</a>
+                    <a href="/tarot-birth-card-calculator/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Tarot Birth Card Calculator</a>
                     <a href="/past-lover-tarot-reading/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Past Lover Tarot</a>
                     <a href="/mysterious-lover-tarot-reading/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Mysterious Lover Tarot</a>
                     <a href="/tarot-cheat-sheet/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">78-Card Cheat Sheet</a>

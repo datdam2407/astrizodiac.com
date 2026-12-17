@@ -1,0 +1,601 @@
+---
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+import { majorArcanaCards } from '../data/tarot/index';
+import { BIRTH_CARD_PAIR_TABLE, RWS_MAJOR_BY_NUM } from '../utils/tarotBirthCard';
+
+const PUBLISHED_ISO = '2026-12-17T07:35:00Z';
+const MODIFIED_ISO = '2026-12-17T07:35:00Z';
+
+const majorLookup = Object.fromEntries(
+  majorArcanaCards.map((c) => [
+    c.slug,
+    {
+      slug: c.slug,
+      name: c.name,
+      number: c.number,
+      element: c.element,
+      astrology: c.astrology,
+      keywordsUpright: c.keywordsUpright,
+      keywordsReversed: c.keywordsReversed,
+      summary: c.overview[0],
+      shadowLesson: c.loveReversed[0] || c.wealthReversed[0],
+      advice: c.advice,
+    },
+  ])
+);
+
+const months = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Why do most people receive two Tarot Birth Cards instead of one?',
+    answer:
+      'In Mary K. Greer’s widely respected birth-card system, your birth date reduces to a two-digit number between 10 and 22 (your Personality Card) and then reduces once more to a single digit from 1 to 9 (your Soul Card). Together, they show both how you meet the outer world and what motivates your deeper inner evolution.',
+  },
+  {
+    question: 'Why do some birth dates produce three Tarot Birth Cards (19 / 10 / 1)?',
+    answer:
+      'Only the number 19 reduces twice before reaching a single digit: 1 + 9 = 10 (Wheel of Fortune), and 1 + 0 = 1 (The Magician). People born with a 19 sum carry the rare Triad of The Sun, Wheel of Fortune, and The Magician—blending radiant confidence, dynamic turning points, and skillful creative agency.',
+  },
+  {
+    question: 'Why is VIII Strength and XI Justice in this calculator?',
+    answer:
+      'This calculator follows the classic 1909 Rider-Waite-Smith (RWS) Tarot numbering, where Strength is Card VIII (8) and Justice is Card XI (11). Because almost all modern English-language decks follow Rider-Waite numbering, 17/8 pairs The Star with Strength, and 11/2 pairs Justice with The High Priestess.',
+  },
+  {
+    question: 'What if my birth date reduces directly to a single digit between 3 and 9?',
+    answer:
+      'When your initial addition lands on a number like 23 (2 + 3 = 5) or 25 (2 + 5 = 7), that single card acts as both your Core Soul and Personality Card. Our calculator also displays its natural companion card from the 12-pair cycle (for example, 5 paired with 14 Temperance) as a Companion / Growth Card so you still receive a rich two-card reading.',
+  },
+  {
+    question: 'How is a Tarot Birth Card different from my Zodiac Sun Sign or Jungian Archetype?',
+    answer:
+      'Your Zodiac Sun Sign reflects seasonal astrology, your Jungian Archetype maps behavioral patterns, and your Tarot Birth Cards use birth-date numerology to spotlight two lifelong Major Arcana lessons. Reading all three side by side gives you a rounded, practical portrait for personal reflection.',
+  },
+];
+---
+
+<BaseLayout
+  title="Tarot Birth Card Calculator: Find Your 2 Soul Cards"
+  description="Use our free Tarot Birth Card Calculator to discover your Personality and Soul cards by birth date using the classic 1909 Rider-Waite-Smith Tarot system."
+  canonicalPath="/tarot-birth-card-calculator/"
+  schemaType="WebApplication"
+  webAppName="AstriZodiac Tarot Birth Card Calculator"
+  includeArticleSchema={true}
+  publishedDate={PUBLISHED_ISO}
+  modifiedDate={MODIFIED_ISO}
+  keywords={[
+    'tarot birth card calculator',
+    'soul card tarot',
+    'personality card tarot',
+    'mary k greer birth cards',
+    'rider waite birth card',
+  ]}
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Tarot Card Meanings', path: '/tarot-card-meanings/' },
+    { name: 'Tarot Birth Card Calculator', path: '/tarot-birth-card-calculator/' },
+  ]}
+>
+  <!-- Above-the-Fold Hero & Interactive Calculator -->
+  <section class="bg-hero-lavender pt-10 pb-14 sm:pt-14 sm:pb-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="eyebrow-label block mb-2">1909 Rider-Waite-Smith · Mary K. Greer Method</span>
+        <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+          Tarot Birth Card Calculator
+        </h1>
+        <p class="text-[#51596b] mt-3 text-base sm:text-lg leading-relaxed">
+          Enter your birth date below to instantly calculate your lifelong <strong>Personality Card</strong> and <strong>Soul Card</strong> from the 22 Major Arcana—100% free and private.
+        </p>
+        <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
+      </div>
+
+      <!-- Interactive Birth Date Form -->
+      <div class="surface-card p-5 sm:p-8 border border-[#5c31f6]/12">
+        <form id="birth-card-form" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="tbc-month" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+                Birth Month
+              </label>
+              <select
+                id="tbc-month"
+                name="month"
+                required
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+              >
+                {months.map((label, idx) => (
+                  <option value={idx + 1} selected={idx === 11}>
+                    {String(idx + 1).padStart(2, '0')} — {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="tbc-day" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+                Birth Day
+              </label>
+              <select
+                id="tbc-day"
+                name="day"
+                required
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+              >
+                {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+                  <option value={d} selected={d === 17}>
+                    {String(d).padStart(2, '0')}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="tbc-year" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+                Birth Year (1900–2026)
+              </label>
+              <input
+                id="tbc-year"
+                name="year"
+                type="number"
+                min="1900"
+                max="2026"
+                value="1990"
+                required
+                inputmode="numeric"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <p id="tbc-error" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5" role="alert"></p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button type="submit" class="btn-cta-gradient px-7 py-3.5 text-sm sm:text-base cursor-pointer border-0">
+              Calculate My Birth Cards →
+            </button>
+            <button
+              id="tbc-reset-btn"
+              type="button"
+              class="px-5 py-3.5 rounded-full bg-[#f4f5fb] hover:bg-[#ebecff] text-[#20174d] font-semibold text-sm transition-colors cursor-pointer border border-[#20174d]/10"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <!-- Dynamic Result Panel -->
+        <div id="tbc-result" class="hidden mt-8 pt-7 border-t border-[#20174d]/10 space-y-6" aria-live="polite">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#f7f6ff] border border-[#e6e2ff] rounded-2xl p-5">
+            <div>
+              <span id="tbc-pair-badge" class="eyebrow-label block mb-1"></span>
+              <h2 id="tbc-result-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]"></h2>
+            </div>
+            <button
+              id="tbc-copy-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-full bg-white border border-[#5c31f6]/25 text-xs sm:text-sm font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white transition-colors cursor-pointer shrink-0"
+            >
+              Copy Result Summary
+            </button>
+          </div>
+
+          <!-- Transparent Step-by-Step Math Breakdown -->
+          <div class="rounded-xl bg-[#f8f9fc] border border-[#20174d]/8 p-4 sm:p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+              Your Birth Date Calculation Steps
+            </h3>
+            <ol id="tbc-steps-list" class="space-y-1.5 text-xs sm:text-sm text-[#51596b] list-decimal pl-5"></ol>
+          </div>
+
+          <!-- Rendered 2-Card or 3-Card Grid -->
+          <div id="tbc-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Static Editorial Guide Below Calculator (Googlebot & AdSense Friendly) -->
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
+    <!-- 1. Personality Card vs. Soul Card -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <span class="eyebrow-label block">Core Concept</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        Personality Card vs. Soul Card: What Each Card Reveals
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        Just as your natal astrology chart separates your outward Rising sign from your private Moon sign, the <strong class="text-[#20174d]">Tarot Birth Card system</strong>—popularized by tarot scholar Mary K. Greer—pairs two distinct Major Arcana archetypes to describe how you grow over a lifetime. Rather than locking you into a fixed fortune, your birth cards act like a lifelong compass highlighting both your natural gifts and your recurring blind spots.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5 space-y-2">
+          <h3 class="font-editorial text-xl font-bold text-[#20174d]">Your Personality Card (Outer Lens)</h3>
+          <p class="text-sm text-[#51596b] leading-relaxed">
+            Derived from your first two-digit reduction (10–22), your Personality Card illustrates how you show up in daily life, how others experience your presence, and the specific life lessons you are here to master in this chapter. It is the practical toolkit you reach for when solving problems or building relationships.
+          </p>
+        </div>
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5 space-y-2">
+          <h3 class="font-editorial text-xl font-bold text-[#20174d]">Your Soul Card (Inner Core)</h3>
+          <p class="text-sm text-[#51596b] leading-relaxed">
+            Found by reducing your Personality Card down to a single digit (1–9), your Soul Card captures your deeper essence—what quietly fulfills you when nobody is watching and the overarching purpose that stays steady across every season of your life.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How to Calculate Manually -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <span class="eyebrow-label block">Step-by-Step Math</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        How to Calculate Your Tarot Birth Cards by Hand
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        Unlike simple life-path numerology that adds every single digit individually, the classic Mary K. Greer method groups your birth year into century (<code class="px-1.5 py-0.5 rounded bg-[#f4f5fb] text-[#20174d] text-xs font-bold">CC</code>) and two-digit year (<code class="px-1.5 py-0.5 rounded bg-[#f4f5fb] text-[#20174d] text-xs font-bold">YY</code>) so that every Major Arcana card from 0 to 21 appears fairly. Follow this quick formula using <strong class="text-[#20174d]">December 17, 1990 (12/17/1990)</strong> as an example:
+      </p>
+      <ol class="space-y-2.5 text-sm sm:text-base text-[#51596b] list-decimal pl-5 leading-relaxed">
+        <li>
+          <strong class="text-[#20174d]">Add Month + Day + Century + Year:</strong> <code class="px-1.5 py-0.5 rounded bg-[#f4f5fb] text-[#20174d] text-xs font-bold">12 + 17 + 19 + 90 = 138</code>.
+        </li>
+        <li>
+          <strong class="text-[#20174d]">Reduce a 3-digit sum (AB + C):</strong> Split 138 into the first two digits and the last digit: <code class="px-1.5 py-0.5 rounded bg-[#f4f5fb] text-[#20174d] text-xs font-bold">13 + 8 = 21</code>. (If the total were still above 22, such as 23, you would add those two digits once more: <code class="px-1.5 py-0.5 rounded bg-[#f4f5fb] text-[#20174d] text-xs font-bold">2 + 3 = 5</code>.)
+        </li>
+        <li>
+          <strong class="text-[#20174d]">Match to the 1909 Rider-Waite-Smith Major Arcana:</strong> 21 corresponds to <a href="/tarot-card-meanings/the-world/" class="text-[#5c31f6] font-semibold hover:underline">XXI The World</a> as the Personality Card. Adding <code class="px-1.5 py-0.5 rounded bg-[#f4f5fb] text-[#20174d] text-xs font-bold">2 + 1 = 3</code> reveals <a href="/tarot-card-meanings/the-empress/" class="text-[#5c31f6] font-semibold hover:underline">III The Empress</a> as the Soul Card.
+        </li>
+      </ol>
+      <p class="text-sm text-[#51596b] leading-relaxed">
+        Note that in the 1909 Rider-Waite-Smith deck used across AstriZodiac, <strong class="text-[#20174d]">Card VIII (8) is Strength</strong> and <strong class="text-[#20174d]">Card XI (11) is Justice</strong>—and anyone whose birth sum lands on 19 receives the rare three-card Triad (<a href="/tarot-card-meanings/the-sun/" class="text-[#5c31f6] font-semibold hover:underline">The Sun</a>, <a href="/tarot-card-meanings/wheel-of-fortune/" class="text-[#5c31f6] font-semibold hover:underline">Wheel of Fortune</a>, and <a href="/tarot-card-meanings/the-magician/" class="text-[#5c31f6] font-semibold hover:underline">The Magician</a>).
+      </p>
+    </section>
+
+    <!-- 3. Complete Tarot Birth Card Pairs Lookup Table (All 22 Major Arcana Linked) -->
+    <section class="surface-card p-6 sm:p-8 space-y-4">
+      <div>
+        <span class="eyebrow-label block mb-1">Complete 22 Major Arcana Reference</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          All Tarot Birth Card Pairs Chart (1909 Rider-Waite-Smith)
+        </h2>
+        <p class="text-sm text-[#51596b] mt-1.5">
+          Explore every official Personality and Soul Card pairing below. Select any card name to study its full upright, reversed, love, and career symbolism.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[740px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+              <th class="py-3 pr-3 font-bold">Pair</th>
+              <th class="py-3 px-3 font-bold">Personality Card</th>
+              <th class="py-3 px-3 font-bold">Soul Card</th>
+              <th class="py-3 pl-4 font-bold">Core Life Theme</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+            {BIRTH_CARD_PAIR_TABLE.map((row) => (
+              <tr class="align-top">
+                <td class="py-3.5 pr-3 font-bold text-[#20174d] whitespace-nowrap">{row.code}</td>
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  <a
+                    href={`/tarot-card-meanings/${row.personalitySlug}/`}
+                    data-track-related="birth_card_table"
+                    data-track-label={row.personalityName}
+                    class="font-bold text-[#5c31f6] hover:text-[#20174d] hover:underline"
+                  >
+                    {row.personalityNumber} {row.personalityName}
+                  </a>
+                </td>
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  <a
+                    href={`/tarot-card-meanings/${row.soulSlug}/`}
+                    data-track-related="birth_card_table"
+                    data-track-label={row.soulName}
+                    class="font-bold text-[#5c31f6] hover:text-[#20174d] hover:underline"
+                  >
+                    {row.soulName}
+                  </a>
+                  {row.thirdSlug && row.thirdName && (
+                    <>
+                      {' + '}
+                      <a
+                        href={`/tarot-card-meanings/${row.thirdSlug}/`}
+                        data-track-related="birth_card_table"
+                        data-track-label={row.thirdName}
+                        class="font-bold text-[#5c31f6] hover:text-[#20174d] hover:underline"
+                      >
+                        {row.thirdName}
+                      </a>
+                    </>
+                  )}
+                </td>
+                <td class="py-3.5 pl-4 leading-relaxed">{row.coreTheme}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Psychological Bridge to Archetypes & Birth Chart -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <span class="eyebrow-label block">Deeper Self-Discovery</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        Connecting Your Birth Cards to Jungian Archetypes &amp; Your Birth Chart
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        The 22 Major Arcana cards mirror the exact universal patterns Carl Jung described in depth psychology. If your Soul Card is <a href="/tarot-card-meanings/the-hermit/" class="text-[#5c31f6] font-semibold hover:underline">The Hermit</a>, you will likely recognize yourself in The Sage within our <a href="/12-archetypes/" class="text-[#5c31f6] font-semibold hover:underline">12 Jungian Archetypes</a>; if your pair highlights <a href="/tarot-card-meanings/the-emperor/" class="text-[#5c31f6] font-semibold hover:underline">The Emperor</a> or <a href="/tarot-card-meanings/the-chariot/" class="text-[#5c31f6] font-semibold hover:underline">The Chariot</a>, themes of leadership and decisive courage echo The Ruler and The Hero.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        For an even sharper personal map, compare your Tarot Birth Cards with your Sun, Moon, and Rising signs in our <a href="/birth-chart/" class="text-[#5c31f6] font-semibold hover:underline">Birth Chart Guides</a>, or test how today’s energy aligns with your core cards using our <a href="/yes-no-tarot/" data-track-related="birth_card_cross_tool" data-track-label="Yes or No Tarot" class="text-[#5c31f6] font-semibold hover:underline">Yes or No Tarot Reading</a> and <a href="/daily-tarot/" data-track-related="birth_card_cross_tool" data-track-label="Daily 3-Card Tarot" class="text-[#5c31f6] font-semibold hover:underline">Daily 3-Card Tarot Spread</a>.
+      </p>
+    </section>
+
+    <!-- 5. 5-Question FAQ Section -->
+    <SeoFaqSection title="Tarot Birth Card Calculator FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
+  </article>
+
+  <script define:vars={{ majorLookup, majorByNum: RWS_MAJOR_BY_NUM }}>
+    const form = document.getElementById('birth-card-form');
+    const monthEl = document.getElementById('tbc-month');
+    const dayEl = document.getElementById('tbc-day');
+    const yearEl = document.getElementById('tbc-year');
+    const errorEl = document.getElementById('tbc-error');
+    const resultEl = document.getElementById('tbc-result');
+    const badgeEl = document.getElementById('tbc-pair-badge');
+    const headingEl = document.getElementById('tbc-result-heading');
+    const stepsListEl = document.getElementById('tbc-steps-list');
+    const cardsGridEl = document.getElementById('tbc-cards-grid');
+    const copyBtn = document.getElementById('tbc-copy-btn');
+    const resetBtn = document.getElementById('tbc-reset-btn');
+
+    let lastSummaryText = '';
+
+    function isValidCalendarDate(y, m, d) {
+      if (!Number.isInteger(y) || y < 1900 || y > 2026) return false;
+      if (!Number.isInteger(m) || m < 1 || m > 12) return false;
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+    }
+
+    function computeBirthCards(month, day, year) {
+      const century = Math.floor(year / 100);
+      const yy = year % 100;
+      const initialSum = month + day + century + yy;
+      const mmStr = String(month).padStart(2, '0');
+      const ddStr = String(day).padStart(2, '0');
+      const yyStr = String(yy).padStart(2, '0');
+
+      const steps = [`Add Month + Day + Century + Year: ${mmStr} + ${ddStr} + ${century} + ${yyStr} = ${initialSum}`];
+      let reduced = initialSum;
+
+      if (reduced >= 100) {
+        const ab = Math.floor(reduced / 10);
+        const c = reduced % 10;
+        reduced = ab + c;
+        steps.push(`Split 3-digit sum (${initialSum}) into ${ab} + ${c} = ${reduced}`);
+      }
+
+      while (reduced > 22) {
+        const digits = String(reduced).split('').map(Number);
+        const next = digits.reduce((a, b) => a + b, 0);
+        steps.push(`Reduce ${reduced} (> 22): ${digits.join(' + ')} = ${next}`);
+        reduced = next;
+      }
+
+      if (reduced === 19) {
+        steps.push('19 reduces to 1 + 9 = 10 (Wheel of Fortune), then 1 + 0 = 1 (The Magician) — rare 3-card Birth Card Triad.');
+        return {
+          pairCode: '19-10-1',
+          pairLabel: 'Rare Triad: 19 / 10 / 1',
+          steps,
+          cards: [
+            { role: 'Personality Card (XIX)', ...majorByNum[19] },
+            { role: 'Bridge / Destiny Card (X)', ...majorByNum[10] },
+            { role: 'Soul Card (I)', ...majorByNum[1] },
+          ],
+        };
+      }
+
+      if (reduced === 22) {
+        steps.push('22 maps to 0 / XXII The Fool (Personality Card), and 2 + 2 = 4 maps to IV The Emperor (Soul Card).');
+        return {
+          pairCode: '22-4',
+          pairLabel: 'Birth Card Pair: 22 / 4',
+          steps,
+          cards: [
+            { role: 'Personality Card (0 / XXII)', ...majorByNum[22] },
+            { role: 'Soul Card (IV)', ...majorByNum[4] },
+          ],
+        };
+      }
+
+      if (reduced >= 10 && reduced <= 21) {
+        const soulNum = Math.floor(reduced / 10) + (reduced % 10);
+        steps.push(
+          `Personality Card = ${reduced} (${majorByNum[reduced].name}); Soul Card = ${Math.floor(reduced / 10)} + ${reduced % 10} = ${soulNum} (${majorByNum[soulNum].name}).`
+        );
+        return {
+          pairCode: `${reduced}-${soulNum}`,
+          pairLabel: `Birth Card Pair: ${reduced} / ${soulNum}`,
+          steps,
+          cards: [
+            { role: `Personality Card (${majorByNum[reduced].numeral})`, ...majorByNum[reduced] },
+            { role: `Soul Card (${majorByNum[soulNum].numeral})`, ...majorByNum[soulNum] },
+          ],
+        };
+      }
+
+      const companionNum = reduced + 9;
+      steps.push(
+        `Direct single-digit sum ${reduced} (${majorByNum[reduced].name}) serves as your Core Soul & Personality Card, paired with ${companionNum} (${majorByNum[companionNum].name}) as your Companion / Growth Card.`
+      );
+      return {
+        pairCode: `${reduced}-${companionNum}`,
+        pairLabel: `Core Card ${reduced} · Companion ${companionNum}`,
+        steps,
+        cards: [
+          { role: `Core Soul & Personality Card (${majorByNum[reduced].numeral})`, ...majorByNum[reduced] },
+          { role: `Companion / Growth Card (${majorByNum[companionNum].numeral})`, ...majorByNum[companionNum] },
+        ],
+      };
+    }
+
+    function renderResult(month, day, year) {
+      const calc = computeBirthCards(month, day, year);
+      const dateDisplay = `${String(month).padStart(2, '0')}/${String(day).padStart(2, '0')}/${year}`;
+
+      if (badgeEl) badgeEl.textContent = `${calc.pairLabel} · Birth Date ${dateDisplay}`;
+      if (headingEl) {
+        headingEl.textContent = calc.cards.map((c) => c.name).join(' + ');
+      }
+      if (stepsListEl) {
+        stepsListEl.innerHTML = calc.steps.map((s) => `<li>${s}</li>`).join('');
+      }
+
+      if (cardsGridEl) {
+        cardsGridEl.className =
+          calc.cards.length === 3
+            ? 'grid grid-cols-1 md:grid-cols-3 gap-5'
+            : 'grid grid-cols-1 md:grid-cols-2 gap-6';
+
+        cardsGridEl.innerHTML = calc.cards
+          .map((item) => {
+            const info = majorLookup[item.slug];
+            return `
+              <div class="rounded-2xl bg-white border border-[#20174d]/10 shadow-xs p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-4">
+                  <div class="flex items-start gap-4">
+                    <div class="w-24 sm:w-28 shrink-0 aspect-[2/3.4] rounded-xl overflow-hidden bg-[#f7f6ff] border border-[#dcd6ff] shadow-xs">
+                      <picture>
+                        <source srcset="/assets/cards/${item.slug}.webp" type="image/webp" />
+                        <img
+                          src="/assets/cards/${item.slug}.jpg"
+                          alt="${item.name} — 1909 Rider-Waite-Smith Tarot Card"
+                          width="480"
+                          height="816"
+                          loading="lazy"
+                          decoding="async"
+                          class="w-full h-full object-cover"
+                        />
+                      </picture>
+                    </div>
+                    <div class="min-w-0">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6] text-[0.68rem] font-bold uppercase tracking-wider mb-1.5">
+                        ${item.role}
+                      </span>
+                      <h3 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d] leading-snug">
+                        ${item.name}
+                      </h3>
+                      <p class="text-xs font-semibold text-[#6b748a] mt-1">
+                        ${info.element} · ${info.astrology}
+                      </p>
+                      <div class="flex flex-wrap gap-1.5 mt-2.5">
+                        ${info.keywordsUpright
+                          .slice(0, 3)
+                          .map(
+                            (k) =>
+                              `<span class="text-[0.68rem] font-semibold px-2 py-0.5 rounded bg-[#f4f5fb] text-[#20174d]">${k}</span>`
+                          )
+                          .join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="text-sm text-[#51596b] leading-relaxed">
+                    <strong class="text-[#20174d]">Core Strengths:</strong> ${info.summary}
+                  </p>
+                  <p class="text-xs sm:text-sm text-[#51596b] bg-[#f8f9fc] border border-[#20174d]/8 rounded-xl p-3.5 leading-relaxed">
+                    <strong class="text-[#20174d]">Shadow &amp; Growth Lesson:</strong> ${info.advice}
+                  </p>
+                </div>
+
+                <a
+                  href="/tarot-card-meanings/${item.slug}/"
+                  data-track-related="birth_card_result"
+                  data-track-label="${item.name}"
+                  class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-[#efedff] hover:bg-[#5c31f6] text-[#5c31f6] hover:text-white font-bold text-xs sm:text-sm transition-colors"
+                >
+                  Read Full Card Meaning →
+                </a>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      lastSummaryText = [
+        `AstriZodiac Tarot Birth Cards (${dateDisplay}) — ${calc.pairLabel}`,
+        ...calc.cards.map((c) => `• ${c.role}: ${c.name} (${majorLookup[c.slug].keywordsUpright.slice(0, 3).join(', ')})`),
+        'Calculated at https://astrizodiac.com/tarot-birth-card-calculator/',
+      ].join('\n');
+
+      if (copyBtn) copyBtn.textContent = 'Copy Result Summary';
+      resultEl?.classList.remove('hidden');
+
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'tarot_birth_card_calculator',
+        action_detail: `calculate_pair_${calc.pairCode}`,
+      });
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const month = Number(monthEl && 'value' in monthEl ? monthEl.value : 0);
+      const day = Number(dayEl && 'value' in dayEl ? dayEl.value : 0);
+      const year = Number(yearEl && 'value' in yearEl ? yearEl.value : 0);
+
+      if (!isValidCalendarDate(year, month, day)) {
+        if (errorEl) {
+          errorEl.textContent = 'Please enter a valid calendar date between 1900 and 2026.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      errorEl?.classList.add('hidden');
+      renderResult(month, day, year);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (monthEl && 'value' in monthEl) monthEl.value = '12';
+      if (dayEl && 'value' in dayEl) dayEl.value = '17';
+      if (yearEl && 'value' in yearEl) yearEl.value = '1990';
+      errorEl?.classList.add('hidden');
+      resultEl?.classList.add('hidden');
+      lastSummaryText = '';
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'tarot_birth_card_calculator',
+        action_detail: 'reset',
+      });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      if (!lastSummaryText) return;
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        if (copyBtn) copyBtn.textContent = 'Copied to Clipboard ✓';
+        window.astriTrack?.('tool_interaction', {
+          tool_name: 'tarot_birth_card_calculator',
+          action_detail: 'copy_summary',
+        });
+      } catch {
+        if (copyBtn) copyBtn.textContent = 'Copy Failed — Select Manually';
+      }
+    });
+  </script>
+</BaseLayout>

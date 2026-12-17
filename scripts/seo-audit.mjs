@@ -84,6 +84,13 @@ const FOUNDATION_ROUTES = new Set([
 const MIN_FOUNDATION_WORDS = 550;
 const foundationWordCounts = new Map();
 
+const FLAGSHIP_TAROT_TOOLS = new Set([
+  '/tarot-birth-card-calculator/',
+  '/yes-no-tarot/',
+]);
+const MIN_TAROT_TOOL_WORDS = 800;
+const flagshipToolReport = new Map();
+
 function countMainWords(html) {
   const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
   const text = (mainMatch ? mainMatch[1] : html)
@@ -181,6 +188,9 @@ for (const file of htmlFiles) {
 
   // 6. JSON-LD Structured Data check
   const ldScripts = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  let pageHasWebApp = false;
+  let pageHasArticle = false;
+  let pageHasFaq = false;
   if (ldScripts.length === 0) {
     issues.push(`[SCHEMA] Missing JSON-LD on ${route}`);
   } else {
@@ -189,8 +199,17 @@ for (const file of htmlFiles) {
       try {
         const parsed = JSON.parse(s[1]);
         const str = JSON.stringify(parsed);
-        if (str.includes('"FAQPage"')) faqPages++;
-        if (str.includes('"@type":"Article"')) articleSchemaPages++;
+        if (str.includes('"FAQPage"')) {
+          faqPages++;
+          pageHasFaq = true;
+        }
+        if (str.includes('"@type":"Article"')) {
+          articleSchemaPages++;
+          pageHasArticle = true;
+        }
+        if (str.includes('"@type":"WebApplication"')) {
+          pageHasWebApp = true;
+        }
         if (route === '/' && parsed['@type'] === 'Organization') {
           const hasLogo =
             parsed.logo &&
@@ -224,6 +243,20 @@ for (const file of htmlFiles) {
     if (validAll) schemaValidPages++;
   }
 
+  if (FLAGSHIP_TAROT_TOOLS.has(route)) {
+    const wc = countMainWords(html);
+    const decodedTitle = titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : '';
+    const titleOk = decodedTitle.length > 0 && decodedTitle.length <= 60;
+    const schemasOk = pageHasWebApp && pageHasArticle && pageHasFaq;
+    const depthOk = wc >= MIN_TAROT_TOOL_WORDS;
+    flagshipToolReport.set(route, { words: wc, titleLen: decodedTitle.length, schemasOk, depthOk });
+    if (!pageHasWebApp) issues.push(`[TOOL] Missing WebApplication JSON-LD on ${route}`);
+    if (!pageHasArticle) issues.push(`[TOOL] Missing Article JSON-LD on ${route}`);
+    if (!pageHasFaq) issues.push(`[TOOL] Missing FAQPage JSON-LD on ${route}`);
+    if (!titleOk) issues.push(`[TOOL] Title exceeds 60 chars (${decodedTitle.length}) on ${route}`);
+    if (!depthOk) issues.push(`[TOOL] Main content below ${MIN_TAROT_TOOL_WORDS} words (${wc}w) on ${route}`);
+  }
+
   // 7. Executable JS check
   const execScripts = [...html.matchAll(/<script\b([^>]*)>/gi)].filter(
     (m) => !/application\/ld\+json/i.test(m[1])
@@ -241,13 +274,13 @@ for (const file of htmlFiles) {
     }
   }
 
-  // 9. Explicit scan of ALL <a href> tags (relative or absolute internal) for ?s1= or ?s2=
+  // 9. Explicit scan of ALL <a href> tags (relative or absolute internal) for forbidden query params
   for (const am of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
     const aHref = am[1];
-    if ((aHref.startsWith('/') || aHref.startsWith(SITE_URL)) && /[?&]s[12]=/i.test(aHref)) {
+    if ((aHref.startsWith('/') || aHref.startsWith(SITE_URL)) && /[?&](?:s1|s2|dob|card|q)=/i.test(aHref)) {
       paramCompatLinks++;
       if (paramCompatLinks <= 15) {
-        issues.push(`[PARAM] Parameterized ?s1/?s2 <a href> "${aHref}" on ${route}`);
+        issues.push(`[PARAM] Parameterized internal <a href> "${aHref}" on ${route}`);
       }
     }
   }
@@ -337,6 +370,18 @@ const foundationSummary = [...foundationWordCounts.entries()]
   .map(([r, w]) => `${r}:${w}w`)
   .join(', ');
 
+for (const toolRoute of FLAGSHIP_TAROT_TOOLS) {
+  if (!flagshipToolReport.has(toolRoute)) {
+    issues.push(`[TOOL] Missing flagship Tarot tool route in dist/: ${toolRoute}`);
+  }
+}
+
+const flagshipPassCount = [...flagshipToolReport.values()].filter((r) => r.schemasOk && r.depthOk && r.titleLen <= 60).length;
+const flagshipSummary = [...flagshipToolReport.entries()]
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([r, m]) => `${r}:${m.words}w/t${m.titleLen}`)
+  .join(', ');
+
 console.log('\n=== ASTRIZODIAC AUTOMATED SEO AUDIT ===');
 console.log(`Total HTML Pages:           ${htmlFiles.length} (${indexableCount} indexable + 404)`);
 console.log(`XML Sitemap URLs:           ${sitemapUrls.size}`);
@@ -346,11 +391,12 @@ console.log(`Article Schema Pages:       ${articleSchemaPages}`);
 console.log(`ISO Machine-Date Pages:     ${machineDatePages}`);
 console.log(`FAQPage Rich Result Pages:  ${faqPages}`);
 console.log(`Foundation Depth (>=550w):  ${foundationPassCount}/${FOUNDATION_ROUTES.size} (${foundationSummary})`);
+console.log(`Flagship Tarot Tools:       ${flagshipPassCount}/${FLAGSHIP_TAROT_TOOLS.size} (${flagshipSummary})`);
 console.log(`Hreflang (en + x-default):  ${hreflangPages}/${indexableCount}`);
 console.log(`OG Image Coverage:          ${ogImagePages}/${htmlFiles.length}`);
 console.log(`Total Internal Links:       ${totalLinks}`);
 console.log(`Missing Trailing Slashes:   ${missingSlashLinks}`);
-console.log(`Parameterized ?s1/?s2 Link: ${paramCompatLinks}`);
+console.log(`Parameterized Query Links:  ${paramCompatLinks}`);
 console.log(`Total Audited <img> Tags:   ${totalImages}`);
 console.log(`Orphan Pages:               ${orphans.length}`);
 console.log(`Critical Issues:            ${issues.length}`);

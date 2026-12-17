@@ -150,6 +150,36 @@ const faqs = [
     </div>
 
     <div class="max-w-4xl mx-auto mt-10 print:hidden">
+      <div class="surface-card p-6 bg-[#f7f6ff] border border-[#e6e2ff] flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+        <div>
+          <span class="eyebrow-label block mb-1">Interactive Tarot Tools</span>
+          <h2 class="font-editorial text-xl font-bold text-[#20174d]">
+            Put These 78 Cards Into Action
+          </h2>
+          <p class="text-sm text-[#51596b] mt-1">
+            Calculate your two lifelong Birth Cards by birth date or pull an instant Yes/No card.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a
+            href="/tarot-birth-card-calculator/"
+            data-track-related="tarot_cheat_sheet_cross_tool"
+            data-track-label="Tarot Birth Card Calculator"
+            class="btn-cta-gradient px-5 py-2.5 text-xs sm:text-sm"
+          >
+            Birth Card Calculator →
+          </a>
+          <a
+            href="/yes-no-tarot/"
+            data-track-related="tarot_cheat_sheet_cross_tool"
+            data-track-label="Yes / No Tarot"
+            class="px-4 py-2.5 rounded-full bg-white border border-[#20174d]/15 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]"
+          >
+            Yes / No Tarot
+          </a>
+        </div>
+      </div>
+
       <SeoFaqSection title="Tarot Cheat Sheet FAQ" faqs={faqs} compact={true} />
     </div>
   </section>
