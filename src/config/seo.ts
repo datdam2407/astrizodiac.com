@@ -27,7 +27,12 @@ export const SEO_CONFIG = {
     'Numerology',
   ],
   // Official contact & support email across all forms, legal pages & Organization schema:
-  contactEmail: 'customersupport6868@gmail.com',
+  contactEmail: 'support@astrizodiac.com',
+  // Verified official social profiles for Organization sameAs & Footer:
+  sameAs: [
+    'https://www.pinterest.com/astrizodiac/',
+    'https://www.instagram.com/astrizodiac/',
+  ],
   // Google AdSense Publisher / Client ID:
   adsensePublisherId: 'pub-7172223551500704',
   adsenseClientId: 'ca-pub-7172223551500704',
