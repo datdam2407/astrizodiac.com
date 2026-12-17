@@ -42,12 +42,24 @@ const descriptions = new Map();
 const inboundCounts = new Map();
 
 let totalLinks = 0;
+let missingSlashLinks = 0;
 let totalImages = 0;
 let schemaValidPages = 0;
+let articleSchemaPages = 0;
+let machineDatePages = 0;
 let faqPages = 0;
 let ogImagePages = 0;
 let hreflangPages = 0;
 let zeroJsPages = 0;
+
+function decodeHtmlEntities(s) {
+  return s
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
 
 function normalizeRoute(filePath) {
   const rel = '/' + path.relative(DIST_DIR, filePath);
@@ -60,21 +72,23 @@ for (const file of htmlFiles) {
   inboundCounts.set(normalizeRoute(file), 0);
 }
 
+const staticAssetExt = /\.(png|jpg|jpeg|webp|svg|ico|xml|txt|json|css|js|webmanifest)$/i;
+
 for (const file of htmlFiles) {
   const route = normalizeRoute(file);
   const is404 = route === '/404';
   const html = fs.readFileSync(file, 'utf8');
 
-  // 1. Title check
+  // 1. Title check (decoded display length <= 60 chars)
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   if (!titleMatch) {
     issues.push(`[TITLE] Missing <title> on ${route}`);
   } else {
-    const title = titleMatch[1].trim();
+    const title = decodeHtmlEntities(titleMatch[1].trim());
     if (!is404) {
       if (titles.has(title)) issues.push(`[TITLE] Duplicate title "${title}" on ${route} and ${titles.get(title)}`);
       else titles.set(title, route);
-      if (title.length < 25 || title.length > 82) {
+      if (title.length < 25 || title.length > 60) {
         warnings.push(`[TITLE] Length ${title.length} chars on ${route}: "${title}"`);
       }
     }
@@ -85,13 +99,13 @@ for (const file of htmlFiles) {
   if (!descMatch || !descMatch[1].trim()) {
     issues.push(`[META] Missing meta description on ${route}`);
   } else if (!is404) {
-    const desc = descMatch[1].trim();
+    const desc = decodeHtmlEntities(descMatch[1].trim());
     if (descriptions.has(desc)) {
       issues.push(`[META] Duplicate meta description on ${route} and ${descriptions.get(desc)}`);
     } else {
       descriptions.set(desc, route);
     }
-    if (desc.length < 95 || desc.length > 190) {
+    if (desc.length < 95 || desc.length > 165) {
       warnings.push(`[META] Description length ${desc.length} chars on ${route}`);
     }
   }
@@ -117,7 +131,7 @@ for (const file of htmlFiles) {
     }
   }
 
-  // 5. Hreflang & OG image checks
+  // 5. Hreflang, OG image & Machine-Readable Dates checks
   if (!is404 && /rel="alternate"\s+hreflang="en"/i.test(html) && /hreflang="x-default"/i.test(html)) {
     hreflangPages++;
   } else if (!is404) {
@@ -128,6 +142,10 @@ for (const file of htmlFiles) {
     ogImagePages++;
   } else {
     issues.push(`[OG] Missing og:image on ${route}`);
+  }
+
+  if (/property="article:published_time"/i.test(html) && /<time\s+datetime="/i.test(html)) {
+    machineDatePages++;
   }
 
   // 6. JSON-LD Structured Data check
@@ -141,6 +159,7 @@ for (const file of htmlFiles) {
         const parsed = JSON.parse(s[1]);
         const str = JSON.stringify(parsed);
         if (str.includes('"FAQPage"')) faqPages++;
+        if (str.includes('"@type":"Article"')) articleSchemaPages++;
       } catch (err) {
         validAll = false;
         issues.push(`[SCHEMA] Invalid JSON-LD on ${route}: ${err.message}`);
@@ -166,7 +185,7 @@ for (const file of htmlFiles) {
     }
   }
 
-  // 9. Internal links, anchors & inbound link graph
+  // 9. Internal links, trailing-slash consistency, anchors & inbound link graph
   const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
   for (const raw of hrefs) {
     if (raw.includes('${')) continue;
@@ -178,6 +197,13 @@ for (const file of htmlFiles) {
         issues.push(`[LINK] Broken special file ${raw} on ${route}`);
       }
       continue;
+    }
+
+    if (clean !== '/' && !staticAssetExt.test(clean) && !clean.endsWith('/')) {
+      missingSlashLinks++;
+      if (missingSlashLinks <= 15) {
+        issues.push(`[3XX] Internal link missing trailing slash "${raw}" on ${route}`);
+      }
     }
 
     const normalizedTarget = clean === '/' ? '/' : clean.replace(/\/+$/, '') + '/';
@@ -219,6 +245,7 @@ const requiredFiles = [
   'sitemap-0.xml',
   'llms.txt',
   'llms-full.txt',
+  'ads.txt',
   '_headers',
   '_redirects',
   '404.html',
@@ -236,11 +263,13 @@ console.log('\n=== ASTRIZODIAC AUTOMATED SEO AUDIT ===');
 console.log(`Total HTML Pages:           ${htmlFiles.length} (${indexableCount} indexable + 404)`);
 console.log(`XML Sitemap URLs:           ${sitemapUrls.size}`);
 console.log(`Valid JSON-LD Pages:        ${schemaValidPages}/${htmlFiles.length}`);
+console.log(`Article Schema Pages:       ${articleSchemaPages}`);
+console.log(`ISO Machine-Date Pages:     ${machineDatePages}`);
 console.log(`FAQPage Rich Result Pages:  ${faqPages}`);
 console.log(`Hreflang (en + x-default):  ${hreflangPages}/${indexableCount}`);
 console.log(`OG Image Coverage:          ${ogImagePages}/${htmlFiles.length}`);
-console.log(`Zero-JS Static Pages:       ${zeroJsPages}/${htmlFiles.length}`);
 console.log(`Total Internal Links:       ${totalLinks}`);
+console.log(`Missing Trailing Slashes:   ${missingSlashLinks}`);
 console.log(`Total Audited <img> Tags:   ${totalImages}`);
 console.log(`Orphan Pages:               ${orphans.length}`);
 console.log(`Critical Issues:            ${issues.length}`);

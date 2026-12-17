@@ -14,12 +14,14 @@ const signsWithDaily = zodiacSigns.map((sign) => ({
 ---
 
 <BaseLayout
-  title={`Daily Horoscope for All 12 Zodiac Signs — ${todayDate}`}
+  title={`Today's Daily Horoscope for All 12 Signs (${todayDate})`}
   description="Read today’s free UTC-updated daily horoscope for all 12 zodiac signs, including love guidance, career energy, daily dating, mood, and lucky hours."
-  canonicalPath="/horoscope"
+  canonicalPath="/horoscope/"
+  ogType="article"
+  schemaType="Article"
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Daily Horoscope', path: '/horoscope' },
+    { name: 'Daily Horoscope', path: '/horoscope/' },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">

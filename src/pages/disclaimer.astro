@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import { SEO_CONFIG } from '../config/seo';
+---
+
+<BaseLayout
+  title="Disclaimer — Astrology, Tarot & Personal Guidance"
+  description="Read AstriZodiac's plain-English disclaimer explaining how our horoscopes, tarot readings, compatibility guides, and archetype articles are meant for reflection."
+  canonicalPath="/disclaimer/"
+  ogType="article"
+  schemaType="Article"
+  publishedDate="2026-01-15"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Disclaimer', path: '/disclaimer/' },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">Transparency &amp; Reader Notice</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Disclaimer
+      </h1>
+      <p class="text-[#51596b] mt-3 text-base sm:text-lg leading-relaxed">
+        Clear, straightforward notes about how to enjoy our astrology, tarot, and psychological archetype guides responsibly.
+      </p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
+    </div>
+  </section>
+
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
+    <div class="surface-card p-6 sm:p-10 space-y-6 text-base text-[#51596b] leading-relaxed">
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">1. For Inspiration, Reflection &amp; Entertainment</h2>
+        <p>
+          Everything published on <strong class="text-[#20174d]">AstriZodiac</strong>—including daily horoscopes, birth chart guides, zodiac compatibility calculators, Rider-Waite tarot readings, angel number meanings, and Jungian archetype quizzes—is offered for personal reflection, self-discovery, and entertainment.
+        </p>
+        <p class="mt-3">
+          Astrology and tarot are symbolic traditions meant to spark thoughtful conversation with yourself, not to predict guaranteed outcomes or replace your own judgment.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">2. Not Medical, Mental Health, Legal, or Financial Advice</h2>
+        <p>
+          Nothing on AstriZodiac should ever be taken as medical, psychiatric, psychological, legal, tax, or financial advice. Our Jungian archetype articles and quizzes are educational frameworks—not clinical diagnoses or therapy.
+        </p>
+        <p class="mt-3">
+          If you are facing a medical emergency, mental health concern, legal dispute, or major financial decision, please consult a licensed healthcare professional, therapist, attorney, or certified financial advisor.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">3. Accuracy &amp; Personal Responsibility</h2>
+        <p>
+          Our editorial team carefully researches traditional astrology, symbolic tarot, and archetype psychology to keep every article clear and helpful. Because astrology and tarot are interpretive by nature, we cannot promise specific results or outcomes from any reading or compatibility score. Every choice you make based on what you read here remains entirely your own responsibility.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">4. Advertising &amp; Free Access</h2>
+        <p>
+          To keep our horoscopes, tarot tools, and guides 100% free without paywalls, AstriZodiac may display third-party advertisements (such as Google AdSense). Advertisements are clearly separated from our editorial content and do not represent a personal endorsement from our team. You can learn more about cookies and ad choices in our <a href="/privacy-policy/" class="text-[#5c31f6] font-semibold underline hover:text-[#20174d]">Privacy Policy</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">5. Questions or Concerns?</h2>
+        <p>
+          If anything on this page is unclear or you want to reach our team, visit our <a href="/contact/" class="text-[#5c31f6] font-semibold underline hover:text-[#20174d]">Contact Us</a> page or email us anytime at{' '}
+          <a href={`mailto:${SEO_CONFIG.contactEmail}`} class="text-[#5c31f6] font-semibold underline hover:text-[#20174d]">
+            {SEO_CONFIG.contactEmail}
+          </a>. You can also review our <a href="/terms-and-conditions/" class="text-[#5c31f6] font-semibold underline hover:text-[#20174d]">Terms &amp; Conditions</a> and <a href="/about/" class="text-[#5c31f6] font-semibold underline hover:text-[#20174d]">About Us</a> pages.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

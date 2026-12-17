@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import angelNumbers from '../../data/angel-numbers.json';
 
@@ -30,7 +31,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`${item.number} Angel Number Meaning: Love, Twin Flame & Career`}
+  title={`${item.number} Angel Number Meaning: Love & Career Guide`}
   description={`What does seeing ${item.number} mean? ${item.summary} Explore its spiritual symbolism, love & twin flame insight, career guidance, and action steps.`}
   canonicalPath={`/angel-number/${item.number}`}
   ogType="article"
@@ -39,8 +40,8 @@ const faqs = [
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Angel Numbers', path: '/angel-number' },
-    { name: `${item.number} Angel Number`, path: `/angel-number/${item.number}` },
+    { name: 'Angel Numbers', path: '/angel-number/' },
+    { name: `${item.number} Angel Number`, path: `/angel-number/${item.number}/` },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
@@ -58,6 +59,7 @@ const faqs = [
         {item.number} Angel Number: {item.title}
       </h1>
       <p class="text-[#51596b] mt-3 text-base sm:text-lg max-w-2xl leading-relaxed">{item.summary}</p>
+      <ArticleDateBadge align="left" publishedDate="2026-01-15" />
     </div>
   </section>
 

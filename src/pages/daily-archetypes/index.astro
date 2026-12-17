@@ -13,12 +13,14 @@ const dailyList = archetypes.map((a) => ({
 ---
 
 <BaseLayout
-  title={`Daily Archetype Guidance & Affirmations — ${todayDate}`}
+  title={`Daily Archetype Guidance & Affirmations (${todayDate})`}
   description="Read today’s UTC-updated daily psychological archetype reading, shadow alert, affirmation, journal prompts, and practical action step for all 12 Jungian archetypes."
-  canonicalPath="/daily-archetypes"
+  canonicalPath="/daily-archetypes/"
+  ogType="article"
+  schemaType="Article"
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Daily Archetypes', path: '/daily-archetypes' },
+    { name: 'Daily Archetypes', path: '/daily-archetypes/' },
   ]}
 >
   <section class="bg-hero-lavender py-12 sm:py-16">

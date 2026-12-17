@@ -9,7 +9,7 @@ import archetypes from '../data/archetypes.json';
 ---
 
 <BaseLayout
-  title="AstriZodiac — Archetypes, Daily Horoscopes, Tarot & Self-Discovery"
+  title="AstriZodiac: Daily Horoscopes, Tarot & 12 Archetypes"
   description="Uncover your psychological archetype, read your free daily zodiac horoscope, reveal your Tarot Card of the Day, and explore love & work compatibility."
   canonicalPath="/"
   schemaType="WebSite"
@@ -68,7 +68,7 @@ import archetypes from '../data/archetypes.json';
       <div class="mt-8 grid grid-cols-4 sm:grid-cols-6 gap-y-5 gap-x-3 max-w-3xl mx-auto">
         {archetypes.map((arch) => (
           <a
-            href={`/12-archetypes/${arch.slug}`}
+            href={`/12-archetypes/${arch.slug}/`}
             class="group flex flex-col items-center text-center"
           >
             <div class="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_6px_20px_rgba(8,26,68,0.08)] border border-[#20174d]/6 flex items-center justify-center group-hover:-translate-y-1 group-hover:shadow-[0_12px_26px_rgba(92,49,246,0.16)] group-hover:border-[#dcd6ff] transition-all duration-200">
@@ -91,13 +91,13 @@ import archetypes from '../data/archetypes.json';
         </p>
         <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <a
-            href="/archetype-quiz"
+            href="/archetype-quiz/"
             class="btn-cta-gradient px-8 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"
           >
             Discover Archetype Quiz →
           </a>
           <a
-            href="/horoscope"
+            href="/horoscope/"
             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#20174d] font-semibold text-sm sm:text-base border border-[#20174d]/14 hover:border-[#5c31f6] hover:text-[#5c31f6] shadow-xs transition-all"
           >
             Read Today's Horoscope
@@ -129,7 +129,7 @@ import archetypes from '../data/archetypes.json';
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
         {archetypes.map((arch) => (
           <a
-            href={`/12-archetypes/${arch.slug}`}
+            href={`/12-archetypes/${arch.slug}/`}
             class="surface-card surface-card-hover p-5 sm:p-6 flex flex-col justify-between group"
           >
             <div>
@@ -172,11 +172,11 @@ import archetypes from '../data/archetypes.json';
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a href="/archetype-quiz" class="btn-cta-gradient px-7 py-3.5 text-sm sm:text-base">
+          <a href="/archetype-quiz/" class="btn-cta-gradient px-7 py-3.5 text-sm sm:text-base">
             Start Archetype Quiz →
           </a>
           <a
-            href="/daily-archetypes"
+            href="/daily-archetypes/"
             class="px-5 py-3.5 rounded-full border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
           >
             Daily Archetypes
@@ -197,7 +197,7 @@ import archetypes from '../data/archetypes.json';
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <a href="/love-compatibility" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
+        <a href="/love-compatibility/" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
             <div class="h-28 bg-gradient-to-br from-[#35135e] via-[#6b21a8] to-[#ec4899] flex items-center justify-center relative overflow-hidden">
               <svg class="w-24 h-24 text-white/90" viewBox="0 0 96 96" fill="none" aria-hidden="true">
@@ -217,7 +217,7 @@ import archetypes from '../data/archetypes.json';
           </div>
         </a>
 
-        <a href="/work-compatibility" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
+        <a href="/work-compatibility/" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
             <div class="h-28 bg-gradient-to-br from-[#081a44] via-[#1d3b8a] to-[#5c31f6] flex items-center justify-center relative overflow-hidden">
               <svg class="w-24 h-24 text-white/90" viewBox="0 0 96 96" fill="none" aria-hidden="true">
@@ -238,7 +238,7 @@ import archetypes from '../data/archetypes.json';
           </div>
         </a>
 
-        <a href="/angel-number" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
+        <a href="/angel-number/" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
             <div class="h-28 bg-gradient-to-br from-[#191246] via-[#43239d] to-[#818cf8] flex items-center justify-center relative overflow-hidden">
               <svg class="w-32 h-24 text-white/90" viewBox="0 0 128 96" fill="none" aria-hidden="true">

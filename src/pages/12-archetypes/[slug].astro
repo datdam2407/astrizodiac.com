@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import archetypes from '../../data/archetypes.json';
@@ -33,7 +34,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`${archetype.title} Archetype: Core Desire, Strengths & Shadow`}
+  title={`The ${archetype.name} Archetype: Traits, Desire & Shadow`}
   description={`Deep dive into ${archetype.title} Jungian archetype: motto (“${archetype.motto}”), core desire, hidden gifts, shadow traits, relationships, and career alignment.`}
   canonicalPath={`/12-archetypes/${archetype.slug}`}
   ogType="article"
@@ -42,8 +43,8 @@ const faqs = [
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: '12 Archetypes', path: '/12-archetypes' },
-    { name: archetype.title, path: `/12-archetypes/${archetype.slug}` },
+    { name: '12 Archetypes', path: '/12-archetypes/' },
+    { name: archetype.title, path: `/12-archetypes/${archetype.slug}/` },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
@@ -66,6 +67,7 @@ const faqs = [
             {archetype.title} Archetype
           </h1>
           <p class="text-[#5c31f6] font-semibold mt-1">{archetype.tagline}</p>
+          <ArticleDateBadge align="left" publishedDate="2026-01-15" />
         </div>
       </div>
     </div>

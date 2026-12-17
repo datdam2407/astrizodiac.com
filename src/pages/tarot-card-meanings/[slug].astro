@@ -52,7 +52,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`${card.name} Tarot Card Meaning: Love, Wealth & Yes/No`}
+  title={`${card.name} Tarot Meaning: Love, Wealth & Yes/No`}
   description={`Complete ${card.name} (${card.suit}) tarot card meaning: 1909 Rider-Waite symbolism, upright & reversed love, career & wealth advice, and Yes/No answer (${card.yesNo}).`}
   canonicalPath={`/tarot-card-meanings/${card.slug}`}
   ogType="article"
@@ -69,8 +69,8 @@ const faqs = [
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Tarot Card Meanings', path: '/tarot-card-meanings' },
-    { name: card.name, path: `/tarot-card-meanings/${card.slug}` },
+    { name: 'Tarot Card Meanings', path: '/tarot-card-meanings/' },
+    { name: card.name, path: `/tarot-card-meanings/${card.slug}/` },
   ]}
 >
   <!-- 1. CARD HERO (.tc-hero) -->
@@ -112,6 +112,8 @@ const faqs = [
             </span>
             <span aria-hidden="true">·</span>
             <span>{card.readTime}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime="2026-01-15T00:00:00Z" class="text-xs font-semibold text-[#6b748a]">Updated 2026</time>
             <span aria-hidden="true">·</span>
             <span
               class:list={[

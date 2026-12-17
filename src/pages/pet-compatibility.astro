@@ -27,10 +27,11 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Zodiac Pet Compatibility Calculator — Best Pets & Pet Sign Match"
+  title="Zodiac Pet Compatibility Calculator & Best Pet Match"
   description="Discover the best pets, dog & cat breeds, care routines, and zodiac bond score for your sign—plus decode your pet's own zodiac sign personality and training style."
   canonicalPath="/pet-compatibility"
   schemaType="WebApplication"
+  includeArticleSchema={true}
   keywords={[
     'zodiac pet compatibility',
     'best pet for my zodiac sign',
@@ -40,7 +41,7 @@ const faqs = [
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Pet Compatibility', path: '/pet-compatibility' },
+    { name: 'Pet Compatibility', path: '/pet-compatibility/' },
   ]}
 >
   <section class="bg-hero-lavender py-12 sm:py-16">
@@ -379,9 +380,10 @@ const faqs = [
       renderList('pet-small-picks', guide.smallPetPicks);
     }
 
-    humanSelect?.addEventListener('change', renderPetCompatibility);
-    petTypeSelect?.addEventListener('change', renderPetCompatibility);
-    petSignSelect?.addEventListener('change', renderPetCompatibility);
+    const trackPet = () => { renderPetCompatibility(); window.astriTrack?.('tool_interaction', { tool_name: 'pet_compatibility', action_detail: `${humanSelect?.value || ''}_${petTypeSelect?.value || ''}` }); };
+    humanSelect?.addEventListener('change', trackPet);
+    petTypeSelect?.addEventListener('change', trackPet);
+    petSignSelect?.addEventListener('change', trackPet);
     renderPetCompatibility();
   </script>
 </BaseLayout>

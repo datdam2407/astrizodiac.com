@@ -6,6 +6,15 @@ import archetypes from '../data/archetypes.json';
 import { allTarotCards as tarotCards } from '../data/tarot/index';
 import angelNumbers from '../data/angel-numbers.json';
 import { getCanonicalPairSlug } from '../utils/seoLinks';
+import { SILO_META, getPublishedSiloEntries, type SiloKey } from '../utils/silos';
+
+const siloKeys: SiloKey[] = ['birth-chart', 'relationships', 'compatibility', 'astrology-guides'];
+const siloGroups = await Promise.all(
+  siloKeys.map(async (key) => ({
+    meta: SILO_META[key],
+    entries: await getPublishedSiloEntries(key),
+  }))
+);
 
 const compatibilityPairs: { slug: string; label: string }[] = [];
 for (let i = 0; i < zodiacSigns.length; i++) {
@@ -21,10 +30,10 @@ for (let i = 0; i < zodiacSigns.length; i++) {
 <BaseLayout
   title="HTML Sitemap — Complete Directory of AstriZodiac"
   description="Browse every page, horoscope, psychological archetype profile, tarot card meaning, 78 zodiac compatibility pair guide, and angel number on AstriZodiac."
-  canonicalPath="/sitemap"
+  canonicalPath="/sitemap/"
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Sitemap', path: '/sitemap' },
+    { name: 'Sitemap', path: '/sitemap/' },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
@@ -66,20 +75,49 @@ for (let i = 0; i < zodiacSigns.length; i++) {
             <li><a href="/contact/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Contact Us</a></li>
             <li><a href="/privacy-policy/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Privacy Policy</a></li>
             <li><a href="/terms-and-conditions/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Terms &amp; Conditions</a></li>
+            <li><a href="/disclaimer/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Disclaimer</a></li>
             <li><a href="/llms.txt" class="text-[#20174d] font-medium hover:text-[#5c31f6]">AI Knowledge File (llms.txt)</a></li>
           </ul>
+        </div>
+
+        <!-- In-Depth Editorial Silos (Content Collections) -->
+        <div class="surface-card p-6 sm:p-7">
+          <h2 class="font-editorial text-2xl font-bold text-[#20174d] pb-3 border-b border-[#20174d]/8 mb-4">
+            In-Depth Astrology &amp; Relationship Guides
+          </h2>
+          <div class="space-y-4">
+            {siloGroups.map(({ meta, entries }) => (
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <a href={meta.path} class="text-sm font-bold text-[#20174d] hover:text-[#5c31f6]">
+                    {meta.name}
+                  </a>
+                  <a href={meta.path} class="text-xs font-bold text-[#5c31f6] hover:underline">Hub →</a>
+                </div>
+                <ul class="space-y-1 text-sm pl-2 border-l-2 border-[#efedff]">
+                  {entries.map((entry) => (
+                    <li>
+                      <a href={`/${meta.key}/${entry.id}/`} class="text-[#51596b] hover:text-[#5c31f6]">
+                        {entry.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
         <!-- 12 Psychological Archetypes -->
         <div class="surface-card p-6 sm:p-7">
           <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
             <h2 class="font-editorial text-2xl font-bold text-[#20174d]">12 Psychological Archetypes</h2>
-            <a href="/12-archetypes" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+            <a href="/12-archetypes/" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
           </div>
           <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
             {archetypes.map((a) => (
               <li>
-                <a href={`/12-archetypes/${a.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                <a href={`/12-archetypes/${a.slug}/`} class="text-[#51596b] hover:text-[#5c31f6]">
                   {a.title}
                 </a>
               </li>
@@ -91,12 +129,12 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         <div class="surface-card p-6 sm:p-7">
           <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
             <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Daily Archetype Readings</h2>
-            <a href="/daily-archetypes" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+            <a href="/daily-archetypes/" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
           </div>
           <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
             {archetypes.map((a) => (
               <li>
-                <a href={`/daily-archetypes/${a.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                <a href={`/daily-archetypes/${a.slug}/`} class="text-[#51596b] hover:text-[#5c31f6]">
                   Daily {a.name}
                 </a>
               </li>
@@ -108,12 +146,12 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         <div class="surface-card p-6 sm:p-7">
           <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
             <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Angel Numbers</h2>
-            <a href="/angel-number" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+            <a href="/angel-number/" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
           </div>
           <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
             {angelNumbers.map((n) => (
               <li>
-                <a href={`/angel-number/${n.number}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                <a href={`/angel-number/${n.number}/`} class="text-[#51596b] hover:text-[#5c31f6]">
                   {n.number} Angel Number
                 </a>
               </li>
@@ -128,12 +166,12 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         <div class="surface-card p-6 sm:p-7">
           <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
             <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Daily Horoscopes</h2>
-            <a href="/horoscope" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+            <a href="/horoscope/" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
           </div>
           <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
             {zodiacSigns.map((s) => (
               <li>
-                <a href={`/horoscope/${s.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                <a href={`/horoscope/${s.slug}/`} class="text-[#51596b] hover:text-[#5c31f6]">
                   {s.name} Horoscope
                 </a>
               </li>
@@ -145,18 +183,18 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         <div class="surface-card p-6 sm:p-7">
           <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
             <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Astrology &amp; Zodiac Signs</h2>
-            <a href="/zodiac-sign" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+            <a href="/zodiac-sign/" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
           </div>
           <div class="flex flex-wrap gap-2 mb-4 pb-4 border-b border-[#20174d]/6">
-            <a href="/planet" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Planets</a>
-            <a href="/element" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Elements</a>
-            <a href="/modalities" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Modalities</a>
-            <a href="/houses" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Houses</a>
+            <a href="/planet/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Planets</a>
+            <a href="/element/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Elements</a>
+            <a href="/modalities/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Modalities</a>
+            <a href="/houses/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Houses</a>
           </div>
           <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
             {zodiacSigns.map((s) => (
               <li>
-                <a href={`/zodiac-sign/${s.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                <a href={`/zodiac-sign/${s.slug}/`} class="text-[#51596b] hover:text-[#5c31f6]">
                   {s.name} Sign Guide
                 </a>
               </li>
@@ -168,12 +206,12 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         <div class="surface-card p-6 sm:p-7">
           <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
             <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Tarot Card Meanings</h2>
-            <a href="/tarot-card-meanings" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+            <a href="/tarot-card-meanings/" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
           </div>
           <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
             {tarotCards.map((c) => (
               <li>
-                <a href={`/tarot-card-meanings/${c.slug}`} class="text-[#51596b] hover:text-[#5c31f6]">
+                <a href={`/tarot-card-meanings/${c.slug}/`} class="text-[#51596b] hover:text-[#5c31f6]">
                   {c.name}
                 </a>
               </li>

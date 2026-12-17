@@ -8,7 +8,7 @@ const todayIso = new Date().toISOString();
 export default defineConfig({
   site: 'https://astrizodiac.com',
   output: 'static',
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   compressHTML: true,
   integrations: [
     sitemap({
@@ -35,7 +35,11 @@ export default defineConfig({
           url.endsWith('/tarot-cheat-sheet/') ||
           url.endsWith('/12-archetypes/') ||
           url.endsWith('/zodiac-sign/') ||
-          url.endsWith('/angel-number/')
+          url.endsWith('/angel-number/') ||
+          url.endsWith('/birth-chart/') ||
+          url.endsWith('/relationships/') ||
+          url.endsWith('/compatibility/') ||
+          url.endsWith('/astrology-guides/')
         ) {
           item.changefreq = 'weekly';
           item.priority = 0.9;
@@ -44,11 +48,19 @@ export default defineConfig({
           url.includes('/love-compatibility/') ||
           url.includes('/12-archetypes/') ||
           url.includes('/zodiac-sign/') ||
-          url.includes('/angel-number/')
+          url.includes('/angel-number/') ||
+          url.includes('/birth-chart/') ||
+          url.includes('/relationships/') ||
+          url.includes('/compatibility/') ||
+          url.includes('/astrology-guides/')
         ) {
           item.changefreq = 'monthly';
           item.priority = 0.8;
-        } else if (url.includes('/privacy-policy/') || url.includes('/terms-and-conditions/')) {
+        } else if (
+          url.includes('/privacy-policy/') ||
+          url.includes('/terms-and-conditions/') ||
+          url.includes('/disclaimer/')
+        ) {
           item.changefreq = 'yearly';
           item.priority = 0.3;
         } else {

@@ -241,6 +241,7 @@ const defaultSign =
       const slug = btn.getAttribute('data-sign-btn');
       if (slug) {
         selectSign(slug, true);
+        window.astriTrack?.('tool_interaction', { tool_name: 'home_horoscope_selector', action_detail: slug });
         if (window.innerWidth < 1024) {
           document.getElementById('featured-horoscope-card')?.scrollIntoView({
             behavior: 'smooth',

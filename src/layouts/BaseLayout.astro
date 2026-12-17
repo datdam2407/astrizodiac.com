@@ -16,6 +16,8 @@ export interface Props {
   ogType?: 'website' | 'article';
   ogImage?: string;
   schemaType?: 'WebSite' | 'Article' | 'WebApplication';
+  includeArticleSchema?: boolean;
+  authorName?: string;
   publishedDate?: string;
   modifiedDate?: string;
   keywords?: string[];
@@ -32,6 +34,8 @@ const {
   ogType = 'website',
   ogImage,
   schemaType = 'WebSite',
+  includeArticleSchema = false,
+  authorName,
   publishedDate,
   modifiedDate,
   keywords = [],
@@ -48,6 +52,12 @@ function toCanonicalUrl(rawPath: string): string {
   if (!clean || clean === '/') return `${siteUrl}/`;
   const prefixed = clean.startsWith('/') ? clean : `/${clean}`;
   return `${siteUrl}${prefixed}/`;
+}
+
+function toIsoDateTime(raw?: string, fallback?: string): string {
+  const val = (raw || fallback || new Date().toISOString().slice(0, 10)).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(val)) return `${val}T00:00:00Z`;
+  return val;
 }
 
 const canonicalUrl = toCanonicalUrl(canonicalPath ?? Astro.url.pathname);
@@ -67,7 +77,7 @@ function trimDescription(raw: string, maxLen: number = 158): string {
 
 const metaDescription = trimDescription(description, 158);
 const fullTitle =
-  title.includes(SEO_CONFIG.siteName) || title.length > 44
+  title.includes(SEO_CONFIG.siteName) || title.length > 46
     ? title
     : `${title} | ${SEO_CONFIG.siteName}`;
 
@@ -76,6 +86,10 @@ const robotsDirective = noindex
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const todayDate = new Date().toISOString().slice(0, 10);
+const isArticlePage = schemaType === 'Article' || ogType === 'article' || includeArticleSchema;
+const resolvedOgType = isArticlePage ? 'article' : ogType;
+const publishedIso = toIsoDateTime(publishedDate, '2026-01-15');
+const modifiedIso = toIsoDateTime(modifiedDate, todayDate);
 
 const orgId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
@@ -120,23 +134,23 @@ const graphNodes: Record<string, unknown>[] = [
   },
 ];
 
-if (schemaType === 'Article') {
+if (isArticlePage) {
   graphNodes.push({
     '@type': 'Article',
     '@id': `${canonicalUrl}#article`,
     headline: title,
-    description,
+    description: metaDescription,
     url: canonicalUrl,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
-    image: absoluteOgImage,
+    image: [absoluteOgImage],
     inLanguage: SEO_CONFIG.defaultLang,
-    datePublished: publishedDate ?? '2026-01-01',
-    dateModified: modifiedDate ?? todayDate,
+    datePublished: publishedIso,
+    dateModified: modifiedIso,
     ...(keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
     author: {
       '@type': 'Organization',
       '@id': orgId,
-      name: `${SEO_CONFIG.siteName} Editorial`,
+      name: authorName || `${SEO_CONFIG.siteName} Editorial Team`,
       url: `${siteUrl}/about/`,
     },
     publisher: { '@id': orgId },
@@ -148,7 +162,7 @@ if (schemaType === 'WebApplication') {
     '@type': 'WebApplication',
     '@id': `${canonicalUrl}#app`,
     name: title,
-    description,
+    description: metaDescription,
     url: canonicalUrl,
     applicationCategory: 'LifestyleApplication',
     operatingSystem: 'All',
@@ -235,12 +249,19 @@ const structuredDataGraph = {
     <!-- Open Graph -->
     <meta property="og:site_name" content={SEO_CONFIG.siteName} />
     <meta property="og:locale" content={SEO_CONFIG.defaultLocale} />
-    <meta property="og:type" content={ogType} />
+    <meta property="og:type" content={resolvedOgType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={absoluteOgImage} />
     <meta property="og:image:alt" content={title} />
+    {isArticlePage && (
+      <>
+        <meta property="article:published_time" content={publishedIso} />
+        <meta property="article:modified_time" content={modifiedIso} />
+        <meta property="article:publisher" content={SEO_CONFIG.siteName} />
+      </>
+    )}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -274,7 +295,7 @@ const structuredDataGraph = {
       </>
     )}
 
-    <!-- Optional GA4 Analytics (Zero JS shipped when PUBLIC_GA4_ID is not set) -->
+    <!-- Single-instance non-blocking GA4 gtag.js (No GTM duplication) -->
     {SEO_CONFIG.ga4MeasurementId && (
       <>
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${SEO_CONFIG.ga4MeasurementId}`}></script>
@@ -286,6 +307,7 @@ const structuredDataGraph = {
           function gtag() {
             window.dataLayer.push(arguments);
           }
+          window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', gaId, { anonymize_ip: true });
         </script>
@@ -304,5 +326,38 @@ const structuredDataGraph = {
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (function () {
+        if (window.__astriTrackInit) return;
+        window.__astriTrackInit = true;
+        window.dataLayer = window.dataLayer || [];
+
+        window.astriTrack = function (eventName, params) {
+          var payload = Object.assign({ source_page: window.location.pathname }, params || {});
+          // Push GTM-compatible DataLayer event object (ignored by direct gtag.js, so zero double-counting)
+          window.dataLayer.push(Object.assign({ event: eventName }, payload));
+          var hasGtm = !!(
+            window.google_tag_manager &&
+            Object.keys(window.google_tag_manager).some(function (k) {
+              return k.indexOf('GTM-') === 0;
+            })
+          );
+          if (typeof window.gtag === 'function' && !hasGtm) {
+            window.gtag('event', eventName, payload);
+          }
+        };
+
+        document.addEventListener('click', function (e) {
+          var el = e.target && e.target.closest ? e.target.closest('[data-track-related]') : null;
+          if (el) {
+            window.astriTrack('related_post_click', {
+              link_url: el.getAttribute('href') || '',
+              link_text: (el.getAttribute('data-track-label') || el.textContent || '').trim().slice(0, 100),
+              placement: el.getAttribute('data-track-related') || 'related',
+            });
+          }
+        }, { passive: true });
+      })();
+    </script>
   </body>
 </html>

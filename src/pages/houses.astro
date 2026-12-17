@@ -1,17 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import guides from '../data/astrology-guides.json';
 ---
 
 <BaseLayout
-  title="The 12 Astrological Houses — Life Arenas in Your Birth Chart"
+  title="The 12 Astrological Houses: Complete Birth Chart Guide"
   description="Complete guide to all 12 astrological houses, from the 1st House of Identity to the 10th House of Legacy and 12th House of Dreams."
   canonicalPath="/houses"
   ogType="article"
   schemaType="Article"
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Astrological Houses', path: '/houses' },
+    { name: 'Astrological Houses', path: '/houses/' },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
@@ -23,6 +24,7 @@ import guides from '../data/astrology-guides.json';
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         The 12 houses divide your natal wheel into the concrete life arenas where planetary energy unfolds—identity, wealth, love, career, community, and inner spirit.
       </p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
     </div>
   </section>
 

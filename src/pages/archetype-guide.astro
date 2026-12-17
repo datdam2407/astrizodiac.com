@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import archetypes from '../data/archetypes.json';
 
 const groups = [
@@ -31,14 +32,14 @@ const groups = [
 ---
 
 <BaseLayout
-  title="Complete Jungian Archetype Guide — Understanding the 12 Patterns"
+  title="Jungian Archetype Guide: Understanding the 12 Patterns"
   description="Learn how Carl Jung’s 12 psychological archetypes work across four core human motivations, how shadow integration creates growth, and how to identify your dominant pattern."
   canonicalPath="/archetype-guide"
   ogType="article"
   schemaType="Article"
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Archetype Guide', path: '/archetype-guide' },
+    { name: 'Archetype Guide', path: '/archetype-guide/' },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
@@ -50,6 +51,7 @@ const groups = [
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Understand how the 12 universal psychological archetypes operate in your decisions, relationships, shadow reactions, and personal evolution.
       </p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
     </div>
   </section>
 
@@ -73,7 +75,7 @@ const groups = [
           <div class="space-y-3">
             {grp.items.map((a) => (
               <a
-                href={`/12-archetypes/${a.slug}`}
+                href={`/12-archetypes/${a.slug}/`}
                 class="block rounded-xl bg-[#f7f7ff] hover:bg-[#ebecff] p-3.5 transition-colors"
               >
                 <div class="flex items-center justify-between">
@@ -93,7 +95,7 @@ const groups = [
       <p class="text-white/80 mt-2 max-w-xl mx-auto text-sm sm:text-base">
         Take our free 10-question assessment to discover both your primary and secondary archetype patterns instantly.
       </p>
-      <a href="/archetype-quiz" class="inline-block mt-6 btn-cta-gradient px-8 py-3.5 text-sm sm:text-base">
+      <a href="/archetype-quiz/" class="inline-block mt-6 btn-cta-gradient px-8 py-3.5 text-sm sm:text-base">
         Take the Free Archetype Quiz →
       </a>
     </div>

@@ -4,15 +4,30 @@ import archetypes from '../data/archetypes.json';
 import angelNumbers from '../data/angel-numbers.json';
 import { allTarotCards } from '../data/tarot/index';
 import { SEO_CONFIG } from '../config/seo';
+import { SILO_META, getPublishedSiloEntries, type SiloKey } from '../utils/silos';
 
 export const prerender = true;
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
   const base = SEO_CONFIG.siteUrl;
+  const siloKeys: SiloKey[] = ['birth-chart', 'relationships', 'compatibility', 'astrology-guides'];
+  const siloLines: string[] = [];
+  for (const key of siloKeys) {
+    const meta = SILO_META[key];
+    const entries = await getPublishedSiloEntries(key);
+    siloLines.push(`- [${meta.name} Hub](${base}${meta.path}): ${meta.description}`);
+    for (const entry of entries) {
+      siloLines.push(`  - [${entry.data.title}](${base}/${key}/${entry.id}/): ${entry.data.quickAnswer}`);
+    }
+  }
+
   const lines = [
     `# ${SEO_CONFIG.siteName}`,
     '',
     `> ${SEO_CONFIG.brandDescription}`,
+    '',
+    '## In-Depth Editorial Silos (Birth Chart, Relationships, Compatibility & Guides)',
+    ...siloLines,
     '',
     '## Core Tools & Interactive Readings',
     `- [Homepage](${base}/): Interactive Horoscope widget, Tarot Card of the Day, and 12 Archetypes overview`,
@@ -56,8 +71,12 @@ export const GET: APIRoute = () => {
     `- [All Angel Number Meanings](${base}/angel-number/)`,
     ...angelNumbers.map((n) => `- [${n.number} Angel Number](${base}/angel-number/${n.number}/): ${n.title}`),
     '',
-    '## Extended Knowledge File & Support',
+    '## Trust, Legal & Extended Knowledge',
+    `- [About Us](${base}/about/)`,
     `- [Contact Us](${base}/contact/): Official support & editorial contact (${SEO_CONFIG.contactEmail})`,
+    `- [Privacy Policy](${base}/privacy-policy/)`,
+    `- [Terms & Conditions](${base}/terms-and-conditions/)`,
+    `- [Disclaimer](${base}/disclaimer/)`,
     `- [Full Structured Knowledge Summary](${base}/llms-full.txt)`,
     `- [HTML Sitemap](${base}/sitemap/)`,
     `- [XML Sitemap](${base}/sitemap-index.xml)`,

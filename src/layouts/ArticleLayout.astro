@@ -1,0 +1,376 @@
+---
+import BaseLayout, { type FaqItem } from './BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+import NewsletterModal from '../components/NewsletterModal.astro';
+
+export interface TocHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+export interface RelatedGuideItem {
+  title: string;
+  description: string;
+  href: string;
+  category: string;
+  readTime?: string;
+}
+
+export interface ReadNextItem {
+  title: string;
+  href: string;
+  eyebrow?: string;
+  description?: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  siloName: string;
+  siloPath: string;
+  category: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  author?: string;
+  readTime?: string;
+  quickAnswer: string;
+  keyTakeaways: string[];
+  headings?: TocHeading[];
+  tags?: string[];
+  ogImage?: string;
+  readNext?: ReadNextItem;
+  relatedGuides?: RelatedGuideItem[];
+  faqs?: FaqItem[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  siloName,
+  siloPath,
+  category,
+  pubDate,
+  updatedDate,
+  author = 'AstriZodiac Editorial Team',
+  readTime = '6 min read',
+  quickAnswer,
+  keyTakeaways,
+  headings = [],
+  tags = [],
+  ogImage,
+  readNext,
+  relatedGuides = [],
+  faqs = [],
+} = Astro.props;
+
+const pubIso = pubDate.toISOString();
+const modIso = (updatedDate ?? pubDate).toISOString();
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const resolvedReadNext: ReadNextItem = readNext ?? (
+  relatedGuides.length > 0
+    ? {
+        eyebrow: 'Read Next',
+        title: relatedGuides[0].title,
+        href: relatedGuides[0].href,
+        description: relatedGuides[0].description,
+      }
+    : {
+        eyebrow: 'Try Interactive Tool',
+        title: 'Check Your Full Zodiac Love & Friendship Match',
+        href: '/love-compatibility/',
+        description: 'Compare any two zodiac signs for romance, communication, friendship, and long-term synergy.',
+      }
+);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={ogImage}
+  schemaType="Article"
+  authorName={author}
+  publishedDate={pubIso}
+  modifiedDate={modIso}
+  keywords={tags}
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: siloName, path: siloPath },
+    { name: title, path: canonicalPath },
+  ]}
+>
+  <!-- Editorial Article Hero -->
+  <section class="bg-hero-lavender py-12 sm:py-16 border-b border-[#20174d]/6">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex flex-wrap items-center gap-2">
+        <a href="/" class="hover:text-[#5c31f6]">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href={siloPath} class="hover:text-[#5c31f6]">{siloName}</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#20174d] line-clamp-1">{title}</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold uppercase tracking-wider">
+          {category}
+        </span>
+        <span class="text-xs font-semibold text-[#6b748a]">{readTime}</span>
+      </div>
+
+      <h1 class="font-editorial text-3xl sm:text-[2.75rem] font-bold text-[#20174d] leading-[1.16]">
+        {title}
+      </h1>
+
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
+        {description}
+      </p>
+
+      <ArticleDateBadge
+        align="left"
+        author={author}
+        publishedDate={pubIso}
+        modifiedDate={modIso}
+      />
+    </div>
+  </section>
+
+  <!-- Main Article Body Container -->
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <!-- 1. Quick Answer & Key Takeaways (5-Second Retention + Featured Snippet / AI Overviews) -->
+    <section
+      aria-label="Quick Answer and Key Takeaways"
+      class="rounded-2xl bg-gradient-to-br from-[#f6f5ff] to-[#ffffff] border border-[#5c31f6]/20 shadow-[0_6px_28px_rgba(92,49,246,0.08)] p-5 sm:p-7 mb-8"
+    >
+      <div class="flex items-center gap-2 mb-2.5">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold" aria-hidden="true">✦</span>
+        <h2 class="font-sans text-xs font-bold uppercase tracking-widest text-[#5c31f6]">
+          Quick Answer &amp; Key Takeaways
+        </h2>
+      </div>
+      <p class="text-[#20174d] font-medium text-base leading-relaxed">
+        {quickAnswer}
+      </p>
+      {keyTakeaways.length > 0 && (
+        <ul class="mt-4 space-y-2 border-t border-[#5c31f6]/12 pt-4">
+          {keyTakeaways.map((point) => (
+            <li class="flex items-start gap-2.5 text-sm sm:text-[0.95rem] text-[#51596b] leading-relaxed">
+              <span class="text-[#5c31f6] font-bold mt-0.5 shrink-0" aria-hidden="true">•</span>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <!-- 2. Clickable Table of Contents -->
+    {tocHeadings.length >= 2 && (
+      <details open class="rounded-2xl bg-[#f8f9fc] border border-[#20174d]/10 p-5 sm:p-6 mb-9 group">
+        <summary class="cursor-pointer list-none flex items-center justify-between font-editorial text-lg font-bold text-[#20174d]">
+          <span>In this guide</span>
+          <span class="text-xs font-sans font-semibold text-[#5c31f6] group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
+        </summary>
+        <nav aria-label="Table of contents" class="mt-3.5 pt-3 border-t border-[#20174d]/8">
+          <ol class="space-y-2 text-sm">
+            {tocHeadings.map((h, idx) => (
+              <li class={h.depth === 3 ? 'pl-5' : ''}>
+                <a
+                  href={`#${h.slug}`}
+                  class="text-[#51596b] hover:text-[#5c31f6] transition-colors inline-flex items-baseline gap-2"
+                >
+                  {h.depth === 2 && (
+                    <span class="text-xs font-bold text-[#5c31f6]/70 tabular-nums">{idx + 1}.</span>
+                  )}
+                  <span class={h.depth === 2 ? 'font-medium' : 'text-xs'}>{h.text}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    )}
+
+    <!-- 3. Markdown Prose Content -->
+    <div id="article-prose-body" class="article-prose space-y-5 text-[#51596b] text-[1.05rem] leading-[1.8]">
+      <slot />
+    </div>
+
+    <!-- 4. Mid-Article / Post-Body "Read Next" Retention Card (Relocated after 2nd H2 via lightweight progressive enhancement if long) -->
+    <aside
+      id="astri-read-next"
+      aria-label="Read Next Recommendation"
+      class="my-9 rounded-2xl bg-[#f5f3ff] border-l-4 border-[#5c31f6] p-5 sm:p-6 shadow-xs"
+    >
+      <span class="block text-[0.7rem] font-bold uppercase tracking-widest text-[#5c31f6] mb-1">
+        {resolvedReadNext.eyebrow || 'Read Next'}
+      </span>
+      <a
+        href={resolvedReadNext.href}
+        data-track-related="mid_article_read_next"
+        data-track-label={resolvedReadNext.title}
+        class="group block"
+      >
+        <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+          {resolvedReadNext.title} <span aria-hidden="true">→</span>
+        </h3>
+        {resolvedReadNext.description && (
+          <p class="text-sm text-[#51596b] mt-1.5 leading-relaxed">
+            {resolvedReadNext.description}
+          </p>
+        )}
+      </a>
+    </aside>
+
+    <!-- Tags & Editorial Transparency Footer -->
+    {tags.length > 0 && (
+      <div class="mt-8 pt-6 border-t border-[#20174d]/10 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#6b748a] mr-1">Topics:</span>
+        {tags.map((tag) => (
+          <span class="px-3 py-1 rounded-full bg-[#f4f5fb] text-[#20174d] text-xs font-semibold">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+
+    <!-- Optional FAQ Section -->
+    {faqs.length > 0 && (
+      <div class="mt-10">
+        <SeoFaqSection title="Frequently Asked Questions" eyebrow="Quick Answers" faqs={faqs} compact={true} />
+      </div>
+    )}
+
+    <!-- 5. Bottom "Related Astrology Guides" (3-Card Retention Grid for Pages/Session) -->
+    {relatedGuides.length > 0 && (
+      <section aria-label="Related Astrology Guides" class="mt-12 pt-10 border-t border-[#20174d]/10">
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="eyebrow-label block mb-1">Keep Exploring</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+              Related Astrology Guides
+            </h2>
+          </div>
+          <a
+            href={siloPath}
+            data-track-related="related_silo_hub"
+            data-track-label={`All ${siloName}`}
+            class="text-sm font-bold text-[#5c31f6] hover:text-[#20174d] shrink-0"
+          >
+            All {siloName} →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {relatedGuides.slice(0, 3).map((guide) => (
+            <a
+              href={guide.href}
+              data-track-related="bottom_related_guides"
+              data-track-label={guide.title}
+              class="surface-card surface-card-hover p-5 flex flex-col justify-between group"
+            >
+              <div>
+                <span class="inline-block text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6] mb-2">
+                  {guide.category}
+                </span>
+                <h3 class="font-editorial text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors leading-snug">
+                  {guide.title}
+                </h3>
+                <p class="text-sm text-[#51596b] mt-2 line-clamp-3 leading-relaxed">
+                  {guide.description}
+                </p>
+              </div>
+              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#5c31f6]">
+                Read guide <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <!-- Newsletter Retention Banner -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <NewsletterModal />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .article-prose h2 {
+    font-family: var(--font-editorial, 'Lora', Georgia, serif);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #20174d;
+    line-height: 1.25;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 5.5rem;
+  }
+  .article-prose h3 {
+    font-family: var(--font-editorial, 'Lora', Georgia, serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: #20174d;
+    line-height: 1.3;
+    margin-top: 1.6rem;
+    margin-bottom: 0.5rem;
+    scroll-margin-top: 5.5rem;
+  }
+  .article-prose p {
+    margin-bottom: 1.15rem;
+  }
+  .article-prose ul,
+  .article-prose ol {
+    padding-left: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+  .article-prose ul {
+    list-style-type: disc;
+  }
+  .article-prose ol {
+    list-style-type: decimal;
+  }
+  .article-prose li {
+    margin-bottom: 0.45rem;
+  }
+  .article-prose strong {
+    color: #20174d;
+    font-weight: 700;
+  }
+  .article-prose a {
+    color: #5c31f6;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .article-prose a:hover {
+    color: #20174d;
+  }
+  .article-prose blockquote {
+    border-left: 4px solid #5c31f6;
+    background: #f7f7ff;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    color: #20174d;
+    font-style: italic;
+    margin: 1.5rem 0;
+  }
+</style>
+
+<script is:inline>
+  // Lightly position the "Read Next" card mid-article (before the 3rd H2) when there are 3+ H2 sections
+  (function () {
+    var prose = document.getElementById('article-prose-body');
+    var readNext = document.getElementById('astri-read-next');
+    if (!prose || !readNext) return;
+    var h2s = prose.querySelectorAll('h2');
+    if (h2s.length >= 3) {
+      prose.insertBefore(readNext, h2s[2]);
+    }
+  })();
+</script>

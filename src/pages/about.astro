@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import DiscoverUniverse from '../components/DiscoverUniverse.astro';
 import { SEO_CONFIG } from '../config/seo';
 
@@ -13,7 +14,7 @@ const contactEmail = SEO_CONFIG.contactEmail;
   schemaType="Article"
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'About Us', path: '/about' },
+    { name: 'About Us', path: '/about/' },
   ]}
 >
   <section class="bg-hero-lavender py-12 sm:py-16">
@@ -25,6 +26,7 @@ const contactEmail = SEO_CONFIG.contactEmail;
       <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
         A calm, welcoming space to reflect on your day through Astrology, Tarot, and the 12 Archetypes—free for everyone, with no confusing jargon.
       </p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
     </div>
   </section>
 

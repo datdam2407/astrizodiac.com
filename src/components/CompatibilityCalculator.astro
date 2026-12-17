@@ -513,7 +513,8 @@ const modeConfig = {
     selectTwo.value = q2;
   }
 
-  selectOne?.addEventListener('change', renderCompatibility);
-  selectTwo?.addEventListener('change', renderCompatibility);
+  const trackCompat = () => { renderCompatibility(); window.astriTrack?.('tool_interaction', { tool_name: 'compatibility_calculator', action_detail: `${selectOne?.value || ''}_vs_${selectTwo?.value || ''}` }); };
+  selectOne?.addEventListener('change', trackCompat);
+  selectTwo?.addEventListener('change', trackCompat);
   renderCompatibility();
 </script>

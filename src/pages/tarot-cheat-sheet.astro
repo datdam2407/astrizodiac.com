@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
 import { allTarotCards, SUIT_META } from '../data/tarot/index';
 
@@ -23,7 +24,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Complete 78-Card Tarot Meanings Cheat Sheet (Printable Reference)"
+  title="78-Card Tarot Meanings Cheat Sheet (Quick Reference)"
   description="Bookmark or print our complete 78-card 1909 Rider-Waite Tarot cheat sheet: upright & reversed keywords, elements, suits, and Yes/No values in one clean table."
   canonicalPath="/tarot-cheat-sheet"
   ogType="article"
@@ -33,8 +34,8 @@ const faqs = [
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Tarot Card Meanings', path: '/tarot-card-meanings' },
-    { name: '78-Card Tarot Cheat Sheet', path: '/tarot-cheat-sheet' },
+    { name: 'Tarot Card Meanings', path: '/tarot-card-meanings/' },
+    { name: '78-Card Tarot Cheat Sheet', path: '/tarot-cheat-sheet/' },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6 print:bg-white print:py-4">
@@ -46,6 +47,7 @@ const faqs = [
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Every card in the 1909 Rider-Waite-Smith Tarot deck in one clean, printable reference chart—including Suit, Element, Yes/No answer, Upright keywords, and Reversed themes.
       </p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
 
       <div class="mt-7 flex flex-wrap items-center justify-center gap-3 print:hidden">
         <button

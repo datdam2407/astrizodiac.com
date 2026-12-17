@@ -5,7 +5,7 @@ const cards = [
     title: 'Daily Tarot Spread',
     description:
       "Today's spread reveals what the universe wants you to know. Pull a card and let the meaning unfold.",
-    href: '/daily-tarot',
+    href: '/daily-tarot/',
     cta: 'Pull Your Cards →',
     motif: 'daily-spread',
   },
@@ -14,7 +14,7 @@ const cards = [
     title: 'Past Lover Tarot Reading',
     description:
       'Curious what your past lover is thinking right now? Choose a Major Arcana card and uncover their lingering thoughts.',
-    href: '/past-lover-tarot-reading',
+    href: '/past-lover-tarot-reading/',
     cta: 'Uncover Their Thoughts →',
     motif: 'past-lover',
   },
@@ -23,7 +23,7 @@ const cards = [
     title: 'Mysterious Lover Tarot Reading',
     description:
       'Someone is thinking of you — but who, and why? Reveal what a mysterious admirer feels about you.',
-    href: '/mysterious-lover-tarot-reading',
+    href: '/mysterious-lover-tarot-reading/',
     cta: 'Reveal the Admirer →',
     motif: 'mysterious-lover',
   },
@@ -46,6 +46,8 @@ const cards = [
       {cards.map((card) => (
         <a
           href={card.href}
+          data-track-related="discover_universe"
+          data-track-label={card.title}
           class="surface-card surface-card-hover overflow-hidden flex flex-col group"
         >
           <!-- Bespoke 200px Mystical SVG Cover Illustration -->

@@ -165,7 +165,7 @@ const isPast = mode === 'past-lover';
   }
 
   document.querySelectorAll('.love-tarot-pick').forEach((btn) => {
-    btn.addEventListener('click', revealLoveCard);
+    btn.addEventListener('click', () => { revealLoveCard(); window.astriTrack?.('tool_interaction', { tool_name: 'love_tarot_oracle', action_detail: 'card_draw' }); });
   });
 
   resetBtn?.addEventListener('click', () => {

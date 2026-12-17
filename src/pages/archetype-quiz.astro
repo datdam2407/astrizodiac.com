@@ -108,13 +108,14 @@ const quizQuestions = [
 ---
 
 <BaseLayout
-  title="Free Psychological Archetype Quiz (12 Jungian Archetypes)"
+  title="Free Archetype Quiz: Discover Your Jungian Archetype"
   description="Take our free 10-question Jungian archetype quiz to uncover your dominant psychological archetype, core desire, hidden strengths, and receive your full report by email."
   canonicalPath="/archetype-quiz"
   schemaType="WebApplication"
+  includeArticleSchema={true}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Archetype Quiz', path: '/archetype-quiz' },
+    { name: 'Archetype Quiz', path: '/archetype-quiz/' },
   ]}
 >
   <section class="bg-hero-lavender py-12 sm:py-16">
@@ -422,6 +423,7 @@ const quizQuestions = [
             renderQuestion();
           } else {
             showResult();
+            window.astriTrack?.('tool_interaction', { tool_name: 'archetype_quiz', action_detail: 'quiz_completed' });
           }
         });
 

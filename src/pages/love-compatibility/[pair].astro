@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
@@ -113,7 +114,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`${pairTitle} Compatibility: Love (${loveScore}%), Friends & Work`}
+  title={`${s1.name} & ${s2.name} Compatibility: ${loveScore}% Love Match`}
   description={`Explore ${pairTitle} zodiac compatibility: ${loveScore}% love, ${friendScore}% friendship, ${workScore}% work synergy, communication style, conflict repair, and date ideas.`}
   canonicalPath={`/love-compatibility/${pair}`}
   ogType="article"
@@ -127,8 +128,8 @@ const faqs = [
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Love Compatibility', path: '/love-compatibility' },
-    { name: pairTitle, path: `/love-compatibility/${pair}` },
+    { name: 'Love Compatibility', path: '/love-compatibility/' },
+    { name: pairTitle, path: `/love-compatibility/${pair}/` },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6">
@@ -158,6 +159,7 @@ const faqs = [
         {pairTitle} Compatibility
       </h1>
       <p class="text-[#5c31f6] font-semibold mt-2 text-base sm:text-lg">{headline}</p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
     </div>
   </section>
 

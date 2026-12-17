@@ -188,7 +188,7 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
     <!-- 2 Side-by-Side Quick-Access Tarot Cards Below -->
     <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-2xl mx-auto text-left">
       <a
-        href="/daily-tarot"
+        href="/daily-tarot/"
         class="bg-white rounded-[14px] border border-[#20174d]/6 shadow-[0_6px_24px_rgba(8,26,68,0.07)] hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(92,49,246,0.12)] hover:border-[#dcd6ff] transition-all p-5 flex items-center gap-4 group"
       >
         <div class="w-12 h-12 rounded-xl bg-[#f7f6ff] flex items-center justify-center shrink-0">
@@ -210,7 +210,7 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
       </a>
 
       <a
-        href="/yes-no-tarot"
+        href="/yes-no-tarot/"
         class="bg-white rounded-[14px] border border-[#20174d]/6 shadow-[0_6px_24px_rgba(8,26,68,0.07)] hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(92,49,246,0.12)] hover:border-[#dcd6ff] transition-all p-5 flex items-center gap-4 group"
       >
         <div class="w-12 h-12 rounded-xl bg-[#fff5f5] flex items-center justify-center shrink-0">
@@ -286,6 +286,7 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
     const target = e.target;
     if (target instanceof HTMLElement && (target.closest('a') || target.closest('button'))) return;
     revealCard();
+    window.astriTrack?.('tool_interaction', { tool_name: 'home_card_of_day', action_detail: 'reveal' });
   });
 
   cardInner?.addEventListener('keydown', (e) => {

@@ -28,14 +28,15 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Free Yes / No Tarot Reading — Instant One-Card Answer"
+  title="Free Yes or No Tarot Reading: Instant 1-Card Answer"
   description="Ask a clear Yes or No question and draw a card from the complete 78-card Rider-Waite 1909 Tarot deck for an instant Yes, No, or Maybe verdict with full interpretation."
   canonicalPath="/yes-no-tarot"
   schemaType="WebApplication"
+  includeArticleSchema={true}
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Yes / No Tarot', path: '/yes-no-tarot' },
+    { name: 'Yes / No Tarot', path: '/yes-no-tarot/' },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
@@ -288,7 +289,7 @@ const faqs = [
     }
 
     document.querySelectorAll('.yesno-pick').forEach((btn) => {
-      btn.addEventListener('click', revealCard);
+      btn.addEventListener('click', () => { revealCard(); window.astriTrack?.('tool_interaction', { tool_name: 'yes_no_tarot', action_detail: 'card_draw' }); });
     });
 
     againBtn?.addEventListener('click', () => {

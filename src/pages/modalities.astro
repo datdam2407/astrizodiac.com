@@ -1,17 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import guides from '../data/astrology-guides.json';
 ---
 
 <BaseLayout
-  title="Astrology Modalities — Cardinal, Fixed & Mutable Zodiac Signs"
+  title="Astrology Modalities: Cardinal, Fixed & Mutable Signs"
   description="Discover how Cardinal, Fixed, and Mutable modalities reveal how each zodiac sign initiates change, sustains momentum, and adapts across the seasons."
   canonicalPath="/modalities"
   ogType="article"
   schemaType="Article"
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Modalities', path: '/modalities' },
+    { name: 'Modalities', path: '/modalities/' },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
@@ -23,6 +24,7 @@ import guides from '../data/astrology-guides.json';
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Modalities explain how each sign moves through time and handles change—whether sparking new beginnings, fortifying stability, or bridging transitions.
       </p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
     </div>
   </section>
 
@@ -35,7 +37,7 @@ import guides from '../data/astrology-guides.json';
           <div class="flex flex-wrap gap-2">
             {mod.slugs.map((slug, idx) => (
               <a
-                href={`/zodiac-sign/${slug}`}
+                href={`/zodiac-sign/${slug}/`}
                 class="px-3.5 py-1 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold hover:bg-[#5c31f6] hover:text-white transition-colors"
               >
                 {mod.signs[idx]}

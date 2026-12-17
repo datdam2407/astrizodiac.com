@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from './ArticleDateBadge.astro';
+import NewsletterModal from './NewsletterModal.astro';
+import { SILO_META, getPublishedSiloEntries, type SiloKey } from '../utils/silos';
+
+export interface Props {
+  silo: SiloKey;
+}
+
+const { silo } = Astro.props;
+const meta = SILO_META[silo];
+const entries = await getPublishedSiloEntries(silo);
+const peerSilos = (Object.keys(SILO_META) as SiloKey[])
+  .filter((k) => k !== silo)
+  .map((k) => SILO_META[k]);
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.path}
+  ogType="article"
+  schemaType="Article"
+  publishedDate="2026-01-15"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: meta.name, path: meta.path },
+  ]}
+>
+  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="eyebrow-label block mb-2">{meta.eyebrow}</span>
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        {meta.name}
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        {meta.intro}
+      </p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        Featured {meta.name}
+      </h2>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] bg-[#efedff] px-3 py-1 rounded-full">
+        {entries.length} {entries.length === 1 ? 'Guide' : 'Guides'}
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {entries.map((entry) => (
+        <a
+          href={`/${silo}/${entry.id}/`}
+          data-track-related="silo_hub_card"
+          data-track-label={entry.data.title}
+          class="surface-card surface-card-hover p-6 sm:p-7 flex flex-col justify-between group"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold uppercase tracking-wider">
+                {entry.data.category}
+              </span>
+              <span class="text-xs font-semibold text-[#6b748a]">{entry.data.readTime}</span>
+            </div>
+            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors leading-snug">
+              {entry.data.title}
+            </h3>
+            <p class="text-sm sm:text-base text-[#51596b] mt-2.5 leading-relaxed">
+              {entry.data.description}
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[#20174d]/8 flex items-center justify-between text-xs font-semibold">
+            <time datetime={entry.data.pubDate.toISOString()} class="text-[#6b748a]">
+              {entry.data.pubDate.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                timeZone: 'UTC',
+              })}
+            </time>
+            <span class="text-[#5c31f6] font-bold">Read full guide →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Explore Peer Silos -->
+    <div class="mt-14 pt-10 border-t border-[#20174d]/10">
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-5">
+        Explore Other Astrology Topics
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {peerSilos.map((peer) => (
+          <a
+            href={peer.path}
+            data-track-related="peer_silo_card"
+            data-track-label={peer.name}
+            class="surface-card surface-card-hover p-5 group"
+          >
+            <span class="block text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6] mb-1">
+              {peer.eyebrow}
+            </span>
+            <h3 class="font-editorial text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+              {peer.name} →
+            </h3>
+            <p class="text-xs sm:text-sm text-[#51596b] mt-1.5 leading-relaxed">
+              {peer.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <NewsletterModal />
+  </div>
+</BaseLayout>

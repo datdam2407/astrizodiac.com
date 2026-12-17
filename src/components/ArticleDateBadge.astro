@@ -1,0 +1,53 @@
+---
+export interface Props {
+  publishedDate?: string;
+  modifiedDate?: string;
+  author?: string;
+  align?: 'center' | 'left';
+}
+
+const {
+  publishedDate = '2026-01-15',
+  modifiedDate = new Date().toISOString().slice(0, 10),
+  author = 'AstriZodiac Editorial Team',
+  align = 'center',
+} = Astro.props;
+
+function formatReadable(iso: string): string {
+  const clean = iso.slice(0, 10);
+  const [y, m, d] = clean.split('-').map(Number);
+  if (!y || !m || !d) return clean;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+const pubIso = publishedDate.includes('T') ? publishedDate : `${publishedDate}T00:00:00Z`;
+const modIso = modifiedDate.includes('T') ? modifiedDate : `${modifiedDate}T00:00:00Z`;
+const sameDay = publishedDate.slice(0, 10) === modifiedDate.slice(0, 10);
+---
+
+<div
+  class:list={[
+    'flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#6b748a] mt-3',
+    align === 'center' ? 'justify-center' : 'justify-start',
+  ]}
+>
+  <span>By <strong class="text-[#20174d] font-semibold">{author}</strong></span>
+  <span aria-hidden="true">·</span>
+  <span>
+    Published <time datetime={pubIso} class="text-[#20174d] font-semibold">{formatReadable(publishedDate)}</time>
+  </span>
+  {!sameDay && (
+    <>
+      <span aria-hidden="true">·</span>
+      <span>
+        Updated <time datetime={modIso} class="text-[#20174d] font-semibold">{formatReadable(modifiedDate)}</time>
+      </span>
+    </>
+  )}
+</div>

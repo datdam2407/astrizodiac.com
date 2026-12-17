@@ -5,13 +5,14 @@ import { tarotToolCards } from '../data/tarot/index';
 ---
 
 <BaseLayout
-  title="Free Daily 3-Card Tarot Reading (Past, Present & Future)"
+  title="Free Daily 3-Card Tarot Reading: Past, Present, Future"
   description="Draw a free interactive 3-card Tarot spread from the full 78-card Rider-Waite 1909 deck with smooth 3D card-flip reveals for Past, Present, and Future clarity."
   canonicalPath="/daily-tarot"
   schemaType="WebApplication"
+  includeArticleSchema={true}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Daily 3-Card Tarot', path: '/daily-tarot' },
+    { name: 'Daily 3-Card Tarot', path: '/daily-tarot/' },
   ]}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
@@ -347,10 +348,12 @@ import { tarotToolCards } from '../data/tarot/index';
         revealed[slot] = true;
         document.getElementById(`card-inner-${slot}`)?.classList.add('is-flipped');
         updateReadingUI();
+        window.astriTrack?.('tool_interaction', { tool_name: 'daily_3_card_tarot', action_detail: `flip_slot_${slot + 1}` });
       });
     });
 
     document.getElementById('reveal-all-btn')?.addEventListener('click', () => {
+      window.astriTrack?.('tool_interaction', { tool_name: 'daily_3_card_tarot', action_detail: 'reveal_all' });
       [0, 1, 2].forEach((slot, delay) => {
         setTimeout(() => {
           revealed[slot] = true;

@@ -1,0 +1,40 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = true
+
+# Canonical HTTPS & host enforcement (matches Astro trailingSlash: 'always')
+[[redirects]]
+  from = "http://astrizodiac.com/*"
+  to = "https://astrizodiac.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.astrizodiac.com/*"
+  to = "https://astrizodiac.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.astrizodiac.com/*"
+  to = "https://astrizodiac.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://astrizodiac.netlify.app/*"
+  to = "https://astrizodiac.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://astrizodiac.netlify.app/*"
+  to = "https://astrizodiac.com/:splat"
+  status = 301
+  force = true

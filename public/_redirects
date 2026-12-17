@@ -11,7 +11,6 @@ http://astrizodiac.netlify.app/* https://astrizodiac.com/:splat 301!
 /archetypes /12-archetypes/ 301
 /archetype /12-archetypes/ 301
 /quiz /archetype-quiz/ 301
-/compatibility /love-compatibility/ 301
 /zodiac /zodiac-sign/ 301
 /zodiac-signs /zodiac-sign/ 301
 /angel-numbers /angel-number/ 301
@@ -21,3 +20,9 @@ http://astrizodiac.netlify.app/* https://astrizodiac.com/:splat 301!
 /modality /modalities/ 301
 /privacy /privacy-policy/ 301
 /terms /terms-and-conditions/ 301
+/terms-of-service /terms-and-conditions/ 301
+/terms-of-service/ /terms-and-conditions/ 301
+/about-us /about/ 301
+/about-us/ /about/ 301
+/contact-us /contact/ 301
+/contact-us/ /contact/ 301

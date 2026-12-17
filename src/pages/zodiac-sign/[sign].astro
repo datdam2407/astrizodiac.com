@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
@@ -50,7 +51,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`${sign.name} Zodiac Sign: Complete Guide, Decans, Traits & Love`}
+  title={`${sign.name} Zodiac Sign: Traits, Dates, Decans & Love`}
   description={`Deep ${sign.name} (${sign.dateRange}) astrology guide: 3 decans, birthstone (${extra.birthstone}), mythology, personality, love, friendship, career, money, wellness & matches.`}
   canonicalPath={`/zodiac-sign/${sign.slug}`}
   ogType="article"
@@ -65,8 +66,8 @@ const faqs = [
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Zodiac Signs', path: '/zodiac-sign' },
-    { name: sign.name, path: `/zodiac-sign/${sign.slug}` },
+    { name: 'Zodiac Signs', path: '/zodiac-sign/' },
+    { name: sign.name, path: `/zodiac-sign/${sign.slug}/` },
   ]}
 >
   <!-- Mobile-Friendly 12-Sign Quick Switcher Strip -->
@@ -113,6 +114,7 @@ const faqs = [
             {sign.name} Zodiac Sign
           </h1>
           <p class="text-[#5c31f6] font-semibold mt-1 text-base">{sign.tagline}</p>
+          <ArticleDateBadge align="left" publishedDate="2026-01-15" />
         </div>
       </div>
 

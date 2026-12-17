@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
@@ -53,7 +54,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`${archetype.title} Daily Archetype Guidance — ${daily.theme}`}
+  title={`Daily ${archetype.name} Archetype: ${daily.theme}`}
   description={`Read today's ${archetype.title} daily archetype message (${todayDate}): ${daily.theme}, affirmation, shadow alert, love & career focus, and journal prompts.`}
   canonicalPath={`/daily-archetypes/${archetype.slug}`}
   ogType="article"
@@ -67,8 +68,8 @@ const faqs = [
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Daily Archetypes', path: '/daily-archetypes' },
-    { name: archetype.title, path: `/daily-archetypes/${archetype.slug}` },
+    { name: 'Daily Archetypes', path: '/daily-archetypes/' },
+    { name: archetype.title, path: `/daily-archetypes/${archetype.slug}/` },
   ]}
 >
   <!-- Mobile-Friendly 12-Archetype Horizontal Switcher -->
@@ -116,6 +117,7 @@ const faqs = [
           <p class="text-sm sm:text-base text-[#51596b] mt-1.5">
             {archetype.tagline} · <span class="italic text-[#5c31f6] font-semibold">“{archetype.motto}”</span>
           </p>
+          <ArticleDateBadge align="left" publishedDate={new Date().toISOString().slice(0, 10)} />
         </div>
       </div>
     </div>
