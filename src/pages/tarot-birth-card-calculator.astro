@@ -6,7 +6,7 @@ import { majorArcanaCards } from '../data/tarot/index';
 import { BIRTH_CARD_PAIR_TABLE, RWS_MAJOR_BY_NUM } from '../utils/tarotBirthCard';
 
 const PUBLISHED_ISO = '2026-12-17T07:35:00Z';
-const MODIFIED_ISO = '2026-12-17T07:35:00Z';
+const MODIFIED_ISO = '2026-12-17T09:30:00Z';
 
 const majorLookup = Object.fromEntries(
   majorArcanaCards.map((c) => [
@@ -93,16 +93,16 @@ const faqs: FaqItem[] = [
     { name: 'Tarot Birth Card Calculator', path: '/tarot-birth-card-calculator/' },
   ]}
 >
-  <!-- Above-the-Fold Hero & Interactive Calculator -->
-  <section class="bg-hero-lavender pt-10 pb-14 sm:pt-14 sm:pb-16">
+  <!-- AD-SAFE-ZONE: Keep display/in-article ads at least 150px away from interactive calculator controls -->
+  <section class="bg-hero-lavender pt-10 pb-12 sm:pt-12 sm:pb-14 mb-12" data-ad-safe-zone="interactive-tool">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-8">
+      <div class="text-center max-w-3xl mx-auto mb-7">
         <span class="eyebrow-label block mb-2">1909 Rider-Waite-Smith · Mary K. Greer Method</span>
         <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
           Tarot Birth Card Calculator
         </h1>
         <p class="text-[#51596b] mt-3 text-base sm:text-lg leading-relaxed">
-          Enter your birth date below to instantly calculate your lifelong <strong>Personality Card</strong> and <strong>Soul Card</strong> from the 22 Major Arcana—100% free and private.
+          Enter your birth date to calculate your lifelong <strong>Personality Card</strong> and <strong>Soul Card</strong> from the 22 Major Arcana—free and private.
         </p>
         <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
       </div>
@@ -207,6 +207,26 @@ const faqs: FaqItem[] = [
 
           <!-- Rendered 2-Card or 3-Card Grid -->
           <div id="tbc-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+          <!-- Editorial Next-Step Bridges -->
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/12-archetypes/"
+              data-track-related="birth_card_result"
+              data-track-label="Explore the 12 Jungian Archetypes"
+              class="inline-flex items-center px-5 py-2.5 rounded-full bg-[#f5f3ff] hover:bg-[#5c31f6] text-[#5c31f6] hover:text-white font-bold text-xs sm:text-sm transition-colors"
+            >
+              Explore the 12 Jungian Archetypes →
+            </a>
+            <a
+              href="/yes-no-tarot/"
+              data-track-related="birth_card_result"
+              data-track-label="Pull a Yes/No Tarot Card"
+              class="inline-flex items-center px-5 py-2.5 rounded-full bg-white border border-[#20174d]/15 hover:border-[#5c31f6] text-[#20174d] hover:text-[#5c31f6] font-bold text-xs sm:text-sm transition-colors"
+            >
+              Pull a Yes/No Tarot Card →
+            </a>
+          </div>
         </div>
       </div>
     </div>

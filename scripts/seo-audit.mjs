@@ -87,8 +87,9 @@ const foundationWordCounts = new Map();
 const FLAGSHIP_TAROT_TOOLS = new Set([
   '/tarot-birth-card-calculator/',
   '/yes-no-tarot/',
+  '/magic-8-ball/',
 ]);
-const MIN_TAROT_TOOL_WORDS = 800;
+const MIN_TAROT_TOOL_WORDS = 850;
 const flagshipToolReport = new Map();
 
 function countMainWords(html) {
@@ -277,7 +278,7 @@ for (const file of htmlFiles) {
   // 9. Explicit scan of ALL <a href> tags (relative or absolute internal) for forbidden query params
   for (const am of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
     const aHref = am[1];
-    if ((aHref.startsWith('/') || aHref.startsWith(SITE_URL)) && /[?&](?:s1|s2|dob|card|q)=/i.test(aHref)) {
+    if ((aHref.startsWith('/') || aHref.startsWith(SITE_URL)) && /[?&](?:s1|s2|dob|card|q|mode)=/i.test(aHref)) {
       paramCompatLinks++;
       if (paramCompatLinks <= 15) {
         issues.push(`[PARAM] Parameterized internal <a href> "${aHref}" on ${route}`);

@@ -35,6 +35,7 @@ export const GET: APIRoute = async () => {
     `- [Daily 3-Card Tarot Reading](${base}/daily-tarot/): Interactive Past, Present, and Future spread using the 78-card 1909 Rider-Waite deck`,
     `- [Yes / No Tarot Oracle](${base}/yes-no-tarot/): Single-card Yes, No, or Maybe tarot draw with full 78-card lookup chart`,
     `- [Tarot Birth Card Calculator](${base}/tarot-birth-card-calculator/): Free Mary K. Greer birth-date calculator revealing your Personality and Soul cards in the 1909 Rider-Waite-Smith deck`,
+    `- [Magic 8 Ball Online](${base}/magic-8-ball/): Free 20-face oracle featuring Classic Mode and Love Mode with full 20-answer breakdown`,
     `- [Past Lover Tarot Reading](${base}/past-lover-tarot-reading/): Major Arcana love closure spread`,
     `- [Mysterious Lover Tarot Reading](${base}/mysterious-lover-tarot-reading/): Major Arcana secret admirer spread`,
     `- [Zodiac Love Compatibility Calculator](${base}/love-compatibility/): All 144 sign combinations with 6-dimension chemistry, communication, conflict, and aspect breakdown`,

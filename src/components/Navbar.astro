@@ -187,7 +187,8 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
               currentPath.startsWith('/tarot-card-meanings') ||
               currentPath === '/daily-tarot' ||
               currentPath === '/yes-no-tarot' ||
-              currentPath === '/tarot-birth-card-calculator'
+              currentPath === '/tarot-birth-card-calculator' ||
+              currentPath === '/magic-8-ball'
                 ? 'text-[#5c31f6] bg-[#ebecff]/60'
                 : 'text-[#20174d] hover:text-[#5c31f6] hover:bg-[#ebecff]/40',
             ]}
@@ -204,6 +205,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
               <a href="/daily-tarot/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Daily 3-Card Tarot</a>
               <a href="/yes-no-tarot/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Yes / No Tarot</a>
               <a href="/tarot-birth-card-calculator/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Tarot Birth Card Calculator</a>
+              <a href="/magic-8-ball/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Magic 8 Ball Online</a>
               <a href="/past-lover-tarot-reading/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Past Lover Tarot</a>
               <a href="/mysterious-lover-tarot-reading/" class="px-3 py-2 rounded-lg text-sm font-medium text-[#20174d] hover:bg-[#ebecff]/60 hover:text-[#5c31f6]">Mysterious Lover Tarot</a>
             </div>
@@ -356,6 +358,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
                     <a href="/daily-tarot/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Daily 3-Card Tarot</a>
                     <a href="/yes-no-tarot/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Yes / No Tarot</a>
                     <a href="/tarot-birth-card-calculator/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Tarot Birth Card Calculator</a>
+                    <a href="/magic-8-ball/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Magic 8 Ball Online</a>
                     <a href="/past-lover-tarot-reading/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Past Lover Tarot</a>
                     <a href="/mysterious-lover-tarot-reading/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">Mysterious Lover Tarot</a>
                     <a href="/tarot-cheat-sheet/" class="flex items-center min-h-[40px] px-3 rounded-lg text-[#20174d] hover:bg-[#f5f3ff]">78-Card Cheat Sheet</a>

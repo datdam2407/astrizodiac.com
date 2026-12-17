@@ -5,7 +5,14 @@ import SeoFaqSection from '../components/SeoFaqSection.astro';
 import { tarotToolCards, tarotBySuit, SUIT_META } from '../data/tarot/index';
 
 const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
-const MODIFIED_ISO = '2026-12-17T07:35:00Z';
+const MODIFIED_ISO = '2026-12-17T09:30:00Z';
+
+const sampleQuestions = [
+  { label: 'Love', text: 'Are my feelings for them reciprocated right now?' },
+  { label: 'Ex / Reconciliation', text: 'Would reaching out to my ex bring healthy closure or renewal?' },
+  { label: 'Career', text: 'Is this month a supportive window to pitch or apply for a new role?' },
+  { label: 'Big Decision', text: 'Is saying yes to this opportunity aligned with my long-term peace?' },
+];
 
 const questionExamples = [
   {
@@ -81,8 +88,8 @@ const faqs: FaqItem[] = [
     { name: 'Yes / No Tarot', path: '/yes-no-tarot/' },
   ]}
 >
-  <!-- Compact Above-the-Fold Hero + Interactive 1-Card Oracle -->
-  <section class="bg-hero-lavender pt-10 pb-12 sm:pt-12 sm:pb-14">
+  <!-- AD-SAFE-ZONE: Keep display/in-article ads at least 150px away from interactive tool controls -->
+  <section class="bg-hero-lavender pt-10 pb-12 sm:pt-12 sm:pb-14 mb-12" data-ad-safe-zone="interactive-tool">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-7">
         <span class="eyebrow-label block mb-2">Instant 78-Card 1909 Rider-Waite Oracle</span>
@@ -90,16 +97,16 @@ const faqs: FaqItem[] = [
           Yes or No Tarot Reading
         </h1>
         <p class="text-[#51596b] mt-3 text-base sm:text-lg leading-relaxed">
-          Focus on one clear yes-or-no question, choose whether to include reversed cards, and pull a card for your instant verdict.
+          Focus on one clear yes-or-no question, toggle reversed cards if desired, and draw 1 card for an instant verdict.
         </p>
         <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
       </div>
 
       <div class="surface-card p-5 sm:p-8 border border-[#5c31f6]/12">
-        <!-- Question Input + Reversed Toggle + Quick Draw -->
+        <!-- Question Input + 4 One-Click Sample Questions + Reversed Toggle + Quick Draw -->
         <div class="max-w-2xl mx-auto mb-7 space-y-4">
-          <div>
-            <label for="yesno-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
+          <div class="space-y-2.5">
+            <label for="yesno-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d]">
               Your Question (Optional &amp; Private — Never Stored)
             </label>
             <input
@@ -108,6 +115,19 @@ const faqs: FaqItem[] = [
               placeholder="e.g., Is this month a supportive time to take this creative leap?"
               class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
             />
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Sample prompts:</span>
+              {sampleQuestions.map((sq) => (
+                <button
+                  type="button"
+                  data-yesno-sample={sq.text}
+                  data-yesno-label={sq.label}
+                  class="yesno-sample-btn px-3 py-1.5 rounded-full bg-[#f5f3ff] hover:bg-[#ebecff] border border-[#5c31f6]/15 text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors cursor-pointer"
+                >
+                  {sq.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -186,19 +206,31 @@ const faqs: FaqItem[] = [
                 <strong>Actionable Guidance:</strong> <span id="yesno-advice"></span>
               </div>
 
-              <div class="pt-2 flex flex-wrap items-center gap-4">
-                <button id="yesno-again-btn" type="button" class="btn-cta-gradient px-6 py-3 text-sm cursor-pointer border-0">
-                  Ask Another Question ↻
-                </button>
-                <a
-                  id="yesno-card-link"
-                  href="/tarot-card-meanings/"
-                  data-track-related="yes_no_result"
-                  data-track-label="Explore Full Card Meaning"
-                  class="text-sm font-bold text-[#5c31f6] hover:underline"
-                >
-                  Explore Full Card Meaning →
-                </a>
+              <div class="pt-2 space-y-3">
+                <div>
+                  <button id="yesno-again-btn" type="button" class="btn-cta-gradient px-6 py-3 text-sm cursor-pointer border-0">
+                    Ask Another Question ↻
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a
+                    id="yesno-card-link"
+                    href="/tarot-card-meanings/"
+                    data-track-related="yes_no_result"
+                    data-track-label="Read Full Card Meaning"
+                    class="inline-flex items-center px-4 py-2 rounded-full bg-[#efedff] hover:bg-[#5c31f6] text-[#5c31f6] hover:text-white text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    Read Full Card Meaning →
+                  </a>
+                  <a
+                    href="/tarot-birth-card-calculator/"
+                    data-track-related="yes_no_result"
+                    data-track-label="Check Your Tarot Birth Cards"
+                    class="inline-flex items-center px-4 py-2 rounded-full bg-white border border-[#20174d]/15 hover:border-[#5c31f6] text-[#20174d] hover:text-[#5c31f6] text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    Check Your Tarot Birth Cards →
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -454,7 +486,8 @@ const faqs: FaqItem[] = [
       const linkEl = document.getElementById('yesno-card-link');
       if (linkEl) {
         linkEl.setAttribute('href', `/tarot-card-meanings/${card.slug}/`);
-        linkEl.setAttribute('data-track-label', card.name);
+        linkEl.setAttribute('data-track-label', `Read Full ${card.name} Meaning`);
+        linkEl.textContent = `Read Full ${card.name} Meaning →`;
       }
 
       if (cardFront) {
@@ -495,6 +528,21 @@ const faqs: FaqItem[] = [
 
     document.querySelectorAll('.yesno-pick').forEach((btn) => {
       btn.addEventListener('click', () => revealCard('card_draw'));
+    });
+
+    document.querySelectorAll('.yesno-sample-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-yesno-sample') || '';
+        const label = btn.getAttribute('data-yesno-label') || 'sample';
+        if (questionInput && 'value' in questionInput) {
+          questionInput.value = prompt;
+          questionInput.focus();
+        }
+        window.astriTrack?.('tool_interaction', {
+          tool_name: 'yes_no_tarot',
+          action_detail: `sample_prompt:${label.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+        });
+      });
     });
 
     quickDrawBtn?.addEventListener('click', () => revealCard('quick_draw'));

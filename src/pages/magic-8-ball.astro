@@ -1,0 +1,516 @@
+---
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+
+const PUBLISHED_ISO = '2026-12-17T09:30:00Z';
+const MODIFIED_ISO = '2026-12-17T09:30:00Z';
+
+interface OracleAnswer {
+  text: string;
+  polarity: 'Affirmative' | 'Non-Committal' | 'Negative';
+  shortBadge: 'YES' | 'MAYBE' | 'NO';
+  note: string;
+}
+
+const classicAnswers: OracleAnswer[] = [
+  // 10 Affirmative (50%)
+  { text: 'It is certain.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Clear alignment—move forward with steady confidence.' },
+  { text: 'It is decidedly so.', polarity: 'Affirmative', shortBadge: 'YES', note: 'The momentum is already leaning in your favor.' },
+  { text: 'Without a doubt.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Trust your preparation and take the next concrete step.' },
+  { text: 'Yes, definitely.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Strong green light—avoid overthinking what is already clear.' },
+  { text: 'You may rely on it.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Grounded conditions support a dependable outcome.' },
+  { text: 'As I see it, yes.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Your perspective and current timing line up well.' },
+  { text: 'Most likely.', polarity: 'Affirmative', shortBadge: 'YES', note: 'The odds tilt strongly positive if you stay consistent.' },
+  { text: 'Outlook good.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Encouraging signals ahead—keep showing up.' },
+  { text: 'Yes.', polarity: 'Affirmative', shortBadge: 'YES', note: 'A simple, direct affirmation for your question.' },
+  { text: 'Signs point to yes.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Notice the small confirmations already appearing around you.' },
+  // 5 Non-Committal (25%)
+  { text: 'Reply hazy, try again.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Not every fact is visible yet—give the situation room to settle.' },
+  { text: 'Ask again later.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Timing is still shifting; revisit once the dust clears.' },
+  { text: 'Better not tell you now.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Keeping an open mind protects you from rushing.' },
+  { text: 'Cannot predict now.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Too many moving variables remain in play today.' },
+  { text: 'Concentrate and ask again.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Narrow your prompt to one clear choice you control.' },
+  // 5 Negative (25%)
+  { text: 'Don’t count on it.', polarity: 'Negative', shortBadge: 'NO', note: 'Build a Plan B instead of leaning on this single hope.' },
+  { text: 'My reply is no.', polarity: 'Negative', shortBadge: 'NO', note: 'A direct pause—redirect your energy toward a stronger fit.' },
+  { text: 'My sources say no.', polarity: 'Negative', shortBadge: 'NO', note: 'Look closely at the practical warning signs in front of you.' },
+  { text: 'Outlook not so good.', polarity: 'Negative', shortBadge: 'NO', note: 'Current friction suggests waiting or renegotiating terms.' },
+  { text: 'Very doubtful.', polarity: 'Negative', shortBadge: 'NO', note: 'Protect your time and explore an alternative path.' },
+];
+
+const loveAnswers: OracleAnswer[] = [
+  // 10 Affirmative (50%)
+  { text: 'Their heart is open to you.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Warm curiosity and emotional receptivity are present.' },
+  { text: 'Yes — reach out warmly.', polarity: 'Affirmative', shortBadge: 'YES', note: 'An honest, low-pressure message can open a great conversation.' },
+  { text: 'Mutual spark is real.', polarity: 'Affirmative', shortBadge: 'YES', note: 'What you sense is not one-sided—stay authentic.' },
+  { text: 'Timing favors romance.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Conditions are gentle and supportive for taking a step closer.' },
+  { text: 'A sweet yes.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Let yourself enjoy the momentum without over-editing every word.' },
+  { text: 'They think of you fondly.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Your presence leaves a lasting, comforting impression.' },
+  { text: 'Worth giving a real chance.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Stay curious and see how their actions match their words.' },
+  { text: 'Love signs point to yes.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Shared values and attraction are quietly aligning.' },
+  { text: 'Honesty brings you closer.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Saying what you truly feel deepens trust right now.' },
+  { text: 'Yes — trust the chemistry.', polarity: 'Affirmative', shortBadge: 'YES', note: 'Follow the connection while keeping healthy self-respect.' },
+  // 5 Non-Committal (25%)
+  { text: 'Mixed signals — slow down.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Give them space to show consistent effort before deciding.' },
+  { text: 'Timing needs patience.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Feelings may be real, even if schedules or readiness lag behind.' },
+  { text: 'Ask for clarity directly.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Guessing creates anxiety; a gentle conversation answers more.' },
+  { text: 'Hearts are still deciding.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Keep living your full life while things unfold naturally.' },
+  { text: 'Look at actions, not texts.', polarity: 'Non-Committal', shortBadge: 'MAYBE', note: 'Watch what happens over the next two weeks before committing.' },
+  // 5 Negative (25%)
+  { text: 'Protect your heart here.', polarity: 'Negative', shortBadge: 'NO', note: 'Mixed investment is costing you more peace than it returns.' },
+  { text: 'Not the right match now.', polarity: 'Negative', shortBadge: 'NO', note: 'Stepping back frees space for someone who meets you halfway.' },
+  { text: 'Let this chapter rest.', polarity: 'Negative', shortBadge: 'NO', note: 'Nostalgia is louder than real compatibility right now.' },
+  { text: 'Don’t chase what’s distant.', polarity: 'Negative', shortBadge: 'NO', note: 'Reciprocity matters—match their level of effort instead.' },
+  { text: 'Unlikely — choose yourself.', polarity: 'Negative', shortBadge: 'NO', note: 'Honor your boundaries and pour that energy back into your joy.' },
+];
+
+const samplePrompts = [
+  { label: 'Love', text: 'Are they genuinely interested in taking things further with me?' },
+  { label: 'Ex / Text', text: 'Should I reach out to reconnect this week?' },
+  { label: 'Career', text: 'Is now a good moment to negotiate or apply for this new role?' },
+  { label: 'Big Decision', text: 'Will saying yes to this opportunity bring positive momentum?' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'How many answers are inside a classic Magic 8 Ball?',
+    answer:
+      'A classic 20-sided oracle icosahedron contains exactly 20 distinct responses: 10 affirmative answers (50%), 5 non-committal or neutral answers (25%), and 5 negative answers (25%). Our Classic Mode preserves this exact 10/5/5 probability distribution.',
+  },
+  {
+    question: 'What is the difference between Classic Mode and Love Mode?',
+    answer:
+      'Classic Mode uses the timeless 20 general Yes/No/Maybe phrases ideal for everyday choices, career timing, or playful tie-breakers. Love Mode keeps the exact same 10 affirmative / 5 neutral / 5 cautious ratio, rewritten specifically for dating, crushes, communication, and relationship clarity.',
+  },
+  {
+    question: 'Is this online Magic 8 Ball truly random?',
+    answer:
+      'Yes. Each shake selects uniformly across all 20 faces in your chosen mode inside your browser—with zero page reloads, zero tracking of your typed question, and no hidden bias toward a specific answer.',
+  },
+  {
+    question: 'When should I switch from Magic 8 Ball to Yes or No Tarot?',
+    answer:
+      'Magic 8 Ball is ideal for a fast gut-check when you want an instant lighthearted nudge. When you want to understand why an answer leans Yes, No, or Maybe—including timing, emotional themes, and next steps—follow up with a 1-card Yes or No Tarot pull.',
+  },
+  {
+    question: 'Can I use the Magic 8 Ball for serious medical, legal, or financial choices?',
+    answer:
+      'No. Like horoscopes and tarot, an online Magic 8 Ball is built for self-reflection, brainstorming, and entertainment. Always rely on qualified professionals and verified facts for health, legal, or major financial decisions.',
+  },
+];
+---
+
+<BaseLayout
+  title="Magic 8 Ball Online: Free Classic & Love Oracle"
+  description="Ask a yes-or-no question and shake our free Magic 8 Ball online in Classic Mode or Love Mode for an instant 20-face answer, probability guide, and tarot follow-up."
+  canonicalPath="/magic-8-ball/"
+  schemaType="WebApplication"
+  webAppName="AstriZodiac Magic 8 Ball Online"
+  includeArticleSchema={true}
+  publishedDate={PUBLISHED_ISO}
+  modifiedDate={MODIFIED_ISO}
+  keywords={[
+    'magic 8 ball online',
+    'free magic 8 ball',
+    'love magic 8 ball',
+    'yes or no oracle',
+    '20 magic 8 ball answers',
+  ]}
+  faqs={faqs}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Magic 8 Ball Online', path: '/magic-8-ball/' },
+  ]}
+>
+  <!-- Interactive Ad-Safe Zone: Above-the-Fold Oracle (margin-bottom >= 48px buffer before editorial guide) -->
+  <!-- AD-SAFE-ZONE: Do not place display/in-article ads within 150px of interactive buttons -->
+  <section class="bg-hero-lavender pt-10 pb-12 sm:pt-12 sm:pb-14 mb-12" data-ad-safe-zone="interactive-tool">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <span class="eyebrow-label block mb-2">Free 20-Face Celestial Oracle</span>
+        <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+          Magic 8 Ball Online
+        </h1>
+        <p class="text-[#51596b] mt-2.5 text-base sm:text-lg leading-relaxed">
+          Switch between Classic and Love modes, focus on one yes-or-no question, and shake the orb for an instant answer.
+        </p>
+        <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
+      </div>
+
+      <div class="surface-card p-5 sm:p-8 border border-[#5c31f6]/12">
+        <!-- Mode Switcher (Buttons only — zero ?mode= links) -->
+        <div class="flex items-center justify-center gap-2.5 mb-6" role="group" aria-label="Oracle mode switcher">
+          <button
+            type="button"
+            id="m8b-mode-classic"
+            data-mode="classic"
+            aria-pressed="true"
+            class="m8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#5c31f6] text-white shadow-xs transition-all cursor-pointer border border-transparent"
+          >
+            ✦ Classic Mode (20 Faces)
+          </button>
+          <button
+            type="button"
+            id="m8b-mode-love"
+            data-mode="love"
+            aria-pressed="false"
+            class="m8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#f5f3ff] text-[#20174d] hover:border-[#5c31f6] transition-all cursor-pointer border border-[#5c31f6]/18"
+          >
+            💖 Love Mode (20 Faces)
+          </button>
+        </div>
+
+        <!-- Optional Question Input + 4 One-Click Sample Questions -->
+        <div class="max-w-2xl mx-auto mb-7 space-y-3">
+          <label for="m8b-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d]">
+            Your Yes-or-No Question (Optional &amp; Private)
+          </label>
+          <input
+            id="m8b-question"
+            type="text"
+            placeholder="e.g., Should I say yes to this new opportunity?"
+            class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
+          />
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Try a prompt:</span>
+            {samplePrompts.map((p) => (
+              <button
+                type="button"
+                data-sample-question={p.text}
+                data-sample-label={p.label}
+                class="m8b-sample-btn px-3 py-1.5 rounded-full bg-[#f5f3ff] hover:bg-[#ebecff] border border-[#5c31f6]/15 text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors cursor-pointer"
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Original AstriZodiac Celestial Mystic Orb (Fixed dimensions for CLS = 0) -->
+        <div class="flex flex-col items-center">
+          <button
+            type="button"
+            id="m8b-orb-btn"
+            aria-label="Shake the celestial oracle orb to reveal your answer"
+            class="group relative w-[240px] h-[240px] sm:w-[272px] sm:h-[272px] rounded-full cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5c31f6]/40 border-0 bg-transparent p-0"
+          >
+            <!-- Outer Celestial Halo & Deep Indigo Sphere -->
+            <div
+              id="m8b-orb-shell"
+              class="w-full h-full rounded-full relative flex items-center justify-center shadow-[0_20px_50px_rgba(8,26,68,0.34)] transition-transform duration-300 group-hover:scale-[1.02]"
+              style="background: radial-gradient(circle at 32% 26%, #4535a8 0%, #1d164c 42%, #09102d 82%, #050819 100%);"
+            >
+              <!-- Decorative Golden Orbit Ring SVG (Original AstriZodiac Artwork) -->
+              <svg viewBox="0 0 280 280" class="pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
+                <circle cx="140" cy="140" r="131" stroke="#f3d485" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6" />
+                <circle cx="140" cy="140" r="82" stroke="#bf8cfe" stroke-opacity="0.32" stroke-width="1" />
+                <path d="M140 16l2.4 7.6 7.6 2.4-7.6 2.4-2.4 7.6-2.4-7.6-7.6-2.4 7.6-2.4 2.4-7.6Z" fill="#f3d485" fill-opacity="0.85" />
+                <circle cx="52" cy="74" r="2.2" fill="#f3d485" fill-opacity="0.7" />
+                <circle cx="228" cy="204" r="2.4" fill="#bf8cfe" fill-opacity="0.75" />
+                <path d="M222 62a11 11 0 1 0 10 18 8.5 8.5 0 1 1-10-18Z" fill="#f3d485" fill-opacity="0.6" />
+              </svg>
+
+              <!-- Inner Mystic Aperture Window -->
+              <div
+                class="w-[144px] h-[144px] sm:w-[162px] sm:h-[162px] rounded-full flex items-center justify-center p-4 text-center border-2 border-[#bf8cfe]/35 shadow-inner"
+                style="background: radial-gradient(circle at 50% 40%, #241d66 0%, #0b1236 80%);"
+              >
+                <div id="m8b-window-content" class="transition-all duration-300">
+                  <span class="block font-editorial text-4xl sm:text-5xl font-bold text-[#f7df99] leading-none">8</span>
+                  <span class="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#d4b3ff] mt-2">
+                    Tap to Shake
+                  </span>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              id="m8b-shake-btn"
+              class="btn-cta-gradient px-7 py-3 text-sm sm:text-base cursor-pointer border-0"
+            >
+              Shake the Oracle Orb ✦
+            </button>
+            <button
+              type="button"
+              id="m8b-reset-btn"
+              class="hidden px-5 py-3 rounded-full bg-[#f4f5fb] hover:bg-[#ebecff] text-[#20174d] font-semibold text-sm transition-colors cursor-pointer border border-[#20174d]/10"
+            >
+              Ask Again ↻
+            </button>
+          </div>
+        </div>
+
+        <!-- Accessible Live Result Breakdown + 2 Editorial Bridge Links -->
+        <div id="m8b-result-card" class="hidden mt-7 pt-6 border-t border-[#20174d]/10 text-center space-y-4" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span id="m8b-polarity-badge" class="px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider"></span>
+            <span id="m8b-mode-label" class="text-xs font-semibold text-[#6b748a]"></span>
+          </div>
+          <p id="m8b-question-echo" class="hidden text-xs italic text-[#6b748a]"></p>
+          <h2 id="m8b-answer-title" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]"></h2>
+          <p id="m8b-answer-note" class="text-sm sm:text-base text-[#51596b] max-w-xl mx-auto leading-relaxed"></p>
+
+          <!-- 2 Editorial Bridge Links (tracked with related_post_click) -->
+          <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="/yes-no-tarot/"
+              data-track-related="magic_8_ball_result"
+              data-track-label="Want Deeper Clarity? Pull a Yes/No Tarot Card"
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#efedff] hover:bg-[#5c31f6] text-[#5c31f6] hover:text-white font-bold text-xs sm:text-sm transition-colors"
+            >
+              Want Deeper Clarity? Pull a Yes/No Tarot Card →
+            </a>
+            <a
+              href="/love-compatibility/"
+              data-track-related="magic_8_ball_result"
+              data-track-label="Check Your Zodiac Compatibility"
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-white border border-[#20174d]/15 hover:border-[#5c31f6] text-[#20174d] hover:text-[#5c31f6] font-bold text-xs sm:text-sm transition-colors"
+            >
+              Check Your Zodiac Compatibility →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep Static Editorial Guide Below Interactive Tool (Googlebot & AdSense Compliant) -->
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-10">
+    <!-- 1. History & 20-Sided Probability Mechanics -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <span class="eyebrow-label block">How It Works</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        The 20-Sided Oracle Tradition &amp; Exact Odds
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        The modern 20-answer fortune orb grew out of a mid-20th-century parlor novelty inspired by clairvoyant slate-writing devices. Inside a liquid-filled sphere floats a <strong class="text-[#20174d]">20-sided die (an icosahedron)</strong> printed with twenty short replies. What makes the design timeless—and psychologically satisfying—is its balanced probability distribution rather than a simple 50/50 coin flip.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        Half of the twenty facets (<strong class="text-[#20174d]">10 faces, or 50%</strong>) deliver an affirmative green light, a quarter (<strong class="text-[#20174d]">5 faces, or 25%</strong>) offer a non-committal pause inviting patience, and the final quarter (<strong class="text-[#20174d]">5 faces, or 25%</strong>) express clear caution or a firm no. That 50 / 25 / 25 blend mirrors real-life decision-making: many ideas are worth testing, some need better timing, and a handful deserve an honest boundary. Our <strong class="text-[#20174d]">Love Mode</strong> keeps that exact same 10 / 5 / 5 structure while tailoring all twenty messages to dating, emotional reciprocity, and relationship pacing.
+      </p>
+    </section>
+
+    <!-- 2. Complete 20 Classic Answers Reference Table -->
+    <section class="surface-card p-6 sm:p-8 space-y-4">
+      <div>
+        <span class="eyebrow-label block mb-1">All 20 Responses</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Complete List of 20 Classic Magic 8 Ball Answers
+        </h2>
+        <p class="text-sm text-[#51596b] mt-1.5">
+          Every face in Classic Mode grouped by polarity—10 Affirmative (50%), 5 Non-Committal (25%), and 5 Negative (25%).
+        </p>
+      </div>
+
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[640px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+              <th class="py-3 pr-3 font-bold">#</th>
+              <th class="py-3 px-3 font-bold">Classic Answer</th>
+              <th class="py-3 px-3 font-bold">Category</th>
+              <th class="py-3 pl-4 font-bold">Reflective Meaning</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+            {classicAnswers.map((item, idx) => (
+              <tr class="align-top hover:bg-[#f9f8ff] transition-colors">
+                <td class="py-2.5 pr-3 text-xs font-bold text-[#6b748a] tabular-nums">{idx + 1}</td>
+                <td class="py-2.5 px-3 font-semibold text-[#20174d] whitespace-nowrap">{item.text}</td>
+                <td class="py-2.5 px-3 whitespace-nowrap">
+                  <span
+                    class:list={[
+                      'inline-block text-xs font-bold px-2.5 py-0.5 rounded-full',
+                      item.shortBadge === 'YES'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : item.shortBadge === 'NO'
+                        ? 'bg-rose-100 text-rose-800'
+                        : 'bg-amber-100 text-amber-800',
+                    ]}
+                  >
+                    {item.polarity}
+                  </span>
+                </td>
+                <td class="py-2.5 pl-4 leading-relaxed">{item.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Combining Magic 8 Ball With Tarot & Astrology -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <span class="eyebrow-label block">Smart Reflection Workflow</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        How to Pair Magic 8 Ball With Yes/No Tarot for Better Decisions
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        The most revealing moment in any Magic 8 Ball shake happens in the half-second <em>after</em> the answer appears: notice whether you feel instant relief or sudden disappointment. Psychologists call this intuitive feedback—when an external prompt breaks analysis paralysis, your real preference surfaces immediately.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        Use a two-step rhythm when a choice genuinely matters. Start with a quick shake here to break mental gridlock, then open our <a href="/yes-no-tarot/" data-track-related="magic_8_ball_guide" data-track-label="Yes or No Tarot" class="text-[#5c31f6] font-semibold hover:underline">Free Yes or No Tarot Reading</a> to uncover the underlying symbolism, timing, and practical advice behind that answer. For big-picture self-awareness, explore your lifelong cards with our <a href="/tarot-birth-card-calculator/" data-track-related="magic_8_ball_guide" data-track-label="Tarot Birth Card Calculator" class="text-[#5c31f6] font-semibold hover:underline">Tarot Birth Card Calculator</a>, check relational chemistry in our <a href="/love-compatibility/" data-track-related="magic_8_ball_guide" data-track-label="Zodiac Love Compatibility" class="text-[#5c31f6] font-semibold hover:underline">Love Compatibility Calculator</a>, or read your <a href="/horoscope/" class="text-[#5c31f6] font-semibold hover:underline">Daily Horoscope</a>.
+      </p>
+    </section>
+
+    <!-- 4. 5-Question FAQ Section -->
+    <SeoFaqSection title="Magic 8 Ball Online FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
+
+    <!-- 5. Independent Trademark Disclaimer -->
+    <aside class="rounded-xl bg-[#f8f9fc] border border-[#20174d]/10 p-5 text-xs sm:text-sm text-[#6b748a] leading-relaxed">
+      <strong class="text-[#20174d]">Trademark &amp; Entertainment Disclaimer:</strong> AstriZodiac’s Magic 8 Ball Online is an independent digital self-reflection and entertainment tool created solely by AstriZodiac. It is not affiliated with, endorsed by, or sponsored by Mattel, Inc., owner of the registered Magic 8 Ball® trademark. For more details, please read our <a href="/disclaimer/" class="text-[#5c31f6] font-semibold hover:underline">Disclaimer</a>.
+    </aside>
+  </article>
+
+  <style>
+    @keyframes m8b-shake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      20% { transform: translate3d(-7px, -4px, 0) rotate(-3deg); }
+      40% { transform: translate3d(7px, 4px, 0) rotate(3deg); }
+      60% { transform: translate3d(-6px, 3px, 0) rotate(-2deg); }
+      80% { transform: translate3d(5px, -3px, 0) rotate(2deg); }
+    }
+    .m8b-shaking {
+      animation: m8b-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+  </style>
+
+  <script define:vars={{ classicAnswers, loveAnswers }}>
+    let currentMode = 'classic';
+    let isShaking = false;
+
+    const classicBtn = document.getElementById('m8b-mode-classic');
+    const loveBtn = document.getElementById('m8b-mode-love');
+    const questionInput = document.getElementById('m8b-question');
+    const orbBtn = document.getElementById('m8b-orb-btn');
+    const orbShell = document.getElementById('m8b-orb-shell');
+    const windowContent = document.getElementById('m8b-window-content');
+    const shakeBtn = document.getElementById('m8b-shake-btn');
+    const resetBtn = document.getElementById('m8b-reset-btn');
+    const resultCard = document.getElementById('m8b-result-card');
+    const badgeEl = document.getElementById('m8b-polarity-badge');
+    const modeLabelEl = document.getElementById('m8b-mode-label');
+    const echoEl = document.getElementById('m8b-question-echo');
+    const titleEl = document.getElementById('m8b-answer-title');
+    const noteEl = document.getElementById('m8b-answer-note');
+
+    function setMode(mode) {
+      currentMode = mode;
+      [classicBtn, loveBtn].forEach((btn) => {
+        if (!btn) return;
+        const active = btn.getAttribute('data-mode') === mode;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'm8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#5c31f6] text-white shadow-xs transition-all cursor-pointer border border-transparent'
+          : 'm8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#f5f3ff] text-[#20174d] hover:border-[#5c31f6] transition-all cursor-pointer border border-[#5c31f6]/18';
+      });
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'magic_8_ball',
+        action_detail: `mode_${mode}`,
+      });
+    }
+
+    function shakeOrb(trigger) {
+      if (isShaking) return;
+      isShaking = true;
+      const pool = currentMode === 'love' ? loveAnswers : classicAnswers;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+
+      orbShell?.classList.remove('m8b-shaking');
+      void orbShell?.offsetWidth;
+      orbShell?.classList.add('m8b-shaking');
+
+      if (windowContent) {
+        windowContent.innerHTML =
+          '<span class="block text-xs font-bold uppercase tracking-[0.16em] text-[#f7df99]">Shaking...</span>';
+      }
+
+      setTimeout(() => {
+        orbShell?.classList.remove('m8b-shaking');
+        if (windowContent) {
+          windowContent.innerHTML = `
+            <span class="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#f7df99] mb-1">${pick.shortBadge}</span>
+            <span class="block font-editorial text-sm sm:text-base font-bold text-white leading-snug">${pick.text}</span>
+          `;
+        }
+
+        if (badgeEl) {
+          badgeEl.textContent = `${pick.shortBadge} · ${pick.polarity}`;
+          badgeEl.className = 'px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider ';
+          if (pick.shortBadge === 'YES') badgeEl.className += 'bg-emerald-100 text-emerald-800';
+          else if (pick.shortBadge === 'NO') badgeEl.className += 'bg-rose-100 text-rose-800';
+          else badgeEl.className += 'bg-amber-100 text-amber-800';
+        }
+
+        if (modeLabelEl) {
+          modeLabelEl.textContent = currentMode === 'love' ? 'Love Mode · 20 Faces' : 'Classic Mode · 20 Faces';
+        }
+
+        const qVal = questionInput && 'value' in questionInput ? String(questionInput.value).trim() : '';
+        if (echoEl) {
+          if (qVal) {
+            echoEl.textContent = `For your question: “${qVal}”`;
+            echoEl.classList.remove('hidden');
+          } else {
+            echoEl.classList.add('hidden');
+          }
+        }
+
+        if (titleEl) titleEl.textContent = pick.text;
+        if (noteEl) noteEl.textContent = pick.note;
+
+        resultCard?.classList.remove('hidden');
+        resetBtn?.classList.remove('hidden');
+        isShaking = false;
+
+        window.astriTrack?.('tool_interaction', {
+          tool_name: 'magic_8_ball',
+          action_detail: `${trigger}:${currentMode}:${pick.shortBadge.toLowerCase()}`,
+        });
+      }, 420);
+    }
+
+    function resetOrb() {
+      if (windowContent) {
+        windowContent.innerHTML = `
+          <span class="block font-editorial text-4xl sm:text-5xl font-bold text-[#f7df99] leading-none">8</span>
+          <span class="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#d4b3ff] mt-2">Tap to Shake</span>
+        `;
+      }
+      resultCard?.classList.add('hidden');
+      resetBtn?.classList.add('hidden');
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'magic_8_ball',
+        action_detail: 'reset',
+      });
+    }
+
+    classicBtn?.addEventListener('click', () => setMode('classic'));
+    loveBtn?.addEventListener('click', () => setMode('love'));
+    orbBtn?.addEventListener('click', () => shakeOrb('orb_tap'));
+    shakeBtn?.addEventListener('click', () => shakeOrb('button_shake'));
+    resetBtn?.addEventListener('click', resetOrb);
+
+    document.querySelectorAll('.m8b-sample-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-sample-question') || '';
+        const label = btn.getAttribute('data-sample-label') || 'sample';
+        if (questionInput && 'value' in questionInput) {
+          questionInput.value = prompt;
+          questionInput.focus();
+        }
+        if (label === 'Love' || label === 'Ex / Text') {
+          setMode('love');
+        }
+        window.astriTrack?.('tool_interaction', {
+          tool_name: 'magic_8_ball',
+          action_detail: `sample_prompt:${label.toLowerCase().replace(/\s+/g, '_')}`,
+        });
+      });
+    });
+  </script>
+</BaseLayout>
