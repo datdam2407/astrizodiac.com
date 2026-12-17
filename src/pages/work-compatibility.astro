@@ -1,14 +1,93 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
 import CompatibilityCalculator from '../components/CompatibilityCalculator.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+
+const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
+const MODIFIED_ISO = '2026-12-17T06:55:00Z';
+
+const elementWorkTable = [
+  {
+    element: 'Fire',
+    signs: [
+      { name: 'Aries', slug: 'aries' },
+      { name: 'Leo', slug: 'leo' },
+      { name: 'Sagittarius', slug: 'sagittarius' },
+    ],
+    leadership: 'Visionary, decisive, high-energy; rallies teams around bold targets',
+    superpower: 'Launching initiatives, pitching ideas, breaking through hesitation',
+    watchOut: 'Rushing past operational details or growing impatient with slow consensus',
+  },
+  {
+    element: 'Earth',
+    signs: [
+      { name: 'Taurus', slug: 'taurus' },
+      { name: 'Virgo', slug: 'virgo' },
+      { name: 'Capricorn', slug: 'capricorn' },
+    ],
+    leadership: 'Steady, structured, results-driven; leads by reliability and high standards',
+    superpower: 'Turning concepts into budgets, repeatable workflows, and finished deliverables',
+    watchOut: 'Resisting sudden pivots or micromanaging teammates who work intuitively',
+  },
+  {
+    element: 'Air',
+    signs: [
+      { name: 'Gemini', slug: 'gemini' },
+      { name: 'Libra', slug: 'libra' },
+      { name: 'Aquarius', slug: 'aquarius' },
+    ],
+    leadership: 'Collaborative, analytical, diplomatic; connects ideas and stakeholders',
+    superpower: 'Strategy, communication, cross-functional mediation, innovative systems thinking',
+    watchOut: 'Endless brainstorming without a clear owner or disconnecting from team morale',
+  },
+  {
+    element: 'Water',
+    signs: [
+      { name: 'Cancer', slug: 'cancer' },
+      { name: 'Scorpio', slug: 'scorpio' },
+      { name: 'Pisces', slug: 'pisces' },
+    ],
+    leadership: 'Empathic, intuitive, fiercely protective of team trust and mission depth',
+    superpower: 'Reading unspoken dynamics, long-term loyalty, creative storytelling, crisis poise',
+    watchOut: 'Taking blunt feedback personally or holding back concerns until tension builds',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Which zodiac signs make the strongest co-founders or business partners?',
+    answer:
+      'High-performing co-founder pairs usually combine complementary strengths rather than identical habits. Classic power duos include Fire + Earth (visionary sales and product execution), Air + Earth (strategy paired with operational rigor), and Cardinal + Fixed pairings where one partner sparks momentum while the other scales it reliably.',
+  },
+  {
+    question: 'How should I handle working with a boss or colleague whose sign is opposite mine?',
+    answer:
+      'Opposite signs sit 180 degrees apart on the zodiac wheel—such as Aries and Libra, or Taurus and Scorpio. They share a common goal yet approach it from opposite ends. Name what each person owns up front, treat their contrasting style as a built-in blind-spot check, and agree on how decisions will be finalized.',
+  },
+  {
+    question: 'Should I check more than my Sun sign for workplace compatibility?',
+    answer:
+      'Yes. While your Sun sign captures overall leadership drive, Mercury reveals how you run meetings and give feedback, Mars shows how you handle deadlines and conflict, and your 10th House (Midheaven) highlights your public career style. Comparing Sun signs is a practical starting point you can deepen with a full birth chart.',
+  },
+  {
+    question: 'Can low-scoring work compatibility pairs still succeed on the same team?',
+    answer:
+      'Absolutely. A lower baseline score simply signals different communication tempos—not an impossible partnership. When both teammates clarify deadlines in writing, separate direct critique from personal value, and divide tasks by natural modality strength, contrasting pairs often outperform overly similar teams.',
+  },
+];
 ---
 
 <BaseLayout
   title="Zodiac Work Compatibility Calculator & Team Match"
   description="Explore workplace and co-founder zodiac compatibility across all 144 sign combinations with 6-dimension synergy scores, communication style, and ideal projects."
-  canonicalPath="/work-compatibility"
+  canonicalPath="/work-compatibility/"
   schemaType="WebApplication"
   includeArticleSchema={true}
+  publishedDate={PUBLISHED_ISO}
+  modifiedDate={MODIFIED_ISO}
+  keywords={['zodiac work compatibility', 'astrology teamwork', 'co-founder zodiac match', 'workplace astrology']}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Work Compatibility', path: '/work-compatibility/' },
@@ -23,6 +102,7 @@ import CompatibilityCalculator from '../components/CompatibilityCalculator.astro
       <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
         Compare any two signs to decode how you collaborate on strategy, execution, leadership, communication, and conflict resolution in the workplace.
       </p>
+      <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
 
       <!-- 4-Category Compatibility Switcher -->
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
@@ -43,4 +123,128 @@ import CompatibilityCalculator from '../components/CompatibilityCalculator.astro
   </section>
 
   <CompatibilityCalculator mode="work" />
+
+  <!-- Editorial Guide Below Calculator -->
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-10">
+    <!-- 1. Work & Leadership Styles by Element -->
+    <section class="surface-card p-6 sm:p-9 space-y-5">
+      <div>
+        <span class="eyebrow-label block mb-1">Elemental Work Styles</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          How the Four Elements Lead, Decide &amp; Deliver Results
+        </h2>
+        <p class="text-[#51596b] mt-2.5 text-sm sm:text-base leading-relaxed">
+          Workplace friction rarely comes from bad intentions—it usually comes from clashing definitions of "good work." A Fire colleague measures momentum by how quickly an idea ships, while an Earth teammate measures excellence by accuracy, budget control, and zero rework. Mapping your team’s <a href="/element/" class="text-[#5c31f6] font-semibold hover:underline">Four Elements</a> turns personality clashes into a deliberate division of labor.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[680px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+              <th class="py-3 pr-4 font-bold">Element</th>
+              <th class="py-3 px-3 font-bold">Signs</th>
+              <th class="py-3 px-4 font-bold">Leadership Style</th>
+              <th class="py-3 px-4 font-bold">Team Superpower</th>
+              <th class="py-3 pl-4 font-bold">Friction Trigger</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+            {elementWorkTable.map((row) => (
+              <tr class="align-top">
+                <td class="py-4 pr-4 font-editorial font-bold text-[#20174d] text-base whitespace-nowrap">
+                  {row.element}
+                </td>
+                <td class="py-4 px-3 whitespace-nowrap">
+                  <div class="flex flex-wrap gap-1.5">
+                    {row.signs.map((s) => (
+                      <a
+                        href={`/zodiac-sign/${s.slug}/`}
+                        class="text-xs font-semibold text-[#5c31f6] hover:underline"
+                      >
+                        {s.name}
+                      </a>
+                    ))}
+                  </div>
+                </td>
+                <td class="py-4 px-4 leading-relaxed">{row.leadership}</td>
+                <td class="py-4 px-4 leading-relaxed">{row.superpower}</td>
+                <td class="py-4 pl-4 leading-relaxed">{row.watchOut}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Modalities & Project Role Division -->
+    <section class="surface-card p-6 sm:p-9 space-y-5">
+      <div>
+        <span class="eyebrow-label block mb-1">Project Lifecycle</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Assigning Project Roles With the 3 Modalities
+        </h2>
+        <p class="text-[#51596b] mt-2 text-sm sm:text-base leading-relaxed">
+          Beyond elements, the <a href="/modalities/" class="text-[#5c31f6] font-semibold hover:underline">three zodiac modalities</a> explain who thrives at each stage of a project—and why putting three people of the same modality in one room can stall progress.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">Kickoff &amp; Strategy</span>
+          <h3 class="font-editorial text-xl font-bold text-[#20174d]">Cardinal Initiators</h3>
+          <p class="text-sm text-[#51596b] leading-relaxed">
+            Aries, Cancer, Libra, and Capricorn shine when defining goals, rallying stakeholders, and getting a stalled initiative off the whiteboard. Give them clear ownership of launches—and pair them with steady operators before routine maintenance dulls their spark.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">Deep Execution</span>
+          <h3 class="font-editorial text-xl font-bold text-[#20174d]">Fixed Builders</h3>
+          <p class="text-sm text-[#51596b] leading-relaxed">
+            Taurus, Leo, Scorpio, and Aquarius bring unmatched stamina once a direction is approved. They protect brand quality, see multi-quarter projects through, and perform best when scope changes are explained clearly rather than dropped in at the eleventh hour.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5 space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">Agile Coordination</span>
+          <h3 class="font-editorial text-xl font-bold text-[#20174d]">Mutable Adapters</h3>
+          <p class="text-sm text-[#51596b] leading-relaxed">
+            Gemini, Virgo, Sagittarius, and Pisces excel at QA refinement, client communication, cross-team synthesis, and smart pivots. Help them stay focused by setting two or three clear weekly priorities instead of open-ended wish lists.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. High-Synergy Pairings & Opposite Sign Communication -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="surface-card p-6 sm:p-8 space-y-3.5">
+        <span class="eyebrow-label block">Winning Combinations</span>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+          High-Synergy Workplace Partnerships
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">
+          Some of the strongest professional duos pair <strong class="text-[#20174d]">Air strategy with Earth execution</strong>—for example, Aquarius or Gemini mapping customer insights while Capricorn or Virgo turns them into clean milestones. <strong class="text-[#20174d]">Fire and Air</strong> teams dominate creative campaigns, pitches, and rapid prototyping, whereas <strong class="text-[#20174d]">Earth and Water</strong> colleagues build loyal client relationships, resilient operations, and thoughtful workplace culture.
+        </p>
+        <p class="text-sm text-[#51596b] leading-relaxed">
+          Want to understand your natural team persona even more deeply? Combine your work match with our <a href="/12-archetypes/" class="text-[#5c31f6] font-semibold hover:underline">12 Psychological Archetypes</a> and <a href="/birth-chart/" class="text-[#5c31f6] font-semibold hover:underline">Birth Chart Guides</a>.
+        </p>
+      </div>
+
+      <div class="surface-card p-6 sm:p-8 space-y-3.5">
+        <span class="eyebrow-label block">Managing Contrast</span>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+          Communicating With Opposite Signs at Work
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">
+          Working alongside your opposite sign—like Aries with Libra, Virgo with Pisces, or Leo with Aquarius—can feel electric one week and exasperating the next. Because opposite signs share the same modality, both people care deeply about the outcome while valuing opposite levers (speed vs. diplomacy, granular accuracy vs. big-picture intuition).
+        </p>
+        <p class="text-sm text-[#51596b] leading-relaxed">
+          The secret is writing down explicit decision rights: let the detail-oriented partner own final checklists and let the big-picture partner lead discovery and presentations. You can also explore personal chemistry in our <a href="/friendship-compatibility/" class="text-[#5c31f6] font-semibold hover:underline">Friendship Compatibility</a> and <a href="/astrology-guides/" class="text-[#5c31f6] font-semibold hover:underline">Astrology Guides</a> hubs.
+        </p>
+      </div>
+    </section>
+
+    <SeoFaqSection title="Workplace Astrology & Team Compatibility FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
+  </article>
 </BaseLayout>

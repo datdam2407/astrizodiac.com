@@ -1,15 +1,94 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
 import guides from '../data/astrology-guides.json';
+
+const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
+const MODIFIED_ISO = '2026-12-17T06:55:00Z';
+
+const elementMatrix = [
+  {
+    name: 'Fire',
+    signs: [
+      { name: 'Aries', slug: 'aries' },
+      { name: 'Leo', slug: 'leo' },
+      { name: 'Sagittarius', slug: 'sagittarius' },
+    ],
+    coreDrive: 'Action, self-expression, vision, and creative vitality',
+    strengths: 'Courage, warmth, optimism, quick decision-making, inspiring leadership',
+    shadow: 'Impatience, burnout, impulsive reactions, overlooking quiet details',
+  },
+  {
+    name: 'Earth',
+    signs: [
+      { name: 'Taurus', slug: 'taurus' },
+      { name: 'Virgo', slug: 'virgo' },
+      { name: 'Capricorn', slug: 'capricorn' },
+    ],
+    coreDrive: 'Security, craftsmanship, tangible results, and physical well-being',
+    strengths: 'Reliability, patience, grounded judgment, resource stewardship, follow-through',
+    shadow: 'Stubbornness, perfectionism, risk aversion, over-identifying with productivity',
+  },
+  {
+    name: 'Air',
+    signs: [
+      { name: 'Gemini', slug: 'gemini' },
+      { name: 'Libra', slug: 'libra' },
+      { name: 'Aquarius', slug: 'aquarius' },
+    ],
+    coreDrive: 'Curiosity, dialogue, perspective, and social connection',
+    strengths: 'Analytical clarity, diplomacy, adaptability, originality, articulate communication',
+    shadow: 'Overthinking, emotional detachment, indecision, scattered attention',
+  },
+  {
+    name: 'Water',
+    signs: [
+      { name: 'Cancer', slug: 'cancer' },
+      { name: 'Scorpio', slug: 'scorpio' },
+      { name: 'Pisces', slug: 'pisces' },
+    ],
+    coreDrive: 'Intimacy, emotional truth, intuition, and psychological healing',
+    strengths: 'Deep empathy, loyalty, creative imagination, protective instincts, emotional intelligence',
+    shadow: 'Absorbing others’ moods, defensiveness, indirect communication, holding grudges',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Do I only belong to one astrology element based on my Sun sign?',
+    answer:
+      'No. Your Sun sign shows only one piece of your elemental makeup. Astrologers tally your Sun, Moon, Ascendant, Mercury, Venus, and Mars to see your true elemental signature—for example, a Taurus Sun (Earth) with a Gemini Moon and Venus (Air) will often feel much more social and fast-moving than a classic Earth profile.',
+  },
+  {
+    question: 'What does it mean if my birth chart is missing an element completely?',
+    answer:
+      'A missing element is not a flaw; it simply means that energy does not run on autopilot for you. Many people with a missing element consciously study it over time, build habits around it, or naturally gravitate toward friends, partners, and archetypes who embody that missing fuel.',
+  },
+  {
+    question: 'Which astrology elements are most compatible in relationships?',
+    answer:
+      'Traditionally, Fire pairs effortlessly with Air (ideas feed passion) and Earth pairs smoothly with Water (stability nurtures emotion), while same-element matches feel immediately familiar. Contrasting pairs like Fire and Water or Earth and Air require more translation at first, yet often create remarkable balance and personal growth.',
+  },
+  {
+    question: 'How do the four elements connect to Jungian personality psychology?',
+    answer:
+      'Carl Jung linked human orientation to four psychological functions that closely mirror the classical elements: Intuition (Fire), Sensation (Earth), Thinking (Air), and Feeling (Water). Combining elemental balance with Jungian archetypes gives you a practical lens for self-awareness rather than rigid labels.',
+  },
+];
 ---
 
 <BaseLayout
   title="Astrology Elements: Fire, Earth, Air & Water Signs"
   description="Understand how Fire, Earth, Air, and Water shape zodiac temperaments, relationship chemistry, and elemental balance in your birth chart."
-  canonicalPath="/element"
+  canonicalPath="/element/"
   ogType="article"
   schemaType="Article"
+  includeArticleSchema={true}
+  publishedDate={PUBLISHED_ISO}
+  modifiedDate={MODIFIED_ISO}
+  keywords={['astrology elements', 'fire earth air water signs', 'zodiac elemental balance', 'element compatibility']}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Elements', path: '/element/' },
@@ -24,36 +103,133 @@ import guides from '../data/astrology-guides.json';
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Every zodiac sign draws its core temperament from one of four classical elements: Fire, Earth, Air, or Water.
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
-    {guides.elements.map((el) => (
-      <article class="surface-card p-6 sm:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <h2 class="font-editorial text-3xl font-bold text-[#20174d]">{el.name} Element</h2>
-          <div class="flex flex-wrap gap-2">
-            {el.slugs.map((slug, idx) => (
-              <a
-                href={`/zodiac-sign/${slug}/`}
-                class="px-3.5 py-1 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold hover:bg-[#5c31f6] hover:text-white transition-colors"
-              >
-                {el.signs[idx]}
-              </a>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
+    <!-- Editorial Introduction -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        Why the Four Elements Matter in Astrology &amp; Self-Discovery
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        Before modern astrologers ever examine complex planetary angles or transit timelines, they look at the <strong class="text-[#20174d]">four classical elements—Fire, Earth, Air, and Water</strong>. Each element represents a fundamental mode of human perception and energy flow. Fire acts through instinct and creative spark; Earth builds through sensory realism; Air navigates through language and perspective; Water understands through empathy and emotional resonance.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        From a psychological standpoint, the elements explain why two people facing the exact same life turning point respond in completely different ways. When a career opportunity appears, strong Fire energy jumps in and figures out the logistics later, Earth checks the budget and long-term timeline, Air gathers opinions and weighs scenarios, and Water checks whether the decision feels emotionally aligned. Pair elemental insight with our <a href="/modalities/" class="text-[#5c31f6] font-semibold hover:underline">Zodiac Modalities guide</a> and <a href="/12-archetypes/" class="text-[#5c31f6] font-semibold hover:underline">12 Jungian Archetypes</a> to understand not just what motivates you, but how you sustainably recharge.
+      </p>
+    </section>
+
+    <!-- Quick Comparison Table -->
+    <section class="surface-card p-6 sm:p-8 space-y-4">
+      <div>
+        <span class="eyebrow-label block mb-1">At-a-Glance Reference</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Comparing Fire, Earth, Air &amp; Water
+        </h2>
+      </div>
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[680px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+              <th class="py-3 pr-4 font-bold">Element</th>
+              <th class="py-3 px-4 font-bold">Zodiac Signs</th>
+              <th class="py-3 px-4 font-bold">Core Drive</th>
+              <th class="py-3 px-4 font-bold">Key Strengths</th>
+              <th class="py-3 pl-4 font-bold">Shadow / Imbalance</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+            {elementMatrix.map((row) => (
+              <tr class="align-top">
+                <td class="py-4 pr-4 font-editorial font-bold text-[#20174d] text-base whitespace-nowrap">
+                  {row.name}
+                </td>
+                <td class="py-4 px-4 whitespace-nowrap">
+                  <div class="flex flex-wrap gap-1.5">
+                    {row.signs.map((s) => (
+                      <a
+                        href={`/zodiac-sign/${s.slug}/`}
+                        class="text-xs font-semibold text-[#5c31f6] hover:underline"
+                      >
+                        {s.name}
+                      </a>
+                    ))}
+                  </div>
+                </td>
+                <td class="py-4 px-4 leading-relaxed">{row.coreDrive}</td>
+                <td class="py-4 px-4 leading-relaxed">{row.strengths}</td>
+                <td class="py-4 pl-4 leading-relaxed">{row.shadow}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Breakdown of Each Element -->
+    <section class="space-y-6">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        Inside Each Zodiac Element
+      </h2>
+      {guides.elements.map((el) => (
+        <div class="surface-card p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">{el.name} Element</h3>
+            <div class="flex flex-wrap gap-2">
+              {el.slugs.map((slug, idx) => (
+                <a
+                  href={`/zodiac-sign/${slug}/`}
+                  class="px-3.5 py-1 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold hover:bg-[#5c31f6] hover:text-white transition-colors"
+                >
+                  {el.signs[idx]}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            {el.keywords.map((k) => (
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#ebeff5] text-[#20174d]">{k}</span>
             ))}
           </div>
+          <p class="text-[#51596b] leading-relaxed mb-4">{el.summary}</p>
+          <p class="text-sm text-[#20174d] bg-[#f7f7ff] border border-[#5c31f6]/12 rounded-xl p-4">
+            <strong>Elemental Balance Tip:</strong> {el.balanceTip}
+          </p>
         </div>
-        <div class="flex flex-wrap gap-2 mb-3">
-          {el.keywords.map((k) => (
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#ebeff5] text-[#20174d]">{k}</span>
-          ))}
-        </div>
-        <p class="text-[#51596b] leading-relaxed mb-4">{el.summary}</p>
-        <p class="text-sm text-[#20174d] bg-[#f7f7ff] border border-[#5c31f6]/12 rounded-xl p-4">
-          <strong>Elemental Balance Tip:</strong> {el.balanceTip}
+      ))}
+    </section>
+
+    <!-- Excess, Missing Elements & Elemental Compatibility -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="surface-card p-6 sm:p-8 space-y-4">
+        <span class="eyebrow-label block">Chart Balance</span>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+          Spotting Excess or Missing Elements in Your Birth Chart
+        </h2>
+        <p class="text-[#51596b] text-sm sm:text-base leading-relaxed">
+          An <strong class="text-[#20174d]">excess of one element</strong> (four or more placements in your natal chart) gives you an unmistakable specialty, yet can make you lean on the same coping tool even when a situation asks for something different. Heavy Fire can race past rest; heavy Earth can cling to outdated routines; heavy Air can analyze feelings instead of feeling them; heavy Water can absorb everyone else’s stress.
         </p>
-      </article>
-    ))}
-  </section>
+        <p class="text-[#51596b] text-sm sm:text-base leading-relaxed">
+          A <strong class="text-[#20174d]">missing or under-represented element</strong> works like an invitation rather than a limitation. People low in Earth often thrive with clear calendars and tactile hobbies; people low in Air benefit from journaling or talking ideas out with a sounding board. To map every placement accurately, start with our <a href="/birth-chart/" class="text-[#5c31f6] font-semibold hover:underline">Birth Chart Guides</a>.
+        </p>
+      </div>
+
+      <div class="surface-card p-6 sm:p-8 space-y-4">
+        <span class="eyebrow-label block">Relationship Chemistry</span>
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+          How the Elements Interact in Love, Friendship &amp; Work
+        </h2>
+        <p class="text-[#51596b] text-sm sm:text-base leading-relaxed">
+          In astrology, <strong class="text-[#20174d]">Fire and Air</strong> naturally energize one another—Air supplies ideas and social reach while Fire supplies courage and spark. Likewise, <strong class="text-[#20174d]">Earth and Water</strong> form a restorative alliance—Earth offers a steady container while Water brings emotional depth and imagination. Same-element pairings enjoy effortless shorthand, though they must watch for shared blind spots.
+        </p>
+        <p class="text-[#51596b] text-sm sm:text-base leading-relaxed">
+          Contrasting pairings—such as Fire with Water, or Earth with Air—ask for conscious respect, yet often build the most resilient partnerships because each person covers the other’s blind spot. Test real pairings in our <a href="/love-compatibility/" class="text-[#5c31f6] font-semibold hover:underline">Love Compatibility</a>, <a href="/friendship-compatibility/" class="text-[#5c31f6] font-semibold hover:underline">Friendship Compatibility</a>, and <a href="/astrology-guides/" class="text-[#5c31f6] font-semibold hover:underline">Astrology Guides</a> libraries.
+        </p>
+      </div>
+    </section>
+
+    <SeoFaqSection title="Astrology Elements FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
+  </article>
 </BaseLayout>

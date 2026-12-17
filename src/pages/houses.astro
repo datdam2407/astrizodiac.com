@@ -1,15 +1,83 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
 import guides from '../data/astrology-guides.json';
+
+const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
+const MODIFIED_ISO = '2026-12-17T06:55:00Z';
+
+const houseGroupMap: Record<string, 'Angular' | 'Succedent' | 'Cadent'> = {
+  '1st House': 'Angular',
+  '2nd House': 'Succedent',
+  '3rd House': 'Cadent',
+  '4th House': 'Angular',
+  '5th House': 'Succedent',
+  '6th House': 'Cadent',
+  '7th House': 'Angular',
+  '8th House': 'Succedent',
+  '9th House': 'Cadent',
+  '10th House': 'Angular',
+  '11th House': 'Succedent',
+  '12th House': 'Cadent',
+};
+
+const houseGroups = [
+  {
+    name: 'Angular Houses (1st, 4th, 7th & 10th)',
+    role: 'Action, Visibility & Turning Points',
+    summary:
+      'Anchored by the four primary chart angles—Ascendant, Imum Coeli (IC), Descendant, and Midheaven—Angular houses carry the loudest spotlight in your life. Planets placed here express boldly through identity, home roots, committed partnerships, and public career.',
+  },
+  {
+    name: 'Succedent Houses (2nd, 5th, 8th & 11th)',
+    role: 'Resources, Values & Sustaining Growth',
+    summary:
+      'Following each Angular house, Succedent houses stabilize and build upon what you initiate. They govern personal income, creative pleasure, shared trust, and loyal communities—showing how you protect and grow what matters most.',
+  },
+  {
+    name: 'Cadent Houses (3rd, 6th, 9th & 12th)',
+    role: 'Learning, Daily Systems & Reflection',
+    summary:
+      'Cadent houses sit behind the scenes, shaping mindset, daily craft, worldview, and spiritual rest. Planets here often work quietly through writing, skill refinement, study, travel, and inner psychological synthesis.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Do empty houses in my birth chart mean nothing happens in those areas?',
+    answer:
+      'Not at all. Since astrology uses ten planets across twelve houses, every single person has at least two empty houses—and often four or five. An empty 7th House does not mean you will stay single, and an empty 10th House does not mean you lack a career; it simply indicates fewer karmic knots and a more straightforward flow.',
+  },
+  {
+    question: 'How do you interpret an empty astrological house?',
+    answer:
+      'Look at the zodiac sign sitting on the cusp (starting line) of the empty house, then locate that sign’s planetary ruler in your chart. For example, if your 2nd House of finances is empty with Taurus on the cusp, Venus’s sign and house will show how you naturally earn and manage money.',
+  },
+  {
+    question: 'Why do I need my exact birth time to calculate my 12 houses?',
+    answer:
+      'Because Earth rotates 360 degrees every 24 hours, the zodiac sign rising on the eastern horizon (your 1st House Ascendant) changes roughly every two hours. Without an accurate birth time and location, the house boundaries cannot be mapped reliably.',
+  },
+  {
+    question: 'What is a stellium in an astrological house?',
+    answer:
+      'A house stellium occurs when three or more planets (usually including at least one personal planet) cluster inside the same astrological house. It acts like a megaphone, concentrating tremendous focus, ambition, and recurring life lessons into that single arena.',
+  },
+];
 ---
 
 <BaseLayout
   title="The 12 Astrological Houses: Complete Birth Chart Guide"
   description="Complete guide to all 12 astrological houses, from the 1st House of Identity to the 10th House of Legacy and 12th House of Dreams."
-  canonicalPath="/houses"
+  canonicalPath="/houses/"
   ogType="article"
   schemaType="Article"
+  includeArticleSchema={true}
+  publishedDate={PUBLISHED_ISO}
+  modifiedDate={MODIFIED_ISO}
+  keywords={['12 astrological houses', 'angular succedent cadent houses', 'empty houses in birth chart', 'astrology houses meaning']}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Astrological Houses', path: '/houses/' },
@@ -24,22 +92,127 @@ import guides from '../data/astrology-guides.json';
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         The 12 houses divide your natal wheel into the concrete life arenas where planetary energy unfolds—identity, wealth, love, career, community, and inner spirit.
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
     </div>
   </section>
 
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {guides.houses.map((h) => (
-        <article class="surface-card p-6">
-          <div class="flex items-center justify-between mb-2">
-            <span class="eyebrow-label">{h.number}</span>
-            <span class="text-xs font-semibold text-[#6b748a]">Natural Sign: {h.naturalSign}</span>
+  <article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
+    <!-- What + How + Where Formula -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        The Easy Formula: Planet (What) + Sign (How) + House (Where)
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        Most beginners quickly memorize their zodiac sign, yet feel stuck when looking at the twelve numbered wedges inside a natal wheel. The simplest way to decode any chart placement is the three-part theater formula: <strong class="text-[#20174d]">the Planet is what drive is speaking</strong> (see our <a href="/planet/" class="text-[#5c31f6] font-semibold hover:underline">Planets guide</a>), <strong class="text-[#20174d]">the Zodiac Sign is how it acts</strong> (its elemental style), and <strong class="text-[#20174d]">the House is where that story plays out in real life</strong>.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        For instance, two people born on the same day both share Mercury in Sagittarius—curious, blunt, and big-picture thinkers. Yet if Person A has Mercury in the 3rd House, that curiosity shows up in everyday writing, podcasting, or local community life; if Person B has Mercury in the 10th House, it shapes public leadership, teaching, and professional reputation. That is why your exact birth time—which locks in your Rising sign and house cusps—makes a natal chart unmistakably personal.
+      </p>
+    </section>
+
+    <!-- Angular, Succedent & Cadent Groups -->
+    <section class="space-y-4">
+      <div class="max-w-3xl">
+        <span class="eyebrow-label block mb-1">House Dynamics</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Angular, Succedent &amp; Cadent Houses
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {houseGroups.map((grp) => (
+          <div class="surface-card p-6 space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold">
+              {grp.role}
+            </span>
+            <h3 class="font-editorial text-xl font-bold text-[#20174d]">{grp.name}</h3>
+            <p class="text-sm text-[#51596b] leading-relaxed">{grp.summary}</p>
           </div>
-          <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-2">{h.theme}</h2>
-          <p class="text-sm text-[#51596b] leading-relaxed">{h.summary}</p>
-        </article>
-      ))}
-    </div>
-  </section>
+        ))}
+      </div>
+    </section>
+
+    <!-- 12-House Master Reference Table -->
+    <section class="surface-card p-6 sm:p-8 space-y-4">
+      <div>
+        <span class="eyebrow-label block mb-1">Quick Lookup Chart</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          12 Astrological Houses Reference Table
+        </h2>
+      </div>
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[700px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+              <th class="py-3 pr-4 font-bold">House</th>
+              <th class="py-3 px-3 font-bold">Group</th>
+              <th class="py-3 px-4 font-bold">Core Life Area</th>
+              <th class="py-3 pl-4 font-bold">Natural Theme &amp; Sign Echo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+            {guides.houses.map((h) => (
+              <tr class="align-top">
+                <td class="py-3.5 pr-4 font-editorial font-bold text-[#20174d] whitespace-nowrap">{h.number}</td>
+                <td class="py-3.5 px-3 whitespace-nowrap">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold">
+                    {houseGroupMap[h.number]}
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 font-semibold text-[#20174d]">{h.theme}</td>
+                <td class="py-3.5 pl-4">
+                  <a
+                    href={`/zodiac-sign/${h.naturalSign.toLowerCase()}/`}
+                    class="text-[#5c31f6] font-semibold hover:underline"
+                  >
+                    {h.naturalSign}
+                  </a>{' '}
+                  — {h.summary}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Individual House Cards -->
+    <section class="space-y-5">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        House-by-House Breakdown
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {guides.houses.map((h) => (
+          <div class="surface-card p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="eyebrow-label">{h.number} · {houseGroupMap[h.number]}</span>
+              <a
+                href={`/zodiac-sign/${h.naturalSign.toLowerCase()}/`}
+                class="text-xs font-semibold text-[#5c31f6] hover:underline"
+              >
+                {h.naturalSign}
+              </a>
+            </div>
+            <h3 class="font-editorial text-xl font-bold text-[#20174d] mb-2">{h.theme}</h3>
+            <p class="text-sm text-[#51596b] leading-relaxed">{h.summary}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Deep Dive: Empty Houses -->
+    <section class="surface-card p-6 sm:p-9 space-y-4 border-l-4 border-[#5c31f6]">
+      <span class="eyebrow-label block">Common Myth Debunked</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        What Do Empty Houses Mean in Your Birth Chart?
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        Seeing an empty 7th House of romance or an empty 2nd House of finances often sparks unnecessary worry—yet <strong class="text-[#20174d]">empty houses are never negative</strong>. Because there are only ten planets distributed across twelve houses, every chart has multiple unoccupied wedges. In practice, an empty house simply means that area of life tends to operate with less internal friction or dramatic complication, allowing you to navigate it with calm choice.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        To read any empty house accurately, astrologers use the <strong class="text-[#20174d]">house ruler technique</strong>: check which zodiac sign sits on the starting boundary (cusp) of that house, then trace where that sign’s ruling planet lives elsewhere in your chart. For example, an empty 10th House with Leo on the cusp is ruled by the Sun—so wherever your Sun sits reveals how your career and reputation naturally blossom. Whenever transiting planets later pass through an empty house, they temporarily activate that life arena with fresh momentum. Continue learning step by step in our <a href="/birth-chart/" class="text-[#5c31f6] font-semibold hover:underline">Birth Chart Guides</a> and <a href="/astrology-guides/" class="text-[#5c31f6] font-semibold hover:underline">Astrology Guides</a>.
+      </p>
+    </section>
+
+    <SeoFaqSection title="Astrological Houses FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
+  </article>
 </BaseLayout>

@@ -74,12 +74,41 @@ for (const file of htmlFiles) {
   inboundCounts.set(normalizeRoute(file), 0);
 }
 
+const FOUNDATION_ROUTES = new Set([
+  '/element/',
+  '/modalities/',
+  '/planet/',
+  '/houses/',
+  '/work-compatibility/',
+]);
+const MIN_FOUNDATION_WORDS = 550;
+const foundationWordCounts = new Map();
+
+function countMainWords(html) {
+  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const text = (mainMatch ? mainMatch[1] : html)
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text ? text.split(' ').length : 0;
+}
+
 const staticAssetExt = /\.(png|jpg|jpeg|webp|svg|ico|xml|txt|json|css|js|webmanifest)$/i;
 
 for (const file of htmlFiles) {
   const route = normalizeRoute(file);
   const is404 = route === '/404';
   const html = fs.readFileSync(file, 'utf8');
+
+  if (FOUNDATION_ROUTES.has(route)) {
+    const wc = countMainWords(html);
+    foundationWordCounts.set(route, wc);
+    if (wc < MIN_FOUNDATION_WORDS) {
+      warnings.push(`[DEPTH] Foundation page ${route} has only ${wc} words in <main> (minimum ${MIN_FOUNDATION_WORDS})`);
+    }
+  }
 
   // 1. Title check (decoded display length <= 60 chars)
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
@@ -302,6 +331,12 @@ for (const rf of requiredFiles) {
 
 const indexableCount = htmlFiles.length - (inboundCounts.has('/404') ? 1 : 0);
 
+const foundationPassCount = [...foundationWordCounts.values()].filter((w) => w >= MIN_FOUNDATION_WORDS).length;
+const foundationSummary = [...foundationWordCounts.entries()]
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([r, w]) => `${r}:${w}w`)
+  .join(', ');
+
 console.log('\n=== ASTRIZODIAC AUTOMATED SEO AUDIT ===');
 console.log(`Total HTML Pages:           ${htmlFiles.length} (${indexableCount} indexable + 404)`);
 console.log(`XML Sitemap URLs:           ${sitemapUrls.size}`);
@@ -310,6 +345,7 @@ console.log(`Home Organization Schema:   ${homeOrgSchemaComplete ? 'COMPLETE' : 
 console.log(`Article Schema Pages:       ${articleSchemaPages}`);
 console.log(`ISO Machine-Date Pages:     ${machineDatePages}`);
 console.log(`FAQPage Rich Result Pages:  ${faqPages}`);
+console.log(`Foundation Depth (>=550w):  ${foundationPassCount}/${FOUNDATION_ROUTES.size} (${foundationSummary})`);
 console.log(`Hreflang (en + x-default):  ${hreflangPages}/${indexableCount}`);
 console.log(`OG Image Coverage:          ${ogImagePages}/${htmlFiles.length}`);
 console.log(`Total Internal Links:       ${totalLinks}`);

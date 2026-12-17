@@ -1,15 +1,74 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
 import guides from '../data/astrology-guides.json';
+
+const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
+const MODIFIED_ISO = '2026-12-17T06:55:00Z';
+
+const modalityMatrix = [
+  {
+    modality: 'Cardinal',
+    role: 'Initiates each season',
+    fire: { name: 'Aries', slug: 'aries', season: 'Spring Equinox' },
+    earth: { name: 'Capricorn', slug: 'capricorn', season: 'Winter Solstice' },
+    air: { name: 'Libra', slug: 'libra', season: 'Autumn Equinox' },
+    water: { name: 'Cancer', slug: 'cancer', season: 'Summer Solstice' },
+  },
+  {
+    modality: 'Fixed',
+    role: 'Stabilizes mid-season',
+    fire: { name: 'Leo', slug: 'leo', season: 'Mid-Summer' },
+    earth: { name: 'Taurus', slug: 'taurus', season: 'Mid-Spring' },
+    air: { name: 'Aquarius', slug: 'aquarius', season: 'Mid-Winter' },
+    water: { name: 'Scorpio', slug: 'scorpio', season: 'Mid-Autumn' },
+  },
+  {
+    modality: 'Mutable',
+    role: 'Transitions between seasons',
+    fire: { name: 'Sagittarius', slug: 'sagittarius', season: 'Late Autumn' },
+    earth: { name: 'Virgo', slug: 'virgo', season: 'Late Summer' },
+    air: { name: 'Gemini', slug: 'gemini', season: 'Late Spring' },
+    water: { name: 'Pisces', slug: 'pisces', season: 'Late Winter' },
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What is the difference between a zodiac element and a modality?',
+    answer:
+      'Your element (Fire, Earth, Air, or Water) describes the underlying fuel or temperament of a sign, while your modality (Cardinal, Fixed, or Mutable) describes how that sign moves through time and handles change. Combining four elements with three modalities produces all twelve unique zodiac signs.',
+  },
+  {
+    question: 'Are Cardinal signs always natural leaders?',
+    answer:
+      'Cardinal signs—Aries, Cancer, Libra, and Capricorn—excel at starting momentum, setting direction, and opening new chapters. However, leadership is not exclusive to Cardinal placements: Fixed signs lead through steady authority and loyalty, while Mutable signs lead through coaching, editing, and connecting diverse viewpoints.',
+  },
+  {
+    question: 'Why do signs in the same modality sometimes clash?',
+    answer:
+      'Signs sharing the same modality sit at 90-degree (square) or 180-degree (opposition) angles on the zodiac wheel. Because they share the same tempo—two Cardinal signs both wanting to steer, or two Fixed signs refusing to budge—they create noticeable friction that pushes both people toward compromise and clarity.',
+  },
+  {
+    question: 'How can I tell which modality dominates my birth chart?',
+    answer:
+      'Count the modalities of your personal placements—Sun, Moon, Rising sign, Mercury, Venus, and Mars. If four or more fall in one modality, that rhythm will shape how you make choices, handle deadlines, and navigate transitions in both personal life and teamwork.',
+  },
+];
 ---
 
 <BaseLayout
   title="Astrology Modalities: Cardinal, Fixed & Mutable Signs"
   description="Discover how Cardinal, Fixed, and Mutable modalities reveal how each zodiac sign initiates change, sustains momentum, and adapts across the seasons."
-  canonicalPath="/modalities"
+  canonicalPath="/modalities/"
   ogType="article"
   schemaType="Article"
+  includeArticleSchema={true}
+  publishedDate={PUBLISHED_ISO}
+  modifiedDate={MODIFIED_ISO}
+  keywords={['astrology modalities', 'cardinal fixed mutable signs', 'zodiac qualities', 'element modality matrix']}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Modalities', path: '/modalities/' },
@@ -24,37 +83,120 @@ import guides from '../data/astrology-guides.json';
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Modalities explain how each sign moves through time and handles change—whether sparking new beginnings, fortifying stability, or bridging transitions.
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
-    {guides.modalities.map((mod) => (
-      <article class="surface-card p-6 sm:p-8">
-        <span class="eyebrow-label block mb-1">{mod.seasonRole}</span>
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <h2 class="font-editorial text-3xl font-bold text-[#20174d]">{mod.name} Signs</h2>
-          <div class="flex flex-wrap gap-2">
-            {mod.slugs.map((slug, idx) => (
-              <a
-                href={`/zodiac-sign/${slug}/`}
-                class="px-3.5 py-1 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold hover:bg-[#5c31f6] hover:text-white transition-colors"
-              >
-                {mod.signs[idx]}
-              </a>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
+    <!-- Seasonal Rhythm Overview -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        How the Three Modalities Mirror the Turning of the Seasons
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        In Western tropical astrology, the zodiac is not an abstract set of personality labels—it is a calendar mapped to the seasonal light cycle of the Earth. Every three-month season unfolds in three distinct phases, known as the <strong class="text-[#20174d]">three modalities (or qualities): Cardinal, Fixed, and Mutable</strong>.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        <strong class="text-[#20174d]">Cardinal signs</strong> mark the equinoxes and solstices, launching spring, summer, autumn, and winter with decisive fresh energy. <strong class="text-[#20174d]">Fixed signs</strong> occupy the deep middle of each season, anchoring weather, growth, and momentum with unmistakable staying power. <strong class="text-[#20174d]">Mutable signs</strong> close every season, loosening old patterns so nature—and human projects—can pivot smoothly into what comes next. When you combine these three rhythms with the <a href="/element/" class="text-[#5c31f6] font-semibold hover:underline">Four Elements</a>, every one of the 12 zodiac signs holds a one-of-a-kind cosmic signature.
+      </p>
+    </section>
+
+    <!-- 3x4 Modality x Element Matrix -->
+    <section class="surface-card p-6 sm:p-8 space-y-4">
+      <div>
+        <span class="eyebrow-label block mb-1">3 × 4 Zodiac Blueprint</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Modality × Element Matrix: All 12 Zodiac Signs
+        </h2>
+        <p class="text-sm text-[#51596b] mt-1.5">
+          Every zodiac sign sits at the exact intersection of one modality and one element. Select any sign to read its full profile.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[660px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+              <th class="py-3 pr-4 font-bold">Modality</th>
+              <th class="py-3 px-4 font-bold">Fire</th>
+              <th class="py-3 px-4 font-bold">Earth</th>
+              <th class="py-3 px-4 font-bold">Air</th>
+              <th class="py-3 pl-4 font-bold">Water</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8">
+            {modalityMatrix.map((row) => (
+              <tr class="align-top">
+                <td class="py-4 pr-4">
+                  <strong class="font-editorial text-base text-[#20174d] block">{row.modality}</strong>
+                  <span class="text-xs text-[#6b748a]">{row.role}</span>
+                </td>
+                {[row.fire, row.earth, row.air, row.water].map((cell) => (
+                  <td class="py-4 px-4">
+                    <a
+                      href={`/zodiac-sign/${cell.slug}/`}
+                      class="font-bold text-[#5c31f6] hover:text-[#20174d] hover:underline block"
+                    >
+                      {cell.name}
+                    </a>
+                    <span class="text-xs text-[#6b748a]">{cell.season}</span>
+                  </td>
+                ))}
+              </tr>
             ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Modality Cards -->
+    <section class="space-y-6">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        Exploring Cardinal, Fixed &amp; Mutable Energy
+      </h2>
+      {guides.modalities.map((mod) => (
+        <div class="surface-card p-6 sm:p-8">
+          <span class="eyebrow-label block mb-1">{mod.seasonRole}</span>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">{mod.name} Signs</h3>
+            <div class="flex flex-wrap gap-2">
+              {mod.slugs.map((slug, idx) => (
+                <a
+                  href={`/zodiac-sign/${slug}/`}
+                  class="px-3.5 py-1 rounded-full bg-[#ebecff] text-[#5c31f6] text-xs font-bold hover:bg-[#5c31f6] hover:text-white transition-colors"
+                >
+                  {mod.signs[idx]}
+                </a>
+              ))}
+            </div>
+          </div>
+          <p class="text-[#51596b] leading-relaxed mb-5">{mod.summary}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-4 text-[#20174d]">
+              <strong>Core Strength:</strong> {mod.strength}
+            </div>
+            <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-4 text-[#51596b]">
+              <strong class="text-[#20174d]">Growth Edge:</strong> {mod.growthEdge}
+            </div>
           </div>
         </div>
-        <p class="text-[#51596b] leading-relaxed mb-5">{mod.summary}</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-          <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-4 text-[#20174d]">
-            <strong>Core Strength:</strong> {mod.strength}
-          </div>
-          <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-4 text-[#51596b]">
-            <strong class="text-[#20174d]">Growth Edge:</strong> {mod.growthEdge}
-          </div>
-        </div>
-      </article>
-    ))}
-  </section>
+      ))}
+    </section>
+
+    <!-- Practical Application: Decisions, Change & Teamwork -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <span class="eyebrow-label block">Everyday Application</span>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        How Modalities Shape Decisions, Change &amp; Teamwork
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        In daily life and collaborative teams, modality differences show up faster than almost any other astrological factor. When a project stalls, <strong class="text-[#20174d]">Cardinal thinkers</strong> immediately call a meeting, draft a fresh roadmap, and push for action—though they can lose interest once a system shifts into routine maintenance. <strong class="text-[#20174d]">Fixed builders</strong> are the opposite: they may resist sudden last-minute pivots, yet once they commit to a goal or a promise, they deliver extraordinary focus and craft until the job is finished.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        Meanwhile, <strong class="text-[#20174d]">Mutable communicators</strong> shine in fast-moving environments where feedback loops, editing, and cross-team translation matter most. They spot subtle course corrections early, though they perform best when someone helps narrow down competing options into one clear priority. The strongest households, friendships, and workplaces intentionally pair all three modalities—initiators to open doors, stabilizers to build durable excellence, and adapters to refine the message. Explore how these rhythms play out in your career with our <a href="/work-compatibility/" class="text-[#5c31f6] font-semibold hover:underline">Work Compatibility Calculator</a> or dive deeper into <a href="/birth-chart/" class="text-[#5c31f6] font-semibold hover:underline">Birth Chart Guides</a> and <a href="/astrology-guides/" class="text-[#5c31f6] font-semibold hover:underline">Astrology Guides</a>.
+      </p>
+    </section>
+
+    <SeoFaqSection title="Astrology Modalities FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
+  </article>
 </BaseLayout>

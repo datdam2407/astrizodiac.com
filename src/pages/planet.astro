@@ -1,15 +1,84 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
 import guides from '../data/astrology-guides.json';
+
+const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
+const MODIFIED_ISO = '2026-12-17T06:55:00Z';
+
+const planetMeta: Record<string, { tier: 'Personal' | 'Social' | 'Outer'; orbit: string; psychRole: string }> = {
+  Sun: { tier: 'Personal', orbit: '1 year', psychRole: 'Conscious ego, self-worth & creative purpose' },
+  Moon: { tier: 'Personal', orbit: '28 days', psychRole: 'Emotional safety, instincts & attachment habits' },
+  Mercury: { tier: 'Personal', orbit: '88 days', psychRole: 'Cognitive processing, curiosity & speech style' },
+  Venus: { tier: 'Personal', orbit: '225 days', psychRole: 'Affection, relational values & aesthetic pleasure' },
+  Mars: { tier: 'Personal', orbit: '1.9 years', psychRole: 'Assertion, physical drive & conflict boundaries' },
+  Jupiter: { tier: 'Social', orbit: '12 years', psychRole: 'Meaning-making, mentorship & risk appetite' },
+  Saturn: { tier: 'Social', orbit: '29.5 years', psychRole: 'Accountability, discipline & long-term mastery' },
+  Uranus: { tier: 'Outer', orbit: '84 years', psychRole: 'Individuation, breakthroughs & radical honesty' },
+  Neptune: { tier: 'Outer', orbit: '165 years', psychRole: 'Imagination, spiritual longing & creative empathy' },
+  Pluto: { tier: 'Outer', orbit: '248 years', psychRole: 'Shadow work, resilience & deep psychological renewal' },
+};
+
+const planetTiers = [
+  {
+    key: 'Personal' as const,
+    eyebrow: 'Inner Core · Fast Orbits',
+    title: 'Personal Planets (Sun, Moon, Mercury, Venus & Mars)',
+    intro:
+      'Moving briskly through the zodiac, the Sun, Moon (called luminaries), and inner rocky planets define your everyday personality. Because they shift signs within days or months, their positions vary widely even among people born in the same year.',
+  },
+  {
+    key: 'Social' as const,
+    eyebrow: 'Bridge to Society · 12–30 Year Cycles',
+    title: 'Social Planets (Jupiter & Saturn)',
+    intro:
+      'Jupiter and Saturn link your private identity to the wider world of career, culture, and legacy. Jupiter marks where you expand with confidence, while Saturn reveals where steady effort earns lasting authority—most famously during your Saturn Return around ages 28–30.',
+  },
+  {
+    key: 'Outer' as const,
+    eyebrow: 'Collective Shifts · Generational Orbits',
+    title: 'Outer / Generational Planets (Uranus, Neptune & Pluto)',
+    intro:
+      'Spending seven to thirty years in a single zodiac sign, Uranus, Neptune, and Pluto color entire generations with shared cultural themes. In your personal birth chart, their house placement and tight angles to personal planets show exactly where you feel those deep currents most vividly.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Why are the Sun and Moon called planets in astrology?',
+    answer:
+      'Astrology uses the classical Greek word "planetes" (meaning wanderer) to describe every visible celestial body that moves across the fixed star backdrop from Earth’s perspective. Modern astrologers still group the Sun and Moon (also called luminaries) alongside the eight planets for chart interpretation.',
+  },
+  {
+    question: 'What is a chart ruler and how do I find mine?',
+    answer:
+      'Your chart ruler is the planet that traditionally governs your Rising sign (Ascendant). For example, if you have a Libra Rising, Venus is your chart ruler; if you have a Capricorn Rising, Saturn steers the chart. Checking your chart ruler’s sign and house reveals a major life theme.',
+  },
+  {
+    question: 'Do outer planets like Pluto or Neptune still matter personally?',
+    answer:
+      'Yes. While your whole generation shares the same Pluto or Neptune sign, the specific astrological house each outer planet occupies—and any tight conjunction, square, or opposition it forms with your Sun, Moon, or Ascendant—turns a generational trend into a deeply personal chapter.',
+  },
+  {
+    question: 'Why do some zodiac signs have two planetary rulers?',
+    answer:
+      'Before telescopes discovered Uranus (1781), Neptune (1846), and Pluto (1930), classical astrology assigned Mars to Scorpio, Jupiter to Pisces, and Saturn to Aquarius. Today, many astrologers read both the modern and traditional rulers side by side for extra nuance.',
+  },
+];
 ---
 
 <BaseLayout
   title="Planets in Astrology: Meaning of All 10 Planets"
   description="Explore the meaning of all 10 astrological planets—Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto—and the signs they rule."
-  canonicalPath="/planet"
+  canonicalPath="/planet/"
   ogType="article"
   schemaType="Article"
+  includeArticleSchema={true}
+  publishedDate={PUBLISHED_ISO}
+  modifiedDate={MODIFIED_ISO}
+  keywords={['planets in astrology', 'personal social outer planets', 'planetary rulership', '10 astrology planets']}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Planets', path: '/planet/' },
@@ -24,29 +93,123 @@ import guides from '../data/astrology-guides.json';
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         If zodiac signs describe “how” an energy expresses itself, planets represent “what” drives you—from Mercury’s intellect to Venus’s heart and Saturn’s lasting legacy.
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
     </div>
   </section>
 
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {guides.planets.map((p) => (
-        <article class="surface-card p-6 sm:p-7">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-3">
-              <span class="w-11 h-11 rounded-xl bg-[#ebecff] text-[#5c31f6] font-bold text-2xl flex items-center justify-center" aria-hidden="true">
-                {p.symbol}
-              </span>
-              <div>
-                <h2 class="font-editorial text-2xl font-bold text-[#20174d]">{p.name}</h2>
-                <p class="text-xs font-bold text-[#5c31f6]">Rules: {p.rules}</p>
-              </div>
-            </div>
-          </div>
-          <p class="text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-2">{p.domain}</p>
-          <p class="text-sm text-[#51596b] leading-relaxed">{p.summary}</p>
-        </article>
-      ))}
-    </div>
-  </section>
+  <article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
+    <!-- Planetary Rulership & Orbit Speed -->
+    <section class="surface-card p-6 sm:p-9 space-y-4">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        Understanding Planetary Rulership &amp; Orbital Speed
+      </h2>
+      <p class="text-[#51596b] leading-relaxed">
+        In psychological astrology, the <strong class="text-[#20174d]">ten celestial bodies</strong> operate like an inner ensemble cast—each voicing a distinct need inside your psyche. Your Moon asks how you feel safe, Venus asks what you cherish, Mars asks what you are willing to fight for, and Saturn asks what you want to build that will outlast a passing mood. Rather than viewing planets as external forces dictating fate, AstriZodiac treats them as symbolic mirrors aligned with <a href="/12-archetypes/" class="text-[#5c31f6] font-semibold hover:underline">Jungian archetypes</a>.
+      </p>
+      <p class="text-[#51596b] leading-relaxed">
+        Two technical concepts unlock fast fluency: <strong class="text-[#20174d]">orbital speed</strong> and <strong class="text-[#20174d]">planetary rulership</strong>. Fast-moving bodies (the Moon changes signs every two and a half days; Mercury and Venus shift every few weeks) produce sharply individual traits. Slow-moving outer bodies stay in a single sign for years, shaping broad cultural eras until their <a href="/houses/" class="text-[#5c31f6] font-semibold hover:underline">birth chart house</a> pins them to your personal story. Meanwhile, every zodiac sign has a planetary ruler—a planet that feels completely "at home" in that sign’s temperament, acting as the host or manager for any chart placements located there.
+      </p>
+    </section>
+
+    <!-- Master 10-Planet Reference Table -->
+    <section class="surface-card p-6 sm:p-8 space-y-4">
+      <div>
+        <span class="eyebrow-label block mb-1">Complete Overview</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          All 10 Astrology Planets at a Glance
+        </h2>
+      </div>
+      <div class="overflow-x-auto -mx-2 px-2">
+        <table class="w-full min-w-[740px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+              <th class="py-3 pr-4 font-bold">Planet</th>
+              <th class="py-3 px-3 font-bold">Category</th>
+              <th class="py-3 px-3 font-bold">Ruled Sign(s)</th>
+              <th class="py-3 px-4 font-bold">Core Domain</th>
+              <th class="py-3 pl-4 font-bold">Psychological Role</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+            {guides.planets.map((p) => {
+              const meta = planetMeta[p.name];
+              return (
+                <tr class="align-top">
+                  <td class="py-3.5 pr-4 font-editorial font-bold text-[#20174d] whitespace-nowrap">
+                    <span class="text-[#5c31f6] mr-1.5" aria-hidden="true">{p.symbol}</span>
+                    {p.name}
+                  </td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold">
+                      {meta.tier}
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-3 font-semibold text-[#20174d] whitespace-nowrap">{p.rules}</td>
+                  <td class="py-3.5 px-4">{p.domain}</td>
+                  <td class="py-3.5 pl-4">{meta.psychRole}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3 Grouped Tiers -->
+    {planetTiers.map((tier) => (
+      <section class="space-y-5">
+        <div class="max-w-3xl">
+          <span class="eyebrow-label block mb-1">{tier.eyebrow}</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">{tier.title}</h2>
+          <p class="text-[#51596b] mt-2 text-sm sm:text-base leading-relaxed">{tier.intro}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {guides.planets
+            .filter((p) => planetMeta[p.name].tier === tier.key)
+            .map((p) => {
+              const meta = planetMeta[p.name];
+              return (
+                <div class="surface-card p-6 sm:p-7">
+                  <div class="flex items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-3">
+                      <span class="w-11 h-11 rounded-xl bg-[#ebecff] text-[#5c31f6] font-bold text-2xl flex items-center justify-center shrink-0" aria-hidden="true">
+                        {p.symbol}
+                      </span>
+                      <div>
+                        <h3 class="font-editorial text-2xl font-bold text-[#20174d]">{p.name}</h3>
+                        <p class="text-xs font-bold text-[#5c31f6]">Rules: {p.rules}</p>
+                      </div>
+                    </div>
+                    <span class="text-[0.7rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#f4f5fb] text-[#6b748a]">
+                      Orbit: {meta.orbit}
+                    </span>
+                  </div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-2">{p.domain}</p>
+                  <p class="text-sm text-[#51596b] leading-relaxed">{p.summary}</p>
+                </div>
+              );
+            })}
+        </div>
+      </section>
+    ))}
+
+    <!-- Next Step Internal Links -->
+    <section class="surface-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div>
+        <span class="eyebrow-label block mb-1">Put It Into Practice</span>
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d]">
+          Ready to Combine Planets, Signs &amp; Houses?
+        </h2>
+        <p class="text-sm text-[#51596b] mt-1">
+          Read our step-by-step <a href="/birth-chart/" class="text-[#5c31f6] font-semibold hover:underline">Birth Chart Guides</a> or explore <a href="/relationships/" class="text-[#5c31f6] font-semibold hover:underline">Venus &amp; Mars in Relationships</a>.
+        </p>
+      </div>
+      <a href="/astrology-guides/" class="btn-cta-gradient px-6 py-3 text-sm text-center whitespace-nowrap">
+        Explore Astrology Guides →
+      </a>
+    </section>
+
+    <SeoFaqSection title="Planets in Astrology FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
+  </article>
 </BaseLayout>
