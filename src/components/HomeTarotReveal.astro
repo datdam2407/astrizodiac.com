@@ -20,18 +20,17 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
 
     <!-- Ornate 3D Interactive Tarot Card Centerpiece -->
     <div class="mt-5 flex flex-col items-center">
-      <div class="tarot-perspective w-[264px] h-[448px] mx-auto">
-        <div
-          id="cotd-card-inner"
-          class="tarot-card-inner cursor-pointer"
-          role="button"
-          tabindex="0"
-          aria-label="Tap to reveal your Tarot Card of the Day"
-          aria-expanded="false"
-        >
-          <!-- FRONT VISUAL (Unflipped Ornate Gold-Foil Tarot Card Back) -->
-          <div class="tarot-card-face overflow-hidden rounded-[16px] shadow-[0_20px_50px_rgba(8,26,68,0.24)] border-2 border-[#d8b15a]/80 bg-[#0d1735] group hover:-translate-y-1 transition-transform duration-300">
-            <svg viewBox="0 0 264 436" class="w-full h-full block" fill="none" aria-hidden="true">
+      <div class="tarot-perspective w-[264px] h-[488px] mx-auto">
+        <div id="cotd-card-inner" class="tarot-card-inner">
+          <!-- FRONT VISUAL (Unflipped Ornate Gold-Foil Tarot Card Back as semantic button) -->
+          <button
+            id="cotd-reveal-btn"
+            type="button"
+            aria-label="Tap to reveal your Tarot Card of the Day"
+            aria-expanded="false"
+            class="tarot-card-face w-full h-full p-0 text-left cursor-pointer overflow-hidden rounded-[16px] shadow-[0_20px_50px_rgba(8,26,68,0.24)] border-2 border-[#d8b15a]/80 bg-[#0d1735] group hover:-translate-y-1 transition-transform duration-300"
+          >
+            <svg viewBox="0 0 264 436" class="w-full h-full block" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="cotd-bg" x1="132" y1="0" x2="132" y2="436" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#0b1430" />
@@ -125,57 +124,50 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
               <path d="M26 334 H238 V372 C238 388, 220 400, 132 400 C44 400, 26 388, 26 372 Z" fill="#0d1735" fill-opacity="0.82" stroke="url(#cotd-gold)" stroke-width="1" />
             </svg>
 
-            <div class="absolute inset-x-0 bottom-6 flex justify-center pointer-events-none">
+            <span class="absolute inset-x-0 bottom-6 flex justify-center pointer-events-none">
               <span class="px-6 py-2.5 rounded-full bg-white text-[#20174d] text-[0.72rem] font-extrabold uppercase tracking-[0.14em] shadow-[0_8px_20px_rgba(8,26,68,0.35)] group-hover:scale-105 transition-transform">
                 TAP TO REVEAL
               </span>
-            </div>
-          </div>
+            </span>
+          </button>
 
-          <!-- BACK FACE (Revealed Real 1909 Rider-Waite Major Arcana Card) -->
+          <!-- BACK FACE (Revealed Real 1909 Rider-Waite Major Arcana Card — image loaded strictly on reveal) -->
           <div
             id="cotd-card-front"
+            aria-hidden="true"
+            inert
             class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_20px_50px_rgba(92,49,246,0.18)] p-4 flex flex-col justify-between text-center"
           >
             <div class="flex items-center justify-between text-[0.65rem] font-bold uppercase tracking-wider">
               <span id="cotd-number" class="text-[#5c31f6]">{dailyCard.number} · {dailyCard.element}</span>
-              <span id="cotd-orientation" class="px-2 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6]">Upright</span>
+              <span id="cotd-orientation" class="px-2 py-0.5 rounded-full bg-[#efedff] text-[#433878]">Upright</span>
             </div>
 
-            <div class="my-auto py-1.5">
-              <div class="w-[120px] aspect-[2/3.4] mx-auto mb-2.5 rounded-lg overflow-hidden border border-[#dcd6ff] shadow-md bg-[#f7f6ff]">
-                <img
-                  id="cotd-img"
-                  src={`/assets/cards/${dailyCard.slug}.webp`}
-                  alt={`${dailyCard.name} — 1909 Rider-Waite Tarot Card`}
-                  width="480"
-                  height="816"
-                  loading="lazy"
-                  decoding="async"
-                  onerror={`this.onerror=null;this.src='/assets/cards/${dailyCard.slug}.jpg'`}
-                  class="w-full h-full object-cover transition-transform duration-300"
-                />
-              </div>
+            <div class="my-auto py-1">
+              <div
+                id="cotd-img-slot"
+                class="w-[116px] aspect-[2/3.4] mx-auto mb-2 rounded-lg overflow-hidden border border-[#dcd6ff] shadow-md bg-[#f7f6ff]"
+              ></div>
               <h3 id="cotd-name" class="font-editorial text-xl font-bold text-[#081a44] leading-snug">
                 {dailyCard.name}
               </h3>
-              <p id="cotd-guidance" class="text-[0.76rem] text-[#51596b] mt-1.5 leading-relaxed line-clamp-3">
+              <p id="cotd-guidance" class="text-[0.76rem] text-[#51596b] mt-1 leading-relaxed line-clamp-3">
                 {dailyCard.advice}
               </p>
             </div>
 
-            <div class="pt-2.5 border-t border-[#efedff] space-y-1.5">
+            <div class="pt-2 border-t border-[#efedff] flex flex-col gap-1.5">
               <a
                 id="cotd-link"
                 href={`/tarot-card-meanings/${dailyCard.slug}/`}
-                class="block w-full btn-cta-gradient py-2 px-4 text-xs"
+                class="min-h-[44px] w-full btn-cta-gradient py-2.5 px-4 text-xs inline-flex items-center justify-center"
               >
                 Read Full Card Meaning →
               </a>
               <button
                 id="cotd-reset-btn"
                 type="button"
-                class="text-[0.72rem] font-semibold text-[#6b748a] hover:text-[#5c31f6] underline cursor-pointer"
+                class="min-h-[44px] w-full py-2 px-4 inline-flex items-center justify-center rounded-full text-xs font-semibold text-[#474f63] hover:text-[#5c31f6] hover:bg-[#f5f3ff] underline underline-offset-2 cursor-pointer transition-colors"
               >
                 Draw another card
               </button>
@@ -205,7 +197,7 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
           <h3 class="font-editorial text-lg font-bold text-[#081a44] group-hover:text-[#5c31f6] transition-colors">
             Daily Tarot
           </h3>
-          <p class="text-xs sm:text-sm text-[#6b748a] mt-0.5">
+          <p class="text-xs sm:text-sm text-[#4b5368] mt-0.5">
             3-card past/present/future spread
           </p>
         </div>
@@ -227,7 +219,7 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
           <h3 class="font-editorial text-lg font-bold text-[#081a44] group-hover:text-[#5c31f6] transition-colors">
             Yes / No Tarot
           </h3>
-          <p class="text-xs sm:text-sm text-[#6b748a] mt-0.5">
+          <p class="text-xs sm:text-sm text-[#4b5368] mt-0.5">
             Ask the cards a single question
           </p>
         </div>
@@ -250,7 +242,7 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
           <h3 class="font-editorial text-lg font-bold text-[#081a44] group-hover:text-[#5c31f6] transition-colors">
             Tarot Birth Cards
           </h3>
-          <p class="text-xs sm:text-sm text-[#6b748a] mt-0.5">
+          <p class="text-xs sm:text-sm text-[#4b5368] mt-0.5">
             Find your 2 lifelong Soul cards
           </p>
         </div>
@@ -261,15 +253,38 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
 
 <script define:vars={{ majorArcana: majorArcanaToolCards, dailyCard }}>
   const cardInner = document.getElementById('cotd-card-inner');
+  const revealBtn = document.getElementById('cotd-reveal-btn');
+  const cardFront = document.getElementById('cotd-card-front');
   const resetBtn = document.getElementById('cotd-reset-btn');
   const cardLink = document.getElementById('cotd-link');
+  const imgSlot = document.getElementById('cotd-img-slot');
   let isFlipped = false;
   let drawCount = 0;
+
+  function renderCardImage(card, isReversed) {
+    if (!imgSlot) return;
+    let imgEl = imgSlot.querySelector('img');
+    if (!(imgEl instanceof HTMLImageElement)) {
+      imgEl = document.createElement('img');
+      imgEl.id = 'cotd-img';
+      imgEl.width = 116;
+      imgEl.height = 197;
+      imgEl.decoding = 'async';
+      imgEl.className = 'w-full h-full object-cover transition-transform duration-300';
+      imgSlot.appendChild(imgEl);
+    }
+    imgEl.src = `/assets/cards/${card.slug}.webp`;
+    imgEl.alt = `${card.name}${isReversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card`;
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      imgEl.src = `/assets/cards/${card.slug}.jpg`;
+    };
+    imgEl.classList.toggle('rotate-180', isReversed);
+  }
 
   function populateCard(card, isReversed) {
     const numEl = document.getElementById('cotd-number');
     const orientEl = document.getElementById('cotd-orientation');
-    const imgEl = document.getElementById('cotd-img');
     const nameEl = document.getElementById('cotd-name');
     const guideEl = document.getElementById('cotd-guidance');
 
@@ -277,21 +292,27 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
     if (orientEl) {
       orientEl.textContent = isReversed ? 'Reversed' : 'Upright';
       orientEl.className = isReversed
-        ? 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800'
-        : 'px-2 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6]';
+        ? 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-900'
+        : 'px-2 py-0.5 rounded-full bg-[#efedff] text-[#433878]';
     }
-    if (imgEl instanceof HTMLImageElement) {
-      imgEl.src = `/assets/cards/${card.slug}.webp`;
-      imgEl.alt = `${card.name}${isReversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card`;
-      imgEl.onerror = () => {
-        imgEl.onerror = null;
-        imgEl.src = `/assets/cards/${card.slug}.jpg`;
-      };
-      imgEl.classList.toggle('rotate-180', isReversed);
-    }
+    renderCardImage(card, isReversed);
     if (nameEl) nameEl.textContent = card.name;
     if (guideEl) guideEl.textContent = isReversed ? card.reversedLead : card.advice;
     if (cardLink) cardLink.setAttribute('href', `/tarot-card-meanings/${card.slug}/`);
+  }
+
+  function setFaceVisibility(flipped) {
+    if (revealBtn) {
+      revealBtn.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+      revealBtn.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+      if (flipped) revealBtn.setAttribute('inert', '');
+      else revealBtn.removeAttribute('inert');
+    }
+    if (cardFront) {
+      cardFront.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+      if (flipped) cardFront.removeAttribute('inert');
+      else cardFront.setAttribute('inert', '');
+    }
   }
 
   function revealCard() {
@@ -306,27 +327,18 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
     drawCount += 1;
     isFlipped = true;
     cardInner?.classList.add('is-flipped');
-    cardInner?.setAttribute('aria-expanded', 'true');
+    setFaceVisibility(true);
   }
 
-  cardInner?.addEventListener('click', (e) => {
-    const target = e.target;
-    if (target instanceof HTMLElement && (target.closest('a') || target.closest('button'))) return;
+  revealBtn?.addEventListener('click', () => {
     revealCard();
     window.astriTrack?.('tool_interaction', { tool_name: 'home_card_of_day', action_detail: 'reveal' });
   });
 
-  cardInner?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      revealCard();
-    }
-  });
-
-  resetBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
+  resetBtn?.addEventListener('click', () => {
     isFlipped = false;
     cardInner?.classList.remove('is-flipped');
-    cardInner?.setAttribute('aria-expanded', 'false');
+    setFaceVisibility(false);
+    revealBtn?.focus();
   });
 </script>

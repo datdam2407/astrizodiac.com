@@ -303,13 +303,26 @@ const structuredDataGraph = {
     <!-- AI Discovery Hint -->
     <link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="/llms.txt" />
 
-    <!-- Preconnect & Google Fonts (Lora + Plus Jakarta Sans) -->
+    <!-- Preconnect & Non-Blocking Google Fonts (Lora + Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Standalone Organization Entity JSON-LD on Homepage -->
     {isHomePage && (
@@ -350,18 +363,20 @@ const structuredDataGraph = {
       </>
     )}
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-[#51596b] overflow-x-clip selection:bg-[#ebecff] selection:text-[#20174d]">
+  <body class="bg-white text-[#51596b] selection:bg-[#ebecff] selection:text-[#20174d]">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#20174d] focus:text-white focus:rounded-lg"
     >
       Skip to main content
     </a>
-    <Navbar />
-    <main id="main-content" class="flex-1">
-      <slot />
-    </main>
-    <Footer />
+    <div class="min-h-screen flex flex-col">
+      <Navbar />
+      <main id="main-content" class="flex-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
     <script is:inline>
       (function () {
         if (window.__astriTrackInit) return;

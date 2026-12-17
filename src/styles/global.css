@@ -15,21 +15,21 @@
   --font-sans: "Plus Jakarta Sans", "Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Fallback font metrics to prevent layout shift (CLS = 0) while Google Fonts swap */
+/* Fallback font metrics (Desktop + Android Mobile) to prevent layout shift (CLS = 0) while Google Fonts swap */
 @font-face {
   font-family: "Lora Fallback";
-  src: local("Georgia"), local("Times New Roman");
-  size-adjust: 100%;
-  ascent-override: 98%;
-  descent-override: 24%;
+  src: local("Georgia"), local("Noto Serif"), local("Droid Serif"), local("Times New Roman");
+  size-adjust: 97.6%;
+  ascent-override: 104%;
+  descent-override: 26%;
   line-gap-override: 0%;
 }
 
 @font-face {
   font-family: "Jakarta Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("sans-serif");
-  size-adjust: 101%;
-  ascent-override: 95%;
+  src: local("Roboto"), local("Arial"), local("Helvetica Neue"), local("sans-serif");
+  size-adjust: 102%;
+  ascent-override: 96%;
   descent-override: 25%;
   line-gap-override: 0%;
 }
@@ -37,6 +37,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: var(--font-sans);
     color: var(--color-slate-muted);
     background-color: #ffffff;
