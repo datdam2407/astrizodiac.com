@@ -48,12 +48,22 @@ const faqs = [
     answer: `Traditional medical astrology associates ${sign.name} with the ${extra.bodyPart.toLowerCase()}. ${extra.healthWellness}`,
   },
 ];
+
+const CUSTOM_SIGN_META_DESCRIPTIONS: Record<string, string> = {
+  leo: 'Leo zodiac sign (July 23–Aug 22): Explore Leo personality traits, love compatibility, 3 decans & the Carl Jung Creator archetype in our free guide.',
+  cancer:
+    'Cancer zodiac sign (June 21–July 22): Discover Cancer personality traits, deep emotional needs, 3 decans, love style & best zodiac matches—read now.',
+};
+
+const pageDescription =
+  CUSTOM_SIGN_META_DESCRIPTIONS[sign.slug] ??
+  `Deep ${sign.name} (${sign.dateRange}) astrology guide: 3 decans, birthstone (${extra.birthstone}), mythology, personality, love, friendship, career, money, wellness & matches.`;
 ---
 
 <BaseLayout
   title={`${sign.name} Zodiac Sign: Traits, Dates, Decans & Love`}
-  description={`Deep ${sign.name} (${sign.dateRange}) astrology guide: 3 decans, birthstone (${extra.birthstone}), mythology, personality, love, friendship, career, money, wellness & matches.`}
-  canonicalPath={`/zodiac-sign/${sign.slug}`}
+  description={pageDescription}
+  canonicalPath={`/zodiac-sign/${sign.slug}/`}
   ogType="article"
   schemaType="Article"
   keywords={[
@@ -305,6 +315,58 @@ const faqs = [
         ))}
       </div>
     </section>
+
+    <!-- Lightweight Sprint 1 Tools Discovery CTA (Ad-safe spacing + GA4 related_post_click tracking) -->
+    <aside
+      data-ad-safe-zone
+      aria-label={`Interactive Tarot tools for ${sign.name}`}
+      class="my-12 rounded-2xl bg-[#f7f6ff] border border-[#dcd6ff] p-6 sm:p-7"
+    >
+      <div class="mb-4">
+        <span class="eyebrow-label block mb-1">Go Deeper With Your {sign.name} Birthday</span>
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d]">
+          Explore Free Interactive Tarot Tools
+        </h2>
+        <p class="text-sm text-[#474f63] mt-1 leading-relaxed">
+          Pair your {sign.name} Sun sign with your lifelong Major Arcana cards or ask an instant Tarot question—100% free, no sign-up required.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a
+          href="/tarot-birth-card-calculator/"
+          data-track-related="zodiac_sign_sprint1_cta"
+          data-track-label="Find Your Tarot Birth Cards"
+          class="bg-white rounded-xl border border-[#5c31f6]/18 hover:border-[#5c31f6] shadow-2xs hover:shadow-md p-4 sm:p-5 flex items-start gap-3.5 transition-all group min-h-[44px]"
+        >
+          <span class="w-10 h-10 rounded-xl bg-[#efedff] text-[#5c31f6] text-lg flex items-center justify-center shrink-0" aria-hidden="true">✦</span>
+          <div class="min-w-0">
+            <span class="block text-sm font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+              Find Your Tarot Birth Cards →
+            </span>
+            <span class="block text-xs text-[#474f63] mt-1 leading-relaxed">
+              Enter your {sign.name} birth date to calculate your 2 lifelong Personality &amp; Soul cards.
+            </span>
+          </div>
+        </a>
+
+        <a
+          href="/yes-no-tarot/"
+          data-track-related="zodiac_sign_sprint1_cta"
+          data-track-label="Pull a Free Yes/No Tarot Card"
+          class="bg-white rounded-xl border border-[#5c31f6]/18 hover:border-[#5c31f6] shadow-2xs hover:shadow-md p-4 sm:p-5 flex items-start gap-3.5 transition-all group min-h-[44px]"
+        >
+          <span class="w-10 h-10 rounded-xl bg-[#fff5f5] text-lg flex items-center justify-center shrink-0" aria-hidden="true">❓</span>
+          <div class="min-w-0">
+            <span class="block text-sm font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+              Pull a Free Yes/No Tarot Card →
+            </span>
+            <span class="block text-xs text-[#474f63] mt-1 leading-relaxed">
+              Draw an instant 1-card Yes, No, or Maybe reading for love, career, or a big decision.
+            </span>
+          </div>
+        </a>
+      </div>
+    </aside>
 
     <!-- 4. Love, Friendship & Family -->
     <section id="relationships" class="scroll-mt-24 surface-card p-5 sm:p-9 space-y-6">
