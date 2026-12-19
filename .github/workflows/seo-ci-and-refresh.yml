@@ -9,10 +9,24 @@ on:
     # Daily UTC refresh at 00:05 UTC to rotate daily horoscopes, daily archetypes, and XML sitemap lastmod
     - cron: '5 0 * * *'
   workflow_dispatch:
+    inputs:
+      trigger_deploy:
+        description: 'Trigger production deploy hook after SEO audit passes'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   seo-build-and-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,6 +46,18 @@ jobs:
       - name: Run automated SEO audit
         run: npm run seo:audit
 
-      - name: Trigger Cloudflare Pages Daily Deploy Hook (Scheduled Refresh Only)
-        if: github.event_name == 'schedule' && secrets.CLOUDFLARE_DEPLOY_HOOK_URL != ''
-        run: curl -fsS -X POST "${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}"
+      - name: Trigger Netlify Daily Deploy Hook (Scheduled Refresh)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.trigger_deploy == true)
+        env:
+          NETLIFY_BUILD_HOOK_URL: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
+          CLOUDFLARE_DEPLOY_HOOK_URL: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          DEPLOY_HOOK_URL="${NETLIFY_BUILD_HOOK_URL:-$CLOUDFLARE_DEPLOY_HOOK_URL}"
+          if [ -n "$DEPLOY_HOOK_URL" ]; then
+            echo "Triggering daily production deploy hook..."
+            curl -fsS -X POST "$DEPLOY_HOOK_URL"
+            echo "Deploy hook triggered successfully."
+          else
+            echo "No NETLIFY_BUILD_HOOK_URL (or fallback CLOUDFLARE_DEPLOY_HOOK_URL) secret configured; skipping."
+            exit 0
+          fi
