@@ -532,6 +532,7 @@ const modeConfig = {
       syncShareableUrl();
       window.astriTrack?.('tool_interaction', {
         tool_name: 'compatibility_calculator',
+        action_type: 'swap',
         action_detail: `swap:${selectOne.value}_vs_${selectTwo.value}`,
       });
     }
@@ -552,6 +553,7 @@ const modeConfig = {
     syncShareableUrl();
     window.astriTrack?.('tool_interaction', {
       tool_name: 'compatibility_calculator',
+      action_type: 'sign_select',
       action_detail: `${selectOne?.value || ''}_vs_${selectTwo?.value || ''}`,
     });
   };

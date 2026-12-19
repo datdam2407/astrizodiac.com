@@ -344,26 +344,32 @@ const structuredDataGraph = {
       </>
     )}
 
-    <!-- Single-instance non-blocking GA4 gtag.js (No GTM duplication) -->
-    {SEO_CONFIG.ga4MeasurementId && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SEO_CONFIG.ga4MeasurementId}`}></script>
-        <script
-          is:inline
-          define:vars={{ gaId: SEO_CONFIG.ga4MeasurementId }}
-        >
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            window.dataLayer.push(arguments);
-          }
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', gaId, { anonymize_ip: true });
-        </script>
-      </>
+    <!-- Google Tag Manager (sole measurement loader; GA4 Google Tag G-1HQ6WFT0G1 fires inside GTM — no direct gtag.js) -->
+    {SEO_CONFIG.gtmContainerId && (
+      <script is:inline define:vars={{ gtmId: SEO_CONFIG.gtmContainerId }}>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        (function (d, id) {
+          var f = d.getElementsByTagName('script')[0];
+          var j = d.createElement('script');
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+          f.parentNode.insertBefore(j, f);
+        })(document, gtmId);
+      </script>
     )}
+    <!-- End Google Tag Manager -->
   </head>
   <body class="bg-white text-[#51596b] selection:bg-[#ebecff] selection:text-[#20174d]">
+    {SEO_CONFIG.gtmContainerId && (
+      <noscript><iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${SEO_CONFIG.gtmContainerId}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe></noscript>
+    )}
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#20174d] focus:text-white focus:rounded-lg"
@@ -383,19 +389,31 @@ const structuredDataGraph = {
         window.__astriTrackInit = true;
         window.dataLayer = window.dataLayer || [];
 
+        // GTM-only event bridge: a single dataLayer.push per event (no gtag('event'), no manual page_view).
+        // Every known custom parameter is explicitly reset to undefined when not supplied, so GTM's
+        // persistent data model never carries a stale value over from a previous event.
+        var TRACK_KEYS = [
+          'tool_name',
+          'action_type',
+          'action_detail',
+          'prompt_topic',
+          'placement',
+          'link_url',
+          'link_text',
+          'signup_location',
+          'zodiac_sign',
+          'method',
+        ];
         window.astriTrack = function (eventName, params) {
-          var payload = Object.assign({ source_page: window.location.pathname }, params || {});
-          // Push GTM-compatible DataLayer event object (ignored by direct gtag.js, so zero double-counting)
-          window.dataLayer.push(Object.assign({ event: eventName }, payload));
-          var hasGtm = !!(
-            window.google_tag_manager &&
-            Object.keys(window.google_tag_manager).some(function (k) {
-              return k.indexOf('GTM-') === 0;
-            })
-          );
-          if (typeof window.gtag === 'function' && !hasGtm) {
-            window.gtag('event', eventName, payload);
+          if (!eventName || eventName === 'page_view') return;
+          var p = params || {};
+          var payload = { event: eventName };
+          for (var i = 0; i < TRACK_KEYS.length; i++) {
+            var key = TRACK_KEYS[i];
+            payload[key] = p[key] != null ? p[key] : undefined;
           }
+          payload.source_page = p.source_page != null ? p.source_page : window.location.pathname;
+          window.dataLayer.push(payload);
         };
 
         document.addEventListener('click', function (e) {
@@ -422,6 +440,7 @@ const structuredDataGraph = {
               if (s2) qs.set('s2', s2);
               window.astriTrack('tool_interaction', {
                 tool_name: 'compatibility_jump',
+                action_type: 'pair_jump',
                 action_detail: base.replace(/^\/|\/$/g, '') + (s1 ? ':' + s1 : '') + (s2 ? '_vs_' + s2 : ''),
               });
               window.location.href = qs.toString() ? base + '?' + qs.toString() : base;

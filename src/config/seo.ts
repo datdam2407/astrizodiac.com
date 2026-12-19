@@ -36,7 +36,10 @@ export const SEO_CONFIG = {
   // Google AdSense Publisher / Client ID:
   adsensePublisherId: 'pub-7172223551500704',
   adsenseClientId: 'ca-pub-7172223551500704',
-  // Google Analytics 4 Measurement ID (override via PUBLIC_GA4_ID env var if needed):
+  // Google Tag Manager container (sole tracking loader; override via PUBLIC_GTM_ID env var if needed):
+  gtmContainerId: import.meta.env.PUBLIC_GTM_ID || 'GTM-TDHGFP8H',
+  // GA4 Measurement ID — reference only. The Google Tag (G-1HQ6WFT0G1) is fired INSIDE GTM,
+  // it must NOT be loaded directly via gtag.js in the page (prevents double-counting).
   ga4MeasurementId: import.meta.env.PUBLIC_GA4_ID || 'G-1HQ6WFT0G1',
   googleSiteVerification: import.meta.env.PUBLIC_GSC_VERIFICATION || '',
   bingSiteVerification: import.meta.env.PUBLIC_BING_VERIFICATION || '',

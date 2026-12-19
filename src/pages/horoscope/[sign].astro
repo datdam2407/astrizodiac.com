@@ -604,6 +604,7 @@ const otherSignsForSelect = zodiacSigns.filter((s) => s.slug !== sign.slug);
       const partner = partnerSelect.value;
       window.astriTrack?.('tool_interaction', {
         tool_name: 'horoscope_pair_jump',
+        action_type: 'pair_jump',
         action_detail: `${signSlug}_vs_${partner}`,
       });
       if (pairSlug) {

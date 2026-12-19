@@ -423,7 +423,7 @@ const quizQuestions = [
             renderQuestion();
           } else {
             showResult();
-            window.astriTrack?.('tool_interaction', { tool_name: 'archetype_quiz', action_detail: 'quiz_completed' });
+            window.astriTrack?.('tool_interaction', { tool_name: 'archetype_quiz', action_type: 'quiz_complete', action_detail: 'quiz_completed' });
           }
         });
 

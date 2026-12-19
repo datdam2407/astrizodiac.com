@@ -380,7 +380,7 @@ const faqs = [
       renderList('pet-small-picks', guide.smallPetPicks);
     }
 
-    const trackPet = () => { renderPetCompatibility(); window.astriTrack?.('tool_interaction', { tool_name: 'pet_compatibility', action_detail: `${humanSelect?.value || ''}_${petTypeSelect?.value || ''}` }); };
+    const trackPet = () => { renderPetCompatibility(); window.astriTrack?.('tool_interaction', { tool_name: 'pet_compatibility', action_type: 'sign_select', action_detail: `${humanSelect?.value || ''}_${petTypeSelect?.value || ''}` }); };
     humanSelect?.addEventListener('change', trackPet);
     petTypeSelect?.addEventListener('change', trackPet);
     petSignSelect?.addEventListener('change', trackPet);
