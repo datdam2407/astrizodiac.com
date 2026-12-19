@@ -164,8 +164,18 @@ const isPast = mode === 'past-lover';
     });
   }
 
+  let pullCount = 0;
+
   document.querySelectorAll('.love-tarot-pick').forEach((btn) => {
-    btn.addEventListener('click', () => { revealLoveCard(); window.astriTrack?.('tool_interaction', { tool_name: 'love_tarot_oracle', action_detail: 'card_draw' }); });
+    btn.addEventListener('click', () => {
+      revealLoveCard();
+      pullCount += 1;
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'love_tarot_oracle',
+        action_type: pullCount === 1 ? 'initial_pull' : 'repeat_pull',
+        action_detail: 'card_draw',
+      });
+    });
   });
 
   resetBtn?.addEventListener('click', () => {

@@ -526,6 +526,8 @@ const otherSignsForSelect = zodiacSigns.filter((s) => s.slug !== sign.slug);
   <NewsletterModal
     heading={`Get Daily ${sign.name} Horoscopes by Email`}
     description={`Receive personalized ${sign.name} love, career, and weekly cosmic forecasts directly in your inbox—free.`}
+    signupLocation="horoscope_sign"
+    defaultSign={sign.slug}
   />
 
   <script define:vars={{ signSlug: sign.slug }}>

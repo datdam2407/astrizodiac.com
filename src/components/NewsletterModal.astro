@@ -5,12 +5,16 @@ export interface Props {
   eyebrow?: string;
   heading?: string;
   description?: string;
+  signupLocation?: string;
+  defaultSign?: string;
 }
 
 const {
   eyebrow = 'Cosmic Dispatch',
   heading = 'Join our Newsletter!',
   description = 'Personalized Daily, Weekly, & Monthly Horoscopes, Archetype Insights, and Tarot Prompts—100% Free.',
+  signupLocation = '',
+  defaultSign = '',
 } = Astro.props;
 ---
 
@@ -85,6 +89,8 @@ const {
       method="POST"
       data-netlify="true"
       netlify-honeypot="bot-field"
+      data-signup-location={signupLocation}
+      data-default-sign={defaultSign}
       novalidate
       class="space-y-4"
     >
@@ -119,7 +125,7 @@ const {
         >
           <option value="">Choose your sign...</option>
           {zodiacSigns.map((s) => (
-            <option value={s.slug}>{s.symbol} {s.name} ({s.dateRange})</option>
+            <option value={s.slug} selected={defaultSign === s.slug}>{s.symbol} {s.name} ({s.dateRange})</option>
           ))}
         </select>
       </div>
@@ -154,6 +160,17 @@ const {
   const signSelect = document.getElementById('newsletter-sign') as HTMLSelectElement | null;
   const statusEl = document.getElementById('newsletter-status');
   const submitBtn = document.getElementById('newsletter-submit-btn') as HTMLButtonElement | null;
+
+  function resolveSignupLocation(): string {
+    const explicit = form?.getAttribute('data-signup-location')?.trim();
+    if (explicit) return explicit;
+    const p = window.location.pathname;
+    if (/^\/horoscope\/[a-z-]+\/?$/.test(p)) return 'horoscope_sign';
+    if (p === '/horoscope/' || p === '/horoscope') return 'horoscope_hub';
+    if (/^\/zodiac-sign\/[a-z-]+\/?$/.test(p)) return 'zodiac_sign';
+    if (p === '/' || p === '') return 'homepage';
+    return p.replace(/^\/|\/$/g, '').split('/')[0] || 'site_modal';
+  }
 
   function openModal() {
     if (!modal) return;
@@ -196,7 +213,9 @@ const {
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const email = emailInput?.value.trim() ?? '';
-    const sign = signSelect?.value || 'Not specified';
+    const defaultSign = form.getAttribute('data-default-sign')?.trim() || '';
+    const selectedSign = signSelect?.value.trim() || defaultSign;
+    const sign = selectedSign || 'Not specified';
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(email)) {
@@ -239,6 +258,10 @@ const {
       setStatus('Could not connect right now. Please try again in a moment.', true);
     } else {
       setStatus('Welcome! You are subscribed to our daily horoscope & cosmic newsletter.', false);
+      (window as any).astriTrack?.('newsletter_signup', {
+        signup_location: resolveSignupLocation(),
+        zodiac_sign: selectedSign || 'unspecified',
+      });
       form.reset();
     }
 

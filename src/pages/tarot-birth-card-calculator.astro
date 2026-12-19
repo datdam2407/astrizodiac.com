@@ -567,11 +567,15 @@ const faqs: FaqItem[] = [
       if (copyBtn) copyBtn.textContent = 'Copy Result Summary';
       resultEl?.classList.remove('hidden');
 
+      calcCount += 1;
       window.astriTrack?.('tool_interaction', {
         tool_name: 'tarot_birth_card_calculator',
+        action_type: calcCount === 1 ? 'initial_pull' : 'repeat_pull',
         action_detail: `calculate_pair_${calc.pairCode}`,
       });
     }
+
+    let calcCount = 0;
 
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -600,6 +604,7 @@ const faqs: FaqItem[] = [
       lastSummaryText = '';
       window.astriTrack?.('tool_interaction', {
         tool_name: 'tarot_birth_card_calculator',
+        action_type: 'repeat_pull',
         action_detail: 'reset',
       });
     });
@@ -609,9 +614,9 @@ const faqs: FaqItem[] = [
       try {
         await navigator.clipboard.writeText(lastSummaryText);
         if (copyBtn) copyBtn.textContent = 'Copied to Clipboard ✓';
-        window.astriTrack?.('tool_interaction', {
+        window.astriTrack?.('result_share_copy', {
           tool_name: 'tarot_birth_card_calculator',
-          action_detail: 'copy_summary',
+          method: 'copy_clipboard',
         });
       } catch {
         if (copyBtn) copyBtn.textContent = 'Copy Failed — Select Manually';

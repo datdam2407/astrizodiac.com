@@ -382,6 +382,8 @@ const faqs: FaqItem[] = [
   <script define:vars={{ classicAnswers, loveAnswers }}>
     let currentMode = 'classic';
     let isShaking = false;
+    let pullCount = 0;
+    let activePromptTopic = '';
 
     const classicBtn = document.getElementById('m8b-mode-classic');
     const loveBtn = document.getElementById('m8b-mode-love');
@@ -398,7 +400,17 @@ const faqs: FaqItem[] = [
     const titleEl = document.getElementById('m8b-answer-title');
     const noteEl = document.getElementById('m8b-answer-note');
 
-    function setMode(mode) {
+    function normalizePromptTopic(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s.includes('ex') || s.includes('text')) return 'ex';
+      if (s.includes('love')) return 'love';
+      if (s.includes('career') || s.includes('work')) return 'career';
+      if (s.includes('decision') || s.includes('move')) return 'decision';
+      return s.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'general';
+    }
+
+    function setMode(mode, trackSwitch = true) {
+      const changed = currentMode !== mode;
       currentMode = mode;
       [classicBtn, loveBtn].forEach((btn) => {
         if (!btn) return;
@@ -408,10 +420,13 @@ const faqs: FaqItem[] = [
           ? 'm8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#5c31f6] text-white shadow-xs transition-all cursor-pointer border border-transparent'
           : 'm8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#f5f3ff] text-[#20174d] hover:border-[#5c31f6] transition-all cursor-pointer border border-[#5c31f6]/18';
       });
-      window.astriTrack?.('tool_interaction', {
-        tool_name: 'magic_8_ball',
-        action_detail: `mode_${mode}`,
-      });
+      if (trackSwitch && changed) {
+        window.astriTrack?.('tool_interaction', {
+          tool_name: 'magic_8_ball',
+          action_type: 'mode_switch',
+          action_detail: `mode_${mode}`,
+        });
+      }
     }
 
     function shakeOrb(trigger) {
@@ -467,10 +482,14 @@ const faqs: FaqItem[] = [
         resetBtn?.classList.remove('hidden');
         isShaking = false;
 
-        window.astriTrack?.('tool_interaction', {
+        pullCount += 1;
+        const trackPayload = {
           tool_name: 'magic_8_ball',
+          action_type: pullCount === 1 ? 'initial_pull' : 'repeat_pull',
           action_detail: `${trigger}:${currentMode}:${pick.shortBadge.toLowerCase()}`,
-        });
+        };
+        if (activePromptTopic) trackPayload.prompt_topic = activePromptTopic;
+        window.astriTrack?.('tool_interaction', trackPayload);
       }, 420);
     }
 
@@ -485,30 +504,38 @@ const faqs: FaqItem[] = [
       resetBtn?.classList.add('hidden');
       window.astriTrack?.('tool_interaction', {
         tool_name: 'magic_8_ball',
+        action_type: 'repeat_pull',
         action_detail: 'reset',
       });
     }
 
-    classicBtn?.addEventListener('click', () => setMode('classic'));
-    loveBtn?.addEventListener('click', () => setMode('love'));
+    classicBtn?.addEventListener('click', () => setMode('classic', true));
+    loveBtn?.addEventListener('click', () => setMode('love', true));
     orbBtn?.addEventListener('click', () => shakeOrb('orb_tap'));
     shakeBtn?.addEventListener('click', () => shakeOrb('button_shake'));
     resetBtn?.addEventListener('click', resetOrb);
+    questionInput?.addEventListener('input', () => {
+      activePromptTopic = '';
+    });
 
     document.querySelectorAll('.m8b-sample-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const prompt = btn.getAttribute('data-sample-question') || '';
         const label = btn.getAttribute('data-sample-label') || 'sample';
+        const topic = normalizePromptTopic(label);
+        activePromptTopic = topic;
         if (questionInput && 'value' in questionInput) {
           questionInput.value = prompt;
           questionInput.focus();
         }
         if (label === 'Love' || label === 'Ex / Text') {
-          setMode('love');
+          setMode('love', false);
         }
         window.astriTrack?.('tool_interaction', {
           tool_name: 'magic_8_ball',
-          action_detail: `sample_prompt:${label.toLowerCase().replace(/\s+/g, '_')}`,
+          action_type: 'prompt_click',
+          prompt_topic: topic,
+          action_detail: `sample_prompt:${topic}`,
         });
       });
     });

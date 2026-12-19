@@ -429,6 +429,17 @@ const faqs: FaqItem[] = [
     const includeReversedEl = document.getElementById('yesno-include-reversed');
     const quickDrawBtn = document.getElementById('yesno-quick-draw-btn');
     const againBtn = document.getElementById('yesno-again-btn');
+    let pullCount = 0;
+    let activePromptTopic = '';
+
+    function normalizePromptTopic(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s.includes('ex') || s.includes('reconcil')) return 'ex';
+      if (s.includes('love') || s.includes('feel') || s.includes('crush')) return 'love';
+      if (s.includes('career') || s.includes('job') || s.includes('work')) return 'career';
+      if (s.includes('decision') || s.includes('move') || s.includes('choice')) return 'decision';
+      return s.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'general';
+    }
 
     function revealCard(triggerSource) {
       const card = tarotCards[Math.floor(Math.random() * tarotCards.length)];
@@ -520,10 +531,14 @@ const faqs: FaqItem[] = [
         setTimeout(() => cardInner?.classList.add('is-flipped'), 60);
       });
 
-      window.astriTrack?.('tool_interaction', {
+      pullCount += 1;
+      const trackPayload = {
         tool_name: 'yes_no_tarot',
+        action_type: pullCount === 1 ? 'initial_pull' : 'repeat_pull',
         action_detail: `${triggerSource}:${card.slug}:${isReversed ? 'reversed' : 'upright'}:${answer.toLowerCase()}`,
-      });
+      };
+      if (activePromptTopic) trackPayload.prompt_topic = activePromptTopic;
+      window.astriTrack?.('tool_interaction', trackPayload);
     }
 
     document.querySelectorAll('.yesno-pick').forEach((btn) => {
@@ -534,14 +549,31 @@ const faqs: FaqItem[] = [
       btn.addEventListener('click', () => {
         const prompt = btn.getAttribute('data-yesno-sample') || '';
         const label = btn.getAttribute('data-yesno-label') || 'sample';
+        const topic = normalizePromptTopic(label);
+        activePromptTopic = topic;
         if (questionInput && 'value' in questionInput) {
           questionInput.value = prompt;
           questionInput.focus();
         }
         window.astriTrack?.('tool_interaction', {
           tool_name: 'yes_no_tarot',
-          action_detail: `sample_prompt:${label.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+          action_type: 'prompt_click',
+          prompt_topic: topic,
+          action_detail: `sample_prompt:${topic}`,
         });
+      });
+    });
+
+    questionInput?.addEventListener('input', () => {
+      activePromptTopic = '';
+    });
+
+    includeReversedEl?.addEventListener('change', () => {
+      const enabled = 'checked' in includeReversedEl ? Boolean(includeReversedEl.checked) : true;
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'yes_no_tarot',
+        action_type: 'reversed_toggle',
+        action_detail: enabled ? 'reversed_on' : 'reversed_off',
       });
     });
 
@@ -553,7 +585,8 @@ const faqs: FaqItem[] = [
       picker?.classList.remove('hidden');
       window.astriTrack?.('tool_interaction', {
         tool_name: 'yes_no_tarot',
-        action_detail: 'reset',
+        action_type: 'repeat_pull',
+        action_detail: 'ask_another_reset',
       });
     });
   </script>

@@ -332,7 +332,11 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
 
   revealBtn?.addEventListener('click', () => {
     revealCard();
-    window.astriTrack?.('tool_interaction', { tool_name: 'home_card_of_day', action_detail: 'reveal' });
+    window.astriTrack?.('tool_interaction', {
+      tool_name: 'home_card_of_day',
+      action_type: drawCount === 1 ? 'initial_pull' : 'repeat_pull',
+      action_detail: 'reveal',
+    });
   });
 
   resetBtn?.addEventListener('click', () => {
