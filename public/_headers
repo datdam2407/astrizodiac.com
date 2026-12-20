@@ -20,7 +20,13 @@
 /favicon.png
   Cache-Control: public, max-age=2592000
 
+/favicon-48x48.png
+  Cache-Control: public, max-age=2592000
+
 /favicon-96x96.png
+  Cache-Control: public, max-age=2592000
+
+/favicon-192x192.png
   Cache-Control: public, max-age=2592000
 
 /favicon-512x512.png
