@@ -29,7 +29,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Contact Us — Get in Touch with AstriZodiac"
+  title="Contact Us: Support & Editorial Inquiries"
   description="Have a question about your horoscope, tarot reading, or archetype report? Reach out to the AstriZodiac team and we will reply within 1–2 working days."
   canonicalPath="/contact"
   faqs={faqs}
@@ -73,9 +73,9 @@ const faqs = [
           class="space-y-4"
         >
           <input type="hidden" name="form-name" value="contact" />
-          <p class="hidden">
-            <label>Leave this blank: <input name="bot-field" /></label>
-          </p>
+          <div class="hidden" aria-hidden="true" data-nosnippet>
+            <input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-label="Website" />
+          </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>

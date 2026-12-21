@@ -78,10 +78,8 @@ function trimDescription(raw: string, maxLen: number = 158): string {
 }
 
 const metaDescription = trimDescription(description, 158);
-const fullTitle =
-  title.includes(SEO_CONFIG.siteName) || title.length > 46
-    ? title
-    : `${title} | ${SEO_CONFIG.siteName}`;
+const normalizedTitle = title.replace(/\s*\|\s*AstriZodiac$/i, '').trim();
+const fullTitle = `${normalizedTitle} | ${SEO_CONFIG.siteName}`;
 
 const robotsDirective = noindex
   ? 'noindex, follow'
@@ -153,14 +151,6 @@ const graphNodes: Record<string, unknown>[] = [
     description: SEO_CONFIG.brandDescription,
     inLanguage: SEO_CONFIG.defaultLang,
     publisher: { '@id': orgId },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteUrl}/tarot-card-meanings/?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   },
 ];
 
@@ -435,15 +425,22 @@ const structuredDataGraph = {
             var s1 = compatBtn.getAttribute('data-s1');
             var s2 = compatBtn.getAttribute('data-s2');
             if (base) {
-              var qs = new URLSearchParams();
-              if (s1) qs.set('s1', s1);
-              if (s2) qs.set('s2', s2);
+              var signOrder = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
               window.astriTrack('tool_interaction', {
                 tool_name: 'compatibility_jump',
                 action_type: 'pair_jump',
                 action_detail: base.replace(/^\/|\/$/g, '') + (s1 ? ':' + s1 : '') + (s2 ? '_vs_' + s2 : ''),
               });
-              window.location.href = qs.toString() ? base + '?' + qs.toString() : base;
+              if (base === '/love-compatibility/' && s1 && s2 && signOrder.indexOf(s1) !== -1 && signOrder.indexOf(s2) !== -1) {
+                var a = signOrder.indexOf(s1) <= signOrder.indexOf(s2) ? s1 : s2;
+                var b = signOrder.indexOf(s1) <= signOrder.indexOf(s2) ? s2 : s1;
+                window.location.href = '/love-compatibility/' + a + '-and-' + b + '/';
+              } else {
+                var hashQs = new URLSearchParams();
+                if (s1) hashQs.set('s1', s1);
+                if (s2) hashQs.set('s2', s2);
+                window.location.href = hashQs.toString() ? base + '#' + hashQs.toString() : base;
+              }
             }
           }
         });

@@ -2,8 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /404
-Disallow: /*?s1=
-Disallow: /*?s2=
 
 # Explicit welcome for AI Search & Answer Engines (GEO / AI Citations)
 User-agent: OAI-SearchBot

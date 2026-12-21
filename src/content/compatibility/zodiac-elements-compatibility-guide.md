@@ -1,5 +1,5 @@
 ---
-title: "Zodiac Elements Compatibility: Fire, Earth, Air & Water"
+title: "Zodiac Elements Compatibility: 4-Element Guide"
 description: "Explore how Fire, Earth, Air, and Water zodiac signs match in love, friendship, and work—including harmonious pairs and growth pairings."
 pubDate: 2026-01-22
 updatedDate: 2026-12-16

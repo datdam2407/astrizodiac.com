@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CompatibilityCalculator from '../../components/CompatibilityCalculator.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
+import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
 
@@ -16,14 +17,33 @@ for (let i = 0; i < zodiacSigns.length; i++) {
     });
   }
 }
+
+const faqs = [
+  {
+    question: 'Why are there 78 unique zodiac sign pairs instead of 144?',
+    answer:
+      'There are 144 ordered combinations of 12 × 12 signs, but because Aries + Leo and Leo + Aries share the same astrological synastry, those 144 combinations distill into 78 unique sign pairs (12 same-sign pairs plus 66 distinct cross-sign pairs).',
+  },
+  {
+    question: 'How does the AstriZodiac Love Compatibility Calculator score two signs?',
+    answer:
+      'Our calculator evaluates your Ptolemaic aspect angle (0° Conjunction through 180° Opposition), element harmony (Fire, Earth, Air, Water), modality tempo (Cardinal, Fixed, Mutable), and planetary rulers to generate 6 relationship sub-scores.',
+  },
+  {
+    question: 'Can low-scoring zodiac signs still build a lasting relationship?',
+    answer:
+      'Yes. In real synastry, challenging aspects like a 90° Square or 150° Quincunx often signal strong attraction and growth rather than doom—especially when Moon, Venus, and Mars placements in both birth charts add balance.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Zodiac Love Compatibility Calculator (All 78 Pairs)"
-  description="Test romantic zodiac compatibility across all 144 sign combinations with 6-dimension scores, communication style, conflict repair, date ideas, and 78 pair guides."
+  title="Zodiac Love Compatibility Calculator"
+  description="Test romantic zodiac compatibility across all 78 unique sign pairs (144 ordered combinations) with 6-dimension scores, Ptolemaic aspects, and full pair guides."
   canonicalPath="/love-compatibility/"
   schemaType="WebApplication"
   includeArticleSchema={true}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Love Compatibility', path: '/love-compatibility/' },
@@ -36,7 +56,7 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         Zodiac Love Compatibility
       </h1>
       <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
-        Compare any two signs interactively below for 6-dimension romantic chemistry, communication flow, conflict patterns, and date ideas—or explore Friendship, Work &amp; Pet matches.
+        Compare any two signs interactively below across all 78 unique sign pairs (144 ordered combinations) for 6-dimension romantic chemistry, communication flow, and conflict repair—or jump to Friendship, Work &amp; Pet matches.
       </p>
 
       <!-- 4-Category Compatibility Switcher -->
@@ -59,16 +79,32 @@ for (let i = 0; i < zodiacSigns.length; i++) {
 
   <CompatibilityCalculator mode="love" />
 
+  <!-- Static Calculator Methodology & Ad-Safe Editorial Buffer -->
+  <section data-ad-safe-zone class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pb-10">
+    <div class="surface-card p-6 sm:p-8 space-y-4">
+      <span class="eyebrow-label block">How to Read Your Match</span>
+      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+        How Our Zodiac Love Compatibility Calculator Works
+      </h2>
+      <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">
+        Select your Sun sign and your partner's Sun sign above to generate an instant romantic snapshot. Unlike generic percentage generators, AstriZodiac evaluates four classical synastry layers—<strong>Element pairing</strong> (<a href="/element/" class="text-[#5c31f6] font-semibold hover:underline">Fire, Earth, Air, Water</a>), <strong>Modality rhythm</strong> (<a href="/modalities/" class="text-[#5c31f6] font-semibold hover:underline">Cardinal, Fixed, Mutable</a>), <strong>Planetary Rulership</strong> (<a href="/planet/" class="text-[#5c31f6] font-semibold hover:underline">10 ruling planets</a>), and the exact <strong>Ptolemaic Aspect</strong> (0° to 180°) separating your signs.
+      </p>
+      <p class="text-sm text-[#51596b] leading-relaxed">
+        Click any of the <strong>78 unique sign pair guides</strong> below for a dedicated breakdown of planetary rulers, modality pacing, friendship &amp; workplace scores, and tailored relationship advice.
+      </p>
+    </div>
+  </section>
+
   <!-- Programmatic SEO Directory of All 78 Unique Zodiac Pair Guides -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
     <div class="surface-card p-6 sm:p-9">
       <div class="mb-6">
         <span class="eyebrow-label block mb-1">Complete Synastry Index</span>
         <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
-          Browse All 78 Zodiac Sign Compatibility Guides
+          Browse All 78 Unique Zodiac Sign Pair Guides
         </h2>
         <p class="text-sm text-[#51596b] mt-1.5">
-          Every unique combination of the 12 zodiac signs with dedicated Love, Friendship &amp; Work compatibility scores, astrological aspects, strengths, and FAQs.
+          Every unique pairing among all 144 ordered sign combinations—with dedicated Love, Friendship &amp; Work scores, Ptolemaic aspects, planetary rulers, modality dynamics, and FAQs.
         </p>
       </div>
 
@@ -87,6 +123,10 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         ))}
       </div>
     </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <SeoFaqSection title="Love Compatibility Calculator FAQ" faqs={faqs} compact={true} />
   </section>
 
   <NewsletterModal

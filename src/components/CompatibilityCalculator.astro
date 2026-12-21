@@ -515,11 +515,11 @@ const modeConfig = {
     document.getElementById('compat-full-guide-link')?.setAttribute('href', `/love-compatibility/${pairSlug}/`);
   }
 
-  function syncShareableUrl() {
+  function syncHashState() {
     if (!selectOne || !selectTwo || !('value' in selectOne) || !('value' in selectTwo)) return;
     if (window.history && typeof window.history.replaceState === 'function') {
-      const nextUrl = `${window.location.pathname}?s1=${encodeURIComponent(selectOne.value)}&s2=${encodeURIComponent(selectTwo.value)}`;
-      window.history.replaceState(null, '', nextUrl);
+      const nextHash = `#s1=${encodeURIComponent(selectOne.value)}&s2=${encodeURIComponent(selectTwo.value)}`;
+      window.history.replaceState(null, '', `${window.location.pathname}${nextHash}`);
     }
   }
 
@@ -529,7 +529,7 @@ const modeConfig = {
       selectOne.value = selectTwo.value;
       selectTwo.value = tmp;
       renderCompatibility();
-      syncShareableUrl();
+      syncHashState();
       window.astriTrack?.('tool_interaction', {
         tool_name: 'compatibility_calculator',
         action_type: 'swap',
@@ -538,9 +538,10 @@ const modeConfig = {
     }
   });
 
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   const urlParams = new URLSearchParams(window.location.search);
-  const q1 = urlParams.get('s1');
-  const q2 = urlParams.get('s2');
+  const q1 = hashParams.get('s1') || urlParams.get('s1');
+  const q2 = hashParams.get('s2') || urlParams.get('s2');
   if (q1 && selectOne && 'value' in selectOne && zodiacSigns.some((s) => s.slug === q1)) {
     selectOne.value = q1;
   }
@@ -550,7 +551,7 @@ const modeConfig = {
 
   const trackCompat = () => {
     renderCompatibility();
-    syncShareableUrl();
+    syncHashState();
     window.astriTrack?.('tool_interaction', {
       tool_name: 'compatibility_calculator',
       action_type: 'sign_select',
@@ -559,5 +560,6 @@ const modeConfig = {
   };
   selectOne?.addEventListener('change', trackCompat);
   selectTwo?.addEventListener('change', trackCompat);
+
   renderCompatibility();
 </script>

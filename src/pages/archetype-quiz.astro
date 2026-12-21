@@ -108,7 +108,7 @@ const quizQuestions = [
 ---
 
 <BaseLayout
-  title="Free Archetype Quiz: Discover Your Jungian Archetype"
+  title="Free Jungian Archetype Quiz & Test"
   description="Take our free 10-question Jungian archetype quiz to uncover your dominant psychological archetype, core desire, hidden strengths, and receive your full report by email."
   canonicalPath="/archetype-quiz"
   schemaType="WebApplication"
@@ -233,9 +233,9 @@ const quizQuestions = [
             <input type="hidden" name="secondary_archetype" value="" />
             <input type="hidden" name="full_12_archetype_scores" value="" />
             <input type="hidden" name="quiz_answers" value="" />
-            <p class="hidden">
-              <label>Leave blank: <input name="bot-field" /></label>
-            </p>
+            <div class="hidden" aria-hidden="true" data-nosnippet>
+              <input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-label="Website" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="quiz-lead-name" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">

@@ -14,7 +14,7 @@ export const SEO_CONFIG = {
   logoWidth: 512,
   logoHeight: 512,
   brandDescription:
-    'AstriZodiac is a free editorial self-discovery platform combining Carl Jung’s 12 psychological archetypes, UTC-updated daily horoscopes, the complete 78-card 1909 Rider-Waite-Smith Tarot library, 144-pair zodiac compatibility, and angel number meanings.',
+    'AstriZodiac is a free editorial self-discovery platform combining Carl Jung’s 12 psychological archetypes, UTC-updated daily horoscopes, the complete 78-card 1909 Rider-Waite-Smith Tarot library, zodiac compatibility across all 78 unique sign pairs (144 ordered combinations), and angel number meanings.',
   knowsAbout: [
     'Astrology',
     'Daily Horoscopes',

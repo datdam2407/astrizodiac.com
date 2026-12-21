@@ -1,5 +1,5 @@
 ---
-title: "How to Read Your Birth Chart: A Beginner's Guide"
+title: "How to Read Your Birth Chart: Beginner Guide"
 description: "Learn how to read your astrology birth chart in 5 clear steps—covering planets, zodiac signs, the 12 houses, and major planetary aspects."
 pubDate: 2026-01-18
 updatedDate: 2026-12-16

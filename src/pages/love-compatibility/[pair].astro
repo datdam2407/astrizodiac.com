@@ -7,6 +7,7 @@ import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
 import compatibilityData from '../../data/compatibility.json';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
+import { buildPairInsights } from '../../utils/compatibilityInsights';
 
 type SignData = (typeof zodiacSigns)[number];
 type ElementKey = keyof typeof compatibilityData.elementMatrix;
@@ -77,17 +78,23 @@ const loveScore = clamp(elemProfile.loveBase + aspect.loveDelta + curatedBoost +
 const friendScore = clamp(elemProfile.friendshipBase + aspect.friendshipDelta + curatedBoost + (friendHash - 2), 64, 99);
 const workScore = clamp(elemProfile.workBase + aspect.workDelta + curatedBoost + (workHash - 2), 62, 99);
 
+const insights = buildPairInsights(s1, s2, steps, {
+  love: loveScore,
+  friendship: friendScore,
+  work: workScore,
+});
+
 const subScores = [
   { label: 'Emotional Chemistry', val: clamp(loveScore + ((idx1 + idx2) % 7) - 3, 60, 99) },
   { label: 'Communication Flow', val: clamp(loveScore + ((idx1 * 3 + idx2) % 9) - 4, 60, 99) },
   { label: 'Trust & Loyalty', val: clamp(loveScore + ((idx1 + idx2 * 2) % 7) - 2, 62, 99) },
   { label: 'Romance & Intimacy', val: clamp(loveScore + ((idx1 * 2 + idx2) % 7) - 2, 60, 99) },
   { label: 'Shared Values', val: clamp(loveScore + ((idx1 + idx2 * 3) % 7) - 3, 62, 99) },
-  { label: 'Long-Term Potential', val: clamp(loveScore + ((idx1 * 2 + idx2 * 3) % 7) - 3, 60, 99) },
+  { label: 'Long-Term Potential', val: clamp(loveScore + ((idx1 * 2 + idx2 * 3) % 7) - 3, 62, 99) },
 ];
 
 const pairTitle = `${s1.name} and ${s2.name}`;
-const headline = curated ? curated.headline : elemProfile.archetypeTitle;
+const headline = curated ? curated.headline : `${insights.aspectName} Bond · ${insights.modalityPairLabel}`;
 
 const relatedPairs = zodiacSigns
   .filter((other) => other.slug !== s2.slug)
@@ -100,29 +107,33 @@ const relatedPairs = zodiacSigns
 const faqs = [
   {
     question: `Are ${pairTitle} compatible in love?`,
-    answer: `${pairTitle} score ${loveScore}% in romantic compatibility under our ${s1.element} + ${s2.element} (${aspect.label}) synastry model. ${elemProfile.loveSummary}`,
+    answer: insights.loveFaqAnswer,
+  },
+  {
+    question: `What astrological aspect do ${pairTitle} form?`,
+    answer: `${pairTitle} form a ${insights.aspectAngle} ${insights.aspectName} (${insights.modalityPairLabel}), pairing ${s1.rulingPlanet} with ${s2.rulingPlanet}. ${insights.aspectAnalysis}`,
   },
   {
     question: `Do ${pairTitle} make good friends?`,
-    answer: `Yes — ${pairTitle} score ${friendScore}% in friendship compatibility (${elemProfile.friendshipTitle}). ${elemProfile.friendshipSummary}`,
+    answer: insights.friendshipFaqAnswer,
   },
   {
     question: `How well do ${pairTitle} work together professionally?`,
-    answer: `In career and team collaboration, ${pairTitle} score ${workScore}%. ${elemProfile.workSummary}`,
+    answer: insights.workFaqAnswer,
   },
 ];
 ---
 
 <BaseLayout
-  title={`${s1.name} & ${s2.name} Compatibility: ${loveScore}% Love Match`}
-  description={`Explore ${pairTitle} zodiac compatibility: ${loveScore}% love, ${friendScore}% friendship, ${workScore}% work synergy, communication style, conflict repair, and date ideas.`}
-  canonicalPath={`/love-compatibility/${pair}`}
+  title={`${s1.name} & ${s2.name} Love Compatibility`}
+  description={`Explore ${pairTitle} compatibility (${loveScore}% love, ${friendScore}% friendship, ${workScore}% work): ${insights.aspectAngle} ${insights.aspectName}, ${insights.rulerPairLabel} planetary rulers & ${insights.modalityPairLabel} dynamics.`}
+  canonicalPath={`/love-compatibility/${pair}/`}
   ogType="article"
   schemaType="Article"
   keywords={[
     `${s1.name} and ${s2.name} compatibility`,
     `${s1.name} ${s2.name} love match`,
-    `${s1.name} ${s2.name} friendship`,
+    `${s1.name} ${s2.name} ${insights.aspectName.toLowerCase()}`,
     'zodiac compatibility',
   ]}
   faqs={faqs}
@@ -154,7 +165,7 @@ const faqs = [
         </div>
       </div>
 
-      <span class="eyebrow-label block mb-2">{s1.element} + {s2.element} · {aspect.label}</span>
+      <span class="eyebrow-label block mb-2">{s1.element} + {s2.element} · {insights.aspectBadge}</span>
       <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         {pairTitle} Compatibility
       </h1>
@@ -164,7 +175,7 @@ const faqs = [
   </section>
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
-    <!-- Featured Snippet Quick Summary Box -->
+    <!-- Featured Snippet Quick Summary & Astrological Geometry -->
     <div class="surface-card p-6 sm:p-9 space-y-6">
       <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8 text-center sm:text-left">
         <div>
@@ -180,17 +191,91 @@ const faqs = [
           <dd class="font-editorial text-3xl font-bold text-[#20174d] mt-0.5">{workScore}%</dd>
         </div>
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Rulers &amp; Elements</dt>
-          <dd class="font-bold text-[#20174d] mt-1.5 text-xs sm:text-sm">{s1.rulingPlanet} + {s2.rulingPlanet}</dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Ptolemaic Aspect</dt>
+          <dd class="font-bold text-[#20174d] mt-1.5 text-xs sm:text-sm">{insights.aspectAngle} {insights.aspectName}</dd>
         </div>
       </dl>
 
-      <div>
-        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">
-          {pairTitle} Romantic Chemistry
+      <!-- Quick Answer & Key Takeaways (AEO) -->
+      <div class="rounded-2xl bg-[#f7f6ff] border border-[#dcd6ff] p-5 space-y-3">
+        <span class="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#5c31f6] block">
+          Quick Answer &amp; Key Takeaways
+        </span>
+        <p class="text-sm sm:text-base text-[#20174d] leading-relaxed font-medium">
+          {insights.loveFaqAnswer}
+        </p>
+        <ul class="space-y-1.5 text-xs sm:text-sm text-[#51596b] pt-1">
+          {insights.keyTakeaways.map((point) => (
+            <li class="flex gap-2"><span class="text-[#5c31f6] font-bold">✦</span><span>{point}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Astrological Blueprint At a Glance Table -->
+      <div class="overflow-x-auto rounded-xl border border-[#20174d]/10">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead class="bg-[#f9fafc] text-[#20174d] border-b border-[#20174d]/10">
+            <tr>
+              <th class="px-4 py-3 font-bold">Synastry Layer</th>
+              <th class="px-4 py-3 font-bold">{s1.name}</th>
+              <th class="px-4 py-3 font-bold">{s2.name}</th>
+              <th class="px-4 py-3 font-bold">Combined Dynamic</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#20174d]">Planetary Ruler</td>
+              <td class="px-4 py-3">{s1.rulingPlanet}</td>
+              <td class="px-4 py-3">{s2.rulingPlanet}</td>
+              <td class="px-4 py-3 font-medium text-[#20174d]">{insights.rulerPairLabel}</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#20174d]">Modality</td>
+              <td class="px-4 py-3">{s1.modality}</td>
+              <td class="px-4 py-3">{s2.modality}</td>
+              <td class="px-4 py-3 font-medium text-[#20174d]">{insights.modalityPairLabel}</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#20174d]">Element &amp; Polarity</td>
+              <td class="px-4 py-3">{s1.element} ({s1.polarity.split('/')[0].trim()})</td>
+              <td class="px-4 py-3">{s2.element} ({s2.polarity.split('/')[0].trim()})</td>
+              <td class="px-4 py-3 font-medium text-[#20174d]">{insights.aspectAngle} {insights.aspectName}</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#20174d]">Natural House</td>
+              <td class="px-4 py-3">{s1.house}</td>
+              <td class="px-4 py-3">{s2.house}</td>
+              <td class="px-4 py-3 font-medium text-[#20174d]">{s1.element} + {s2.element}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Differentiated 3-Pillar Synastry Breakdown -->
+      <div class="space-y-4">
+        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+          {pairTitle} Astrological Chemistry: Aspect, Rulers &amp; Modality
         </h2>
-        <p class="text-[#51596b] leading-relaxed text-base">{elemProfile.loveSummary}</p>
-        <p class="text-sm text-[#6b748a] mt-2.5 leading-relaxed">{aspect.note}</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-[#fdfcff] border border-[#e6e2ff] p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">
+              {insights.aspectAngle} {insights.aspectName} Aspect
+            </h3>
+            <p class="text-sm text-[#51596b] leading-relaxed">{insights.aspectAnalysis}</p>
+          </div>
+          <div class="rounded-xl bg-[#fdfcff] border border-[#e6e2ff] p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">
+              Planetary Rulers ({insights.rulerPairLabel})
+            </h3>
+            <p class="text-sm text-[#51596b] leading-relaxed">{insights.planetaryDynamic}</p>
+          </div>
+          <div class="rounded-xl bg-[#fdfcff] border border-[#e6e2ff] p-5">
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">
+              Modality Tempo ({insights.modalityPairLabel})
+            </h3>
+            <p class="text-sm text-[#51596b] leading-relaxed">{insights.modalityDynamic}</p>
+          </div>
+        </div>
       </div>
 
       {curated && (
@@ -214,15 +299,15 @@ const faqs = [
         ))}
       </div>
 
-      <!-- Communication & Conflict Dynamics -->
+      <!-- Communication & Conflict Dynamics (Pair-Specific) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/8 p-5">
           <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">Communication Style</h3>
-          <p class="text-sm text-[#51596b] leading-relaxed">{elemProfile.communicationStyle}</p>
+          <p class="text-sm text-[#51596b] leading-relaxed">{insights.communicationDeepDive}</p>
         </div>
         <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/8 p-5">
           <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">Conflict &amp; Repair Pattern</h3>
-          <p class="text-sm text-[#51596b] leading-relaxed">{elemProfile.conflictStyle}</p>
+          <p class="text-sm text-[#51596b] leading-relaxed">{insights.conflictRepairDeepDive}</p>
         </div>
       </div>
 
@@ -282,7 +367,7 @@ const faqs = [
             Open Friendship Calculator →
           </button>
         </div>
-        <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{elemProfile.friendshipSummary}</p>
+        <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{insights.friendshipCustomNote}</p>
         <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
           <strong>Best Friend Tip:</strong> {elemProfile.friendshipAdvice}
         </p>
@@ -305,7 +390,7 @@ const faqs = [
             Open Work Calculator →
           </button>
         </div>
-        <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{elemProfile.workSummary}</p>
+        <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{insights.workCustomNote}</p>
         <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
           <strong>Workplace Tip:</strong> {elemProfile.workAdvice}
         </p>

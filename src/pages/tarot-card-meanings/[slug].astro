@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
+import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import { allTarotCards, tarotBySuit, type TarotCard } from '../../data/tarot/index';
 import { findSignInAstrology } from '../../utils/seoLinks';
 
@@ -52,7 +53,7 @@ const faqs = [
 ---
 
 <BaseLayout
-  title={`${card.name} Tarot Meaning: Love, Wealth & Yes/No`}
+  title={`${card.name} Tarot Meaning & Yes/No`}
   description={`Complete ${card.name} (${card.suit}) tarot card meaning: 1909 Rider-Waite symbolism, upright & reversed love, career & wealth advice, and Yes/No answer (${card.yesNo}).`}
   canonicalPath={`/tarot-card-meanings/${card.slug}`}
   ogType="article"
@@ -269,6 +270,8 @@ const faqs = [
           <p>{paragraph}</p>
         ))}
       </section>
+
+      <YmylDisclaimer context="tarot-wealth" />
 
       <!-- Practical Takeaway Banner -->
       <div class="rounded-2xl bg-[#20174d] text-white p-6 sm:p-7">

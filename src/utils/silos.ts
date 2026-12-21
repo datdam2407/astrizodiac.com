@@ -30,7 +30,7 @@ export const SILO_META: Record<SiloKey, SiloMeta> = {
     name: 'Relationship Astrology',
     path: '/relationships/',
     eyebrow: 'Love & Synastry Silo',
-    title: 'Relationship Astrology: Venus, Mars & Love Patterns',
+    title: 'Relationship Astrology: Venus, Mars & Love',
     description:
       'Understand how Venus, Mars, Moon signs, and synastry aspects shape romantic attraction, attachment styles, communication, and lasting love.',
     intro:
@@ -41,7 +41,7 @@ export const SILO_META: Record<SiloKey, SiloMeta> = {
     name: 'Compatibility Guides',
     path: '/compatibility/',
     eyebrow: 'Zodiac Compatibility Silo',
-    title: 'Zodiac Compatibility Guides: Love, Friends & Work',
+    title: 'Zodiac Compatibility Guides: Love & Friends',
     description:
       'In-depth zodiac compatibility guides covering Fire, Earth, Air, and Water dynamics, synastry chemistry, friendship matches, and long-term harmony.',
     intro:
@@ -52,7 +52,7 @@ export const SILO_META: Record<SiloKey, SiloMeta> = {
     name: 'Astrology Guides',
     path: '/astrology-guides/',
     eyebrow: 'Core Astrology Library',
-    title: 'Astrology Guides: Foundations, Transits & Timing',
+    title: 'Astrology Guides: Foundations & Transits',
     description:
       'Practical astrology guides covering the Big Three, retrogrades, moon phases, transits, and everyday self-reflection tools for modern readers.',
     intro:

@@ -31,10 +31,24 @@ const yesterdayDaily = getDailyItem(archetype.dailyMessages, `archetype-${archet
 const others = archetypes.filter((a) => a.slug !== archetype.slug);
 const tarotMatch = ARCHETYPE_TO_TAROT[archetype.slug];
 
+function cleanFragment(raw: string): string {
+  const trimmed = raw.trim().replace(/[.!?]+$/, '');
+  if (!trimmed) return '';
+  return trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
+}
+
+const coreDesireText = cleanFragment(archetype.coreDesire);
+const strategyText = cleanFragment(archetype.strategy);
+const giftText = cleanFragment(archetype.gift);
+const shadowText = cleanFragment(archetype.shadow);
+const primaryShadowTrait = cleanFragment(archetype.shadowTraits[0] ?? 'burnout');
+const strengthOne = cleanFragment(archetype.strengths[0] ?? 'clarity');
+const strengthTwo = cleanFragment(archetype.strengths[1] ?? 'resilience');
+
 const journalPrompts = [
-  `Where today did I honor my core desire ("${archetype.coreDesire.toLowerCase()}") from a place of genuine calm rather than pressure?`,
-  `Did my shadow pattern (${archetype.shadowTraits[0].toLowerCase()}) surface in any conversation or decision today, and what was it trying to protect?`,
-  `What one small boundary or brave choice tomorrow will keep my gift of ${archetype.gift.toLowerCase()} feeling energized?`,
+  `Where today did I honor my core desire (${coreDesireText}) from a place of genuine calm rather than pressure?`,
+  `Did my shadow pattern (${primaryShadowTrait}) surface in any conversation or decision today, and what was it trying to protect?`,
+  `What one small boundary or brave choice tomorrow will keep my gift of ${giftText} feeling energized?`,
 ];
 
 const faqs = [
@@ -44,19 +58,19 @@ const faqs = [
   },
   {
     question: `What is ${archetype.title}'s shadow pattern to watch for today?`,
-    answer: `Today's specific shadow alert for ${archetype.title} is: "${daily.shadowAlert}" More broadly, ${archetype.title}'s core shadow involves ${archetype.shadow.toLowerCase()}`,
+    answer: `Today's specific shadow alert for ${archetype.title} is: "${daily.shadowAlert}" More broadly, ${archetype.title}'s core shadow involves ${shadowText}.`,
   },
   {
-    question: `How can I apply ${archetype.title} energy in work and relationships?`,
-    answer: `Lean into your natural strength of ${archetype.strengths[0].toLowerCase()} and ${archetype.strengths[1].toLowerCase()}, while remembering your growth edge: ${archetype.growthAdvice}`,
+    question: `How can I apply ${archetype.title} energy in work and relationships today?`,
+    answer: `Lean into your natural strength of ${strengthOne} and ${strengthTwo} while practicing today's theme (${daily.theme}). For full career and shadow profiles, read our canonical ${archetype.title} archetype guide.`,
   },
 ];
 ---
 
 <BaseLayout
-  title={`Daily ${archetype.name} Archetype: ${daily.theme}`}
-  description={`Read today's ${archetype.title} daily archetype message (${todayDate}): ${daily.theme}, affirmation, shadow alert, love & career focus, and journal prompts.`}
-  canonicalPath={`/daily-archetypes/${archetype.slug}`}
+  title={`Daily ${archetype.name} Archetype Reading & Prompt`}
+  description={`Read today's ${archetype.title} daily archetype message: ${daily.theme}, grounding affirmation, shadow alert, daily reflection focus, and evening journal prompts.`}
+  canonicalPath={`/daily-archetypes/${archetype.slug}/`}
   ogType="article"
   schemaType="Article"
   keywords={[
@@ -130,7 +144,7 @@ const faqs = [
         <span class="eyebrow-label block">Today's Psychological Focus</span>
         <p class="text-[#20174d] text-lg sm:text-xl leading-relaxed font-semibold">{daily.guidance}</p>
         <p class="text-[#51596b] text-base leading-[1.8]">
-          {archetype.description} Today's theme of <strong>{daily.theme}</strong> invites you to align your natural strategy—<em>{archetype.strategy.toLowerCase()}</em>—with grounded self-awareness so your core gift ({archetype.gift.toLowerCase()}) shines cleanly without burning you out.
+          Today's theme of <strong>{daily.theme}</strong> invites {archetype.title} to align its natural strategy—<em>{strategyText}</em>—with grounded self-awareness so your core gift ({giftText}) shines cleanly without burning you out.
         </p>
       </div>
 
@@ -160,24 +174,33 @@ const faqs = [
         </div>
       </div>
 
-      <!-- Deep Daily Life Domains (Love, Work, Inner Energy) -->
+      <!-- Daily Practice Application (Distinct from canonical /12-archetypes/ profile) -->
       <div class="pt-4 border-t border-[#20174d]/8">
-        <span class="eyebrow-label block mb-1">Applying Today's Energy</span>
+        <span class="eyebrow-label block mb-1">Applying Today's Prompt</span>
         <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-4">
-          {archetype.title} in Love, Work &amp; Inner Balance Today
+          How to Practice {daily.theme} Today
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="rounded-xl bg-[#fff5fa] border border-[#d83692]/18 p-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#b82274] block mb-2">💖 Love &amp; Connection</span>
-            <p class="text-sm text-[#51596b] leading-relaxed">{archetype.relationships}</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#b82274] block mb-2">💖 Relational Check-In</span>
+            <p class="text-sm text-[#51596b] leading-relaxed">
+              Notice how your desire ({coreDesireText}) shapes one key conversation today. Pause before reacting to {primaryShadowTrait}.
+            </p>
           </div>
           <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/18 p-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] block mb-2">💼 Work &amp; Calling</span>
-            <p class="text-sm text-[#51596b] leading-relaxed">{archetype.careerPath}</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] block mb-2">💼 Daily Focus Cue</span>
+            <p class="text-sm text-[#51596b] leading-relaxed">
+              Channel {strengthOne} and {strengthTwo} into one priority task before noon, letting {daily.theme.toLowerCase()} guide your pacing.
+            </p>
           </div>
           <div class="rounded-xl bg-[#f0fdf4] border border-emerald-200 p-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-2">🌿 Integration Tip</span>
-            <p class="text-sm text-[#51596b] leading-relaxed">{archetype.growthAdvice}</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-2">🌿 Deep Archetype Profile</span>
+            <p class="text-sm text-[#51596b] leading-relaxed">
+              Want the full Jungian definition, career paths, and shadow breakdown?{' '}
+              <a href={`/12-archetypes/${archetype.slug}/`} class="font-semibold text-[#5c31f6] hover:underline">
+                Read {archetype.title} complete profile →
+              </a>
+            </p>
           </div>
         </div>
       </div>

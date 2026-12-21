@@ -118,7 +118,7 @@ for (const file of htmlFiles) {
     }
   }
 
-  // 1. Title check (decoded display length <= 60 chars)
+  // 1. Title check (decoded display length <= 60 chars + consistent '| AstriZodiac' suffix + no daily dates)
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   if (!titleMatch) {
     issues.push(`[TITLE] Missing <title> on ${route}`);
@@ -127,8 +127,41 @@ for (const file of htmlFiles) {
     if (!is404) {
       if (titles.has(title)) issues.push(`[TITLE] Duplicate title "${title}" on ${route} and ${titles.get(title)}`);
       else titles.set(title, route);
+      if (!title.endsWith('| AstriZodiac')) {
+        issues.push(`[TITLE] Missing '| AstriZodiac' suffix on ${route}: "${title}"`);
+      }
       if (title.length < 25 || title.length > 60) {
         warnings.push(`[TITLE] Length ${title.length} chars on ${route}: "${title}"`);
+      }
+      if (
+        (route.startsWith('/horoscope/') || route.startsWith('/daily-archetypes/')) &&
+        /\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+20\d{2}\b|\b20\d{2}-\d{2}-\d{2}\b/i.test(title)
+      ) {
+        issues.push(`[TITLE] Hardcoded date in daily page <title> on ${route}: "${title}"`);
+      }
+    }
+  }
+
+  // 1b. Honeypot leak check & daily-archetypes punctuation QA & Footer parity
+  if (/Leave\s+(?:this\s+)?blank:/i.test(html)) {
+    issues.push(`[HONEYPOT] Visible 'Leave blank:' text leaked on ${route}`);
+  }
+  if (route.startsWith('/daily-archetypes/') && route !== '/daily-archetypes/') {
+    const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+    const mainText = (mainMatch ? mainMatch[1] : '')
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    if (/\.\s*—|\.\)\s|(?<!\.)\.\.(?!\.)/.test(mainText)) {
+      issues.push(`[QA] Stray punctuation artifact detected in <main> on ${route}`);
+    }
+  }
+  const footerMatch = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i);
+  if (footerMatch) {
+    const footerHtml = footerMatch[1];
+    for (const reqHref of ['/contact/', '/disclaimer/', '/privacy-policy/', '/sitemap/', '/llms.txt']) {
+      if (!footerHtml.includes(`href="${reqHref}"`)) {
+        issues.push(`[FOOTER] Missing required footer link "${reqHref}" on ${route}`);
       }
     }
   }
@@ -210,6 +243,9 @@ for (const file of htmlFiles) {
         }
         if (str.includes('"@type":"WebApplication"')) {
           pageHasWebApp = true;
+        }
+        if (str.includes('"SearchAction"')) {
+          issues.push(`[SCHEMA] Unexpected SearchAction found in JSON-LD on ${route}`);
         }
         if (route === '/' && parsed['@type'] === 'Organization') {
           const hasLogo =
@@ -360,6 +396,14 @@ const requiredFiles = [
 for (const rf of requiredFiles) {
   if (!fs.existsSync(path.join(DIST_DIR, rf))) {
     issues.push(`[FILE] Missing required SEO file: dist/${rf}`);
+  }
+}
+
+const robotsFile = path.join(DIST_DIR, 'robots.txt');
+if (fs.existsSync(robotsFile)) {
+  const robotsTxt = fs.readFileSync(robotsFile, 'utf8');
+  if (/Disallow:\s*\/?\*\?s[12]=/i.test(robotsTxt)) {
+    issues.push('[ROBOTS] dist/robots.txt still disallows ?s1= or ?s2= (blocks Googlebot from reading canonical)');
   }
 }
 

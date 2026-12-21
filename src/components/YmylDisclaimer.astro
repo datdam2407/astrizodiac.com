@@ -1,0 +1,27 @@
+---
+export interface Props {
+  context?: 'wellness-finance' | 'tarot-wealth';
+  class?: string;
+}
+
+const { context = 'wellness-finance', class: className = '' } = Astro.props;
+
+const copy =
+  context === 'tarot-wealth'
+    ? 'Tarot readings on money, career, and wealth are offered strictly for personal reflection and entertainment. They do not constitute financial, investment, legal, or career advice—please consult a qualified professional for major financial decisions.'
+    : 'Astrological notes on wellness, body symbolism, and money habits are shared purely for cultural tradition, self-reflection, and entertainment. They are not medical, mental-health, or financial advice—always consult a licensed healthcare or financial professional.';
+---
+
+<aside
+  aria-label="Entertainment and self-reflection disclaimer"
+  class:list={[
+    'rounded-xl bg-[#f8fafc] border border-[#20174d]/10 px-4 py-3.5 text-xs sm:text-[0.82rem] text-[#51596b] leading-relaxed',
+    className,
+  ]}
+>
+  <strong class="text-[#20174d] font-semibold">Reflection &amp; Editorial Note:</strong>{' '}
+  {copy}{' '}
+  <a href="/disclaimer/" class="font-semibold text-[#5c31f6] hover:underline whitespace-nowrap">
+    Read full Disclaimer →
+  </a>
+</aside>
