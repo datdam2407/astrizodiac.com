@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
@@ -26,6 +27,7 @@ import encyclopedia from '../../data/zodiac-encyclopedia.json';
       <p class="text-[#51596b] mt-3.5 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Dive deep into every zodiac sign across Fire, Earth, Air, and Water—including all 3 decans, birthstones, mythology, love &amp; friendship psychology, money habits, wellness, and compatibility.
       </p>
+      <ArticleDateBadge publishedDate="2026-01-15" />
       <div class="mt-6 flex flex-wrap justify-center gap-2.5 text-xs font-bold">
         <a href="/planet/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Planets</a>
         <a href="/element/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Elements</a>

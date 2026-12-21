@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import YmylDisclaimer from '../components/YmylDisclaimer.astro';
 import archetypes from '../data/archetypes.json';
 import zodiacSigns from '../data/zodiac-signs.json';
 
@@ -209,7 +210,7 @@ const quizQuestions = [
           </div>
 
           <p class="text-sm text-[#51596b] leading-relaxed">
-            You are viewing your basic snapshot. Enter your email below and our astrology &amp; psychology team will send your full, hand-curated report directly to your inbox:
+            Your quiz runs privately in your browser. Want the extended version? Optionally submit your email below to send your snapshot scores to our editorial team so we can email your extended archetype breakdown:
           </p>
 
           <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#20174d] font-medium">
@@ -352,6 +353,8 @@ const quizQuestions = [
           </p>
         </div>
       </div>
+
+      <YmylDisclaimer context="psychology-relationships" />
     </div>
   </article>
 

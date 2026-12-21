@@ -156,6 +156,20 @@ for (const file of htmlFiles) {
       issues.push(`[QA] Stray punctuation artifact detected in <main> on ${route}`);
     }
   }
+  const tocMatch = html.match(/<nav\s+aria-label="Table of contents"[^>]*>([\s\S]*?)<\/nav>/i);
+  if (tocMatch) {
+    const tocHtml = tocMatch[1];
+    if (/<ol\b/i.test(tocHtml)) {
+      issues.push(`[TOC] Table of contents uses <ol> (risk of double numbering) on ${route}`);
+    }
+    const nums = [...tocHtml.matchAll(/tabular-nums">(\d+)\.<\/span>/g)].map((m) => Number(m[1]));
+    for (let i = 0; i < nums.length; i++) {
+      if (nums[i] !== i + 1) {
+        issues.push(`[TOC] Non-sequential TOC numbering (${nums.join(',')}) on ${route}`);
+        break;
+      }
+    }
+  }
   const footerMatch = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i);
   if (footerMatch) {
     const footerHtml = footerMatch[1];

@@ -37,7 +37,15 @@ const sameDay = publishedDate.slice(0, 10) === modifiedDate.slice(0, 10);
     align === 'center' ? 'justify-center' : 'justify-start',
   ]}
 >
-  <span>By <strong class="text-[#20174d] font-semibold">{author}</strong></span>
+  <span>
+    By{' '}
+    <a
+      href="/about/#editorial-standards"
+      class="text-[#20174d] font-semibold hover:text-[#5c31f6] underline decoration-[#20174d]/25 underline-offset-2 transition-colors"
+    >
+      {author}
+    </a>
+  </span>
   <span aria-hidden="true">·</span>
   <span>
     Published <time datetime={pubIso} class="text-[#20174d] font-semibold">{formatReadable(publishedDate)}</time>

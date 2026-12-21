@@ -1,6 +1,6 @@
 ---
 export interface Props {
-  context?: 'wellness-finance' | 'tarot-wealth';
+  context?: 'wellness-finance' | 'tarot-wealth' | 'psychology-relationships';
   class?: string;
 }
 
@@ -9,6 +9,8 @@ const { context = 'wellness-finance', class: className = '' } = Astro.props;
 const copy =
   context === 'tarot-wealth'
     ? 'Tarot readings on money, career, and wealth are offered strictly for personal reflection and entertainment. They do not constitute financial, investment, legal, or career advice—please consult a qualified professional for major financial decisions.'
+    : context === 'psychology-relationships'
+    ? 'Our astrology, relationship, and Jungian archetype guides are educational frameworks for self-reflection and entertainment. They are not clinical diagnoses, psychotherapy, or professional relationship counseling—please consult a licensed therapist or qualified advisor when needed.'
     : 'Astrological notes on wellness, body symbolism, and money habits are shared purely for cultural tradition, self-reflection, and entertainment. They are not medical, mental-health, or financial advice—always consult a licensed healthcare or financial professional.';
 ---
 
