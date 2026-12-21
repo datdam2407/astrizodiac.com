@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
+import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import archetypes from '../../data/archetypes.json';
 import { ARCHETYPE_TO_TAROT } from '../../utils/seoLinks';
 
@@ -16,6 +17,18 @@ export function getStaticPaths() {
 const { archetype } = Astro.props;
 const others = archetypes.filter((a) => a.slug !== archetype.slug);
 const tarotMatch = ARCHETYPE_TO_TAROT[archetype.slug];
+
+function cleanFragment(raw: string): string {
+  const trimmed = raw.trim().replace(/[.!?]+$/, '');
+  if (!trimmed) return '';
+  return trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
+}
+
+const strategyText = cleanFragment(archetype.strategy);
+const giftText = cleanFragment(archetype.gift);
+const greatestFearText = cleanFragment(archetype.greatestFear);
+const goalText = cleanFragment(archetype.goal);
+const shadowText = cleanFragment(archetype.shadow);
 
 const faqs = [
   {
@@ -36,9 +49,10 @@ const faqs = [
 <BaseLayout
   title={`The ${archetype.name} Archetype: Traits & Shadow`}
   description={`Deep dive into ${archetype.title} Jungian archetype: motto (“${archetype.motto}”), core desire, hidden gifts, shadow traits, relationships, and career alignment.`}
-  canonicalPath={`/12-archetypes/${archetype.slug}`}
+  canonicalPath={`/12-archetypes/${archetype.slug}/`}
   ogType="article"
   schemaType="Article"
+  inlineYmylHandled={true}
   keywords={[`${archetype.title} archetype`, 'Jungian archetypes', `${archetype.name} shadow traits`, '12 psychological archetypes']}
   faqs={faqs}
   breadcrumbs={[
@@ -139,10 +153,10 @@ const faqs = [
           How {archetype.title} Shows Up Under Calm vs. Pressure
         </h2>
         <p class="text-sm sm:text-base text-[#51596b] leading-[1.8]">
-          In Carl Jung’s analytical psychology, archetypes are not rigid personality boxes—they are dynamic inner energies that become louder or quieter depending on your current chapter of life. When {archetype.title} operates from a grounded, centered place within the <strong>{archetype.group}</strong> motivational quadrant, your life strategy (<em>{archetype.strategy.toLowerCase()}</em>) expresses effortlessly as {archetype.gift.toLowerCase()}. People around you immediately feel your signature traits: {archetype.strengths.slice(0, 3).join(', ').toLowerCase()}.
+          In Carl Jung’s analytical psychology, archetypes are not rigid personality boxes—they are dynamic inner energies that become louder or quieter depending on your current chapter of life. When {archetype.title} operates from a grounded, centered place within the <strong>{archetype.group}</strong> motivational quadrant, your life strategy (<em>{strategyText}</em>) expresses effortlessly as {giftText}. People around you immediately feel your signature traits: {archetype.strengths.slice(0, 3).join(', ').toLowerCase()}.
         </p>
         <p class="text-sm sm:text-base text-[#51596b] leading-[1.8]">
-          When stress, fatigue, or fear of <em>{archetype.greatestFear.toLowerCase()}</em> takes the wheel, that same motivational engine can overcorrect into its shadow side: {archetype.shadow.toLowerCase()} Recognizing the earliest behavioral warning signs—especially {archetype.shadowTraits[0].toLowerCase()} and {archetype.shadowTraits[1].toLowerCase()}—gives you immediate leverage to pause and choose a wiser response before burnout or relational tension builds.
+          When stress, fatigue, or fear of <em>{greatestFearText}</em> takes the wheel, that same motivational engine can overcorrect into its shadow side: {shadowText}. Recognizing the earliest behavioral warning signs—especially {archetype.shadowTraits[0].toLowerCase()} and {archetype.shadowTraits[1].toLowerCase()}—gives you immediate leverage to pause and choose a wiser response before burnout or relational tension builds.
         </p>
       </div>
 
@@ -155,7 +169,7 @@ const faqs = [
         <ol class="space-y-3 text-sm sm:text-base text-[#51596b]">
           <li class="flex items-start gap-3">
             <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-            <span><strong>Audit your core motivation:</strong> Before committing to a major obligation this week, ask whether you are acting from your true goal (<em>{archetype.goal.toLowerCase()}</em>) or reacting out of fear of {archetype.greatestFear.toLowerCase()}.</span>
+            <span><strong>Audit your core motivation:</strong> Before committing to a major obligation this week, ask whether you are acting from your true goal (<em>{goalText}</em>) or reacting out of fear of {greatestFearText}.</span>
           </li>
           <li class="flex items-start gap-3">
             <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
@@ -187,6 +201,8 @@ const faqs = [
           <span class="text-xs font-bold text-[#5c31f6]">Explore Card →</span>
         </a>
       )}
+
+      <YmylDisclaimer context="psychology-relationships" />
 
       <SeoFaqSection title={`${archetype.title} FAQ`} faqs={faqs} compact={true} />
 

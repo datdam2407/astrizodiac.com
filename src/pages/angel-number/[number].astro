@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
+import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import angelNumbers from '../../data/angel-numbers.json';
 
 export function getStaticPaths() {
@@ -33,9 +34,10 @@ const faqs = [
 <BaseLayout
   title={`${item.number} Angel Number Meaning: Love & Career`}
   description={`What does seeing ${item.number} mean? ${item.summary} Explore its spiritual symbolism, love & twin flame insight, career guidance, and action steps.`}
-  canonicalPath={`/angel-number/${item.number}`}
+  canonicalPath={`/angel-number/${item.number}/`}
   ogType="article"
   schemaType="Article"
+  inlineYmylHandled={true}
   keywords={[`${item.number} angel number`, `${item.number} meaning love`, `${item.number} twin flame`, 'angel numbers']}
   faqs={faqs}
   breadcrumbs={[
@@ -136,6 +138,8 @@ const faqs = [
         <span class="text-xs font-bold uppercase tracking-widest text-[#d4b3ff] block mb-1.5">Alignment Affirmation</span>
         <p class="font-editorial text-xl italic text-white leading-snug">“{item.affirmation}”</p>
       </div>
+
+      <YmylDisclaimer context="general" />
 
       <SeoFaqSection title={`Angel Number ${item.number} FAQ`} faqs={faqs} compact={true} />
     </div>

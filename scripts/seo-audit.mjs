@@ -146,7 +146,10 @@ for (const file of htmlFiles) {
   if (/Leave\s+(?:this\s+)?blank:/i.test(html)) {
     issues.push(`[HONEYPOT] Visible 'Leave blank:' text leaked on ${route}`);
   }
-  if (route.startsWith('/daily-archetypes/') && route !== '/daily-archetypes/') {
+  if (
+    (route.startsWith('/daily-archetypes/') && route !== '/daily-archetypes/') ||
+    (route.startsWith('/12-archetypes/') && route !== '/12-archetypes/')
+  ) {
     const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
     const mainText = (mainMatch ? mainMatch[1] : '')
       .replace(/<script[\s\S]*?<\/script>/gi, '')
@@ -154,6 +157,22 @@ for (const file of htmlFiles) {
       .replace(/\s+/g, ' ');
     if (/\.\s*—|\.\)\s|(?<!\.)\.\.(?!\.)/.test(mainText)) {
       issues.push(`[QA] Stray punctuation artifact detected in <main> on ${route}`);
+    }
+  }
+  const YMYL_UTILITY_EXCLUDED = new Set([
+    '/about/',
+    '/contact/',
+    '/privacy-policy/',
+    '/terms-and-conditions/',
+    '/disclaimer/',
+    '/sitemap/',
+    '/404',
+  ]);
+  if (!YMYL_UTILITY_EXCLUDED.has(route)) {
+    const mainBlock = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+    const ymylMatches = [...mainBlock.matchAll(/aria-label="Entertainment and self-reflection disclaimer"/gi)];
+    if (ymylMatches.length !== 1) {
+      issues.push(`[YMYL] Expected exactly 1 inline disclaimer inside <main> on ${route}, found ${ymylMatches.length}`);
     }
   }
   const tocMatch = html.match(/<nav\s+aria-label="Table of contents"[^>]*>([\s\S]*?)<\/nav>/i);

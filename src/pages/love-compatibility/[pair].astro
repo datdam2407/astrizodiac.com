@@ -4,6 +4,7 @@ import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
+import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
 import compatibilityData from '../../data/compatibility.json';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
@@ -130,6 +131,7 @@ const faqs = [
   canonicalPath={`/love-compatibility/${pair}/`}
   ogType="article"
   schemaType="Article"
+  inlineYmylHandled={true}
   keywords={[
     `${s1.name} and ${s2.name} compatibility`,
     `${s1.name} ${s2.name} love match`,
@@ -428,6 +430,8 @@ const faqs = [
           </div>
         </div>
       </div>
+
+      <YmylDisclaimer context="psychology-relationships" />
 
       <SeoFaqSection title={`${pairTitle} Compatibility FAQ`} faqs={faqs} compact={true} />
     </div>

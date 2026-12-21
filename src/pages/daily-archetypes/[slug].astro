@@ -5,6 +5,7 @@ import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
+import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import archetypes from '../../data/archetypes.json';
 import {
   getDailyItem,
@@ -73,6 +74,7 @@ const faqs = [
   canonicalPath={`/daily-archetypes/${archetype.slug}/`}
   ogType="article"
   schemaType="Article"
+  inlineYmylHandled={true}
   keywords={[
     `${archetype.title} daily archetype`,
     `${archetype.name} archetype guidance`,
@@ -270,6 +272,8 @@ const faqs = [
           <span class="text-xs font-bold text-[#5c31f6] shrink-0">Read Card →</span>
         </a>
       )}
+
+      <YmylDisclaimer context="psychology-relationships" />
 
       <SeoFaqSection title={`${archetype.title} Daily Reading FAQ`} faqs={faqs} compact={true} />
 

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
+import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
 import {
   getDailyItem,
@@ -36,9 +37,10 @@ const otherSignsForSelect = zodiacSigns.filter((s) => s.slug !== sign.slug);
 <BaseLayout
   title={`${sign.name} Daily Horoscope: Love & Career`}
   description={`Read today's ${sign.name} daily horoscope for ${todayFormatted}: Today's cosmic reading, Daily Love, Daily Career, Daily Dating, Yesterday's forecast, About ${sign.name}, and Compatibility.`}
-  canonicalPath={`/horoscope/${sign.slug}`}
+  canonicalPath={`/horoscope/${sign.slug}/`}
   ogType="article"
   schemaType="Article"
+  inlineYmylHandled={true}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Daily Horoscope', path: '/horoscope/' },
@@ -474,6 +476,8 @@ const otherSignsForSelect = zodiacSigns.filter((s) => s.slug !== sign.slug);
               </div>
             </div>
           </div>
+
+          <YmylDisclaimer context="general" class="mt-6" />
         </div>
 
         <!-- RIGHT SIDEBAR: "Other Horoscopes" 4x3 Pastel-Lavender Sign Switcher (Matched to image_4.png) -->

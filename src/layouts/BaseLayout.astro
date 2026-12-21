@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import YmylDisclaimer from '../components/YmylDisclaimer.astro';
 import { SEO_CONFIG } from '../config/seo';
 
 export interface FaqItem {
@@ -26,6 +27,8 @@ export interface Props {
   breadcrumbs?: { name: string; path: string }[];
   faqs?: FaqItem[];
   alternates?: { lang: string; path: string }[];
+  inlineYmylHandled?: boolean;
+  ymylContext?: 'general' | 'wellness-finance' | 'tarot-wealth' | 'psychology-relationships';
 }
 
 const {
@@ -45,7 +48,24 @@ const {
   breadcrumbs = [],
   faqs = [],
   alternates = [],
+  inlineYmylHandled = false,
+  ymylContext = 'general',
 } = Astro.props;
+
+const UTILITY_PATHS = new Set([
+  '/about/',
+  '/contact/',
+  '/privacy-policy/',
+  '/terms-and-conditions/',
+  '/disclaimer/',
+  '/sitemap/',
+  '/404/',
+]);
+const normalizedRoutePath = (() => {
+  const raw = (canonicalPath ?? Astro.url.pathname).split('?')[0].split('#')[0].replace(/\/+$/, '');
+  return !raw || raw === '/' ? '/' : `${raw.startsWith('/') ? raw : `/${raw}`}/`;
+})();
+const showDefaultYmyl = !noindex && !inlineYmylHandled && !UTILITY_PATHS.has(normalizedRoutePath);
 
 const siteUrl = SEO_CONFIG.siteUrl;
 
@@ -370,6 +390,11 @@ const structuredDataGraph = {
       <Navbar />
       <main id="main-content" class="flex-1">
         <slot />
+        {showDefaultYmyl && (
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10">
+            <YmylDisclaimer context={ymylContext} />
+          </div>
+        )}
       </main>
       <Footer />
     </div>
