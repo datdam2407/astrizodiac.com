@@ -4,12 +4,14 @@ import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
-import { getDailyItem, getFormattedUtcDate } from '../../utils/dailyRotation';
+import { getDailyHoroscope } from '../../utils/dailyContent';
+import { getUtcDateParts } from '../../utils/dateUtc';
 
-const todayDate = getFormattedUtcDate();
+const utcParts = getUtcDateParts();
+const todayDate = utcParts.formattedToday;
 const signsWithDaily = zodiacSigns.map((sign) => ({
   ...sign,
-  today: getDailyItem(sign.dailyHoroscopes, `horoscope-${sign.slug}`),
+  today: getDailyHoroscope(sign.slug, 'today', utcParts),
 }));
 ---
 
@@ -19,6 +21,8 @@ const signsWithDaily = zodiacSigns.map((sign) => ({
   canonicalPath="/horoscope/"
   ogType="article"
   schemaType="Article"
+  publishedDate="2026-01-15"
+  modifiedDate={utcParts.isoUtcMidnight}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Daily Horoscope', path: '/horoscope/' },
@@ -54,17 +58,17 @@ const signsWithDaily = zodiacSigns.map((sign) => ({
                 </div>
               </div>
               <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#efedff] text-[#5c31f6]">
-                {sign.today.energyScore}/100
+                {sign.today.cosmicEnergy}/100
               </span>
             </div>
 
             <p class="text-sm text-[#51596b] leading-relaxed">
-              {sign.today.snippet}
+              {sign.today.headline}
             </p>
           </div>
 
           <div class="mt-5 pt-4 border-t border-[#20174d]/8 flex items-center justify-between text-xs">
-            <span class="text-[#6b748a]">Mood: <strong class="text-[#20174d]">{sign.today.mood}</strong></span>
+            <span class="text-[#6b748a]">Mood: <strong class="text-[#20174d]">{sign.today.dailyMood}</strong></span>
             <span class="font-bold text-[#5c31f6]">Read Full Forecast →</span>
           </div>
         </a>

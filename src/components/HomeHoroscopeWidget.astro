@@ -1,19 +1,24 @@
 ---
 import ZodiacIcon from './ZodiacIcon.astro';
 import zodiacSigns from '../data/zodiac-signs.json';
-import { getDailyItem, getSeasonalZodiacSlug } from '../utils/dailyRotation';
+import { getSeasonalZodiacSlug } from '../utils/dailyRotation';
+import { getDailyHoroscope } from '../utils/dailyContent';
+import { getUtcDateParts } from '../utils/dateUtc';
 
-const seasonalSlug = getSeasonalZodiacSlug();
+const utcParts = getUtcDateParts();
+const seasonalSlug = getSeasonalZodiacSlug(utcParts.todayDateObj);
 const signsWithDaily = zodiacSigns.map((sign) => {
-  const today = getDailyItem(sign.dailyHoroscopes, `horoscope-${sign.slug}`);
+  const today = getDailyHoroscope(sign.slug, 'today', utcParts);
+  const rawOverview = today.overview[0] ?? '';
+  const excerpt = rawOverview.length > 195 ? `${rawOverview.slice(0, 195).trim()}...` : rawOverview;
   return {
     slug: sign.slug,
     name: sign.name,
     dateRange: sign.dateRange.replace('–', '-'),
-    readingExcerpt: `"${today.general.slice(0, 195).trim()}..."`,
-    snippet: today.snippet,
-    mood: today.mood,
-    energyScore: today.energyScore,
+    readingExcerpt: `"${excerpt}"`,
+    snippet: today.headline,
+    mood: today.dailyMood,
+    energyScore: today.cosmicEnergy,
   };
 });
 
@@ -180,8 +185,8 @@ const defaultSign =
   // Auto-detect real client seasonal sign on load so static builds stay accurate year-round
   function detectClientSeasonalSlug() {
     const now = new Date();
-    const m = now.getMonth() + 1;
-    const d = now.getDate();
+    const m = now.getUTCMonth() + 1;
+    const d = now.getUTCDate();
     if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return 'aries';
     if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return 'taurus';
     if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) return 'gemini';

@@ -1,8 +1,10 @@
 ---
 import { majorArcanaToolCards } from '../data/tarot/index';
 import { getDailyItem } from '../utils/dailyRotation';
+import { getUtcDateParts } from '../utils/dateUtc';
 
-const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
+const utcParts = getUtcDateParts();
+const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day', utcParts.todayDateObj);
 ---
 
 <section id="tarot-section" class="py-16 sm:py-22 bg-white">
@@ -28,7 +30,7 @@ const dailyCard = getDailyItem(majorArcanaToolCards, 'card-of-the-day');
             type="button"
             aria-label="Tap to reveal your Tarot Card of the Day"
             aria-expanded="false"
-            class="tarot-card-face w-full h-full p-0 text-left cursor-pointer overflow-hidden rounded-[16px] shadow-[0_20px_50px_rgba(8,26,68,0.24)] border-2 border-[#d8b15a]/80 bg-[#0d1735] group hover:-translate-y-1 transition-transform duration-300"
+            class="tarot-card-face tarot-card-back w-full h-full p-0 text-left cursor-pointer overflow-hidden rounded-[16px] shadow-[0_20px_50px_rgba(8,26,68,0.24)] border-2 border-[#d8b15a]/80 bg-[#0d1735] group"
           >
             <svg viewBox="0 0 264 436" class="w-full h-full block" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
               <defs>

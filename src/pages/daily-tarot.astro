@@ -7,7 +7,8 @@ import { tarotToolCards } from '../data/tarot/index';
 <BaseLayout
   title="Free Daily 3-Card Tarot Reading Online"
   description="Draw a free interactive 3-card Tarot spread from the full 78-card Rider-Waite 1909 deck with smooth 3D card-flip reveals for Past, Present, and Future clarity."
-  canonicalPath="/daily-tarot"
+  canonicalPath="/daily-tarot/"
+  modifiedDate="2026-12-21"
   schemaType="WebApplication"
   includeArticleSchema={true}
   breadcrumbs={[
@@ -74,15 +75,20 @@ import { tarotToolCards } from '../data/tarot/index';
             >
               {slot === 0 ? 'I · Past' : slot === 1 ? 'II · Present' : 'III · Future'}
             </span>
-            <button
-              type="button"
+            <div
               data-slot={slot}
-              aria-label={`Flip tarot card ${slot + 1}`}
-              class="tarot-slot tarot-perspective w-full max-w-[260px] h-[430px] cursor-pointer text-left focus:outline-none group"
+              class="tarot-slot tarot-perspective w-full max-w-[260px] h-[430px] text-left group"
             >
               <div class="tarot-card-inner" id={`card-inner-${slot}`}>
-                <!-- Card Back -->
-                <div class="tarot-card-face bg-gradient-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] p-4 shadow-[0_14px_32px_rgba(8,26,68,0.22)] flex flex-col items-center justify-between border-2 border-[#d8b15a]/55 group-hover:border-[#f3d485]">
+                <!-- Card Back (semantic button) -->
+                <button
+                  type="button"
+                  id={`card-back-btn-${slot}`}
+                  data-slot-btn={slot}
+                  aria-label={`Flip tarot card ${slot + 1}`}
+                  aria-expanded="false"
+                  class="tarot-card-face tarot-card-back w-full h-full cursor-pointer bg-linear-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] p-4 shadow-[0_14px_32px_rgba(8,26,68,0.22)] flex flex-col items-center justify-between border-2 border-[#d8b15a]/55 group-hover:border-[#f3d485] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+                >
                   <div class="w-full h-full rounded-xl border border-[#d8b15a]/35 flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
                     <svg class="w-28 h-28 text-[#f3d485]/85 mb-3" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                       <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" />
@@ -94,16 +100,18 @@ import { tarotToolCards } from '../data/tarot/index';
                       Tap to Reveal
                     </span>
                   </div>
-                </div>
+                </button>
 
                 <!-- Card Front (Populated via JS with Real 1909 Rider-Waite Artwork) -->
                 <div
                   id={`card-front-${slot}`}
+                  aria-hidden="true"
+                  inert
                   class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_12px_30px_rgba(8,26,68,0.14)] p-4 flex flex-col justify-between"
                 >
                 </div>
               </div>
-            </button>
+            </div>
           </div>
         ))}
       </div>
@@ -229,23 +237,35 @@ import { tarotToolCards } from '../data/tarot/index';
       });
     }
 
-    function drawNewSpread() {
-      const pool = [...tarotCards];
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      drawn = pool.slice(0, 3).map((card) => ({
-        card,
-        reversed: Math.random() < 0.28,
-      }));
-      revealed = [false, false, false];
+    let revealTimers = [];
+    let isShuffling = false;
+    let shuffleTimerId = null;
 
+    function clearRevealTimers() {
+      revealTimers.forEach((id) => clearTimeout(id));
+      revealTimers = [];
+    }
+
+    function setSlotVisibility(slot, isRevealed) {
+      const backBtn = document.getElementById(`card-back-btn-${slot}`);
+      const front = document.getElementById(`card-front-${slot}`);
+      if (backBtn) {
+        backBtn.setAttribute('aria-expanded', isRevealed ? 'true' : 'false');
+        backBtn.setAttribute('aria-hidden', isRevealed ? 'true' : 'false');
+        if (isRevealed) backBtn.setAttribute('inert', '');
+        else backBtn.removeAttribute('inert');
+      }
+      if (front) {
+        front.setAttribute('aria-hidden', isRevealed ? 'false' : 'true');
+        if (isRevealed) front.removeAttribute('inert');
+        else front.setAttribute('inert', '');
+      }
+    }
+
+    function populateFaces() {
       for (let i = 0; i < 3; i++) {
-        const inner = document.getElementById(`card-inner-${i}`);
         const front = document.getElementById(`card-front-${i}`);
-        inner?.classList.remove('is-flipped');
-        if (front) {
+        if (front && drawn[i]) {
           const { card, reversed } = drawn[i];
           const keywords = (reversed ? card.keywordsReversed : card.keywordsUpright).slice(0, 2);
           front.innerHTML = `
@@ -263,7 +283,7 @@ import { tarotToolCards } from '../data/tarot/index';
                     src="/assets/cards/${card.slug}.jpg"
                     alt="${card.name}${reversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card"
                     width="480"
-                    height="816"
+                    height="805"
                     class="w-full h-full object-cover ${reversed ? 'rotate-180' : ''}"
                   />
                 </picture>
@@ -272,15 +292,51 @@ import { tarotToolCards } from '../data/tarot/index';
               <p class="text-[0.68rem] text-[#6b748a] mt-0.5">${keywords.join(' · ')}</p>
             </div>
             <div class="text-center pt-1.5 border-t border-[#20174d]/8">
-              <a href="/tarot-card-meanings/${card.slug}/" class="text-xs font-bold text-[#5c31f6] hover:underline" onclick="event.stopPropagation()">
+              <a href="/tarot-card-meanings/${card.slug}/" class="text-xs font-bold text-[#5c31f6] hover:underline">
                 Full Card Guide →
               </a>
             </div>
           `;
         }
       }
+    }
 
+    function drawNewSpread(skipDelay = false) {
+      clearRevealTimers();
+      if (shuffleTimerId !== null) {
+        clearTimeout(shuffleTimerId);
+        shuffleTimerId = null;
+      }
+
+      const hadRevealed = revealed.some(Boolean);
+      const pool = [...tarotCards];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      drawn = pool.slice(0, 3).map((card) => ({
+        card,
+        reversed: Math.random() < 0.28,
+      }));
+      revealed = [false, false, false];
+
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`card-inner-${i}`)?.classList.remove('is-flipped');
+        setSlotVisibility(i, false);
+      }
       updateReadingUI();
+
+      if (hadRevealed && !skipDelay) {
+        isShuffling = true;
+        shuffleTimerId = setTimeout(() => {
+          shuffleTimerId = null;
+          populateFaces();
+          isShuffling = false;
+        }, 350);
+      } else {
+        populateFaces();
+        isShuffling = false;
+      }
     }
 
     function updateReadingUI() {
@@ -316,7 +372,7 @@ import { tarotToolCards } from '../data/tarot/index';
                     src="/assets/cards/${card.slug}.jpg"
                     alt="${card.name}"
                     width="480"
-                    height="816"
+                    height="805"
                     class="w-full h-full object-cover ${reversed ? 'rotate-180' : ''}"
                   />
                 </picture>
@@ -343,12 +399,14 @@ import { tarotToolCards } from '../data/tarot/index';
 
     let pullCount = 0;
 
-    document.querySelectorAll('.tarot-slot').forEach((btn) => {
+    document.querySelectorAll('[data-slot-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const slot = Number(btn.getAttribute('data-slot'));
+        if (isShuffling) return;
+        const slot = Number(btn.getAttribute('data-slot-btn'));
         if (revealed[slot]) return;
         revealed[slot] = true;
         document.getElementById(`card-inner-${slot}`)?.classList.add('is-flipped');
+        setSlotVisibility(slot, true);
         updateReadingUI();
         pullCount += 1;
         window.astriTrack?.('tool_interaction', {
@@ -360,6 +418,8 @@ import { tarotToolCards } from '../data/tarot/index';
     });
 
     document.getElementById('reveal-all-btn')?.addEventListener('click', () => {
+      if (isShuffling) return;
+      clearRevealTimers();
       pullCount += 1;
       window.astriTrack?.('tool_interaction', {
         tool_name: 'daily_3_card_tarot',
@@ -367,16 +427,18 @@ import { tarotToolCards } from '../data/tarot/index';
         action_detail: 'reveal_all',
       });
       [0, 1, 2].forEach((slot, delay) => {
-        setTimeout(() => {
+        const timerId = setTimeout(() => {
           revealed[slot] = true;
           document.getElementById(`card-inner-${slot}`)?.classList.add('is-flipped');
+          setSlotVisibility(slot, true);
           updateReadingUI();
         }, delay * 160);
+        revealTimers.push(timerId);
       });
     });
 
     document.getElementById('shuffle-deck-btn')?.addEventListener('click', () => {
-      drawNewSpread();
+      drawNewSpread(false);
       window.astriTrack?.('tool_interaction', {
         tool_name: 'daily_3_card_tarot',
         action_type: 'repeat_pull',
@@ -390,7 +452,7 @@ import { tarotToolCards } from '../data/tarot/index';
         if (key && spreads[key]) {
           activeSpreadKey = key;
           applySpreadMeta();
-          drawNewSpread();
+          drawNewSpread(false);
           window.astriTrack?.('tool_interaction', {
             tool_name: 'daily_3_card_tarot',
             action_type: 'mode_switch',
@@ -401,6 +463,6 @@ import { tarotToolCards } from '../data/tarot/index';
     });
 
     applySpreadMeta();
-    drawNewSpread();
+    drawNewSpread(true);
   </script>
 </BaseLayout>

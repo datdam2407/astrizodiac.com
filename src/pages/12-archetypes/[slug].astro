@@ -8,6 +8,9 @@ import archetypes from '../../data/archetypes.json';
 import { ARCHETYPE_TO_TAROT } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
+  if (!Array.isArray(archetypes) || archetypes.length === 0) {
+    throw new Error('12-archetypes/[slug]: archetypes dataset is empty');
+  }
   return archetypes.map((archetype) => ({
     params: { slug: archetype.slug },
     props: { archetype },
@@ -50,6 +53,7 @@ const faqs = [
   title={`The ${archetype.name} Archetype: Traits & Shadow`}
   description={`Deep dive into ${archetype.title} Jungian archetype: motto (“${archetype.motto}”), core desire, hidden gifts, shadow traits, relationships, and career alignment.`}
   canonicalPath={`/12-archetypes/${archetype.slug}/`}
+  modifiedDate="2026-12-21"
   ogType="article"
   schemaType="Article"
   inlineYmylHandled={true}

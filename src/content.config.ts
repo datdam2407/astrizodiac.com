@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const articleSchema = z.object({
-  title: z.string().max(60, 'SEO title must be 60 characters or fewer'),
+  title: z.string().max(46, 'Frontmatter title must be 46 characters or fewer so "| AstriZodiac" stays <= 60 chars'),
   description: z.string().min(80).max(160),
   pubDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),

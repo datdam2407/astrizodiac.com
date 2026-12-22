@@ -14,6 +14,9 @@ import {
 } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
+  if (!Array.isArray(zodiacSigns) || zodiacSigns.length === 0) {
+    throw new Error('zodiac-sign/[sign]: zodiacSigns dataset is empty');
+  }
   return zodiacSigns.map((sign) => ({
     params: { sign: sign.slug },
     props: { sign },
@@ -65,6 +68,7 @@ const pageDescription =
   title={`${sign.name} Zodiac Sign: Traits, Dates & Love`}
   description={pageDescription}
   canonicalPath={`/zodiac-sign/${sign.slug}/`}
+  modifiedDate="2026-12-21"
   ogType="article"
   schemaType="Article"
   inlineYmylHandled={true}

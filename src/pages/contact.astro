@@ -31,7 +31,8 @@ const faqs = [
 <BaseLayout
   title="Contact Us: Support & Editorial Inquiries"
   description="Have a question about your horoscope, tarot reading, or archetype report? Reach out to the AstriZodiac team and we will reply within 1–2 working days."
-  canonicalPath="/contact"
+  canonicalPath="/contact/"
+  modifiedDate="2026-12-21"
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -89,7 +90,7 @@ const faqs = [
                 required
                 autocomplete="name"
                 placeholder="Your name"
-                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
               />
             </div>
 
@@ -104,7 +105,7 @@ const faqs = [
                 required
                 autocomplete="email"
                 placeholder="you@example.com"
-                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
               />
             </div>
           </div>
@@ -116,7 +117,7 @@ const faqs = [
             <select
               id="contact-topic"
               name="topic"
-              class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+              class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
             >
               <option value="General Question">General Question</option>
               <option value="Archetype Quiz Report">My Archetype Quiz Report</option>
@@ -136,7 +137,7 @@ const faqs = [
               rows="5"
               required
               placeholder="Write your question or message here..."
-              class="w-full px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none resize-y"
+              class="w-full px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40 resize-y"
             ></textarea>
           </div>
 
@@ -214,6 +215,13 @@ const faqs = [
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const botField = form.querySelector('input[name="bot-field"]');
+      if (botField && 'value' in botField && String(botField.value).trim().length > 0) {
+        setStatus('Thank you! Your message has been sent. We will reply within 1–2 working days.', false);
+        if ('reset' in form) form.reset();
+        return;
+      }
+
       const name = nameInput && 'value' in nameInput ? String(nameInput.value).trim() : '';
       const email = emailInput && 'value' in emailInput ? String(emailInput.value).trim() : '';
       const topic = topicSelect && 'value' in topicSelect ? String(topicSelect.value) : 'General Question';
@@ -255,19 +263,25 @@ const faqs = [
       fsData.append('topic', topic);
       fsData.append('message', message);
 
-      const sendPromise = fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: fsData,
-        keepalive: true,
-      })
-        .then((r) => (r.ok ? 'ok' : 'fail'))
-        .catch(() => 'fail');
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+      let ok = false;
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: fsData,
+          signal: controller.signal,
+        });
+        const data = await res.json().catch(() => null);
+        ok = res.ok && (data === null || data.success === true || data.success === 'true');
+      } catch {
+        ok = false;
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
-      const fastUiTimer = new Promise((resolve) => setTimeout(() => resolve('optimistic'), 450));
-      const outcome = await Promise.race([sendPromise, fastUiTimer]);
-
-      if (outcome === 'fail') {
+      if (!ok) {
         setStatus(`We could not send your message right now. Please email us directly at ${contactEmail}.`, true);
       } else {
         setStatus('Thank you! Your message has been sent. We will reply within 1–2 working days.', false);

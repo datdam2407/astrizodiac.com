@@ -105,11 +105,14 @@ const robotsDirective = noindex
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-const todayDate = new Date().toISOString().slice(0, 10);
+function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}
+
 const isArticlePage = schemaType === 'Article' || ogType === 'article' || includeArticleSchema;
 const resolvedOgType = isArticlePage ? 'article' : ogType;
 const publishedIso = toIsoDateTime(publishedDate, '2026-01-15');
-const modifiedIso = toIsoDateTime(modifiedDate, todayDate);
+const modifiedIso = toIsoDateTime(modifiedDate, publishedIso);
 
 const orgId = `${siteUrl}/#organization`;
 const logoId = `${siteUrl}/#logo`;
@@ -265,7 +268,7 @@ const structuredDataGraph = {
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <meta name="robots" content={robotsDirective} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <meta name="theme-color" content="#20174d" />
 
     <!-- International SEO (Hreflang) -->
@@ -300,7 +303,7 @@ const structuredDataGraph = {
       <>
         <meta property="article:published_time" content={publishedIso} />
         <meta property="article:modified_time" content={modifiedIso} />
-        <meta property="article:publisher" content={SEO_CONFIG.siteName} />
+        <meta property="article:publisher" content={`${siteUrl}/`} />
       </>
     )}
 
@@ -313,34 +316,21 @@ const structuredDataGraph = {
     <!-- AI Discovery Hint -->
     <link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="/llms.txt" />
 
-    <!-- Preconnect & Non-Blocking Google Fonts (Lora + Plus Jakarta Sans) -->
+    <!-- Preconnect & Google Fonts (Lora + Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    />
-    <link
       href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
 
     <!-- Standalone Organization Entity JSON-LD on Homepage -->
     {isHomePage && (
-      <script type="application/ld+json" set:html={JSON.stringify(standaloneOrganizationJsonLd)} />
+      <script type="application/ld+json" set:html={safeJsonLd(standaloneOrganizationJsonLd)} />
     )}
 
     <!-- Unified Schema.org @graph JSON-LD -->
-    <script type="application/ld+json" set:html={JSON.stringify(structuredDataGraph)} />
+    <script type="application/ld+json" set:html={safeJsonLd(structuredDataGraph)} />
 
     <!-- Google AdSense Verification & Auto Ads / Google CMP Integration (excluded on 404/noindex pages) -->
     {!noindex && SEO_CONFIG.adsenseClientId && (

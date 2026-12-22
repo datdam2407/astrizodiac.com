@@ -221,11 +221,15 @@ for (const file of htmlFiles) {
     issues.push(`[H1] Expected exactly 1 <h1> on ${route}, found ${h1Matches.length}`);
   }
 
-  // 4. Canonical check + XML Sitemap parity
+  // 4. Canonical check + XML Sitemap parity (omit canonical on 404/noindex)
   const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
-  if (!canonicalMatch) {
+  if (is404) {
+    if (canonicalMatch) {
+      issues.push(`[CANONICAL] Unexpected canonical link on 404 page: "${canonicalMatch[1]}"`);
+    }
+  } else if (!canonicalMatch) {
     issues.push(`[CANONICAL] Missing canonical link on ${route}`);
-  } else if (!is404) {
+  } else {
     const canonical = canonicalMatch[1];
     const expected = `${SITE_URL}${route}`;
     if (canonical !== expected) {
@@ -233,6 +237,16 @@ for (const file of htmlFiles) {
     }
     if (sitemapUrls.size > 0 && !sitemapUrls.has(canonical)) {
       issues.push(`[SITEMAP] Canonical "${canonical}" missing from sitemap-0.xml`);
+    }
+  }
+
+  // 4b. GTM & astriTrack preservation check
+  if (!is404) {
+    if (!html.includes('GTM-TDHGFP8H')) {
+      issues.push(`[TRACKING] Missing GTM-TDHGFP8H on ${route}`);
+    }
+    if (!html.includes('window.astriTrack')) {
+      issues.push(`[TRACKING] Missing window.astriTrack on ${route}`);
     }
   }
 
@@ -437,6 +451,29 @@ if (fs.existsSync(robotsFile)) {
   const robotsTxt = fs.readFileSync(robotsFile, 'utf8');
   if (/Disallow:\s*\/?\*\?s[12]=/i.test(robotsTxt)) {
     issues.push('[ROBOTS] dist/robots.txt still disallows ?s1= or ?s2= (blocks Googlebot from reading canonical)');
+  }
+}
+
+const redirectsFile = path.join(DIST_DIR, '_redirects');
+let reversePairRuleCount = 0;
+if (fs.existsSync(redirectsFile)) {
+  const redirectsTxt = fs.readFileSync(redirectsFile, 'utf8');
+  const zOrder = [
+    'aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo',
+    'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces',
+  ];
+  for (let i = 0; i < zOrder.length; i++) {
+    for (let j = i + 1; j < zOrder.length; j++) {
+      const rev = `${zOrder[j]}-and-${zOrder[i]}`;
+      const canon = `${zOrder[i]}-and-${zOrder[j]}`;
+      const noSlash = new RegExp(`^/love-compatibility/${rev}\\s+/love-compatibility/${canon}/\\s+301$`, 'm');
+      const withSlash = new RegExp(`^/love-compatibility/${rev}/\\s+/love-compatibility/${canon}/\\s+301$`, 'm');
+      if (noSlash.test(redirectsTxt)) reversePairRuleCount++;
+      if (withSlash.test(redirectsTxt)) reversePairRuleCount++;
+    }
+  }
+  if (reversePairRuleCount < 132) {
+    issues.push(`[REDIRECTS] Expected 132 reverse-order love-compatibility 301 rules (66 pairs x 2), found ${reversePairRuleCount}`);
   }
 }
 

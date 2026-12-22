@@ -16,6 +16,22 @@ const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const MAX_URLS_PER_BATCH = 10_000;
 const DIST_DIR = path.resolve('dist');
 const DRY_RUN = process.argv.includes('--dry-run');
+const DAILY_ONLY = process.argv.includes('--daily-only');
+
+function isDailyUrl(url) {
+  try {
+    const pathname = new URL(url).pathname;
+    return (
+      pathname === '/' ||
+      pathname === '/horoscope/' ||
+      pathname.startsWith('/horoscope/') ||
+      pathname === '/daily-archetypes/' ||
+      pathname.startsWith('/daily-archetypes/')
+    );
+  } catch {
+    return false;
+  }
+}
 
 function decodeXmlEntities(str) {
   return str
@@ -57,7 +73,9 @@ function collectSitemapUrls(distDir) {
     }
   }
 
-  return { sitemapFiles, urls: [...uniqueUrls] };
+  const allUrls = [...uniqueUrls];
+  const urls = DAILY_ONLY ? allUrls.filter(isDailyUrl) : allUrls;
+  return { sitemapFiles, urls };
 }
 
 function chunkArray(items, size) {

@@ -185,10 +185,13 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
             class:list={[
               'inline-flex items-center gap-1 px-3 py-2 text-[0.9rem] font-semibold rounded-lg transition-colors',
               currentPath.startsWith('/tarot-card-meanings') ||
+              currentPath === '/tarot-cheat-sheet' ||
               currentPath === '/daily-tarot' ||
               currentPath === '/yes-no-tarot' ||
               currentPath === '/tarot-birth-card-calculator' ||
-              currentPath === '/magic-8-ball'
+              currentPath === '/magic-8-ball' ||
+              currentPath === '/past-lover-tarot-reading' ||
+              currentPath === '/mysterious-lover-tarot-reading'
                 ? 'text-[#5c31f6] bg-[#ebecff]/60'
                 : 'text-[#20174d] hover:text-[#5c31f6] hover:bg-[#ebecff]/40',
             ]}
@@ -252,7 +255,12 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
             href="/astrology-guides/"
             class:list={[
               'inline-flex items-center gap-1 px-3 py-2 text-[0.9rem] font-semibold rounded-lg transition-colors',
-              currentPath.startsWith('/angel-number') || currentPath.startsWith('/astrology-guides') || currentPath.startsWith('/birth-chart')
+              currentPath.startsWith('/angel-number') ||
+              currentPath.startsWith('/astrology-guides') ||
+              currentPath.startsWith('/birth-chart') ||
+              currentPath === '/about' ||
+              currentPath === '/contact' ||
+              currentPath === '/sitemap'
                 ? 'text-[#5c31f6] bg-[#ebecff]/60'
                 : 'text-[#20174d] hover:text-[#5c31f6] hover:bg-[#ebecff]/40',
             ]}

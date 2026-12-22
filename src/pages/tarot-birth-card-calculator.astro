@@ -3,10 +3,11 @@ import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
 import { majorArcanaCards } from '../data/tarot/index';
-import { BIRTH_CARD_PAIR_TABLE, RWS_MAJOR_BY_NUM } from '../utils/tarotBirthCard';
+import { BIRTH_CARD_PAIR_TABLE } from '../utils/tarotBirthCard';
 
 const PUBLISHED_ISO = '2026-12-17T07:35:00Z';
 const MODIFIED_ISO = '2026-12-17T09:30:00Z';
+const currentUtcYear = new Date().getUTCFullYear();
 
 const majorLookup = Object.fromEntries(
   majorArcanaCards.map((c) => [
@@ -119,7 +120,7 @@ const faqs: FaqItem[] = [
                 id="tbc-month"
                 name="month"
                 required
-                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
               >
                 {months.map((label, idx) => (
                   <option value={idx + 1} selected={idx === 11}>
@@ -137,7 +138,7 @@ const faqs: FaqItem[] = [
                 id="tbc-day"
                 name="day"
                 required
-                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
               >
                 {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                   <option value={d} selected={d === 17}>
@@ -149,18 +150,18 @@ const faqs: FaqItem[] = [
 
             <div>
               <label for="tbc-year" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">
-                Birth Year (1900–2026)
+                Birth Year (1900–{currentUtcYear})
               </label>
               <input
                 id="tbc-year"
                 name="year"
                 type="number"
                 min="1900"
-                max="2026"
+                max={currentUtcYear}
                 value="1990"
                 required
                 inputmode="numeric"
-                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] font-semibold text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
               />
             </div>
           </div>
@@ -369,11 +370,18 @@ const faqs: FaqItem[] = [
     <SeoFaqSection title="Tarot Birth Card Calculator FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
   </article>
 
-  <script define:vars={{ majorLookup, majorByNum: RWS_MAJOR_BY_NUM }}>
-    const form = document.getElementById('birth-card-form');
-    const monthEl = document.getElementById('tbc-month');
-    const dayEl = document.getElementById('tbc-day');
-    const yearEl = document.getElementById('tbc-year');
+  <script type="application/json" id="tbc-major-lookup" set:html={JSON.stringify(majorLookup).replace(/</g, '\\u003c')} />
+
+  <script>
+    import { calculateTarotBirthCards } from '../utils/tarotBirthCard';
+
+    const lookupEl = document.getElementById('tbc-major-lookup');
+    const majorLookup = lookupEl ? JSON.parse(lookupEl.textContent || '{}') : {};
+
+    const form = document.getElementById('birth-card-form') as HTMLFormElement | null;
+    const monthEl = document.getElementById('tbc-month') as HTMLSelectElement | null;
+    const dayEl = document.getElementById('tbc-day') as HTMLSelectElement | null;
+    const yearEl = document.getElementById('tbc-year') as HTMLInputElement | null;
     const errorEl = document.getElementById('tbc-error');
     const resultEl = document.getElementById('tbc-result');
     const badgeEl = document.getElementById('tbc-pair-badge');
@@ -383,103 +391,32 @@ const faqs: FaqItem[] = [
     const copyBtn = document.getElementById('tbc-copy-btn');
     const resetBtn = document.getElementById('tbc-reset-btn');
 
-    let lastSummaryText = '';
+    const maxYear = new Date().getUTCFullYear();
+    if (yearEl) yearEl.max = String(maxYear);
 
-    function isValidCalendarDate(y, m, d) {
-      if (!Number.isInteger(y) || y < 1900 || y > 2026) return false;
+    let lastSummaryText = '';
+    let calcCount = 0;
+
+    function isValidCalendarDate(y: number, m: number, d: number): boolean {
+      if (!Number.isInteger(y) || y < 1900 || y > maxYear) return false;
       if (!Number.isInteger(m) || m < 1 || m > 12) return false;
       const dt = new Date(Date.UTC(y, m - 1, d));
       return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
     }
 
-    function computeBirthCards(month, day, year) {
-      const century = Math.floor(year / 100);
-      const yy = year % 100;
-      const initialSum = month + day + century + yy;
-      const mmStr = String(month).padStart(2, '0');
-      const ddStr = String(day).padStart(2, '0');
-      const yyStr = String(yy).padStart(2, '0');
-
-      const steps = [`Add Month + Day + Century + Year: ${mmStr} + ${ddStr} + ${century} + ${yyStr} = ${initialSum}`];
-      let reduced = initialSum;
-
-      if (reduced >= 100) {
-        const ab = Math.floor(reduced / 10);
-        const c = reduced % 10;
-        reduced = ab + c;
-        steps.push(`Split 3-digit sum (${initialSum}) into ${ab} + ${c} = ${reduced}`);
-      }
-
-      while (reduced > 22) {
-        const digits = String(reduced).split('').map(Number);
-        const next = digits.reduce((a, b) => a + b, 0);
-        steps.push(`Reduce ${reduced} (> 22): ${digits.join(' + ')} = ${next}`);
-        reduced = next;
-      }
-
-      if (reduced === 19) {
-        steps.push('19 reduces to 1 + 9 = 10 (Wheel of Fortune), then 1 + 0 = 1 (The Magician) — rare 3-card Birth Card Triad.');
-        return {
-          pairCode: '19-10-1',
-          pairLabel: 'Rare Triad: 19 / 10 / 1',
-          steps,
-          cards: [
-            { role: 'Personality Card (XIX)', ...majorByNum[19] },
-            { role: 'Bridge / Destiny Card (X)', ...majorByNum[10] },
-            { role: 'Soul Card (I)', ...majorByNum[1] },
-          ],
-        };
-      }
-
-      if (reduced === 22) {
-        steps.push('22 maps to 0 / XXII The Fool (Personality Card), and 2 + 2 = 4 maps to IV The Emperor (Soul Card).');
-        return {
-          pairCode: '22-4',
-          pairLabel: 'Birth Card Pair: 22 / 4',
-          steps,
-          cards: [
-            { role: 'Personality Card (0 / XXII)', ...majorByNum[22] },
-            { role: 'Soul Card (IV)', ...majorByNum[4] },
-          ],
-        };
-      }
-
-      if (reduced >= 10 && reduced <= 21) {
-        const soulNum = Math.floor(reduced / 10) + (reduced % 10);
-        steps.push(
-          `Personality Card = ${reduced} (${majorByNum[reduced].name}); Soul Card = ${Math.floor(reduced / 10)} + ${reduced % 10} = ${soulNum} (${majorByNum[soulNum].name}).`
-        );
-        return {
-          pairCode: `${reduced}-${soulNum}`,
-          pairLabel: `Birth Card Pair: ${reduced} / ${soulNum}`,
-          steps,
-          cards: [
-            { role: `Personality Card (${majorByNum[reduced].numeral})`, ...majorByNum[reduced] },
-            { role: `Soul Card (${majorByNum[soulNum].numeral})`, ...majorByNum[soulNum] },
-          ],
-        };
-      }
-
-      const companionNum = reduced + 9;
-      steps.push(
-        `Direct single-digit sum ${reduced} (${majorByNum[reduced].name}) serves as your Core Soul & Personality Card, paired with ${companionNum} (${majorByNum[companionNum].name}) as your Companion / Growth Card.`
-      );
-      return {
-        pairCode: `${reduced}-${companionNum}`,
-        pairLabel: `Core Card ${reduced} · Companion ${companionNum}`,
-        steps,
-        cards: [
-          { role: `Core Soul & Personality Card (${majorByNum[reduced].numeral})`, ...majorByNum[reduced] },
-          { role: `Companion / Growth Card (${majorByNum[companionNum].numeral})`, ...majorByNum[companionNum] },
-        ],
-      };
+    function getPairLabel(mode: string, pairCode: string): string {
+      const parts = pairCode.split('-');
+      if (mode === 'triple') return `Rare Triad: ${parts.join(' / ')}`;
+      if (mode === 'single-with-companion') return `Core Card ${parts[0]} · Companion ${parts[1]}`;
+      return `Birth Card Pair: ${parts.join(' / ')}`;
     }
 
-    function renderResult(month, day, year) {
-      const calc = computeBirthCards(month, day, year);
+    function renderResult(month: number, day: number, year: number) {
+      const calc = calculateTarotBirthCards(month, day, year);
+      const pairLabel = getPairLabel(calc.mode, calc.pairCode);
       const dateDisplay = `${String(month).padStart(2, '0')}/${String(day).padStart(2, '0')}/${year}`;
 
-      if (badgeEl) badgeEl.textContent = `${calc.pairLabel} · Birth Date ${dateDisplay}`;
+      if (badgeEl) badgeEl.textContent = `${pairLabel} · Birth Date ${dateDisplay}`;
       if (headingEl) {
         headingEl.textContent = calc.cards.map((c) => c.name).join(' + ');
       }
@@ -496,6 +433,7 @@ const faqs: FaqItem[] = [
         cardsGridEl.innerHTML = calc.cards
           .map((item) => {
             const info = majorLookup[item.slug];
+            if (!info) return '';
             return `
               <div class="rounded-2xl bg-white border border-[#20174d]/10 shadow-xs p-5 flex flex-col justify-between gap-4">
                 <div class="space-y-4">
@@ -507,7 +445,7 @@ const faqs: FaqItem[] = [
                           src="/assets/cards/${item.slug}.jpg"
                           alt="${item.name} — 1909 Rider-Waite-Smith Tarot Card"
                           width="480"
-                          height="816"
+                          height="805"
                           loading="lazy"
                           decoding="async"
                           class="w-full h-full object-cover"
@@ -528,7 +466,7 @@ const faqs: FaqItem[] = [
                         ${info.keywordsUpright
                           .slice(0, 3)
                           .map(
-                            (k) =>
+                            (k: string) =>
                               `<span class="text-[0.68rem] font-semibold px-2 py-0.5 rounded bg-[#f4f5fb] text-[#20174d]">${k}</span>`
                           )
                           .join('')}
@@ -559,8 +497,8 @@ const faqs: FaqItem[] = [
       }
 
       lastSummaryText = [
-        `AstriZodiac Tarot Birth Cards (${dateDisplay}) — ${calc.pairLabel}`,
-        ...calc.cards.map((c) => `• ${c.role}: ${c.name} (${majorLookup[c.slug].keywordsUpright.slice(0, 3).join(', ')})`),
+        `AstriZodiac Tarot Birth Cards (${dateDisplay}) — ${pairLabel}`,
+        ...calc.cards.map((c) => `• ${c.role}: ${c.name} (${(majorLookup[c.slug]?.keywordsUpright || []).slice(0, 3).join(', ')})`),
         'Calculated at https://astrizodiac.com/tarot-birth-card-calculator/',
       ].join('\n');
 
@@ -568,24 +506,22 @@ const faqs: FaqItem[] = [
       resultEl?.classList.remove('hidden');
 
       calcCount += 1;
-      window.astriTrack?.('tool_interaction', {
+      (window as any).astriTrack?.('tool_interaction', {
         tool_name: 'tarot_birth_card_calculator',
         action_type: calcCount === 1 ? 'initial_pull' : 'repeat_pull',
         action_detail: `calculate_pair_${calc.pairCode}`,
       });
     }
 
-    let calcCount = 0;
-
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const month = Number(monthEl && 'value' in monthEl ? monthEl.value : 0);
-      const day = Number(dayEl && 'value' in dayEl ? dayEl.value : 0);
-      const year = Number(yearEl && 'value' in yearEl ? yearEl.value : 0);
+      const month = Number(monthEl?.value || 0);
+      const day = Number(dayEl?.value || 0);
+      const year = Number(yearEl?.value || 0);
 
       if (!isValidCalendarDate(year, month, day)) {
         if (errorEl) {
-          errorEl.textContent = 'Please enter a valid calendar date between 1900 and 2026.';
+          errorEl.textContent = `Please enter a valid calendar date between 1900 and ${maxYear}.`;
           errorEl.classList.remove('hidden');
         }
         return;
@@ -596,13 +532,13 @@ const faqs: FaqItem[] = [
     });
 
     resetBtn?.addEventListener('click', () => {
-      if (monthEl && 'value' in monthEl) monthEl.value = '12';
-      if (dayEl && 'value' in dayEl) dayEl.value = '17';
-      if (yearEl && 'value' in yearEl) yearEl.value = '1990';
+      if (monthEl) monthEl.value = '12';
+      if (dayEl) dayEl.value = '17';
+      if (yearEl) yearEl.value = '1990';
       errorEl?.classList.add('hidden');
       resultEl?.classList.add('hidden');
       lastSummaryText = '';
-      window.astriTrack?.('tool_interaction', {
+      (window as any).astriTrack?.('tool_interaction', {
         tool_name: 'tarot_birth_card_calculator',
         action_type: 'repeat_pull',
         action_detail: 'reset',
@@ -614,7 +550,7 @@ const faqs: FaqItem[] = [
       try {
         await navigator.clipboard.writeText(lastSummaryText);
         if (copyBtn) copyBtn.textContent = 'Copied to Clipboard ✓';
-        window.astriTrack?.('result_share_copy', {
+        (window as any).astriTrack?.('result_share_copy', {
           tool_name: 'tarot_birth_card_calculator',
           method: 'copy_clipboard',
         });

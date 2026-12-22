@@ -146,7 +146,7 @@ function toToolCard(card: TarotCard): TarotToolCard {
     advice: card.advice,
     summary: card.overview[0],
     uprightLead: card.overview[2] || card.overview[0],
-    reversedLead: card.loveReversed[0],
+    reversedLead: `Reversed (${card.keywordsReversed.slice(0, 3).join(', ')}): pause and look inward for delays, tension, or overcorrection around ${card.name}'s themes. ${card.advice}`,
     loveUprightLead: card.loveUpright[0],
     loveReversedLead: card.loveReversed[0],
     wealthUprightLead: card.wealthUpright[0],

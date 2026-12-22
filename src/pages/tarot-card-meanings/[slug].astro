@@ -7,6 +7,9 @@ import { allTarotCards, tarotBySuit, type TarotCard } from '../../data/tarot/ind
 import { findSignInAstrology } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
+  if (!Array.isArray(allTarotCards) || allTarotCards.length === 0) {
+    throw new Error('tarot-card-meanings/[slug]: allTarotCards dataset is empty');
+  }
   return allTarotCards.map((card, idx) => {
     const prevCard = allTarotCards[(idx - 1 + allTarotCards.length) % allTarotCards.length];
     const nextCard = allTarotCards[(idx + 1) % allTarotCards.length];
@@ -55,7 +58,8 @@ const faqs = [
 <BaseLayout
   title={`${card.name} Tarot Meaning & Yes/No`}
   description={`Complete ${card.name} (${card.suit}) tarot card meaning: 1909 Rider-Waite symbolism, upright & reversed love, career & wealth advice, and Yes/No answer (${card.yesNo}).`}
-  canonicalPath={`/tarot-card-meanings/${card.slug}`}
+  canonicalPath={`/tarot-card-meanings/${card.slug}/`}
+  modifiedDate="2026-12-21"
   ogType="article"
   ogImage={`/assets/cards/${card.slug}.jpg`}
   schemaType="Article"
@@ -88,7 +92,7 @@ const faqs = [
                 src={`/assets/cards/${card.slug}.jpg`}
                 alt={`${card.name} — 1909 Rider-Waite-Smith Tarot Card`}
                 width="480"
-                height="816"
+                height="805"
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
@@ -309,7 +313,7 @@ const faqs = [
                   src={`/assets/cards/${rel.slug}.jpg`}
                   alt={`${rel.name} Tarot Card`}
                   width="480"
-                  height="816"
+                  height="805"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform"

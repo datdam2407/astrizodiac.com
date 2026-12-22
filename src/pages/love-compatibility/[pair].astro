@@ -9,28 +9,18 @@ import zodiacSigns from '../../data/zodiac-signs.json';
 import compatibilityData from '../../data/compatibility.json';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
 import { buildPairInsights } from '../../utils/compatibilityInsights';
+import { computeCompatibility } from '../../utils/compatibilityScore';
 
 type SignData = (typeof zodiacSigns)[number];
-type ElementKey = keyof typeof compatibilityData.elementMatrix;
-type AspectKey = keyof typeof compatibilityData.aspectModifiers;
-type CuratedKey = keyof typeof compatibilityData.curatedPairs;
-
-const elementOrder: Record<string, number> = { Fire: 0, Earth: 1, Air: 2, Water: 3 };
-const aspectMap: Record<number, AspectKey> = {
-  0: 'conjunction',
-  1: 'semisextile',
-  2: 'sextile',
-  3: 'square',
-  4: 'trine',
-  5: 'quincunx',
-  6: 'opposition',
-};
 
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, Math.round(val)));
 }
 
 export function getStaticPaths() {
+  if (!Array.isArray(zodiacSigns) || zodiacSigns.length === 0) {
+    throw new Error('love-compatibility/[pair]: zodiacSigns dataset is empty');
+  }
   const paths = [];
   for (let i = 0; i < zodiacSigns.length; i++) {
     for (let j = i; j < zodiacSigns.length; j++) {
@@ -39,7 +29,7 @@ export function getStaticPaths() {
       const pair = getCanonicalPairSlug(s1.slug, s2.slug);
       paths.push({
         params: { pair },
-        props: { s1, s2, idx1: i, idx2: j, pair },
+        props: { s1, s2, pair },
       });
     }
   }
@@ -49,35 +39,22 @@ export function getStaticPaths() {
 interface Props {
   s1: SignData;
   s2: SignData;
-  idx1: number;
-  idx2: number;
   pair: string;
 }
 
-const { s1, s2, idx1, idx2, pair } = Astro.props;
+const { s1, s2, pair } = Astro.props;
 
-const elemKey = (
-  elementOrder[s1.element] <= elementOrder[s2.element]
-    ? `${s1.element}-${s2.element}`
-    : `${s2.element}-${s1.element}`
-) as ElementKey;
-
-const elemProfile = compatibilityData.elementMatrix[elemKey];
-const steps = Math.min(Math.abs(idx1 - idx2), 12 - Math.abs(idx1 - idx2));
-const aspectKey = aspectMap[steps] ?? 'sextile';
-const aspect = compatibilityData.aspectModifiers[aspectKey];
-
-const sortedCuratedKey = [s1.slug, s2.slug].sort().join('-') as CuratedKey;
-const curated = compatibilityData.curatedPairs[sortedCuratedKey] ?? null;
-
-const loveHash = (idx1 * 13 + idx2 * 7 + 3) % 5;
-const friendHash = (idx1 * 11 + idx2 * 5 + 7) % 5;
-const workHash = (idx1 * 13 + idx2 * 7 + 11) % 5;
-const curatedBoost = curated ? 2 : 0;
-
-const loveScore = clamp(elemProfile.loveBase + aspect.loveDelta + curatedBoost + (loveHash - 2), 62, 99);
-const friendScore = clamp(elemProfile.friendshipBase + aspect.friendshipDelta + curatedBoost + (friendHash - 2), 64, 99);
-const workScore = clamp(elemProfile.workBase + aspect.workDelta + curatedBoost + (workHash - 2), 62, 99);
+const {
+  lo,
+  hi,
+  steps,
+  elemProfile,
+  aspect,
+  curated,
+  loveScore,
+  friendScore,
+  workScore,
+} = computeCompatibility(s1.slug, s2.slug);
 
 const insights = buildPairInsights(s1, s2, steps, {
   love: loveScore,
@@ -86,12 +63,12 @@ const insights = buildPairInsights(s1, s2, steps, {
 });
 
 const subScores = [
-  { label: 'Emotional Chemistry', val: clamp(loveScore + ((idx1 + idx2) % 7) - 3, 60, 99) },
-  { label: 'Communication Flow', val: clamp(loveScore + ((idx1 * 3 + idx2) % 9) - 4, 60, 99) },
-  { label: 'Trust & Loyalty', val: clamp(loveScore + ((idx1 + idx2 * 2) % 7) - 2, 62, 99) },
-  { label: 'Romance & Intimacy', val: clamp(loveScore + ((idx1 * 2 + idx2) % 7) - 2, 60, 99) },
-  { label: 'Shared Values', val: clamp(loveScore + ((idx1 + idx2 * 3) % 7) - 3, 62, 99) },
-  { label: 'Long-Term Potential', val: clamp(loveScore + ((idx1 * 2 + idx2 * 3) % 7) - 3, 62, 99) },
+  { label: 'Emotional Chemistry', val: clamp(loveScore + ((lo + hi) % 7) - 3, 60, 99) },
+  { label: 'Communication Flow', val: clamp(loveScore + ((lo * 3 + hi) % 9) - 4, 60, 99) },
+  { label: 'Trust & Loyalty', val: clamp(loveScore + ((lo + hi * 2) % 7) - 2, 62, 99) },
+  { label: 'Romance & Intimacy', val: clamp(loveScore + ((lo * 2 + hi) % 7) - 2, 60, 99) },
+  { label: 'Shared Values', val: clamp(loveScore + ((lo + hi * 3) % 7) - 3, 62, 99) },
+  { label: 'Long-Term Potential', val: clamp(loveScore + ((lo * 2 + hi * 3) % 7) - 3, 62, 99) },
 ];
 
 const pairTitle = `${s1.name} and ${s2.name}`;
@@ -131,6 +108,7 @@ const faqs = [
   canonicalPath={`/love-compatibility/${pair}/`}
   ogType="article"
   schemaType="Article"
+  modifiedDate="2026-12-21"
   inlineYmylHandled={true}
   keywords={[
     `${s1.name} and ${s2.name} compatibility`,

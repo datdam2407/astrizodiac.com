@@ -3,12 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchetypeEmblem from '../../components/ArchetypeEmblem.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import archetypes from '../../data/archetypes.json';
-import { getDailyItem, getFormattedUtcDate } from '../../utils/dailyRotation';
+import { getDailyArchetype } from '../../utils/dailyContent';
+import { getUtcDateParts } from '../../utils/dateUtc';
 
-const todayDate = getFormattedUtcDate();
+const utcParts = getUtcDateParts();
+const todayDate = utcParts.formattedToday;
 const dailyList = archetypes.map((a) => ({
   ...a,
-  daily: getDailyItem(a.dailyMessages, `archetype-${a.slug}`),
+  daily: getDailyArchetype(a.slug, 'today', utcParts),
 }));
 ---
 
@@ -18,6 +20,8 @@ const dailyList = archetypes.map((a) => ({
   canonicalPath="/daily-archetypes/"
   ogType="article"
   schemaType="Article"
+  publishedDate="2026-01-15"
+  modifiedDate={utcParts.isoUtcMidnight}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Daily Archetypes', path: '/daily-archetypes/' },

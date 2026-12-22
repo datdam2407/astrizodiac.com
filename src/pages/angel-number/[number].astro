@@ -6,6 +6,9 @@ import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import angelNumbers from '../../data/angel-numbers.json';
 
 export function getStaticPaths() {
+  if (!Array.isArray(angelNumbers) || angelNumbers.length === 0) {
+    throw new Error('angel-number/[number]: angelNumbers dataset is empty');
+  }
   return angelNumbers.map((item) => ({
     params: { number: item.number },
     props: { item },
@@ -22,7 +25,7 @@ const faqs = [
   },
   {
     question: `What does ${item.number} mean for love and twin flames?`,
-    answer: `${item.loveMeaning} For twin flames, ${item.twinFlame}`,
+    answer: `${item.loveMeaning} For twin flames: ${item.twinFlame}`,
   },
   {
     question: `What should I do when I keep seeing ${item.number}?`,
@@ -35,6 +38,7 @@ const faqs = [
   title={`${item.number} Angel Number Meaning: Love & Career`}
   description={`What does seeing ${item.number} mean? ${item.summary} Explore its spiritual symbolism, love & twin flame insight, career guidance, and action steps.`}
   canonicalPath={`/angel-number/${item.number}/`}
+  modifiedDate="2026-12-21"
   ogType="article"
   schemaType="Article"
   inlineYmylHandled={true}

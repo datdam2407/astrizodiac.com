@@ -180,7 +180,7 @@ const resolvedReadNext: ReadNextItem = readNext ?? (
     <!-- 1. Quick Answer & Key Takeaways (5-Second Retention + Featured Snippet / AI Overviews) -->
     <section
       aria-label="Quick Answer and Key Takeaways"
-      class="rounded-2xl bg-gradient-to-br from-[#f6f5ff] to-[#ffffff] border border-[#5c31f6]/20 shadow-[0_6px_28px_rgba(92,49,246,0.08)] p-5 sm:p-7 mb-8"
+      class="rounded-2xl bg-linear-to-br from-[#f6f5ff] to-[#ffffff] border border-[#5c31f6]/20 shadow-[0_6px_28px_rgba(92,49,246,0.08)] p-5 sm:p-7 mb-8"
     >
       <div class="flex items-center gap-2 mb-2.5">
         <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold" aria-hidden="true">✦</span>
@@ -352,7 +352,7 @@ const resolvedReadNext: ReadNextItem = readNext ?? (
 
 <style is:global>
   .article-prose h2 {
-    font-family: var(--font-editorial, 'Lora', Georgia, serif);
+    font-family: var(--font-serif);
     font-size: 1.65rem;
     font-weight: 700;
     color: #20174d;
@@ -362,7 +362,7 @@ const resolvedReadNext: ReadNextItem = readNext ?? (
     scroll-margin-top: 5.5rem;
   }
   .article-prose h3 {
-    font-family: var(--font-editorial, 'Lora', Georgia, serif);
+    font-family: var(--font-serif);
     font-size: 1.28rem;
     font-weight: 700;
     color: #20174d;
@@ -447,16 +447,3 @@ const resolvedReadNext: ReadNextItem = readNext ?? (
     background: #fafaff;
   }
 </style>
-
-<script is:inline>
-  // Lightly position the "Read Next" card mid-article (before the 3rd H2) when there are 3+ H2 sections
-  (function () {
-    var prose = document.getElementById('article-prose-body');
-    var readNext = document.getElementById('astri-read-next');
-    if (!prose || !readNext) return;
-    var h2s = prose.querySelectorAll('h2');
-    if (h2s.length >= 3) {
-      prose.insertBefore(readNext, h2s[2]);
-    }
-  })();
-</script>

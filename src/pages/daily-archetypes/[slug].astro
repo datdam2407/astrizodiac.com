@@ -7,14 +7,14 @@ import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import archetypes from '../../data/archetypes.json';
-import {
-  getDailyItem,
-  getFormattedUtcDate,
-  getUtcDateWithOffset,
-} from '../../utils/dailyRotation';
+import { getDailyArchetype } from '../../utils/dailyContent';
+import { getUtcDateParts } from '../../utils/dateUtc';
 import { ARCHETYPE_TO_TAROT } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
+  if (!Array.isArray(archetypes) || archetypes.length === 0) {
+    throw new Error('daily-archetypes/[slug]: archetypes dataset is empty');
+  }
   return archetypes.map((archetype) => ({
     params: { slug: archetype.slug },
     props: { archetype },
@@ -22,13 +22,12 @@ export function getStaticPaths() {
 }
 
 const { archetype } = Astro.props;
-const todayObj = getUtcDateWithOffset(0);
-const yesterdayObj = getUtcDateWithOffset(-1);
-const todayDate = getFormattedUtcDate(todayObj);
-const yesterdayDate = getFormattedUtcDate(yesterdayObj);
+const utcParts = getUtcDateParts();
+const todayDate = utcParts.formattedToday;
+const yesterdayDate = utcParts.formattedYesterday;
 
-const daily = getDailyItem(archetype.dailyMessages, `archetype-${archetype.slug}`, todayObj, 0);
-const yesterdayDaily = getDailyItem(archetype.dailyMessages, `archetype-${archetype.slug}`, todayObj, -1);
+const daily = getDailyArchetype(archetype.slug, 'today', utcParts);
+const yesterdayDaily = getDailyArchetype(archetype.slug, 'yesterday', utcParts);
 const others = archetypes.filter((a) => a.slug !== archetype.slug);
 const tarotMatch = ARCHETYPE_TO_TAROT[archetype.slug];
 
@@ -38,19 +37,9 @@ function cleanFragment(raw: string): string {
   return trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
 }
 
-const coreDesireText = cleanFragment(archetype.coreDesire);
-const strategyText = cleanFragment(archetype.strategy);
-const giftText = cleanFragment(archetype.gift);
 const shadowText = cleanFragment(archetype.shadow);
-const primaryShadowTrait = cleanFragment(archetype.shadowTraits[0] ?? 'burnout');
 const strengthOne = cleanFragment(archetype.strengths[0] ?? 'clarity');
 const strengthTwo = cleanFragment(archetype.strengths[1] ?? 'resilience');
-
-const journalPrompts = [
-  `Where today did I honor my core desire (${coreDesireText}) from a place of genuine calm rather than pressure?`,
-  `Did my shadow pattern (${primaryShadowTrait}) surface in any conversation or decision today, and what was it trying to protect?`,
-  `What one small boundary or brave choice tomorrow will keep my gift of ${giftText} feeling energized?`,
-];
 
 const faqs = [
   {
@@ -74,6 +63,8 @@ const faqs = [
   canonicalPath={`/daily-archetypes/${archetype.slug}/`}
   ogType="article"
   schemaType="Article"
+  publishedDate="2026-01-15"
+  modifiedDate={utcParts.isoUtcMidnight}
   inlineYmylHandled={true}
   keywords={[
     `${archetype.title} daily archetype`,
@@ -133,7 +124,7 @@ const faqs = [
           <p class="text-sm sm:text-base text-[#51596b] mt-1.5">
             {archetype.tagline} · <span class="italic text-[#5c31f6] font-semibold">“{archetype.motto}”</span>
           </p>
-          <ArticleDateBadge align="left" publishedDate={new Date().toISOString().slice(0, 10)} />
+          <ArticleDateBadge align="left" publishedDate="2026-01-15" modifiedDate={utcParts.isoUtcMidnight} />
         </div>
       </div>
     </div>
@@ -146,7 +137,7 @@ const faqs = [
         <span class="eyebrow-label block">Today's Psychological Focus</span>
         <p class="text-[#20174d] text-lg sm:text-xl leading-relaxed font-semibold">{daily.guidance}</p>
         <p class="text-[#51596b] text-base leading-[1.8]">
-          Today's theme of <strong>{daily.theme}</strong> invites {archetype.title} to align its natural strategy—<em>{strategyText}</em>—with grounded self-awareness so your core gift ({giftText}) shines cleanly without burning you out.
+          {daily.focusNote}
         </p>
       </div>
 
@@ -186,13 +177,13 @@ const faqs = [
           <div class="rounded-xl bg-[#fff5fa] border border-[#d83692]/18 p-5">
             <span class="text-xs font-bold uppercase tracking-wider text-[#b82274] block mb-2">💖 Relational Check-In</span>
             <p class="text-sm text-[#51596b] leading-relaxed">
-              Notice how your desire ({coreDesireText}) shapes one key conversation today. Pause before reacting to {primaryShadowTrait}.
+              {daily.relationalCue}
             </p>
           </div>
           <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/18 p-5">
             <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] block mb-2">💼 Daily Focus Cue</span>
             <p class="text-sm text-[#51596b] leading-relaxed">
-              Channel {strengthOne} and {strengthTwo} into one priority task before noon, letting {daily.theme.toLowerCase()} guide your pacing.
+              {daily.focusCue}
             </p>
           </div>
           <div class="rounded-xl bg-[#f0fdf4] border border-emerald-200 p-5">
@@ -238,7 +229,7 @@ const faqs = [
           Journal Prompts for {archetype.title}
         </h2>
         <ol class="space-y-3 text-sm sm:text-base text-[#51596b]">
-          {journalPrompts.map((prompt, idx) => (
+          {daily.journalPrompts.map((prompt, idx) => (
             <li class="flex items-start gap-3">
               <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                 {idx + 1}

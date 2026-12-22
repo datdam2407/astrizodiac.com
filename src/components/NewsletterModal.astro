@@ -56,7 +56,7 @@ const {
   aria-modal="true"
   aria-labelledby="newsletter-modal-title"
   aria-hidden="true"
-  class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#081a44]/55 backdrop-blur-sm"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#081a44]/55 backdrop-blur-xs"
 >
   <div
     id="newsletter-modal-panel"
@@ -110,7 +110,7 @@ const {
           required
           autocomplete="email"
           placeholder="you@example.com"
-          class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 text-[#20174d] placeholder:text-[#6b748a]/70 text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+          class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 text-[#20174d] placeholder:text-[#6b748a]/70 text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
         />
       </div>
 
@@ -121,7 +121,7 @@ const {
         <select
           id="newsletter-sign"
           name="sign"
-          class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 text-[#20174d] bg-white text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+          class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 text-[#20174d] bg-white text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
         >
           <option value="">Choose your sign...</option>
           {zodiacSigns.map((s) => (
@@ -154,6 +154,7 @@ const {
 
   const openBtn = document.getElementById('open-newsletter-modal');
   const modal = document.getElementById('newsletter-modal');
+  const modalPanel = document.getElementById('newsletter-modal-panel');
   const closeBtn = document.getElementById('close-newsletter-modal');
   const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
   const emailInput = document.getElementById('newsletter-email') as HTMLInputElement | null;
@@ -170,6 +171,15 @@ const {
     if (/^\/zodiac-sign\/[a-z-]+\/?$/.test(p)) return 'zodiac_sign';
     if (p === '/' || p === '') return 'homepage';
     return p.replace(/^\/|\/$/g, '').split('/')[0] || 'site_modal';
+  }
+
+  function getFocusableElements(): HTMLElement[] {
+    if (!modalPanel) return [];
+    return Array.from(
+      modalPanel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => !el.closest('[aria-hidden="true"]'));
   }
 
   function openModal() {
@@ -205,13 +215,35 @@ const {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modal && modal.getAttribute('aria-hidden') === 'false') {
+    if (!modal || modal.getAttribute('aria-hidden') !== 'false') return;
+    if (event.key === 'Escape') {
       closeModal();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusables = getFocusableElements();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const botField = form.querySelector<HTMLInputElement>('input[name="bot-field"]');
+    if (botField && botField.value.trim().length > 0) {
+      setStatus('Welcome! You are subscribed to our daily horoscope & cosmic newsletter.', false);
+      form.reset();
+      return;
+    }
+
     const email = emailInput?.value.trim() ?? '';
     const defaultSign = form.getAttribute('data-default-sign')?.trim() || '';
     const selectedSign = signSelect?.value.trim() || defaultSign;
@@ -242,20 +274,26 @@ const {
     fsData.append('zodiac_sign', sign);
     fsData.append('source_page', window.location.pathname);
 
-    const sendPromise = fetch(NEWSLETTER_WEBHOOK_ENDPOINT, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: fsData,
-      keepalive: true,
-    })
-      .then((r) => (r.ok ? 'ok' : 'fail'))
-      .catch(() => 'fail');
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+    let ok = false;
+    try {
+      const res = await fetch(NEWSLETTER_WEBHOOK_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: fsData,
+        signal: controller.signal,
+      });
+      const data = await res.json().catch(() => null);
+      ok = res.ok && (data === null || data.success === true || data.success === 'true');
+    } catch {
+      ok = false;
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
 
-    const fastUiTimer = new Promise((resolve) => setTimeout(() => resolve('optimistic'), 450));
-    const outcome = await Promise.race([sendPromise, fastUiTimer]);
-
-    if (outcome === 'fail') {
-      setStatus('Could not connect right now. Please try again in a moment.', true);
+    if (!ok) {
+      setStatus('Could not complete your signup right now. Please try again in a moment.', true);
     } else {
       setStatus('Welcome! You are subscribed to our daily horoscope & cosmic newsletter.', false);
       (window as any).astriTrack?.('newsletter_signup', {

@@ -170,7 +170,7 @@ const faqs: FaqItem[] = [
             id="m8b-question"
             type="text"
             placeholder="e.g., Should I say yes to this new opportunity?"
-            class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
+            class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
           />
           <div class="flex flex-wrap items-center gap-2 pt-0.5">
             <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Try a prompt:</span>
@@ -193,7 +193,7 @@ const faqs: FaqItem[] = [
             type="button"
             id="m8b-orb-btn"
             aria-label="Shake the celestial oracle orb to reveal your answer"
-            class="group relative w-[240px] h-[240px] sm:w-[272px] sm:h-[272px] rounded-full cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#5c31f6]/40 border-0 bg-transparent p-0"
+            class="group relative w-[240px] h-[240px] sm:w-[272px] sm:h-[272px] rounded-full cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40 focus-visible:ring-4 focus-visible:ring-[#5c31f6]/40 border-0 bg-transparent p-0"
           >
             <!-- Outer Celestial Halo & Deep Indigo Sphere -->
             <div
@@ -377,11 +377,17 @@ const faqs: FaqItem[] = [
     .m8b-shaking {
       animation: m8b-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .m8b-shaking {
+        animation: none;
+      }
+    }
   </style>
 
   <script define:vars={{ classicAnswers, loveAnswers }}>
     let currentMode = 'classic';
     let isShaking = false;
+    let shakeTimerId = null;
     let pullCount = 0;
     let activePromptTopic = '';
 
@@ -432,19 +438,27 @@ const faqs: FaqItem[] = [
     function shakeOrb(trigger) {
       if (isShaking) return;
       isShaking = true;
+      if (shakeTimerId !== null) {
+        clearTimeout(shakeTimerId);
+        shakeTimerId = null;
+      }
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const pool = currentMode === 'love' ? loveAnswers : classicAnswers;
       const pick = pool[Math.floor(Math.random() * pool.length)];
 
       orbShell?.classList.remove('m8b-shaking');
-      void orbShell?.offsetWidth;
-      orbShell?.classList.add('m8b-shaking');
+      if (!prefersReduced) {
+        void orbShell?.offsetWidth;
+        orbShell?.classList.add('m8b-shaking');
+      }
 
       if (windowContent) {
         windowContent.innerHTML =
           '<span class="block text-xs font-bold uppercase tracking-[0.16em] text-[#f7df99]">Shaking...</span>';
       }
 
-      setTimeout(() => {
+      shakeTimerId = setTimeout(() => {
+        shakeTimerId = null;
         orbShell?.classList.remove('m8b-shaking');
         if (windowContent) {
           windowContent.innerHTML = `
@@ -490,10 +504,16 @@ const faqs: FaqItem[] = [
         };
         if (activePromptTopic) trackPayload.prompt_topic = activePromptTopic;
         window.astriTrack?.('tool_interaction', trackPayload);
-      }, 420);
+      }, prefersReduced ? 0 : 420);
     }
 
     function resetOrb() {
+      if (shakeTimerId !== null) {
+        clearTimeout(shakeTimerId);
+        shakeTimerId = null;
+      }
+      isShaking = false;
+      orbShell?.classList.remove('m8b-shaking');
       if (windowContent) {
         windowContent.innerHTML = `
           <span class="block font-editorial text-4xl sm:text-5xl font-bold text-[#f7df99] leading-none">8</span>
@@ -530,6 +550,8 @@ const faqs: FaqItem[] = [
         }
         if (label === 'Love' || label === 'Ex / Text') {
           setMode('love', false);
+        } else {
+          setMode('classic', false);
         }
         window.astriTrack?.('tool_interaction', {
           tool_name: 'magic_8_ball',

@@ -9,6 +9,7 @@ import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
   title="All 78 Tarot Card Meanings: 1909 RWS Guide"
   description="Browse all 78 cards of the classic 1909 Rider-Waite-Smith Tarot deck: Major Arcana, Wands, Cups, Swords, and Pentacles with upright & reversed love, wealth, and symbolism."
   canonicalPath="/tarot-card-meanings/"
+  modifiedDate="2026-12-21"
   ogType="article"
   schemaType="Article"
   ogImage="/assets/cards/the-fool.jpg"
@@ -82,7 +83,7 @@ import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
             id="tarot-search"
             type="search"
             placeholder="Search card or keyword..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#20174d]/15 text-sm text-[#20174d] placeholder:text-[#6b748a] focus:border-[#5c31f6] focus:outline-none"
+            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#20174d]/15 text-sm text-[#20174d] placeholder:text-[#6b748a] focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
           />
         </div>
       </div>
@@ -151,7 +152,7 @@ import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
                             src={`/assets/cards/${card.slug}.jpg`}
                             alt={`${card.name} — 1909 Rider-Waite Tarot Card`}
                             width="480"
-                            height="816"
+                            height="805"
                             loading="lazy"
                             decoding="async"
                             class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
@@ -239,7 +240,7 @@ import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
       emptyEl?.classList.toggle('hidden', visibleTotal > 0);
     }
 
-    pills.forEach((pill) => {
+    pills.forEach((pill, index) => {
       pill.addEventListener('click', () => {
         activeSuit = pill.getAttribute('data-suit-filter') || 'all';
         pills.forEach((p) => {
@@ -255,6 +256,21 @@ import { allTarotCards, tarotBySuit, SUIT_META } from '../../data/tarot/index';
           p.classList.toggle('font-semibold', !isCurrent);
         });
         applyFilters();
+      });
+
+      pill.addEventListener('keydown', (e) => {
+        const event = e as KeyboardEvent;
+        let nextIndex = -1;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % pills.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + pills.length) % pills.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = pills.length - 1;
+        if (nextIndex !== -1) {
+          event.preventDefault();
+          const target = pills[nextIndex] as HTMLElement;
+          target.focus();
+          target.click();
+        }
       });
     });
 

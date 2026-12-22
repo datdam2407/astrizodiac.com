@@ -1,37 +1,24 @@
 /**
  * Deterministic UTC Daily Rotation Utility
- * Rotates daily horoscopes (Today & Yesterday), daily archetype readings,
+ * Rotates daily horoscopes (fallback), daily archetype readings (fallback),
  * seasonal zodiac detection, and featured tarot cards based on UTC calendar date.
  */
+import { formatUtcDate, getUtcMidnightDate, toUtcDateKey } from './dateUtc';
 
 export function getUtcDateWithOffset(dayOffset: number = 0, baseDate: Date = new Date()): Date {
-  return new Date(
-    Date.UTC(
-      baseDate.getUTCFullYear(),
-      baseDate.getUTCMonth(),
-      baseDate.getUTCDate() + dayOffset
-    )
-  );
+  return getUtcMidnightDate(dayOffset, baseDate);
 }
 
 export function getUtcDateKey(date: Date = new Date()): string {
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(date.getUTCDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return toUtcDateKey(date);
 }
 
 export function getFormattedUtcDate(date: Date = new Date()): string {
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
+  return formatUtcDate(date);
 }
 
 /**
- * Returns the zodiac sign slug corresponding to the current seasonal sun date.
+ * Returns the zodiac sign slug corresponding to the current seasonal sun date (UTC+0).
  */
 export function getSeasonalZodiacSlug(date: Date = new Date()): string {
   const m = date.getUTCMonth() + 1;
@@ -60,6 +47,19 @@ export function hashString(input: string): number {
     hash = Math.imul(hash, 16777619);
   }
   return hash >>> 0;
+}
+
+/**
+ * Mulberry32 PRNG — uniform high-quality 32-bit output without low-bit LCG bias.
+ */
+export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 /**
@@ -93,7 +93,7 @@ export function getDailyItem<T>(
 }
 
 /**
- * Selects N distinct items deterministically for the current UTC day.
+ * Selects N distinct items deterministically for the current UTC day using mulberry32.
  */
 export function getDailySubset<T>(
   items: readonly T[],
@@ -101,11 +101,11 @@ export function getDailySubset<T>(
   salt: string = '',
   date: Date = new Date()
 ): T[] {
+  if (count <= 0 || items.length === 0) return [];
   const copy = [...items];
-  let seed = getDailySeed(salt, date);
+  const rand = mulberry32(getDailySeed(salt, date));
   for (let i = copy.length - 1; i > 0; i--) {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    const j = seed % (i + 1);
+    const j = Math.floor(rand() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy.slice(0, Math.min(count, copy.length));

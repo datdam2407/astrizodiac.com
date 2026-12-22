@@ -25,7 +25,7 @@ const isPast = mode === 'past-lover';
             type="button"
             data-love-pick={idx}
             aria-label={`Choose Major Arcana card ${idx + 1}`}
-            class="love-tarot-pick w-24 sm:w-32 h-38 sm:h-48 rounded-[14px] bg-gradient-to-br from-[#0c1534] via-[#1c2357] to-[#34237a] border-2 border-[#d8b15a]/65 shadow-[0_12px_28px_rgba(8,26,68,0.22)] hover:-translate-y-2.5 hover:border-[#f5d57d] transition-all cursor-pointer flex items-center justify-center p-2.5"
+            class="love-tarot-pick w-24 sm:w-32 h-38 sm:h-48 rounded-[14px] bg-linear-to-br from-[#0c1534] via-[#1c2357] to-[#34237a] border-2 border-[#d8b15a]/65 shadow-[0_12px_28px_rgba(8,26,68,0.22)] hover:-translate-y-2.5 hover:border-[#f5d57d] transition-all cursor-pointer flex items-center justify-center p-2.5"
           >
             <div class="w-full h-full rounded-lg border border-[#d8b15a]/40 flex flex-col items-center justify-center">
               <svg class="w-11 h-11 text-[#f3d485]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -142,7 +142,7 @@ const isPast = mode === 'past-lover';
               src="/assets/cards/${card.slug}.jpg"
               alt="${card.name}${isReversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card"
               width="480"
-              height="816"
+              height="805"
               class="w-full h-full object-cover ${isReversed ? 'rotate-180' : ''}"
             />
           </picture>
@@ -156,15 +156,33 @@ const isPast = mode === 'past-lover';
       `;
     }
 
+    cancelLoveFlip();
     picker?.classList.add('hidden');
     result?.classList.remove('hidden');
     cardInner?.classList.remove('is-flipped');
-    requestAnimationFrame(() => {
-      setTimeout(() => cardInner?.classList.add('is-flipped'), 60);
+    loveFlipRafId = requestAnimationFrame(() => {
+      loveFlipRafId = null;
+      loveFlipTimerId = setTimeout(() => {
+        loveFlipTimerId = null;
+        cardInner?.classList.add('is-flipped');
+      }, 60);
     });
   }
 
   let pullCount = 0;
+  let loveFlipRafId = null;
+  let loveFlipTimerId = null;
+
+  function cancelLoveFlip() {
+    if (loveFlipRafId !== null) {
+      cancelAnimationFrame(loveFlipRafId);
+      loveFlipRafId = null;
+    }
+    if (loveFlipTimerId !== null) {
+      clearTimeout(loveFlipTimerId);
+      loveFlipTimerId = null;
+    }
+  }
 
   document.querySelectorAll('.love-tarot-pick').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -179,6 +197,7 @@ const isPast = mode === 'past-lover';
   });
 
   resetBtn?.addEventListener('click', () => {
+    cancelLoveFlip();
     cardInner?.classList.remove('is-flipped');
     result?.classList.add('hidden');
     picker?.classList.remove('hidden');

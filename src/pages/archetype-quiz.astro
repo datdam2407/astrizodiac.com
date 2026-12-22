@@ -29,8 +29,8 @@ const quizQuestions = [
     id: 3,
     question: 'Which environment drains your spirit the fastest?',
     options: [
-      { text: 'Rigid bureaucracy and stale rules that nobody dares to question.', scores: { outlaw: 3, explorer: 2 } },
-      { text: 'Cold cynicism where joy, wonder, and simple goodness are mocked.', scores: { innocent: 3, jester: 2 } },
+      { text: 'Rigid bureaucracy and stale rules that nobody dares to question.', scores: { outlaw: 3, explorer: 1 } },
+      { text: 'Cold cynicism where joy, wonder, and simple goodness are mocked.', scores: { innocent: 3, jester: 1 } },
       { text: 'Emotional distance where conversations stay polite, hollow, and numb.', scores: { lover: 3, caregiver: 1 } },
       { text: 'Disorganized environments with no accountability or clear standards.', scores: { ruler: 3, hero: 1 } },
     ],
@@ -41,8 +41,8 @@ const quizQuestions = [
     options: [
       { text: 'Lighten the tension with humor so everyone breathes and thinks creatively again.', scores: { jester: 3, member: 1 } },
       { text: 'Architect a crisp structure, assign ownership, and keep standards high.', scores: { ruler: 3, sage: 1 } },
-      { text: 'Spot the clever leverage point that transforms the whole approach.', scores: { magician: 3, creator: 2 } },
-      { text: 'Roll up your sleeves, take the hardest piece, and rally the team to victory.', scores: { hero: 3, caregiver: 1 } },
+      { text: 'Spot the clever leverage point that transforms the whole approach.', scores: { magician: 3, creator: 1 } },
+      { text: 'Roll up your sleeves, take the hardest piece, and rally the team to victory.', scores: { hero: 3, innocent: 1 } },
     ],
   },
   {
@@ -52,17 +52,17 @@ const quizQuestions = [
       { text: 'Immersing myself in art, writing, music, or crafting something with my hands.', scores: { creator: 3, innocent: 1 } },
       { text: 'A spontaneous drive, hike, or wandering somewhere completely unfamiliar.', scores: { explorer: 3, outlaw: 1 } },
       { text: 'Candlelight, favorite food, rich music, and unhurried time with someone dear.', scores: { lover: 3, caregiver: 1 } },
-      { text: 'Quiet solitude with an illuminating book, journal, and zero interruptions.', scores: { sage: 3, innocent: 1 } },
+      { text: 'Quiet solitude with an illuminating book, journal, and zero interruptions.', scores: { sage: 3, ruler: 1 } },
     ],
   },
   {
     id: 6,
     question: 'Which personal fear feels most relatable beneath the surface?',
     options: [
-      { text: 'Being trapped in an ordinary, fenced-in life I did not choose.', scores: { explorer: 3, outlaw: 2 } },
-      { text: 'Feeling isolated, unchosen, or living without deep connection.', scores: { lover: 3, member: 2 } },
-      { text: 'Letting down someone who depended on my strength or care.', scores: { caregiver: 3, hero: 2 } },
-      { text: 'Living a mediocre life without realizing my fullest vision.', scores: { creator: 3, ruler: 1, magician: 1 } },
+      { text: 'Being trapped in an ordinary, fenced-in life I did not choose.', scores: { explorer: 3, outlaw: 1 } },
+      { text: 'Feeling isolated, unchosen, or living without deep connection.', scores: { lover: 3, member: 1 } },
+      { text: 'Letting down someone who depended on my strength or care.', scores: { caregiver: 3, hero: 1 } },
+      { text: 'Living a mediocre life without realizing my fullest vision.', scores: { creator: 3, magician: 1 } },
     ],
   },
   {
@@ -70,8 +70,8 @@ const quizQuestions = [
     question: 'When someone shares a tough problem with you, how do you instinctively respond?',
     options: [
       { text: 'Hold warm, compassionate space and ask how I can help ease their load.', scores: { caregiver: 3, innocent: 1 } },
-      { text: 'Ask one piercing question that flips their entire perspective overnight.', scores: { magician: 3, sage: 2 } },
-      { text: 'Tell them the refreshing, unfiltered truth everyone else is too polite to say.', scores: { outlaw: 3, jester: 2 } },
+      { text: 'Ask one piercing question that flips their entire perspective overnight.', scores: { magician: 3, sage: 1 } },
+      { text: 'Tell them the refreshing, unfiltered truth everyone else is too polite to say.', scores: { outlaw: 3, jester: 1 } },
       { text: 'Remind them gently of their resilience and help map out the winning comeback.', scores: { hero: 3, ruler: 1 } },
     ],
   },
@@ -79,9 +79,9 @@ const quizQuestions = [
     id: 8,
     question: 'Which life motto resonates most strongly with your current season?',
     options: [
-      { text: '“Joy, sincerity, and simple goodness still win in the end.”', scores: { innocent: 3, caregiver: 1 } },
-      { text: '“You only live once—bring wit, play, and aliveness to every room.”', scores: { jester: 3, lover: 1 } },
-      { text: '“Stand with real people—humility and solidarity beat status every time.”', scores: { member: 3, innocent: 1 } },
+      { text: '“Joy, sincerity, and simple goodness still win in the end.”', scores: { innocent: 3, lover: 1 } },
+      { text: '“You only live once—bring wit, play, and aliveness to every room.”', scores: { jester: 3, creator: 1 } },
+      { text: '“Stand with real people—humility and solidarity beat status every time.”', scores: { member: 3, explorer: 1 } },
       { text: '“Question broken systems until freedom and truth have room to breathe.”', scores: { outlaw: 3, magician: 1 } },
     ],
   },
@@ -90,19 +90,19 @@ const quizQuestions = [
     question: 'What kind of legacy do you most hope to leave behind?',
     options: [
       { text: 'Timeless ideas, discoveries, or books that help future minds see clearly.', scores: { sage: 3, creator: 1 } },
-      { text: 'Thriving institutions, families, or ventures built to endure and prosper.', scores: { ruler: 3, hero: 1 } },
-      { text: 'A trail of courage, freedom, and unforgettable stories lived on my own terms.', scores: { explorer: 3, outlaw: 1 } },
-      { text: 'Deep love, healed hearts, and communities where everyone felt they belonged.', scores: { lover: 2, caregiver: 2, member: 2 } },
+      { text: 'Thriving communities where everyday people feel welcomed, grounded, and deeply loved.', scores: { member: 3, lover: 1 } },
+      { text: 'A life of sincerity, calm goodness, and enduring integrity that builds lasting trust.', scores: { innocent: 3, ruler: 1 } },
+      { text: 'Unforgettable laughter, fearless adventures, and stories that keep spirits alive.', scores: { jester: 3, explorer: 1 } },
     ],
   },
   {
     id: 10,
     question: 'Pick the symbol that magnetically draws your eye right now:',
     options: [
-      { text: 'A glowing golden compass pointing beyond the edge of the map.', scores: { explorer: 2, innocent: 2, sage: 1 } },
-      { text: 'An intricate crown resting beside a balanced set of scales.', scores: { ruler: 2, hero: 2, member: 1 } },
-      { text: 'A velvet rose blooming beside a sparkling glass prism.', scores: { lover: 2, creator: 2, jester: 1 } },
-      { text: 'A lightning bolt illuminating a hidden silver key.', scores: { magician: 2, outlaw: 2, caregiver: 1 } },
+      { text: 'A glowing golden compass pointing beyond the edge of the map.', scores: { explorer: 2, innocent: 2, sage: 2 } },
+      { text: 'An intricate crown resting beside a balanced set of scales.', scores: { ruler: 2, hero: 2, member: 2 } },
+      { text: 'A velvet rose blooming beside a sparkling glass prism.', scores: { lover: 2, creator: 2, jester: 2 } },
+      { text: 'A lightning bolt illuminating a hidden silver key.', scores: { magician: 2, outlaw: 2, caregiver: 2 } },
     ],
   },
 ];
@@ -111,7 +111,8 @@ const quizQuestions = [
 <BaseLayout
   title="Free Jungian Archetype Quiz & Test"
   description="Take our free 10-question Jungian archetype quiz to uncover your dominant psychological archetype, core desire, hidden strengths, and receive your full report by email."
-  canonicalPath="/archetype-quiz"
+  canonicalPath="/archetype-quiz/"
+  modifiedDate="2026-12-21"
   schemaType="WebApplication"
   inlineYmylHandled={true}
   includeArticleSchema={true}
@@ -156,7 +157,20 @@ const quizQuestions = [
           {quizQuestions[0].question}
         </h2>
 
-        <div id="quiz-options" class="space-y-3"></div>
+        <div id="quiz-options" class="space-y-3">
+          {quizQuestions[0].options.map((opt, idx) => (
+            <button
+              type="button"
+              data-ssr-opt={idx}
+              class="w-full min-h-[56px] text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl border border-[#20174d]/12 bg-white hover:border-[#5c31f6]/50 hover:bg-[#f7f7ff] text-[#20174d] transition-all cursor-pointer flex items-start gap-3 active:scale-[0.99]"
+            >
+              <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold mt-0.5 bg-[#ebecff] text-[#5c31f6]">
+                {String.fromCharCode(65 + idx)}
+              </span>
+              <span class="text-sm sm:text-base font-medium leading-relaxed">{opt.text}</span>
+            </button>
+          ))}
+        </div>
 
         <div class="mt-7 flex items-center justify-between pt-4 border-t border-[#20174d]/8">
           <button
@@ -199,7 +213,7 @@ const quizQuestions = [
         </div>
 
         <!-- Locked Deep Insights Preview + Email Lead Form -->
-        <div class="mt-7 rounded-2xl bg-gradient-to-br from-[#f4f2ff] via-[#f9f8ff] to-white border-2 border-[#5c31f6]/25 p-5 sm:p-7 shadow-[0_12px_32px_rgba(92,49,246,0.1)]">
+        <div class="mt-7 rounded-2xl bg-linear-to-br from-[#f4f2ff] via-[#f9f8ff] to-white border-2 border-[#5c31f6]/25 p-5 sm:p-7 shadow-[0_12px_32px_rgba(92,49,246,0.1)]">
           <div class="flex items-start gap-3 mb-4">
             <span class="w-10 h-10 rounded-xl bg-[#5c31f6] text-white flex items-center justify-center shrink-0 text-lg" aria-hidden="true">✉️</span>
             <div>
@@ -249,7 +263,7 @@ const quizQuestions = [
                   type="text"
                   autocomplete="given-name"
                   placeholder="Alex"
-                  class="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                  class="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
                 />
               </div>
               <div>
@@ -259,7 +273,7 @@ const quizQuestions = [
                 <select
                   id="quiz-lead-sign"
                   name="zodiacSign"
-                  class="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                  class="w-full min-h-[46px] px-4 py-2.5 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
                 >
                   <option value="">Select sign for extra accuracy...</option>
                   {zodiacSigns.map((s) => (
@@ -280,7 +294,7 @@ const quizQuestions = [
                 required
                 autocomplete="email"
                 placeholder="you@example.com"
-                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/20 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-none"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/20 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
               />
             </div>
 
@@ -367,6 +381,7 @@ const quizQuestions = [
     const QUIZ_REPORT_ENDPOINT = `https://formsubmit.co/ajax/${QUIZ_REPORT_RECIPIENT}`;
 
     let currentIndex = 0;
+    let isTransitioning = false;
     const answers = new Array(quizQuestions.length).fill(null);
     let latestResultPayload = null;
 
@@ -388,6 +403,15 @@ const quizQuestions = [
     const leadSubmitBtn = document.getElementById('quiz-lead-submit');
     const leadSuccessBox = document.getElementById('quiz-lead-success');
     const leadSuccessMsg = document.getElementById('quiz-lead-success-msg');
+
+    function computeAnswerHash() {
+      let h = 2166136261;
+      for (let i = 0; i < answers.length; i++) {
+        h ^= (answers[i] ?? 0) + i * 31;
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
 
     function renderQuestion() {
       const q = quizQuestions[currentIndex];
@@ -421,14 +445,25 @@ const quizQuestions = [
         `;
 
         btn.addEventListener('click', () => {
+          if (isTransitioning) return;
+          isTransitioning = true;
           answers[currentIndex] = idx;
           if (currentIndex < quizQuestions.length - 1) {
             currentIndex += 1;
             renderQuestion();
           } else {
-            showResult();
-            window.astriTrack?.('tool_interaction', { tool_name: 'archetype_quiz', action_type: 'quiz_complete', action_detail: 'quiz_completed' });
+            const firstMissing = answers.findIndex((a) => a === null);
+            if (firstMissing !== -1) {
+              currentIndex = firstMissing;
+              renderQuestion();
+            } else {
+              showResult();
+              window.astriTrack?.('tool_interaction', { tool_name: 'archetype_quiz', action_type: 'quiz_complete', action_detail: 'quiz_completed' });
+            }
           }
+          window.setTimeout(() => {
+            isTransitioning = false;
+          }, 120);
         });
 
         optionsEl.appendChild(btn);
@@ -436,9 +471,20 @@ const quizQuestions = [
     }
 
     function showResult() {
+      const firstMissing = answers.findIndex((a) => a === null);
+      if (firstMissing !== -1) {
+        currentIndex = firstMissing;
+        renderQuestion();
+        return;
+      }
+
       const totals = {};
+      const primaryHits = {};
+      const lateBonus = {};
       archetypes.forEach((a) => {
         totals[a.slug] = 0;
+        primaryHits[a.slug] = 0;
+        lateBonus[a.slug] = 0;
       });
 
       const answerSummary = [];
@@ -447,11 +493,32 @@ const quizQuestions = [
         const chosen = quizQuestions[qIdx].options[optIdx];
         answerSummary.push(`Q${qIdx + 1}: ${chosen.text}`);
         Object.entries(chosen.scores).forEach(([slug, pts]) => {
-          totals[slug] = (totals[slug] || 0) + Number(pts);
+          const val = Number(pts);
+          totals[slug] = (totals[slug] || 0) + val;
+          if (val >= 3) primaryHits[slug] = (primaryHits[slug] || 0) + 1;
+          if (qIdx >= 7) lateBonus[slug] = (lateBonus[slug] || 0) + val;
         });
       });
 
-      const ranked = [...archetypes].sort((a, b) => (totals[b.slug] || 0) - (totals[a.slug] || 0));
+      const answerHash = computeAnswerHash();
+      const scoreHash = (slug) => {
+        let h = answerHash;
+        for (let i = 0; i < slug.length; i++) {
+          h ^= slug.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      };
+
+      const ranked = [...archetypes].sort((a, b) => {
+        const diffTotal = (totals[b.slug] || 0) - (totals[a.slug] || 0);
+        if (diffTotal !== 0) return diffTotal;
+        const diffPrimary = (primaryHits[b.slug] || 0) - (primaryHits[a.slug] || 0);
+        if (diffPrimary !== 0) return diffPrimary;
+        const diffLate = (lateBonus[b.slug] || 0) - (lateBonus[a.slug] || 0);
+        if (diffLate !== 0) return diffLate;
+        return scoreHash(b.slug) - scoreHash(a.slug);
+      });
       const primary = ranked[0];
       const secondary = ranked[1];
       const tertiary = ranked[2];
@@ -508,6 +575,16 @@ const quizQuestions = [
       event.preventDefault();
       if (!latestResultPayload) return;
 
+      const botField = leadForm.querySelector('input[name="bot-field"]');
+      if (botField && 'value' in botField && String(botField.value).trim().length > 0) {
+        leadForm.classList.add('hidden');
+        if (leadSuccessMsg) {
+          leadSuccessMsg.textContent = `We have received your ${latestResultPayload.primary.title} quiz results.`;
+        }
+        leadSuccessBox?.classList.remove('hidden');
+        return;
+      }
+
       const email = leadEmailInput && 'value' in leadEmailInput ? String(leadEmailInput.value).trim() : '';
       const name = leadNameInput && 'value' in leadNameInput ? String(leadNameInput.value).trim() : '';
       const zodiacSign = leadSignSelect && 'value' in leadSignSelect ? String(leadSignSelect.value) : '';
@@ -549,19 +626,25 @@ const quizQuestions = [
       fsData.append('full_12_archetype_scores', latestResultPayload.scoreBreakdown);
       fsData.append('quiz_answers', latestResultPayload.answersText);
 
-      const sendPromise = fetch(QUIZ_REPORT_ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: fsData,
-        keepalive: true,
-      })
-        .then((r) => (r.ok ? 'ok' : 'fail'))
-        .catch(() => 'fail');
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+      let ok = false;
+      try {
+        const res = await fetch(QUIZ_REPORT_ENDPOINT, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: fsData,
+          signal: controller.signal,
+        });
+        const data = await res.json().catch(() => null);
+        ok = res.ok && (data === null || data.success === true || data.success === 'true');
+      } catch {
+        ok = false;
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
-      const fastUiTimer = new Promise((resolve) => setTimeout(() => resolve('optimistic'), 450));
-      const outcome = await Promise.race([sendPromise, fastUiTimer]);
-
-      if (outcome === 'fail') {
+      if (!ok) {
         if (leadStatusEl) {
           leadStatusEl.textContent = 'Unable to submit right now. Please check your connection and try again.';
           leadStatusEl.className = 'text-sm font-medium text-red-600';
@@ -581,6 +664,7 @@ const quizQuestions = [
     });
 
     prevBtn?.addEventListener('click', () => {
+      if (isTransitioning) return;
       if (currentIndex > 0) {
         currentIndex -= 1;
         renderQuestion();
@@ -589,6 +673,7 @@ const quizQuestions = [
 
     retakeBtn?.addEventListener('click', () => {
       currentIndex = 0;
+      isTransitioning = false;
       answers.fill(null);
       latestResultPayload = null;
       resultView?.classList.add('hidden');

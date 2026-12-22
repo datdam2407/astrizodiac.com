@@ -8,7 +8,7 @@ export interface Props {
 
 const {
   publishedDate = '2026-01-15',
-  modifiedDate = new Date().toISOString().slice(0, 10),
+  modifiedDate = publishedDate,
   author = 'AstriZodiac Editorial Team',
   align = 'center',
 } = Astro.props;

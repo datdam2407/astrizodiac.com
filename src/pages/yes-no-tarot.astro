@@ -113,7 +113,7 @@ const faqs: FaqItem[] = [
               id="yesno-question"
               type="text"
               placeholder="e.g., Is this month a supportive time to take this creative leap?"
-              class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-none"
+              class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
             />
             <div class="flex flex-wrap items-center gap-2 pt-0.5">
               <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Sample prompts:</span>
@@ -162,7 +162,7 @@ const faqs: FaqItem[] = [
                 type="button"
                 data-pick={idx}
                 aria-label={`Choose mystery tarot card ${idx + 1}`}
-                class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-gradient-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] border-2 border-[#d8b15a]/55 shadow-[0_10px_24px_rgba(8,26,68,0.2)] hover:-translate-y-2 hover:border-[#f3d485] transition-all cursor-pointer flex items-center justify-center p-2"
+                class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-linear-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] border-2 border-[#d8b15a]/55 shadow-[0_10px_24px_rgba(8,26,68,0.2)] hover:-translate-y-2 hover:border-[#f3d485] transition-all cursor-pointer flex items-center justify-center p-2"
               >
                 <div class="w-full h-full rounded-lg border border-[#d8b15a]/35 flex flex-col items-center justify-center">
                   <svg class="w-10 h-10 text-[#f3d485]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -431,6 +431,19 @@ const faqs: FaqItem[] = [
     const againBtn = document.getElementById('yesno-again-btn');
     let pullCount = 0;
     let activePromptTopic = '';
+    let flipRafId = null;
+    let flipTimerId = null;
+
+    function cancelPendingFlip() {
+      if (flipRafId !== null) {
+        cancelAnimationFrame(flipRafId);
+        flipRafId = null;
+      }
+      if (flipTimerId !== null) {
+        clearTimeout(flipTimerId);
+        flipTimerId = null;
+      }
+    }
 
     function normalizePromptTopic(raw) {
       const s = String(raw || '').toLowerCase();
@@ -442,6 +455,7 @@ const faqs: FaqItem[] = [
     }
 
     function revealCard(triggerSource) {
+      cancelPendingFlip();
       const card = tarotCards[Math.floor(Math.random() * tarotCards.length)];
       const allowReversed = includeReversedEl && 'checked' in includeReversedEl ? Boolean(includeReversedEl.checked) : true;
       const isReversed = allowReversed && Math.random() < 0.28;
@@ -510,7 +524,7 @@ const faqs: FaqItem[] = [
                 src="/assets/cards/${card.slug}.jpg"
                 alt="${card.name}${isReversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card"
                 width="480"
-                height="816"
+                height="805"
                 class="w-full h-full object-cover ${isReversed ? 'rotate-180' : ''}"
               />
             </picture>
@@ -527,8 +541,12 @@ const faqs: FaqItem[] = [
       picker?.classList.add('hidden');
       resultArea?.classList.remove('hidden');
       cardInner?.classList.remove('is-flipped');
-      requestAnimationFrame(() => {
-        setTimeout(() => cardInner?.classList.add('is-flipped'), 60);
+      flipRafId = requestAnimationFrame(() => {
+        flipRafId = null;
+        flipTimerId = setTimeout(() => {
+          flipTimerId = null;
+          cardInner?.classList.add('is-flipped');
+        }, 60);
       });
 
       pullCount += 1;
@@ -580,6 +598,7 @@ const faqs: FaqItem[] = [
     quickDrawBtn?.addEventListener('click', () => revealCard('quick_draw'));
 
     againBtn?.addEventListener('click', () => {
+      cancelPendingFlip();
       cardInner?.classList.remove('is-flipped');
       resultArea?.classList.add('hidden');
       picker?.classList.remove('hidden');
