@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 /**
- * Daily Content Generator for AstriZodiac.com (Gemini 2.5 Flash, Structured JSON)
+ * Daily Content Generator for AstriZodiac.com (Gemini Flash, Structured JSON + Auto Model Discovery)
  * - Runs ONCE per UTC day via GitHub Actions workflow_dispatch (triggered by Netlify Scheduled Function at 00:05 UTC).
+ * - Default model: `process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'`.
+ * - Self-healing: if the configured model ever returns HTTP 404 (deprecated/retired), automatically queries
+ *   `GET /v1beta/models` (and parses Google's recommended replacement) to switch to the newest active Flash model
+ *   and emits a GitHub Actions `::warning::` annotation so you are notified without downtime.
  * - Call 1: Generates all 12 Daily Horoscopes for todayUtc.
  * - Call 2: Generates all 12 Daily Archetypes for todayUtc.
  * - Shifts previous `today` -> `yesterday` when entering a new UTC day.
@@ -13,8 +17,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DATA_PATH = path.resolve('src/data/daily-live.json');
-const GEMINI_MODEL = 'gemini-2.5-flash';
-const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const REQUEST_TIMEOUT_MS = 60_000;
 const MAX_RETRIES = 2;
 const FORCE = process.argv.includes('--force');
@@ -127,11 +131,80 @@ function readExistingStore() {
   }
 }
 
-async function callGeminiStructured({ apiKey, prompt, responseSchema, label }) {
+function getGenerateEndpoint(modelName) {
+  const clean = String(modelName || DEFAULT_GEMINI_MODEL).replace(/^models\//, '').trim();
+  return `${GEMINI_API_BASE}/models/${clean}:generateContent`;
+}
+
+function isModelUnavailableError(status, errText) {
+  return (
+    status === 404 ||
+    /no longer available|not found|deprecated|is not supported for generateContent/i.test(errText)
+  );
+}
+
+function extractSuggestedModel(errText) {
+  const m = String(errText || '').match(/use\s+(?:models\/)?(gemini-[a-z0-9.-]+)/i);
+  return m ? m[1].replace(/\.+$/, '') : null;
+}
+
+function scoreFlashModel(modelId) {
+  const lower = modelId.toLowerCase();
+  if (!lower.startsWith('gemini-') || !lower.includes('flash')) return -1;
+  if (/(tts|image|audio|live|embedding|robotics|computer-use|vision|exp-)/.test(lower)) return -1;
+  const verMatch = lower.match(/^gemini-(\d+)(?:\.(\d+))?/);
+  const major = verMatch ? Number(verMatch[1]) : 0;
+  const minor = verMatch && verMatch[2] ? Number(verMatch[2]) : 0;
+  let score = major * 1000 + minor * 100;
+  if (lower.includes('flash-lite')) score += 30;
+  if (!lower.includes('preview') && !lower.includes('exp')) score += 20;
+  if (!/-\d{3,}$/.test(lower)) score += 10;
+  return score;
+}
+
+async function discoverFallbackModels(apiKey, failedModel, errText) {
+  const candidates = [];
+  const suggested = extractSuggestedModel(errText);
+  if (suggested && suggested !== failedModel) {
+    candidates.push(suggested);
+  }
+
+  try {
+    const res = await fetch(`${GEMINI_API_BASE}/models?pageSize=100`, {
+      method: 'GET',
+      headers: { 'x-goog-api-key': apiKey },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      const discovered = (json.models || [])
+        .filter(
+          (m) =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent')
+        )
+        .map((m) => String(m.name || '').replace(/^models\//, ''))
+        .filter((id) => id && id !== failedModel && scoreFlashModel(id) >= 0)
+        .sort((a, b) => scoreFlashModel(b) - scoreFlashModel(a));
+
+      for (const id of discovered) {
+        if (!candidates.includes(id)) candidates.push(id);
+      }
+    }
+  } catch (err) {
+    console.warn(`[DailyGen] ListModels discovery warning: ${err instanceof Error ? err.message : String(err)}`);
+  }
+
+  return candidates.slice(0, 3);
+}
+
+let cachedDiscoveredModel = null;
+
+async function callGeminiWithModel({ apiKey, model, prompt, responseSchema, label }) {
   let lastError;
   for (let attempt = 1; attempt <= MAX_RETRIES + 1; attempt++) {
     try {
-      const response = await fetch(GEMINI_ENDPOINT, {
+      const response = await fetch(getGenerateEndpoint(model), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -150,7 +223,14 @@ async function callGeminiStructured({ apiKey, prompt, responseSchema, label }) {
 
       if (!response.ok) {
         const errText = await response.text().catch(() => '');
-        throw new Error(`HTTP ${response.status} ${response.statusText}: ${errText.slice(0, 300)}`);
+        const err = new Error(`HTTP ${response.status} ${response.statusText}: ${errText.slice(0, 300)}`);
+        err.status = response.status;
+        err.errText = errText;
+        if (isModelUnavailableError(response.status, errText)) {
+          err.modelUnavailable = true;
+          throw err;
+        }
+        throw err;
       }
 
       const data = await response.json();
@@ -159,11 +239,12 @@ async function callGeminiStructured({ apiKey, prompt, responseSchema, label }) {
         throw new Error('Empty candidate text returned by Gemini API');
       }
 
-      return JSON.parse(rawText);
+      return { parsed: JSON.parse(rawText), usedModel: model };
     } catch (err) {
       lastError = err;
+      if (err?.modelUnavailable) throw err;
       const msg = err instanceof Error ? err.message : String(err);
-      console.warn(`[DailyGen] ${label} attempt ${attempt}/${MAX_RETRIES + 1} failed: ${msg}`);
+      console.warn(`[DailyGen] ${label} (${model}) attempt ${attempt}/${MAX_RETRIES + 1} failed: ${msg}`);
       if (attempt <= MAX_RETRIES) {
         const backoffMs = 1500 * Math.pow(2, attempt - 1);
         await new Promise((r) => setTimeout(r, backoffMs));
@@ -171,6 +252,42 @@ async function callGeminiStructured({ apiKey, prompt, responseSchema, label }) {
     }
   }
   throw lastError;
+}
+
+async function callGeminiStructured({ apiKey, preferredModel, prompt, responseSchema, label }) {
+  const initialModel = cachedDiscoveredModel || preferredModel;
+  try {
+    return await callGeminiWithModel({ apiKey, model: initialModel, prompt, responseSchema, label });
+  } catch (err) {
+    if (!err?.modelUnavailable) throw err;
+
+    console.warn(
+      `::warning title=Gemini Model Deprecated::Model "${initialModel}" returned ${err.status || 404}. Auto-discovering active Flash model via ListModels API...`
+    );
+
+    const candidates = await discoverFallbackModels(apiKey, initialModel, err.errText || err.message);
+    if (candidates.length === 0) {
+      throw new Error(`Model "${initialModel}" unavailable and no active Flash replacement found via ListModels.`);
+    }
+
+    for (const candidate of candidates) {
+      try {
+        console.log(`[DailyGen] ${label}: retrying with auto-discovered model "${candidate}"...`);
+        const res = await callGeminiWithModel({ apiKey, model: candidate, prompt, responseSchema, label });
+        cachedDiscoveredModel = candidate;
+        console.warn(
+          `::warning title=Gemini Model Auto-Switched::Switched automatically from "${initialModel}" to "${candidate}". Update DEFAULT_GEMINI_MODEL when convenient.`
+        );
+        return res;
+      } catch (candErr) {
+        console.warn(
+          `[DailyGen] Candidate model "${candidate}" failed for ${label}: ${candErr instanceof Error ? candErr.message : String(candErr)}`
+        );
+      }
+    }
+
+    throw err;
+  }
 }
 
 function buildHoroscopeSchema() {
@@ -405,24 +522,28 @@ async function main() {
     `Frame all copy strictly as self-reflection and personal growth (not clinical therapy or medical diagnosis). Return strictly JSON matching the schema.`,
   ].join('\n');
 
-  try {
-    const [rawHoroscopes, rawArchetypes] = await Promise.all([
-      callGeminiStructured({
-        apiKey,
-        prompt: horoscopePrompt,
-        responseSchema: buildHoroscopeSchema(),
-        label: 'Horoscopes',
-      }),
-      callGeminiStructured({
-        apiKey,
-        prompt: archetypePrompt,
-        responseSchema: buildArchetypeSchema(),
-        label: 'Archetypes',
-      }),
-    ]);
+  const preferredModel = (process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL).trim();
+  console.log(`[DailyGen] Preferred model: ${preferredModel}`);
 
-    const horoscopes = validateAndNormalizeHoroscopes(rawHoroscopes);
-    const archetypes = validateAndNormalizeArchetypes(rawArchetypes);
+  try {
+    const horoscopeRes = await callGeminiStructured({
+      apiKey,
+      preferredModel,
+      prompt: horoscopePrompt,
+      responseSchema: buildHoroscopeSchema(),
+      label: 'Horoscopes',
+    });
+    const archetypeRes = await callGeminiStructured({
+      apiKey,
+      preferredModel,
+      prompt: archetypePrompt,
+      responseSchema: buildArchetypeSchema(),
+      label: 'Archetypes',
+    });
+
+    const horoscopes = validateAndNormalizeHoroscopes(horoscopeRes.parsed);
+    const archetypes = validateAndNormalizeArchetypes(archetypeRes.parsed);
+    const activeModel = archetypeRes.usedModel || horoscopeRes.usedModel || preferredModel;
 
     const shouldShift =
       existing.dateUtc &&
@@ -434,7 +555,7 @@ async function main() {
     const nextStore = {
       dateUtc: todayUtc,
       yesterdayDateUtc: shouldShift ? existing.dateUtc : existing.yesterdayDateUtc || '',
-      source: GEMINI_MODEL,
+      source: activeModel,
       generatedAt: new Date().toISOString(),
       today: { horoscopes, archetypes },
       yesterday: shouldShift ? existing.today : existing.yesterday || null,
@@ -443,10 +564,11 @@ async function main() {
     fs.mkdirSync(path.dirname(DATA_PATH), { recursive: true });
     fs.writeFileSync(DATA_PATH, JSON.stringify(nextStore, null, 2) + '\n', 'utf8');
     console.log(
-      `[DailyGen] ✓ Wrote 12 horoscopes + 12 archetypes for ${todayUtc} to src/data/daily-live.json (shifted yesterday: ${shouldShift ? existing.dateUtc : 'none'}).`
+      `[DailyGen] ✓ Wrote 12 horoscopes + 12 archetypes for ${todayUtc} via model "${activeModel}" to src/data/daily-live.json (shifted yesterday: ${shouldShift ? existing.dateUtc : 'none'}).`
     );
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
+    console.warn(`::warning title=DailyGen Fallback Active::Gemini generation failed (${msg.slice(0, 220)}). Preserved existing daily-live.json.`);
     console.warn(`[DailyGen] Generation failed; preserving existing src/data/daily-live.json for safe fallback build. Reason: ${msg}`);
     // Exit 0 intentionally so `npm run build` never breaks on transient Gemini errors
     process.exit(0);
