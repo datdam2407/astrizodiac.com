@@ -1,0 +1,254 @@
+---
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+import CalendarSky from '../components/CalendarSky.astro';
+import transits from '../data/astro-calendar-2027.json';
+import { formatLongitude, skyPositions } from '../utils/sky';
+import { groups, inZone, months, motion, overview, type Transit } from '../utils/calendar2027';
+
+const published = '2026-12-28';
+const opening = skyPositions(new Date('2027-01-01T00:00:00Z'));
+const utc = inZone('UTC');
+const events = transits.map(event => utc<Transit>({ ...event, position: formatLongitude(event.longitude) }));
+const byMonth = months.map((_, i) => events.filter(e => e.section === i + 1));
+const january = overview(events, 1);
+const faqs: FaqItem[] = [
+  {
+    question: 'When is Mercury retrograde in 2027?',
+    answer: `In UTC, Mercury changes direction on these dates: ${events.filter(e => e.body === 'Mercury' && e.type === 'station').map(e => `${e.date} (${e.retrograde ? 'retrograde' : 'direct'})`).join(', ')}. Choose Annual Highlights, Retrogrades and Mercury to see each station’s time and degree.`,
+  },
+  {
+    question: 'Why does a Moon phase sometimes appear on a different date?',
+    answer: 'A phase occurs at the same instant worldwide. For example, a Full Moon just after midnight in UTC can fall on the previous evening in the Americas. Switch to Your Local Timezone to see dates using the time zone and daylight saving rules on your device.',
+  },
+  {
+    question: 'Does an eclipse replace the New Moon or Full Moon entry?',
+    answer: 'No. A solar eclipse happens at a New Moon and a lunar eclipse at a Full Moon. The phase and the eclipse are separate entries because the moment of greatest eclipse can differ from the exact phase. This calendar does not predict visibility from your location.',
+  },
+  {
+    question: 'What does R mean in Current Sky Positions?',
+    answer: 'R marks retrograde motion: a body appears to move backward through the zodiac from Earth’s perspective. A direct station marks its return to forward motion. The planet does not reverse its orbit.',
+  },
+  {
+    question: 'How do I add just the events I want to my calendar?',
+    answer: 'Choose a month or Annual Highlights for the full year. Filter by event group, planet or both. Download iCal (.ics) exports every matching event, including events inside collapsed months. Import the file in your calendar app, which converts UTC instants to its own time zone.',
+  },
+];
+---
+
+<BaseLayout
+  title="Astrology Calendar 2027: Transits & Eclipses"
+  description="Explore the 2027 astrology calendar by month. Check retrogrades, Moon phases, eclipses and planetary transits in your time zone, then download an iCal file."
+  canonicalPath="/astrology-calendar-2027/"
+  schemaType="WebApplication"
+  webAppName="AstriZodiac Astrology Calendar 2027"
+  includeArticleSchema={true}
+  publishedDate={published}
+  modifiedDate={published}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Astrology Calendar 2027', path: '/astrology-calendar-2027/' },
+  ]}
+  faqs={faqs}
+>
+  <div class="az-calendar">
+    <header class="bg-hero-lavender">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-8 pt-8 pb-6 sm:pt-11 sm:pb-8">
+        <div class="max-w-2xl">
+          <p class="eyebrow-label">Tropical zodiac · Planetary transits</p>
+          <h1 class="text-3xl sm:text-5xl font-bold leading-tight mt-2">Astrology Calendar 2027</h1>
+          <p class="mt-3 leading-relaxed sm:text-lg">
+            Find the next New Moon, follow Mercury’s retrogrades or plan around an eclipse. Check dates in your time zone and save the events you want.
+          </p>
+          <ArticleDateBadge publishedDate={published} modifiedDate={published} align="left" />
+          <nav aria-label="Calendar sections" class="flex flex-wrap gap-x-5 mt-3 text-sm font-bold">
+            <a href="#events">Event list</a>
+            <a href="#planet-motion">Planetary motion</a>
+            <a href="#current-sky">Current sky</a>
+            <a href="#calendar-guide">How to read</a>
+          </nav>
+        </div>
+        <svg aria-hidden="true" class="hidden md:block w-60 lg:w-72 shrink-0" viewBox="0 0 300 230" fill="none">
+          <defs>
+            <radialGradient id="cal-lunar" cx="30%" cy="20%" r="85%">
+              <stop stop-color="#fff" /><stop offset=".52" stop-color="#e8e9ff" /><stop offset="1" stop-color="#aba6ef" />
+            </radialGradient>
+            <linearGradient id="cal-shadow" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#6975d8" /><stop offset="1" stop-color="#20174d" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(150 115)">
+            <circle r="100" stroke="#a6a5d7" stroke-dasharray="1.3 4" />
+            <circle r="87" stroke="#ceccef" />
+            <circle r="72" stroke="#a6a5d7" stroke-dasharray="3 4" />
+            {Array.from({ length: 12 }, (_, i) => <path d="M0 -82V-92" transform={`rotate(${i * 30})`} stroke="#8682bf" />)}
+            <ellipse rx="147" ry="32" transform="rotate(-19)" stroke="#9794cc" />
+            <circle r="55" fill="url(#cal-shadow)" />
+            <path d="M-17 -52.3 A55 55 0 1 0 19 51.6 C-23 40 -42 -20 -17 -52.3Z" fill="url(#cal-lunar)" />
+            <path d="M139 0 A139 32 0 0 1 -139 0" transform="rotate(-19)" stroke="#b8b8ee" />
+            <circle cx="83" cy="-67" r="15" fill="url(#cal-lunar)" />
+            <circle cx="-85" cy="52" r="7" fill="#6564c8" />
+            <path d="M12 -28Q13 -9 31 -8Q13 -7 12 12Q11 -7 -7 -8Q11 -9 12 -28Z" fill="#fff" />
+            <path d="M-109 -65V-45M-119 -55H-99M100 51V79M86 65H114" stroke="#7771bc" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6" data-ad-safe-zone="interactive-tool">
+      <section class="surface-card p-4 sm:p-6" aria-labelledby="calendar-title" id="calendar">
+        <div class="flex flex-wrap gap-x-4 gap-y-2 justify-between items-center">
+          <h2 class="text-2xl font-bold" id="calendar-title">Explore 2027</h2>
+          <fieldset class="cal-controls cal-zone" id="cal-zone">
+            <legend class="sr-only">Display time zone</legend>
+            <label><input class="sr-only" type="radio" name="calendar-zone" value="utc" checked />UTC / GMT</label>
+            <label><input class="sr-only" type="radio" name="calendar-zone" value="local" />Your Local Timezone</label>
+          </fieldset>
+        </div>
+        <div class="cal-controls cal-months" role="group" aria-label="Select a month or the full year">
+          {months.map((name, index) => (
+            <button type="button" data-month={index + 1} aria-label={`${name} 2027`} aria-pressed={index === 0}>
+              <span class="hidden md:inline">{name}</span><span class="md:hidden">{name.slice(0, 3)}</span>
+            </button>
+          ))}
+          <button type="button" data-month="0" aria-pressed="false">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 2Q9 10 17 10Q9 10 9 18Q9 10 1 10Q9 10 9 2Z" /><path d="M16 1V7M13 4H19" />
+            </svg>
+            Annual Highlights
+          </button>
+        </div>
+        <noscript><p class="my-4">Open any month in the event list below. Turn on JavaScript for local time, live positions, filters and downloads.</p></noscript>
+        <div class="mt-5 border-t border-indigo-deep/10 pt-4">
+          <div class="flex items-center justify-between gap-x-3 gap-y-1 flex-wrap">
+            <h3 class="font-bold text-xl" id="cal-heading">January 2027 · Monthly Quick Overview</h3>
+            <button class="cal-controls cal-text-action" type="button" id="cal-copy">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="6" y="6" width="11" height="12" rx="2" /><path d="M3 14H2V2H13V3" stroke-linecap="round" />
+              </svg>
+              <span>Copy Monthly Overview</span>
+            </button>
+          </div>
+          <dl id="cal-overview" class="mt-3 text-sm space-y-2.5">
+            {january.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+          <p role="status" class="mt-2 text-sm font-semibold text-indigo-deep empty:hidden" id="cal-copy-status"></p>
+          <textarea hidden id="cal-copy-fallback" aria-label="Overview to copy manually" readonly rows="5" class="w-full bg-lavender-soft rounded-lg p-3 mt-2 text-sm"></textarea>
+        </div>
+      </section>
+
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.75fr)_minmax(22rem,1fr)] mt-6 items-start">
+        <section class="surface-card min-w-0" aria-labelledby="cal-events-title" id="events">
+          <div class="p-4 sm:p-6">
+            <div class="flex flex-wrap justify-between items-center gap-3">
+              <h2 id="cal-events-title" class="font-bold text-2xl">January events</h2>
+              <button class="cal-controls cal-download" type="button" id="cal-download">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75">
+                  <path d="M10 2V13M5 8L10 13L15 8M3 13V17H17V13" />
+                </svg>
+                Download iCal (.ics)
+              </button>
+            </div>
+            <div class="cal-controls mt-5 grid sm:grid-cols-[1.5fr_1fr] gap-3">
+              <label for="cal-group">Event group
+                <select id="cal-group">{Object.entries(groups).map(([key, name]) => <option value={key}>{name}</option>)}</select>
+              </label>
+              <label for="cal-body">Planet or body
+                <select id="cal-body">
+                  <option value="all">All Planets</option>
+                  {opening.map(({ body }) => <option value={body}>{body}</option>)}
+                </select>
+              </label>
+            </div>
+            <div class="cal-controls flex gap-x-3 items-center flex-wrap justify-between mt-2 text-sm">
+              <p role="status" id="cal-count">{byMonth[0].length} events · UTC / GMT</p>
+              <button type="button" class="cal-text-action" id="cal-reset">Clear filters</button>
+            </div>
+            <p id="cal-notice" class="text-sm font-semibold text-indigo-deep empty:hidden" role="status"></p>
+          </div>
+          <div id="cal-list" role="region" tabindex="0" aria-label="Matching events in chronological order">
+            {byMonth.map((list, index) => (
+              <details class="cal-month" open={index === 0}>
+                <summary>{months[index]} 2027 <span>{list.length} events</span></summary>
+                <table aria-label={`${months[index]} 2027 transits`}>
+                  <thead><tr><th scope="col">Date & time</th><th scope="col">Event and tropical position</th></tr></thead>
+                  <tbody>
+                    {list.map(event => (
+                      <tr data-type={event.type} data-body={event.body} data-other={event.other}
+                        data-motion={event.type === 'station' ? (event.retrograde ? 'retrograde' : 'direct') : undefined}>
+                        <td><time datetime={event.utc}><b>{event.date}</b><span>{event.time}</span></time></td>
+                        <td><div><strong>{event.title}</strong><span>{event.position}</span></div></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </details>
+            ))}
+          </div>
+          <div id="cal-empty" hidden class="px-5 py-10 text-center bg-hero-lavender">
+            <p class="text-lg font-bold text-indigo-deep">No events match this combination.</p>
+            <p class="text-sm mt-1">Try another planet or clear the filters to see the entire period.</p>
+          </div>
+          <p class="p-4 sm:px-6 text-sm leading-relaxed border-t border-indigo-deep/10">
+            This calendar covers the 2027 UTC year. Local dates near January 1 or December 31 may fall in the neighboring year. Times use a 24-hour clock.
+          </p>
+        </section>
+
+        <div class="space-y-6 min-w-0">
+          <section class="surface-card p-4 sm:p-6" aria-labelledby="motion-title" id="planet-motion">
+            <p class="eyebrow-label" id="motion-period">January 2027 · UTC</p>
+            <h2 id="motion-title" class="font-bold text-2xl mt-2">Planetary motion</h2>
+            <p class="text-sm mt-2 leading-relaxed">Read from left to right to see when each body turns direct or retrograde.</p>
+            <table class="mt-4" aria-label="Direct and retrograde motion at a glance">
+              <thead><tr><th scope="col">Body</th><th scope="col">At start</th><th scope="col">Changes</th></tr></thead>
+              <tbody>
+                {opening.map(({ body, retrograde }) => {
+                  const state = motion(events, 1, body, retrograde);
+                  return (
+                    <tr data-body={body} data-initial={retrograde ? 'retrograde' : 'direct'}>
+                      <th scope="row">{body}</th>
+                      <td data-retrograde={state.retrograde ? 'yes' : 'no'}>{state.retrograde ? 'Retrograde' : 'Direct'}</td>
+                      <td>{state.changes}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </section>
+          <CalendarSky />
+        </div>
+      </div>
+
+      <section class="mt-12 mx-auto max-w-3xl leading-relaxed" id="calendar-guide">
+        <p class="eyebrow-label">Reading the ephemeris</p>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1">How to read the 2027 astrology calendar</h2>
+        <p class="mt-4">
+          Choose a month for its Moon phases, changes of direction and the Sun’s next sign. For the full year, open <strong>Annual Highlights</strong>.
+          The overview and motion table always describe the whole period. Filters narrow the event list and iCal download, not the overview.
+        </p>
+        <h3 class="font-bold text-xl mt-6">What counts as a transit?</h3>
+        <p class="mt-2">
+          A <strong>sign ingress</strong> is a crossing into another zodiac sign. A planet can cross the same boundary more than once when it reverses direction.
+          To follow that sequence, select one body and leave the group on All Events. The Retrogrades filter includes both the start of apparent backward motion and the return to direct motion.
+        </p>
+        <p class="mt-3">
+          An <strong>aspect</strong> describes the angle between two bodies. A square is 90°, a trine is 120° and an opposition is 180°.
+          Selecting either body finds the aspect; the position shown belongs to the first body. Degrees use the tropical zodiac, where 0° Aries begins at the March equinox.
+        </p>
+        <h3 class="font-bold text-xl mt-6">From a date to a chart</h3>
+        <p class="mt-2">
+          Start with <a href="/astrology-basics/" data-track-related="calendar_guide">astrology basics</a> if signs and degrees are new to you.
+          Compare the calendar with your <a href="/horoscope/2027/" data-track-related="calendar_guide">2027 horoscope</a>, or look up your natal placement in the
+          <a href="/chiron-calculator/" data-track-related="calendar_guide">Chiron calculator</a> before following Chiron’s movements here.
+          These dates describe the sky, not a guaranteed outcome in your life.
+        </p>
+      </section>
+    </div>
+    <SeoFaqSection title="2027 Astrology Calendar FAQs" faqs={faqs} />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../utils/calendarControls';
+</script>

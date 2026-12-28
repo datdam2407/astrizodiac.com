@@ -34,8 +34,8 @@ export const SEO_CONFIG = {
     'https://www.instagram.com/astrizodiac/',
   ],
   // Google AdSense Publisher / Client ID:
-  adsensePublisherId: 'pub-7172223551500704',
-  adsenseClientId: 'ca-pub-7172223551500704',
+  adsensePublisherId: 'pub-4273886802371386',
+  adsenseClientId: 'ca-pub-4273886802371386',
   // Google Tag Manager container (sole tracking loader; override via PUBLIC_GTM_ID env var if needed):
   gtmContainerId: import.meta.env.PUBLIC_GTM_ID || 'GTM-TDHGFP8H',
   // GA4 Measurement ID — reference only. The Google Tag (G-1HQ6WFT0G1) is fired INSIDE GTM,

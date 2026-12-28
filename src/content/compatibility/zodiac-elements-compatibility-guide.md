@@ -37,7 +37,7 @@ Once you understand elemental chemistry, you can quickly see why certain relatio
 
 ## The Four Zodiac Elements at a Glance
 
-Every one of the twelve signs belongs to one element (explore each in detail on our [Four Astrology Elements](/element/) page):
+Every one of the twelve signs belongs to one element (explore each in detail on our [Four Astrology Elements](/elements/) page):
 
 - **Fire (Aries, Leo, Sagittarius):** Bold, expressive, intuitive, and future-focused. Thrives on passion, honesty, and creative momentum.
 - **Earth (Taurus, Virgo, Capricorn):** Grounded, steady, sensual, and practical. Thrives on reliability, craft, and tangible progress.

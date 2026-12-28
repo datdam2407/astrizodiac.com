@@ -25,10 +25,10 @@ http://astrizodiac.netlify.app/* https://astrizodiac.com/:splat 301!
 /zodiac-signs/ /zodiac-sign/ 301
 /angel-numbers /angel-number/ 301
 /angel-numbers/ /angel-number/ 301
-/planets /planet/ 301
-/planets/ /planet/ 301
-/elements /element/ 301
-/elements/ /element/ 301
+/planet /planets/ 301
+/planet/ /planets/ 301
+/element /elements/ 301
+/element/ /elements/ 301
 /house /houses/ 301
 /house/ /houses/ 301
 /modality /modalities/ 301

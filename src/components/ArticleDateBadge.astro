@@ -4,6 +4,7 @@ export interface Props {
   modifiedDate?: string;
   author?: string;
   align?: 'center' | 'left';
+  updatedOnly?: boolean;
 }
 
 const {
@@ -11,6 +12,7 @@ const {
   modifiedDate = publishedDate,
   author = 'AstriZodiac Editorial Team',
   align = 'center',
+  updatedOnly = false,
 } = Astro.props;
 
 function formatReadable(iso: string): string {
@@ -26,9 +28,11 @@ function formatReadable(iso: string): string {
   });
 }
 
+const pubDay = publishedDate.slice(0, 10);
+const modDay = modifiedDate.slice(0, 10);
 const pubIso = publishedDate.includes('T') ? publishedDate : `${publishedDate}T00:00:00Z`;
 const modIso = modifiedDate.includes('T') ? modifiedDate : `${modifiedDate}T00:00:00Z`;
-const sameDay = publishedDate.slice(0, 10) === modifiedDate.slice(0, 10);
+const isUpdated = modDay > pubDay;
 ---
 
 <div
@@ -47,15 +51,23 @@ const sameDay = publishedDate.slice(0, 10) === modifiedDate.slice(0, 10);
     </a>
   </span>
   <span aria-hidden="true">·</span>
-  <span>
-    Published <time datetime={pubIso} class="text-[#20174d] font-semibold">{formatReadable(publishedDate)}</time>
-  </span>
-  {!sameDay && (
+  {updatedOnly ? (
+    <span>
+      Updated <time datetime={modIso} class="text-[#5c31f6] font-bold">{formatReadable(modifiedDate)}</time>
+    </span>
+  ) : isUpdated ? (
     <>
+      <span class="inline-flex items-center gap-1 text-[#20174d]">
+        Updated <time datetime={modIso} class="text-[#5c31f6] font-bold">{formatReadable(modifiedDate)}</time>
+      </span>
       <span aria-hidden="true">·</span>
       <span>
-        Updated <time datetime={modIso} class="text-[#20174d] font-semibold">{formatReadable(modifiedDate)}</time>
+        Published <time datetime={pubIso} class="text-[#6b748a] font-medium">{formatReadable(publishedDate)}</time>
       </span>
     </>
+  ) : (
+    <span>
+      Published <time datetime={pubIso} class="text-[#20174d] font-semibold">{formatReadable(publishedDate)}</time>
+    </span>
   )}
 </div>

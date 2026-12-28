@@ -1,0 +1,330 @@
+---
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+import NewsletterModal from '../components/NewsletterModal.astro';
+import { getPublishedSiloEntries } from '../utils/silos';
+
+const [astroGuides, birthChartGuides] = await Promise.all([
+  getPublishedSiloEntries('astrology-guides'),
+  getPublishedSiloEntries('birth-chart'),
+]);
+
+const allDates = [...astroGuides, ...birthChartGuides].map((e) =>
+  (e.data.updatedDate ?? e.data.pubDate).toISOString().slice(0, 10)
+);
+const latestDate = allDates.sort().at(-1) ?? '2026-12-28';
+const publishedDate = '2026-12-28';
+
+const learningModules = [
+  {
+    id: 'what-is-astrology',
+    step: 'Step 01',
+    title: 'What Is Astrology?',
+    summary: 'Astrology is a symbolic language linking astronomical cycles—planetary positions, moon phases, and seasonal turning points—with human patterns of reflection and timing.',
+    example: 'Think of astrology like a weather forecast for mood and timing: knowing it might rain does not force your choices, but it helps you pack an umbrella.',
+    readHref: '/astrology-guides/',
+    readLabel: 'Browse All Astrology Guides',
+    toolHref: '/archetype-quiz/',
+    toolLabel: 'Take the Archetype Quiz',
+  },
+  {
+    id: 'what-is-a-horoscope',
+    step: 'Step 02',
+    title: 'What Is a Horoscope?',
+    summary: 'A horoscope is either a chart cast for a specific moment or a short forecast translating current planetary transits into everyday reflection prompts for your sign.',
+    example: 'A daily column written with whole-sign houses maps a New Moon in Aquarius to career for Taurus Rising and daily routines for Virgo Rising.',
+    readHref: '/astrology-guides/what-is-a-horoscope/',
+    readLabel: 'Read: What Is a Horoscope?',
+    toolHref: '/horoscope/',
+    toolLabel: 'Read Today’s Horoscope',
+  },
+  {
+    id: 'zodiac-signs-big-three',
+    step: 'Step 03',
+    title: 'What Is a Zodiac Sign? (Sun, Moon & Rising)',
+    summary: 'The tropical zodiac divides the Sun’s annual path (the ecliptic) into twelve equal 30° sections starting at the March equinox. Your Big Three—Sun, Moon, and Rising—frame core identity, emotional instinct, and life lens.',
+    example: 'Someone can have a Leo Sun (expressive drive), Capricorn Moon (private steadiness), and Libra Rising (diplomatic first impression) all in the same chart.',
+    readHref: '/astrology-guides/what-is-a-zodiac-sign/',
+    readLabel: 'Read: What Is a Zodiac Sign?',
+    toolHref: '/zodiac-sign/',
+    toolLabel: 'Explore All 12 Zodiac Signs',
+  },
+  {
+    id: 'retrograde-meaning',
+    step: 'Step 04',
+    title: 'What Does Retrograde Mean in Astrology?',
+    summary: 'Retrograde is an apparent backward motion caused by Earth and other planets orbiting at different speeds. Astrologers use retrograde periods to pause, edit, repair, and revisit open loops.',
+    example: 'During Mercury retrograde (three times in 2027), re-reading a contract or reviving an unfinished draft usually goes smoother than rushing a brand-new launch.',
+    readHref: '/astrology-guides/retrograde-meaning-in-astrology/',
+    readLabel: 'Read: Retrograde Meaning (2027 Guide)',
+    toolHref: '/astrology-calendar-2027/',
+    toolLabel: 'Open 2027 Astro Calendar',
+  },
+  {
+    id: 'birth-chart-basics',
+    step: 'Step 05',
+    title: 'What Is a Birth Chart?',
+    summary: 'Your natal birth chart is a snapshot of where the Sun, Moon, planets, and zodiac signs sat from your exact birthplace at the moment you were born.',
+    example: 'Two people born on the same day share a Sun sign, yet being born six hours apart shifts their Rising sign and moves every planet into different life houses.',
+    readHref: '/birth-chart/',
+    readLabel: 'Explore Birth Chart Guides',
+    toolHref: '/chiron-calculator/',
+    toolLabel: 'Calculate Your Birth Chart',
+  },
+  {
+    id: 'chiron-wounded-healer',
+    step: 'Step 06',
+    title: 'What Is Chiron (The Wounded Healer)?',
+    summary: 'Orbiting between Saturn and Uranus, Chiron symbolizes a tender sensitivity you often understand more generously in others than in yourself—and the exact place your lived experience becomes mentorship.',
+    example: 'Chiron in the 3rd house may hesitate before speaking up yet excel at helping nervous friends articulate their ideas clearly.',
+    readHref: '/astrology-guides/what-is-chiron-in-astrology/',
+    readLabel: 'Read: What Is Chiron in Astrology?',
+    toolHref: '/chiron-calculator/',
+    toolLabel: 'Find Your Chiron Placement',
+  },
+  {
+    id: 'elements-modalities-houses',
+    step: 'Step 07',
+    title: 'Elements, Modalities & the 12 Houses',
+    summary: 'Every sign combines an Element (Fire, Earth, Air, Water = temperament) and a Modality (Cardinal, Fixed, Mutable = pacing), while the 12 Houses map which arena of life a planet activates.',
+    example: 'Think of a play: Planets are the actors, Signs are the costumes they wear, and Houses are the stage sets (home, career, love, community).',
+    readHref: '/houses/',
+    readLabel: 'Explore the 12 Houses',
+    toolHref: '/planets/',
+    toolLabel: 'Explore Planets, Elements & Modes',
+  },
+];
+
+const glossaryTerms = [
+  { term: 'Ascendant (Rising Sign)', def: 'The zodiac sign rising over the eastern horizon at your exact minute and place of birth. Sets your 1st house and whole-sign house order.' },
+  { term: 'Aspect', def: 'A geometric angle between two planets on the 360° wheel—major Ptolemaic aspects are Conjunction (0°), Sextile (60°), Square (90°), Trine (120°), and Opposition (180°).' },
+  { term: 'Chiron (⚷)', def: 'A minor solar-system body (centaur) orbiting between Saturn and Uranus (~50-year orbit), interpreted as the Wounded Healer and mentor archetype.' },
+  { term: 'Ecliptic', def: 'The apparent yearly path of the Sun across Earth’s sky, divided into twelve 30° zodiac signs (360° total).' },
+  { term: 'Element', def: 'The four elemental temperaments—Fire (action/spirit), Earth (practicality/form), Air (ideas/connection), and Water (emotion/intuition).' },
+  { term: 'Ephemeris', def: 'An astronomical table listing exact planetary longitudes and retrograde stations by date and time (typically in UTC).' },
+  { term: 'House (1st–12th)', def: 'Twelve divisions of the natal wheel representing areas of everyday life—from identity (1st) and partnerships (7th) to career (10th) and rest (12th).' },
+  { term: 'Ingress', def: 'The moment a planet crosses 0° of a new zodiac sign (for example, Jupiter entering Virgo on July 26, 2027).' },
+  { term: 'Midheaven (MC)', def: 'The highest point of the ecliptic in the chart, associated with vocation, public contribution, and long-term reputation.' },
+  { term: 'Modality', def: 'How each sign approaches change: Cardinal signs initiate, Fixed signs sustain, and Mutable signs adapt.' },
+  { term: 'Natal Chart', def: 'A circular map of planetary placements at the time and place of birth, also called a birth chart.' },
+  { term: 'Retrograde (R)', def: 'Apparent backward motion of a planet against the zodiac as seen from Earth—symbolizing review, revision, and inward focus.' },
+  { term: 'Transit', def: 'The ongoing movement of a planet in the current sky compared against a sign or your natal chart.' },
+  { term: 'Tropical Zodiac', def: 'The Western zodiac system anchored to the March equinox (0° Aries) and Earth’s seasons rather than fixed star constellations.' },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What is the easiest order to learn astrology as a beginner?',
+    answer: 'Start with the four Elements and three Modalities to understand the 12 Zodiac Signs, then learn your Big Three (Sun, Moon, and Rising), followed by the Planets and the 12 Houses. Once those click, reading transits and retrogrades becomes intuitive.',
+  },
+  {
+    question: 'Do I need to know my exact birth time to start learning astrology?',
+    answer: 'No. Even without a birth time, you can calculate your Sun sign, Mercury through Pluto, and Chiron sign accurately. Birth time is only required for your Rising sign (Ascendant), Midheaven, and exact house cusps.',
+  },
+  {
+    question: 'Why does Western astrology use the tropical zodiac instead of constellations?',
+    answer: 'Western tropical astrology measures twelve equal 30-degree segments starting from the March equinox (0° Aries), aligning the zodiac with Earth’s seasonal cycle rather than the uneven boundaries of distant star constellations.',
+  },
+  {
+    question: 'Is astrology predictive or reflective?',
+    answer: 'At AstriZodiac, we treat astrology as a reflective framework—similar to Carl Jung’s archetypes—that offers timely questions for self-awareness rather than fixed predictions or medical, legal, or financial advice.',
+  },
+];
+---
+
+<BaseLayout
+  title="Astrology Basics: Beginner Guide & Glossary"
+  description="Start learning astrology from scratch: clear guides to horoscopes, Sun, Moon & Rising signs, retrogrades, birth charts, Chiron, elements, and the 12 houses."
+  canonicalPath="/astrology-basics/"
+  ogType="article"
+  schemaType="Article"
+  publishedDate={publishedDate}
+  modifiedDate={latestDate}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Astrology Basics', path: '/astrology-basics/' },
+  ]}
+  faqs={faqs}
+>
+  <header class="bg-hero-lavender border-b border-[#20174d]/8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
+      <span class="eyebrow-label block mb-2">Start Here · Beginner Learning Path</span>
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        Astrology Basics for Beginners
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        New to astrology? Follow this seven-step path to understand horoscopes, Sun–Moon–Rising signs, retrogrades, Chiron, and birth charts in plain English—with hands-on tools at every step.
+      </p>
+      <ArticleDateBadge publishedDate={publishedDate} modifiedDate={latestDate} align="center" />
+
+      <!-- Quick Jump Table of Contents -->
+      <nav aria-label="Astrology basics sections" class="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-semibold">
+        {learningModules.map((m) => (
+          <a
+            href={`#${m.id}`}
+            class="px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors"
+          >
+            {m.title.replace(/^What (Is|Does) /, '').replace(/\?.*$/, '')}
+          </a>
+        ))}
+        <a
+          href="#glossary"
+          class="px-3.5 py-1.5 rounded-full bg-[#5c31f6] text-white hover:bg-[#4b23db] transition-colors"
+        >
+          A–Z Glossary ↓
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
+    <!-- 7-Step Beginner Learning Path -->
+    <section aria-labelledby="learning-path-heading" class="space-y-6">
+      <div class="max-w-3xl">
+        <span class="eyebrow-label block mb-1.5">Seven Core Building Blocks</span>
+        <h2 id="learning-path-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Your Step-by-Step Astrology Roadmap
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+          Read in order for a complete foundation, or jump straight to the concept you want to demystify today.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        {learningModules.map((mod) => (
+          <article id={mod.id} class="scroll-mt-24 surface-card p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+              <div class="space-y-3 max-w-2xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold uppercase tracking-wider">
+                  {mod.step}
+                </span>
+                <h3 class="font-editorial text-2xl font-bold text-[#20174d]">{mod.title}</h3>
+                <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{mod.summary}</p>
+                <div class="rounded-xl bg-[#f9f8ff] border-l-4 border-[#5c31f6] p-4 text-sm text-[#20174d] leading-relaxed">
+                  <strong class="text-[#5c31f6]">Real-world example:</strong> {mod.example}
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 lg:w-60 lg:pt-8">
+                <a
+                  href={mod.readHref}
+                  data-track-related="astrology_basics_read"
+                  data-track-label={mod.readLabel}
+                  class="px-4 py-2.5 rounded-full bg-[#f7f6ff] border border-[#20174d]/12 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] text-center transition-colors"
+                >
+                  {mod.readLabel} →
+                </a>
+                <a
+                  href={mod.toolHref}
+                  data-track-related="astrology_basics_tool"
+                  data-track-label={mod.toolLabel}
+                  class="btn-cta-gradient px-4 py-2.5 text-xs sm:text-sm text-center"
+                >
+                  {mod.toolLabel}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Core Foundations Reference Strip -->
+    <section class="surface-card p-6 sm:p-8 bg-hero-lavender border-[#5c31f6]/15" aria-labelledby="foundations-strip-heading">
+      <div class="max-w-3xl mb-5">
+        <span class="eyebrow-label block mb-1">Core Reference Libraries</span>
+        <h2 id="foundations-strip-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Explore the Four Pillars of Chart Reading
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/planets/" class="rounded-xl bg-white p-5 border border-[#20174d]/8 hover:border-[#5c31f6] transition-colors">
+          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Planets →</h3>
+          <p class="text-xs text-[#51596b] mt-1">Sun through Pluto—the “what” driving each placement.</p>
+        </a>
+        <a href="/elements/" class="rounded-xl bg-white p-5 border border-[#20174d]/8 hover:border-[#5c31f6] transition-colors">
+          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Elements →</h3>
+          <p class="text-xs text-[#51596b] mt-1">Fire, Earth, Air, and Water temperaments explained.</p>
+        </a>
+        <a href="/modalities/" class="rounded-xl bg-white p-5 border border-[#20174d]/8 hover:border-[#5c31f6] transition-colors">
+          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Modalities →</h3>
+          <p class="text-xs text-[#51596b] mt-1">Cardinal, Fixed, and Mutable styles of action.</p>
+        </a>
+        <a href="/houses/" class="rounded-xl bg-white p-5 border border-[#20174d]/8 hover:border-[#5c31f6] transition-colors">
+          <h3 class="font-editorial text-lg font-bold text-[#20174d]">12 Houses →</h3>
+          <p class="text-xs text-[#51596b] mt-1">Where planets play out across love, work, and home.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Pure-HTML Glossary (#glossary — 0 KB JS) -->
+    <section id="glossary" class="scroll-mt-24 space-y-5" aria-labelledby="glossary-heading">
+      <div class="max-w-3xl">
+        <span class="eyebrow-label block mb-1.5">Interactive Reference · Zero Jargon</span>
+        <h2 id="glossary-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Astrology Glossary A–Z
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+          Tap any term below to expand its plain-English definition while reading your daily horoscope, 2027 calendar, or birth chart.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {glossaryTerms.map((item, idx) => (
+          <details class="surface-card p-4 sm:p-5 group" open={idx < 4}>
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-editorial text-lg font-bold text-[#20174d] group-open:text-[#5c31f6]">
+              <span>{item.term}</span>
+              <span class="text-xs font-sans font-bold text-[#5c31f6] shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="text-sm text-[#51596b] mt-2.5 leading-relaxed">{item.def}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Featured Beginner Guides from Content Collections -->
+    <section class="space-y-5" aria-labelledby="starter-articles-heading">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="eyebrow-label block mb-1">Recommended Reading</span>
+          <h2 id="starter-articles-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+            Essential Beginner Guides
+          </h2>
+        </div>
+        <a href="/astrology-guides/" class="text-sm font-bold text-[#5c31f6] hover:underline">
+          View all Astrology Guides →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {astroGuides.map((entry) => (
+          <a
+            href={`/astrology-guides/${entry.id}/`}
+            data-track-related="astrology_basics_guide"
+            data-track-label={entry.data.title}
+            class="surface-card surface-card-hover p-6 flex flex-col justify-between group"
+          >
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">{entry.data.readTime}</span>
+              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6] mt-1.5 leading-snug">
+                {entry.data.title}
+              </h3>
+              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">{entry.data.description}</p>
+            </div>
+            <span class="text-xs font-bold text-[#5c31f6] mt-4">Read full guide →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <SeoFaqSection title="Astrology Basics FAQs" eyebrow="Common Beginner Questions" faqs={faqs} />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <NewsletterModal
+      heading="Learn Astrology One Weekly Note at a Time"
+      description="Receive plain-English weekly sky briefings, lunar highlights, and beginner birth-chart lessons—free."
+      signupLocation="astrology_basics"
+    />
+  </div>
+</BaseLayout>

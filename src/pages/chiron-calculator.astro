@@ -1,0 +1,361 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import ChironGuide from '../components/ChironGuide.astro';
+import { chironFaqs } from '../data/chiron-readings';
+import { natalCities } from '../data/natalCities';
+import { localBirthTimes } from '../utils/natalChart';
+import { natalReading, sampleBirth } from '../utils/natalReading';
+
+const published = '2026-12-28';
+const defaultCity = natalCities.find((c) => c[0] === sampleBirth.city) ?? natalCities[0];
+const defaultDate = localBirthTimes(sampleBirth.day, sampleBirth.time, defaultCity[3])[0];
+const initial = natalReading(defaultDate, defaultCity[1], defaultCity[2], sampleBirth.system);
+const initialLabel = `${sampleBirth.day} · ${sampleBirth.time} (${defaultCity[3]}) · ${defaultCity[0]}`;
+const initialCopyText = `${initialLabel}\n${initial.summary}`;
+---
+
+<BaseLayout
+  title="Chiron & Birth Chart Calculator (Free Tool)"
+  description="Calculate your free tropical natal birth chart and Chiron sign online. Explore Sun through Pluto, Ascendant, 12 houses, aspects, and Jungian Chiron insights."
+  canonicalPath="/chiron-calculator/"
+  schemaType="WebApplication"
+  webAppName="AstriZodiac Chiron & Birth Chart Calculator"
+  includeArticleSchema={true}
+  publishedDate={published}
+  modifiedDate={published}
+  ymylContext="psychology-relationships"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Birth Chart & Chiron Calculator', path: '/chiron-calculator/' },
+  ]}
+  faqs={chironFaqs}
+>
+  <div class="az-natal">
+    <header class="bg-hero-lavender border-b border-[#20174d]/8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-10 sm:pt-12 sm:pb-12 text-center">
+        <span class="eyebrow-label block mb-2">Free Tropical Natal Chart · 1920–2040 Ephemeris</span>
+        <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight max-w-3xl mx-auto">
+          Chiron &amp; Birth Chart Calculator
+        </h1>
+        <p class="text-[#51596b] mt-3.5 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Calculate exact tropical positions for Sun through Pluto, Ascendant, Midheaven, 12 houses, and <strong>Chiron (⚷)</strong>—complete with an interactive natal wheel and Jungian Wounded Healer guide.
+        </p>
+        <ArticleDateBadge publishedDate={published} modifiedDate={published} align="center" />
+      </div>
+    </header>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-5 pb-6" data-ad-safe-zone="interactive-tool" aria-label="Birth chart calculator form and results">
+      <!-- Input Form Card -->
+      <form id="natal-form" class="surface-card p-5 sm:p-7 mb-7" novalidate>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[#20174d]/8">
+          <div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d]">Enter Birth Details</h2>
+            <p class="text-xs sm:text-sm text-[#51596b] mt-0.5">
+              Calculations run privately in your browser—birth data is never uploaded or stored.
+            </p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-sm font-semibold text-[#20174d] cursor-pointer select-none px-3.5 py-2 rounded-xl bg-[#f7f6ff] border border-[#20174d]/10 hover:border-[#5c31f6]/40">
+            <input id="natal-unknown-time" type="checkbox" class="w-4 h-4 accent-[#5c31f6] rounded" />
+            <span>Unknown birth time</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="natal-field">
+            <label for="natal-date" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              Birth Date (1920–2040)
+            </label>
+            <input
+              id="natal-date"
+              name="date"
+              type="date"
+              min="1920-01-01"
+              max="2040-12-31"
+              value={sampleBirth.day}
+              required
+              class="natal-input"
+            />
+          </div>
+
+          <div class="natal-field">
+            <label for="natal-time" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              Local Birth Time (24h)
+            </label>
+            <input
+              id="natal-time"
+              name="time"
+              type="time"
+              value={sampleBirth.time}
+              class="natal-input"
+            />
+          </div>
+
+          <div class="natal-field">
+            <label for="natal-city" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              Birth City
+            </label>
+            <input
+              id="natal-city"
+              name="city"
+              type="text"
+              list="natal-cities-list"
+              value={sampleBirth.city}
+              placeholder="Search 190+ US & world cities..."
+              autocomplete="off"
+              class="natal-input"
+            />
+            <datalist id="natal-cities-list">
+              {natalCities.map(([name]) => <option value={name} />)}
+            </datalist>
+          </div>
+
+          <div class="natal-field">
+            <label for="natal-system" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              House System
+            </label>
+            <select id="natal-system" name="system" class="natal-input">
+              <option value="Placidus" selected={sampleBirth.system === 'Placidus'}>Placidus</option>
+              <option value="Whole Sign" selected={sampleBirth.system === 'Whole Sign'}>Whole Sign</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="natal-dst-row" hidden class="mt-4 p-3.5 rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/20">
+          <label for="natal-dst-choice" class="block text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1">
+            Daylight Saving Fold — Select Occurrence
+          </label>
+          <select id="natal-dst-choice" class="natal-input max-w-md"></select>
+        </div>
+
+        <div id="natal-manual-fields" hidden class="mt-4 pt-4 border-t border-[#20174d]/8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="natal-lat" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              Latitude (−89.9 to 89.9, N+)
+            </label>
+            <input id="natal-lat" type="number" step="0.0001" min="-89.9" max="89.9" value={defaultCity[1]} class="natal-input" />
+          </div>
+          <div>
+            <label for="natal-lon" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              Longitude (−180 to 180, E+)
+            </label>
+            <input id="natal-lon" type="number" step="0.0001" min="-180" max="180" value={defaultCity[2]} class="natal-input" />
+          </div>
+          <div>
+            <label for="natal-tz" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              IANA Time Zone (e.g. UTC, America/Chicago)
+            </label>
+            <input id="natal-tz" type="text" value={defaultCity[3]} placeholder="America/New_York" class="natal-input" />
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="natal-manual-toggle"
+            aria-expanded="false"
+            aria-controls="natal-manual-fields"
+            class="text-xs sm:text-sm font-semibold text-[#5c31f6] hover:text-[#20174d] underline underline-offset-4 cursor-pointer"
+          >
+            Enter coordinates manually
+          </button>
+
+          <button type="submit" class="btn-cta-gradient px-7 py-3 text-sm sm:text-base cursor-pointer">
+            Calculate Birth Chart &amp; Chiron
+          </button>
+        </div>
+
+        <p id="natal-error" role="alert" hidden class="mt-4 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm font-semibold text-rose-900"></p>
+        <noscript>
+          <p class="mt-4 rounded-xl bg-[#f5f3ff] px-4 py-3 text-sm text-[#20174d]">
+            Showing an example tropical natal chart below. Enable JavaScript to calculate your personal birth date, time, and city.
+          </p>
+        </noscript>
+      </form>
+
+      <!-- Results Summary Bar -->
+      <div class="surface-card p-5 sm:p-6 mb-7 bg-hero-lavender">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p id="natal-summary-label" class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">
+              {initialLabel}
+            </p>
+            <h2 id="natal-chiron-placement" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] mt-1">
+              {initial.text.placement}
+            </h2>
+            <p id="natal-notes" hidden={!initial.text.notes} class="text-sm text-[#51596b] mt-1.5 max-w-2xl">
+              {initial.text.notes}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="natal-system-badge" class="px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/10 text-xs font-bold text-[#20174d]">
+              {initial.text.system}
+            </span>
+            <button
+              type="button"
+              id="natal-copy-btn"
+              data-initial-summary={initialCopyText}
+              class="natal-action-btn"
+            >
+              Copy Positions
+            </button>
+            <button type="button" id="natal-download-svg" class="natal-action-btn">
+              Download SVG
+            </button>
+            <button type="button" id="natal-download-png" class="natal-action-btn">
+              Download PNG
+            </button>
+          </div>
+        </div>
+        <p id="natal-copy-status" role="status" class="mt-2 text-xs font-semibold text-[#5c31f6] empty:hidden"></p>
+        <textarea id="natal-copy-fallback" hidden readonly rows="5" aria-label="Chart positions text" class="w-full mt-2 p-3 rounded-lg bg-white border border-[#20174d]/15 text-xs font-mono"></textarea>
+      </div>
+
+      <!-- Wheel + Planetary Table Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- SVG Natal Chart Wheel -->
+        <div class="lg:col-span-6 surface-card p-4 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-editorial text-xl font-bold text-[#20174d]">Natal Chart Wheel</h3>
+            <span class="text-xs font-semibold text-[#5c31f6] bg-[#efedff] px-2.5 py-1 rounded-full">
+              ⚷ Chiron Highlighted
+            </span>
+          </div>
+          <div id="natal-wheel-wrap" class="w-full max-w-[540px] mx-auto aspect-square" set:html={initial.html.wheel} />
+          <div class="mt-4 pt-3 border-t border-[#20174d]/8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[#51596b]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#af6b14]"></span>Conjunction</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#406adc]"></span>Trine</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#10836e]"></span>Sextile</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#ce496b]"></span>Square</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#ad3261]"></span>Opposition</span>
+          </div>
+        </div>
+
+        <!-- Planet Positions Table + Moon Phase + Angles -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="surface-card p-4 sm:p-6 overflow-x-auto">
+            <h3 class="font-editorial text-xl font-bold text-[#20174d] mb-3">Planet Positions Table</h3>
+            <table class="natal-table w-full text-sm text-left tabular-nums">
+              <thead>
+                <tr class="border-b border-[#20174d]/12 text-xs uppercase tracking-wider text-[#6b748a]">
+                  <th scope="col" class="py-2.5 pr-3">Planet</th>
+                  <th scope="col" class="py-2.5 pr-3">Zodiac Sign &amp; Degree</th>
+                  <th scope="col" id="natal-th-house" class="py-2.5 pr-3" hidden={!initial.hasHouses}>House</th>
+                  <th scope="col" class="py-2.5">Motion</th>
+                </tr>
+              </thead>
+              <tbody id="natal-table-body" class="divide-y divide-[#20174d]/8" set:html={initial.html.rows} />
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Moon Phase Card -->
+            <div class="surface-card p-5 flex items-center gap-4">
+              <div id="natal-moon-disk" class="shrink-0 w-12 h-12" set:html={initial.html.moonDisk} />
+              <div>
+                <p class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Birth Moon Phase</p>
+                <p id="natal-moon-name" class="font-editorial text-lg font-bold text-[#20174d]">{initial.text.moon}</p>
+                <p id="natal-moon-illum" class="text-xs text-[#51596b]">{initial.text.illumination}</p>
+              </div>
+            </div>
+
+            <!-- Angles Summary Card -->
+            <div id="natal-angles-card" hidden={!initial.hasHouses} class="surface-card p-5">
+              <p class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Chart Angles</p>
+              <dl class="space-y-1 text-sm tabular-nums">
+                <div class="flex justify-between gap-2">
+                  <dt class="font-semibold text-[#20174d]">Ascendant (ASC)</dt>
+                  <dd id="natal-asc" class="text-[#51596b]">{initial.text.asc}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="font-semibold text-[#20174d]">Midheaven (MC)</dt>
+                  <dd id="natal-mc" class="text-[#51596b]">{initial.text.mc}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Major Aspects & House Cusps Disclosures -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <details class="surface-card p-5" open>
+              <summary class="flex items-center justify-between cursor-pointer font-editorial text-lg font-bold text-[#20174d]">
+                <span>Major Aspects</span>
+                <span id="natal-aspect-count" class="text-xs font-sans font-bold text-[#5c31f6] bg-[#efedff] px-2.5 py-1 rounded-full">
+                  {initial.text.aspectCount}
+                </span>
+              </summary>
+              <ul id="natal-aspects-list" class="natal-compact-list mt-3 max-h-56 overflow-y-auto pr-1" set:html={initial.html.aspects} />
+            </details>
+
+            <details id="natal-cusps-details" hidden={!initial.hasHouses} class="surface-card p-5">
+              <summary class="flex items-center justify-between cursor-pointer font-editorial text-lg font-bold text-[#20174d]">
+                <span>12 House Cusps</span>
+                <span class="text-xs font-sans font-semibold text-[#5c31f6]">View all</span>
+              </summary>
+              <ul id="natal-cusps-list" class="natal-compact-list mt-3" set:html={initial.html.cusps} />
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jungian Chiron Placement Analysis -->
+      <section class="mt-8 surface-card p-6 sm:p-8 border-[#5c31f6]/15" aria-labelledby="chiron-analysis-heading">
+        <div class="max-w-3xl">
+          <span class="eyebrow-label block mb-1.5">Jungian Wounded Healer Interpretation</span>
+          <h2 id="chiron-analysis-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+            Your Chiron Placement (The Wounded Healer)
+          </h2>
+          <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+            Explore how your natal Chiron sign shapes the emotional tone of your recurring sensitivity, and how its house highlights the arena of life where healing becomes mentorship.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <!-- Chiron Sign Analysis -->
+          <div class="rounded-2xl bg-[#f9f8ff] border border-[#20174d]/8 p-5 sm:p-6 space-y-4">
+            <h3 id="chiron-sign-title" class="font-editorial text-xl sm:text-2xl font-bold text-[#5c31f6]">
+              {initial.text.signTitle}
+            </h3>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">Core Wound</h4>
+              <p id="chiron-sign-wound" class="text-sm sm:text-base text-[#51596b] leading-relaxed">{initial.text.signWound}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">Shadow Pattern</h4>
+              <p id="chiron-sign-shadow" class="text-sm sm:text-base text-[#51596b] leading-relaxed">{initial.text.signShadow}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">Healing Gift</h4>
+              <p id="chiron-sign-gift" class="text-sm sm:text-base text-[#51596b] leading-relaxed">{initial.text.signGift}</p>
+            </div>
+          </div>
+
+          <!-- Chiron House Analysis -->
+          <div id="chiron-house-card" hidden={!initial.hasHouses} class="rounded-2xl bg-[#f9f8ff] border border-[#20174d]/8 p-5 sm:p-6 space-y-4">
+            <h3 id="chiron-house-title" class="font-editorial text-xl sm:text-2xl font-bold text-[#5c31f6]">
+              {initial.text.houseTitle}
+            </h3>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">Core Wound in This House</h4>
+              <p id="chiron-house-wound" class="text-sm sm:text-base text-[#51596b] leading-relaxed">{initial.text.houseWound}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">Shadow Pattern</h4>
+              <p id="chiron-house-shadow" class="text-sm sm:text-base text-[#51596b] leading-relaxed">{initial.text.houseShadow}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1">Healing Gift</h4>
+              <p id="chiron-house-gift" class="text-sm sm:text-base text-[#51596b] leading-relaxed">{initial.text.houseGift}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <ChironGuide />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../utils/chironControls';
+</script>

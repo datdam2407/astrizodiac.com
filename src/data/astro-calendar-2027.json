@@ -1,0 +1,1247 @@
+[
+  {
+    "utc": "2027-01-01T17:08:50Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Mercury",
+    "title": "Sun conjunct Mercury",
+    "longitude": 281.0485,
+    "position": "Capricorn 11°02′"
+  },
+  {
+    "utc": "2027-01-03T16:20:56Z",
+    "type": "aspect",
+    "body": "Jupiter",
+    "other": "Chiron",
+    "title": "Jupiter trine Chiron",
+    "longitude": 146.2682,
+    "position": "Leo 26°16′"
+  },
+  {
+    "utc": "2027-01-06T11:00:53Z",
+    "type": "station",
+    "body": "Chiron",
+    "retrograde": false,
+    "title": "Chiron stations direct",
+    "longitude": 26.2645,
+    "position": "Aries 26°15′"
+  },
+  {
+    "utc": "2027-01-07T08:53:35Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Sagittarius",
+    "longitude": 240,
+    "position": "Sagittarius 0°00′"
+  },
+  {
+    "utc": "2027-01-07T20:25:05Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Capricorn",
+    "longitude": 287.3106,
+    "position": "Capricorn 17°18′"
+  },
+  {
+    "utc": "2027-01-10T13:01:12Z",
+    "type": "station",
+    "body": "Mars",
+    "retrograde": true,
+    "title": "Mars stations retrograde",
+    "longitude": 160.4294,
+    "position": "Virgo 10°25′"
+  },
+  {
+    "utc": "2027-01-13T06:06:22Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Aquarius",
+    "longitude": 300,
+    "position": "Aquarius 0°00′"
+  },
+  {
+    "utc": "2027-01-15T07:21:17Z",
+    "type": "aspect",
+    "body": "Uranus",
+    "other": "Neptune",
+    "title": "Uranus sextile Neptune",
+    "longitude": 61.9353,
+    "position": "Gemini 1°56′"
+  },
+  {
+    "utc": "2027-01-20T07:30:03Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Aquarius",
+    "longitude": 300,
+    "position": "Aquarius 0°00′"
+  },
+  {
+    "utc": "2027-01-22T12:17:50Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Leo",
+    "longitude": 122.2439,
+    "position": "Leo 2°14′"
+  },
+  {
+    "utc": "2027-01-25T08:00:48Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Pluto",
+    "title": "Sun conjunct Pluto",
+    "longitude": 305.107,
+    "position": "Aquarius 5°06′"
+  },
+  {
+    "utc": "2027-02-01T01:26:47Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Pisces",
+    "longitude": 330,
+    "position": "Pisces 0°00′"
+  },
+  {
+    "utc": "2027-02-03T14:30:33Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Capricorn",
+    "longitude": 270,
+    "position": "Capricorn 0°00′"
+  },
+  {
+    "utc": "2027-02-06T15:56:47Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Aquarius",
+    "longitude": 317.6334,
+    "position": "Aquarius 17°38′"
+  },
+  {
+    "utc": "2027-02-06T15:59:32Z",
+    "type": "eclipse",
+    "body": "Sun",
+    "other": "Moon",
+    "title": "Annular Solar Eclipse in Aquarius",
+    "longitude": 317.6295,
+    "position": "Aquarius 17°37′"
+  },
+  {
+    "utc": "2027-02-08T12:23:17Z",
+    "type": "station",
+    "body": "Uranus",
+    "retrograde": false,
+    "title": "Uranus stations direct",
+    "longitude": 61.6825,
+    "position": "Gemini 1°40′"
+  },
+  {
+    "utc": "2027-02-09T17:35:43Z",
+    "type": "station",
+    "body": "Mercury",
+    "retrograde": true,
+    "title": "Mercury stations retrograde",
+    "longitude": 335.9826,
+    "position": "Pisces 5°58′"
+  },
+  {
+    "utc": "2027-02-11T00:28:39Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Jupiter",
+    "title": "Sun opposite Jupiter",
+    "longitude": 322.0398,
+    "position": "Aquarius 22°02′"
+  },
+  {
+    "utc": "2027-02-17T06:36:54Z",
+    "type": "aspect",
+    "body": "Mars",
+    "other": "Uranus",
+    "title": "Mars square Uranus",
+    "longitude": 151.7168,
+    "position": "Virgo 1°43′"
+  },
+  {
+    "utc": "2027-02-18T12:17:06Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Aquarius (R)",
+    "longitude": 329.9999,
+    "position": "Aquarius 29°59′"
+  },
+  {
+    "utc": "2027-02-18T16:39:59Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Mercury",
+    "title": "Sun conjunct Mercury",
+    "longitude": 329.7943,
+    "position": "Aquarius 29°47′"
+  },
+  {
+    "utc": "2027-02-18T21:33:42Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Pisces",
+    "longitude": 330,
+    "position": "Pisces 0°00′"
+  },
+  {
+    "utc": "2027-02-19T15:51:51Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Mars",
+    "title": "Sun opposite Mars",
+    "longitude": 330.769,
+    "position": "Pisces 0°46′"
+  },
+  {
+    "utc": "2027-02-20T23:12:44Z",
+    "type": "eclipse",
+    "body": "Moon",
+    "other": "Sun",
+    "title": "Penumbral Lunar Eclipse in Virgo",
+    "longitude": 151.9828,
+    "position": "Virgo 1°58′"
+  },
+  {
+    "utc": "2027-02-20T23:24:07Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Virgo",
+    "longitude": 152.0992,
+    "position": "Virgo 2°05′"
+  },
+  {
+    "utc": "2027-02-21T14:15:53Z",
+    "type": "ingress",
+    "body": "Mars",
+    "title": "Mars enters Leo (R)",
+    "longitude": 149.9999,
+    "position": "Leo 29°59′"
+  },
+  {
+    "utc": "2027-03-01T06:32:11Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Aquarius",
+    "longitude": 300,
+    "position": "Aquarius 0°00′"
+  },
+  {
+    "utc": "2027-03-03T12:34:51Z",
+    "type": "station",
+    "body": "Mercury",
+    "retrograde": false,
+    "title": "Mercury stations direct",
+    "longitude": 320.924,
+    "position": "Aquarius 20°55′"
+  },
+  {
+    "utc": "2027-03-06T13:46:40Z",
+    "type": "aspect",
+    "body": "Venus",
+    "other": "Pluto",
+    "title": "Venus conjunct Pluto",
+    "longitude": 306.3058,
+    "position": "Aquarius 6°18′"
+  },
+  {
+    "utc": "2027-03-08T09:30:07Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Pisces",
+    "longitude": 347.5865,
+    "position": "Pisces 17°35′"
+  },
+  {
+    "utc": "2027-03-18T10:02:13Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Pisces",
+    "longitude": 330,
+    "position": "Pisces 0°00′"
+  },
+  {
+    "utc": "2027-03-19T16:14:22Z",
+    "type": "aspect",
+    "body": "Venus",
+    "other": "Mars",
+    "title": "Venus opposite Mars",
+    "longitude": 321.9825,
+    "position": "Aquarius 21°58′"
+  },
+  {
+    "utc": "2027-03-20T20:24:43Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Aries",
+    "longitude": 0,
+    "position": "Aries 0°00′"
+  },
+  {
+    "utc": "2027-03-22T10:44:19Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Libra",
+    "longitude": 181.5913,
+    "position": "Libra 1°35′"
+  },
+  {
+    "utc": "2027-03-24T23:17:20Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Neptune",
+    "title": "Sun conjunct Neptune",
+    "longitude": 4.0876,
+    "position": "Aries 4°05′"
+  },
+  {
+    "utc": "2027-03-26T08:16:17Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Pisces",
+    "longitude": 330,
+    "position": "Pisces 0°00′"
+  },
+  {
+    "utc": "2027-04-01T14:10:30Z",
+    "type": "station",
+    "body": "Mars",
+    "retrograde": false,
+    "title": "Mars stations direct",
+    "longitude": 140.9264,
+    "position": "Leo 20°55′"
+  },
+  {
+    "utc": "2027-04-03T13:22:57Z",
+    "type": "aspect",
+    "body": "Jupiter",
+    "other": "Saturn",
+    "title": "Jupiter trine Saturn",
+    "longitude": 137.1398,
+    "position": "Leo 17°08′"
+  },
+  {
+    "utc": "2027-04-06T23:51:45Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Aries",
+    "longitude": 16.9582,
+    "position": "Aries 16°57′"
+  },
+  {
+    "utc": "2027-04-07T17:13:52Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Saturn",
+    "title": "Sun conjunct Saturn",
+    "longitude": 17.6647,
+    "position": "Aries 17°39′"
+  },
+  {
+    "utc": "2027-04-08T23:20:33Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Aries",
+    "longitude": 0,
+    "position": "Aries 0°00′"
+  },
+  {
+    "utc": "2027-04-13T02:13:08Z",
+    "type": "station",
+    "body": "Jupiter",
+    "retrograde": false,
+    "title": "Jupiter stations direct",
+    "longitude": 136.9957,
+    "position": "Leo 16°59′"
+  },
+  {
+    "utc": "2027-04-14T14:58:37Z",
+    "type": "ingress",
+    "body": "Chiron",
+    "title": "Chiron enters Taurus",
+    "longitude": 30,
+    "position": "Taurus 0°00′"
+  },
+  {
+    "utc": "2027-04-20T03:56:44Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Aries",
+    "longitude": 0,
+    "position": "Aries 0°00′"
+  },
+  {
+    "utc": "2027-04-20T07:17:23Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Taurus",
+    "longitude": 30,
+    "position": "Taurus 0°00′"
+  },
+  {
+    "utc": "2027-04-20T16:21:33Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Chiron",
+    "title": "Sun conjunct Chiron",
+    "longitude": 30.3689,
+    "position": "Taurus 0°22′"
+  },
+  {
+    "utc": "2027-04-20T22:27:44Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Scorpio",
+    "longitude": 210.6227,
+    "position": "Scorpio 0°37′"
+  },
+  {
+    "utc": "2027-04-24T22:18:36Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Taurus",
+    "longitude": 30,
+    "position": "Taurus 0°00′"
+  },
+  {
+    "utc": "2027-04-28T21:23:05Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Mercury",
+    "title": "Sun conjunct Mercury",
+    "longitude": 38.3655,
+    "position": "Taurus 8°21′"
+  },
+  {
+    "utc": "2027-05-06T10:59:10Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Taurus",
+    "longitude": 45.7153,
+    "position": "Taurus 15°42′"
+  },
+  {
+    "utc": "2027-05-07T18:44:28Z",
+    "type": "aspect",
+    "body": "Venus",
+    "other": "Saturn",
+    "title": "Venus conjunct Saturn",
+    "longitude": 21.3784,
+    "position": "Aries 21°22′"
+  },
+  {
+    "utc": "2027-05-08T12:14:53Z",
+    "type": "station",
+    "body": "Pluto",
+    "retrograde": true,
+    "title": "Pluto stations retrograde",
+    "longitude": 307.1776,
+    "position": "Aquarius 7°10′"
+  },
+  {
+    "utc": "2027-05-09T01:58:01Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Gemini",
+    "longitude": 60,
+    "position": "Gemini 0°00′"
+  },
+  {
+    "utc": "2027-05-14T14:47:30Z",
+    "type": "ingress",
+    "body": "Mars",
+    "title": "Mars enters Virgo",
+    "longitude": 150,
+    "position": "Virgo 0°00′"
+  },
+  {
+    "utc": "2027-05-14T21:01:07Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Taurus",
+    "longitude": 30,
+    "position": "Taurus 0°00′"
+  },
+  {
+    "utc": "2027-05-20T10:59:39Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Scorpio",
+    "longitude": 239.2317,
+    "position": "Scorpio 29°13′"
+  },
+  {
+    "utc": "2027-05-21T06:17:54Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Gemini",
+    "longitude": 60,
+    "position": "Gemini 0°00′"
+  },
+  {
+    "utc": "2027-05-27T06:11:20Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Uranus",
+    "title": "Sun conjunct Uranus",
+    "longitude": 65.7613,
+    "position": "Gemini 5°45′"
+  },
+  {
+    "utc": "2027-05-28T17:07:21Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Cancer",
+    "longitude": 90,
+    "position": "Cancer 0°00′"
+  },
+  {
+    "utc": "2027-05-29T02:13:50Z",
+    "type": "aspect",
+    "body": "Mars",
+    "other": "Uranus",
+    "title": "Mars square Uranus",
+    "longitude": 155.8688,
+    "position": "Virgo 5°52′"
+  },
+  {
+    "utc": "2027-06-04T19:40:51Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Gemini",
+    "longitude": 73.9782,
+    "position": "Gemini 13°58′"
+  },
+  {
+    "utc": "2027-06-06T12:03:31Z",
+    "type": "aspect",
+    "body": "Uranus",
+    "other": "Neptune",
+    "title": "Uranus sextile Neptune",
+    "longitude": 66.3599,
+    "position": "Gemini 6°21′"
+  },
+  {
+    "utc": "2027-06-08T12:31:57Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Gemini",
+    "longitude": 60,
+    "position": "Gemini 0°00′"
+  },
+  {
+    "utc": "2027-06-10T18:18:53Z",
+    "type": "station",
+    "body": "Mercury",
+    "retrograde": true,
+    "title": "Mercury stations retrograde",
+    "longitude": 96.3611,
+    "position": "Cancer 6°21′"
+  },
+  {
+    "utc": "2027-06-15T08:01:26Z",
+    "type": "aspect",
+    "body": "Uranus",
+    "other": "Pluto",
+    "title": "Uranus trine Pluto",
+    "longitude": 66.8669,
+    "position": "Gemini 6°52′"
+  },
+  {
+    "utc": "2027-06-19T00:45:01Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Sagittarius",
+    "longitude": 267.5636,
+    "position": "Sagittarius 27°33′"
+  },
+  {
+    "utc": "2027-06-21T14:10:34Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Cancer",
+    "longitude": 90,
+    "position": "Cancer 0°00′"
+  },
+  {
+    "utc": "2027-06-23T07:59:58Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Mercury",
+    "title": "Sun conjunct Mercury",
+    "longitude": 91.6623,
+    "position": "Cancer 1°39′"
+  },
+  {
+    "utc": "2027-06-26T07:23:30Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Gemini (R)",
+    "longitude": 89.9999,
+    "position": "Gemini 29°59′"
+  },
+  {
+    "utc": "2027-06-28T20:34:22Z",
+    "type": "aspect",
+    "body": "Neptune",
+    "other": "Pluto",
+    "title": "Neptune sextile Pluto",
+    "longitude": 6.6286,
+    "position": "Aries 6°37′"
+  },
+  {
+    "utc": "2027-07-03T02:00:34Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Cancer",
+    "longitude": 90,
+    "position": "Cancer 0°00′"
+  },
+  {
+    "utc": "2027-07-04T03:02:32Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Cancer",
+    "longitude": 101.9625,
+    "position": "Cancer 11°57′"
+  },
+  {
+    "utc": "2027-07-04T19:40:27Z",
+    "type": "station",
+    "body": "Mercury",
+    "retrograde": false,
+    "title": "Mercury stations direct",
+    "longitude": 87.4694,
+    "position": "Gemini 27°28′"
+  },
+  {
+    "utc": "2027-07-09T22:49:58Z",
+    "type": "station",
+    "body": "Neptune",
+    "retrograde": true,
+    "title": "Neptune stations retrograde",
+    "longitude": 6.6627,
+    "position": "Aries 6°39′"
+  },
+  {
+    "utc": "2027-07-11T22:45:48Z",
+    "type": "aspect",
+    "body": "Jupiter",
+    "other": "Saturn",
+    "title": "Jupiter trine Saturn",
+    "longitude": 147.1685,
+    "position": "Leo 27°10′"
+  },
+  {
+    "utc": "2027-07-12T13:45:17Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Cancer",
+    "longitude": 90,
+    "position": "Cancer 0°00′"
+  },
+  {
+    "utc": "2027-07-15T05:40:15Z",
+    "type": "ingress",
+    "body": "Mars",
+    "title": "Mars enters Libra",
+    "longitude": 180,
+    "position": "Libra 0°00′"
+  },
+  {
+    "utc": "2027-07-18T15:45:36Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Capricorn",
+    "longitude": 295.8188,
+    "position": "Capricorn 25°49′"
+  },
+  {
+    "utc": "2027-07-18T16:02:54Z",
+    "type": "eclipse",
+    "body": "Moon",
+    "other": "Sun",
+    "title": "Penumbral Lunar Eclipse in Capricorn",
+    "longitude": 295.9609,
+    "position": "Capricorn 25°57′"
+  },
+  {
+    "utc": "2027-07-23T01:04:24Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Leo",
+    "longitude": 120,
+    "position": "Leo 0°00′"
+  },
+  {
+    "utc": "2027-07-26T04:45:20Z",
+    "type": "ingress",
+    "body": "Jupiter",
+    "title": "Jupiter enters Virgo",
+    "longitude": 150,
+    "position": "Virgo 0°00′"
+  },
+  {
+    "utc": "2027-07-26T13:31:48Z",
+    "type": "aspect",
+    "body": "Mars",
+    "other": "Neptune",
+    "title": "Mars opposite Neptune",
+    "longitude": 186.5894,
+    "position": "Libra 6°35′"
+  },
+  {
+    "utc": "2027-07-27T12:29:54Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Leo",
+    "longitude": 120,
+    "position": "Leo 0°00′"
+  },
+  {
+    "utc": "2027-07-29T06:46:37Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Pluto",
+    "title": "Sun opposite Pluto",
+    "longitude": 125.9588,
+    "position": "Leo 5°57′"
+  },
+  {
+    "utc": "2027-08-02T10:05:42Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Leo",
+    "longitude": 129.9234,
+    "position": "Leo 9°55′"
+  },
+  {
+    "utc": "2027-08-02T10:06:34Z",
+    "type": "eclipse",
+    "body": "Sun",
+    "other": "Moon",
+    "title": "Total Solar Eclipse in Leo",
+    "longitude": 129.9185,
+    "position": "Leo 9°55′"
+  },
+  {
+    "utc": "2027-08-02T10:52:23Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Leo",
+    "longitude": 120,
+    "position": "Leo 0°00′"
+  },
+  {
+    "utc": "2027-08-08T02:55:15Z",
+    "type": "station",
+    "body": "Chiron",
+    "retrograde": true,
+    "title": "Chiron stations retrograde",
+    "longitude": 34.6677,
+    "position": "Taurus 4°40′"
+  },
+  {
+    "utc": "2027-08-09T17:52:16Z",
+    "type": "station",
+    "body": "Saturn",
+    "retrograde": true,
+    "title": "Saturn stations retrograde",
+    "longitude": 27.8777,
+    "position": "Aries 27°52′"
+  },
+  {
+    "utc": "2027-08-11T11:01:36Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Mercury",
+    "title": "Sun conjunct Mercury",
+    "longitude": 138.5789,
+    "position": "Leo 18°34′"
+  },
+  {
+    "utc": "2027-08-12T00:18:13Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Venus",
+    "title": "Sun conjunct Venus",
+    "longitude": 139.1096,
+    "position": "Leo 19°06′"
+  },
+  {
+    "utc": "2027-08-17T04:08:03Z",
+    "type": "aspect",
+    "body": "Jupiter",
+    "other": "Chiron",
+    "title": "Jupiter trine Chiron",
+    "longitude": 154.6308,
+    "position": "Virgo 4°37′"
+  },
+  {
+    "utc": "2027-08-17T04:43:07Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Virgo",
+    "longitude": 150,
+    "position": "Virgo 0°00′"
+  },
+  {
+    "utc": "2027-08-17T07:13:44Z",
+    "type": "eclipse",
+    "body": "Moon",
+    "other": "Sun",
+    "title": "Penumbral Lunar Eclipse in Aquarius",
+    "longitude": 324.0747,
+    "position": "Aquarius 24°04′"
+  },
+  {
+    "utc": "2027-08-17T07:29:19Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Aquarius",
+    "longitude": 324.2031,
+    "position": "Aquarius 24°12′"
+  },
+  {
+    "utc": "2027-08-20T19:41:55Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Virgo",
+    "longitude": 150,
+    "position": "Virgo 0°00′"
+  },
+  {
+    "utc": "2027-08-23T08:13:54Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Virgo",
+    "longitude": 150,
+    "position": "Virgo 0°00′"
+  },
+  {
+    "utc": "2027-08-26T02:59:29Z",
+    "type": "aspect",
+    "body": "Venus",
+    "other": "Jupiter",
+    "title": "Venus conjunct Jupiter",
+    "longitude": 156.5668,
+    "position": "Virgo 6°34′"
+  },
+  {
+    "utc": "2027-08-29T07:29:03Z",
+    "type": "aspect",
+    "body": "Mars",
+    "other": "Saturn",
+    "title": "Mars opposite Saturn",
+    "longitude": 207.5501,
+    "position": "Libra 27°33′"
+  },
+  {
+    "utc": "2027-08-31T07:30:06Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Jupiter",
+    "title": "Sun conjunct Jupiter",
+    "longitude": 157.694,
+    "position": "Virgo 7°41′"
+  },
+  {
+    "utc": "2027-08-31T17:41:40Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Virgo",
+    "longitude": 158.1104,
+    "position": "Virgo 8°06′"
+  },
+  {
+    "utc": "2027-09-02T01:51:40Z",
+    "type": "ingress",
+    "body": "Mars",
+    "title": "Mars enters Scorpio",
+    "longitude": 210,
+    "position": "Scorpio 0°00′"
+  },
+  {
+    "utc": "2027-09-03T11:36:31Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Libra",
+    "longitude": 180,
+    "position": "Libra 0°00′"
+  },
+  {
+    "utc": "2027-09-09T18:37:17Z",
+    "type": "aspect",
+    "body": "Mars",
+    "other": "Pluto",
+    "title": "Mars square Pluto",
+    "longitude": 215.0732,
+    "position": "Scorpio 5°04′"
+  },
+  {
+    "utc": "2027-09-10T16:36:53Z",
+    "type": "aspect",
+    "body": "Jupiter",
+    "other": "Uranus",
+    "title": "Jupiter square Uranus",
+    "longitude": 159.9462,
+    "position": "Virgo 9°56′"
+  },
+  {
+    "utc": "2027-09-14T00:24:09Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Libra",
+    "longitude": 180,
+    "position": "Libra 0°00′"
+  },
+  {
+    "utc": "2027-09-15T09:14:56Z",
+    "type": "station",
+    "body": "Uranus",
+    "retrograde": true,
+    "title": "Uranus stations retrograde",
+    "longitude": 69.9557,
+    "position": "Gemini 9°57′"
+  },
+  {
+    "utc": "2027-09-15T23:04:09Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Pisces",
+    "longitude": 352.8891,
+    "position": "Pisces 22°53′"
+  },
+  {
+    "utc": "2027-09-23T06:01:18Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Libra",
+    "longitude": 180,
+    "position": "Libra 0°00′"
+  },
+  {
+    "utc": "2027-09-27T09:08:36Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Scorpio",
+    "longitude": 210,
+    "position": "Scorpio 0°00′"
+  },
+  {
+    "utc": "2027-09-28T14:23:06Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Neptune",
+    "title": "Sun opposite Neptune",
+    "longitude": 185.2421,
+    "position": "Libra 5°14′"
+  },
+  {
+    "utc": "2027-09-30T02:36:34Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Libra",
+    "longitude": 186.7302,
+    "position": "Libra 6°43′"
+  },
+  {
+    "utc": "2027-10-07T14:40:02Z",
+    "type": "station",
+    "body": "Mercury",
+    "retrograde": true,
+    "title": "Mercury stations retrograde",
+    "longitude": 214.9283,
+    "position": "Scorpio 4°55′"
+  },
+  {
+    "utc": "2027-10-08T03:58:43Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Scorpio",
+    "longitude": 210,
+    "position": "Scorpio 0°00′"
+  },
+  {
+    "utc": "2027-10-15T13:47:34Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Aries",
+    "longitude": 21.9889,
+    "position": "Aries 21°59′"
+  },
+  {
+    "utc": "2027-10-15T23:13:27Z",
+    "type": "ingress",
+    "body": "Mars",
+    "title": "Mars enters Sagittarius",
+    "longitude": 240,
+    "position": "Sagittarius 0°00′"
+  },
+  {
+    "utc": "2027-10-16T07:38:01Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Libra (R)",
+    "longitude": 209.9999,
+    "position": "Libra 29°59′"
+  },
+  {
+    "utc": "2027-10-16T18:03:51Z",
+    "type": "aspect",
+    "body": "Neptune",
+    "other": "Pluto",
+    "title": "Neptune sextile Pluto",
+    "longitude": 4.7483,
+    "position": "Aries 4°44′"
+  },
+  {
+    "utc": "2027-10-18T00:31:25Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Saturn",
+    "title": "Sun opposite Saturn",
+    "longitude": 204.409,
+    "position": "Libra 24°24′"
+  },
+  {
+    "utc": "2027-10-18T03:51:02Z",
+    "type": "station",
+    "body": "Pluto",
+    "retrograde": false,
+    "title": "Pluto stations direct",
+    "longitude": 304.7479,
+    "position": "Aquarius 4°44′"
+  },
+  {
+    "utc": "2027-10-19T15:31:50Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Mercury",
+    "title": "Sun conjunct Mercury",
+    "longitude": 206.0221,
+    "position": "Libra 26°01′"
+  },
+  {
+    "utc": "2027-10-23T15:32:45Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Scorpio",
+    "longitude": 210,
+    "position": "Scorpio 0°00′"
+  },
+  {
+    "utc": "2027-10-25T23:27:09Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Chiron",
+    "title": "Sun opposite Chiron",
+    "longitude": 212.3208,
+    "position": "Scorpio 2°19′"
+  },
+  {
+    "utc": "2027-10-28T14:10:40Z",
+    "type": "station",
+    "body": "Mercury",
+    "retrograde": false,
+    "title": "Mercury stations direct",
+    "longitude": 199.3118,
+    "position": "Libra 19°18′"
+  },
+  {
+    "utc": "2027-10-28T18:06:15Z",
+    "type": "aspect",
+    "body": "Mars",
+    "other": "Uranus",
+    "title": "Mars opposite Uranus",
+    "longitude": 249.2014,
+    "position": "Sagittarius 9°12′"
+  },
+  {
+    "utc": "2027-10-29T13:37:04Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Scorpio",
+    "longitude": 215.9097,
+    "position": "Scorpio 5°54′"
+  },
+  {
+    "utc": "2027-11-01T07:34:21Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Sagittarius",
+    "longitude": 240,
+    "position": "Sagittarius 0°00′"
+  },
+  {
+    "utc": "2027-11-10T00:26:29Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Scorpio",
+    "longitude": 210,
+    "position": "Scorpio 0°00′"
+  },
+  {
+    "utc": "2027-11-14T03:26:25Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Taurus",
+    "longitude": 51.5275,
+    "position": "Taurus 21°31′"
+  },
+  {
+    "utc": "2027-11-22T13:16:21Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Sagittarius",
+    "longitude": 240,
+    "position": "Sagittarius 0°00′"
+  },
+  {
+    "utc": "2027-11-25T01:35:14Z",
+    "type": "aspect",
+    "body": "Venus",
+    "other": "Mars",
+    "title": "Venus conjunct Mars",
+    "longitude": 269.4632,
+    "position": "Sagittarius 29°27′"
+  },
+  {
+    "utc": "2027-11-25T11:59:10Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Capricorn",
+    "longitude": 270,
+    "position": "Capricorn 0°00′"
+  },
+  {
+    "utc": "2027-11-25T18:37:52Z",
+    "type": "ingress",
+    "body": "Mars",
+    "title": "Mars enters Capricorn",
+    "longitude": 270,
+    "position": "Capricorn 0°00′"
+  },
+  {
+    "utc": "2027-11-28T03:24:59Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Sagittarius",
+    "longitude": 245.6593,
+    "position": "Sagittarius 5°39′"
+  },
+  {
+    "utc": "2027-11-29T10:23:39Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Sagittarius",
+    "longitude": 240,
+    "position": "Sagittarius 0°00′"
+  },
+  {
+    "utc": "2027-11-30T09:22:14Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Uranus",
+    "title": "Sun opposite Uranus",
+    "longitude": 247.9309,
+    "position": "Sagittarius 7°55′"
+  },
+  {
+    "utc": "2027-11-30T22:29:35Z",
+    "type": "aspect",
+    "body": "Mars",
+    "other": "Neptune",
+    "title": "Mars square Neptune",
+    "longitude": 273.9156,
+    "position": "Capricorn 3°54′"
+  },
+  {
+    "utc": "2027-12-11T22:16:48Z",
+    "type": "aspect",
+    "body": "Sun",
+    "other": "Mercury",
+    "title": "Sun conjunct Mercury",
+    "longitude": 259.6399,
+    "position": "Sagittarius 19°38′"
+  },
+  {
+    "utc": "2027-12-13T16:09:18Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "Full Moon in Gemini",
+    "longitude": 81.419,
+    "position": "Gemini 21°25′"
+  },
+  {
+    "utc": "2027-12-15T09:42:41Z",
+    "type": "station",
+    "body": "Neptune",
+    "retrograde": false,
+    "title": "Neptune stations direct",
+    "longitude": 3.8557,
+    "position": "Aries 3°51′"
+  },
+  {
+    "utc": "2027-12-18T11:58:12Z",
+    "type": "ingress",
+    "body": "Mercury",
+    "title": "Mercury enters Capricorn",
+    "longitude": 270,
+    "position": "Capricorn 0°00′"
+  },
+  {
+    "utc": "2027-12-19T18:39:50Z",
+    "type": "ingress",
+    "body": "Venus",
+    "title": "Venus enters Aquarius",
+    "longitude": 300,
+    "position": "Aquarius 0°00′"
+  },
+  {
+    "utc": "2027-12-22T02:42:19Z",
+    "type": "ingress",
+    "body": "Sun",
+    "title": "Sun enters Capricorn",
+    "longitude": 270,
+    "position": "Capricorn 0°00′"
+  },
+  {
+    "utc": "2027-12-23T03:55:07Z",
+    "type": "aspect",
+    "body": "Mars",
+    "other": "Saturn",
+    "title": "Mars square Saturn",
+    "longitude": 291.0187,
+    "position": "Capricorn 21°01′"
+  },
+  {
+    "utc": "2027-12-24T02:49:29Z",
+    "type": "station",
+    "body": "Saturn",
+    "retrograde": false,
+    "title": "Saturn stations direct",
+    "longitude": 21.0178,
+    "position": "Aries 21°01′"
+  },
+  {
+    "utc": "2027-12-24T10:54:36Z",
+    "type": "aspect",
+    "body": "Venus",
+    "other": "Pluto",
+    "title": "Venus conjunct Pluto",
+    "longitude": 305.7521,
+    "position": "Aquarius 5°45′"
+  },
+  {
+    "utc": "2027-12-27T20:12:56Z",
+    "type": "phase",
+    "body": "Moon",
+    "title": "New Moon in Capricorn",
+    "longitude": 275.8442,
+    "position": "Capricorn 5°50′"
+  }
+]

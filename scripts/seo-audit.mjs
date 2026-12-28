@@ -75,11 +75,12 @@ for (const file of htmlFiles) {
 }
 
 const FOUNDATION_ROUTES = new Set([
-  '/element/',
+  '/elements/',
   '/modalities/',
-  '/planet/',
+  '/planets/',
   '/houses/',
   '/work-compatibility/',
+  '/astrology-basics/',
 ]);
 const MIN_FOUNDATION_WORDS = 550;
 const foundationWordCounts = new Map();

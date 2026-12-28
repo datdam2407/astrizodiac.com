@@ -1,0 +1,333 @@
+---
+import BaseLayout, { type FaqItem } from '../../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../../components/ArticleDateBadge.astro';
+import ZodiacIcon from '../../../components/ZodiacIcon.astro';
+import SeoFaqSection from '../../../components/SeoFaqSection.astro';
+import NewsletterModal from '../../../components/NewsletterModal.astro';
+import zodiacSigns from '../../../data/zodiac-signs.json';
+import archetypes from '../../../data/archetypes.json';
+import horoscope2027 from '../../../data/horoscope-2027.json';
+
+const signBySlug = new Map(zodiacSigns.map((s) => [s.slug, s]));
+const archBySlug = new Map(archetypes.map((a) => [a.slug, a]));
+
+const latestDate = horoscope2027
+  .map((e) => e.updatedDate || e.pubDate)
+  .sort()
+  .at(-1) ?? '2026-12-28';
+const earliestDate = horoscope2027
+  .map((e) => e.pubDate)
+  .sort()
+  .at(0) ?? '2026-12-28';
+
+const elementOrder = ['Fire', 'Earth', 'Air', 'Water'] as const;
+const elementMeta: Record<(typeof elementOrder)[number], { badge: string; desc: string }> = {
+  Fire: {
+    badge: 'bg-rose-50 text-rose-800 border-rose-200',
+    desc: 'Aries, Leo, and Sagittarius sit at the heart of 2027’s Saturn–Neptune reset, Jupiter in Leo, and August’s total solar eclipse.',
+  },
+  Earth: {
+    badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    desc: 'Taurus, Virgo, and Capricorn turn Mars retrograde recalibration and Jupiter’s July 26 move into Virgo into durable craft.',
+  },
+  Air: {
+    badge: 'bg-amber-50 text-amber-900 border-amber-200',
+    desc: 'Gemini, Libra, and Aquarius navigate Uranus in Gemini, Pluto in Aquarius, and three Water-to-Air Mercury retrogrades.',
+  },
+  Water: {
+    badge: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+    desc: 'Cancer, Scorpio, and Pisces convert emotional honesty into practical structure as every Mercury retrograde starts in Water.',
+  },
+};
+
+const groupedByElement = elementOrder.map((element) => ({
+  element,
+  meta: elementMeta[element],
+  items: horoscope2027
+    .map((entry) => ({
+      entry,
+      sign: signBySlug.get(entry.slug)!,
+      archetype: archBySlug.get(entry.archetype),
+    }))
+    .filter((x) => x.sign?.element === element),
+}));
+
+const majorShifts = [
+  {
+    window: 'Jan 10 – Apr 1, 2027',
+    transit: 'Mars Retrograde (Virgo → Leo)',
+    degrees: '10°25′ Virgo back to 20°55′ Leo',
+    meaning: 'Paces work systems and ambition first, then asks what creative courage and pride are actually worth defending.',
+  },
+  {
+    window: 'Feb 9–Mar 3 · Jun 10–Jul 4 · Oct 7–28',
+    transit: 'Three Water-to-Air Mercury Retrogrades',
+    degrees: 'Pisces→Aquarius · Cancer→Gemini · Scorpio→Libra',
+    meaning: 'Every Mercury retrograde begins in a Water sign and finishes in an Air sign—turning private intuition into clearer agreements.',
+  },
+  {
+    window: 'Apr 13 – May 8, 2027 (UTC)',
+    transit: 'All-Direct Golden Window',
+    degrees: 'Jupiter direct Apr 13 → Pluto Rx May 8',
+    meaning: '25 days with zero major planets retrograde (starting evening Apr 12 in the Americas)—prime timing for launches and decisions.',
+  },
+  {
+    window: 'All Year · Apr 14 Shift',
+    transit: 'Saturn & Neptune in Aries · Chiron Enters Taurus',
+    degrees: 'Saturn 10°–27° Ari · Chiron 0° Tau (Apr 14)',
+    meaning: 'Builds realistic foundations around bold personal reinvention while collective healing shifts toward values, body, and stability.',
+  },
+  {
+    window: 'Jul 26 & Aug 2, 2027',
+    transit: 'Jupiter Enters Virgo · Total Solar Eclipse in Leo',
+    degrees: 'Jupiter 0° Virgo · Eclipse 9°55′ Leo',
+    meaning: 'Growth pivots from expressive spotlight into mastery and daily craft, punctuated by 2027’s headline Leo solar eclipse.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Should I read my Sun sign or Rising sign for my 2027 horoscope?',
+    answer: 'Read your Rising sign first if you know your birth time, because our 2027 sign guides map transits using whole-sign houses. Reading your Sun sign alongside it adds helpful perspective on core identity and long-term direction.',
+  },
+  {
+    question: 'What is the luckiest window in 2027 for launching new projects?',
+    answer: 'Between April 13 and May 8, 2027 (UTC; beginning the evening of April 12 in the Americas), no major planet is retrograde. Jupiter stations direct on April 13 and Pluto does not station retrograde until May 8, making late April and early May ideal for clean starts.',
+  },
+  {
+    question: 'How many eclipses happen in 2027?',
+    answer: 'Five eclipses occur in 2027: an Annular Solar Eclipse in Aquarius (Feb 6), a Penumbral Lunar Eclipse in Virgo (Feb 20), a Penumbral Lunar Eclipse in Capricorn (Jul 18), a Total Solar Eclipse in Leo (Aug 2), and a Penumbral Lunar Eclipse in Aquarius (Aug 17).',
+  },
+  {
+    question: 'When does the 2027 Chinese Zodiac Year of the Fire Goat begin?',
+    answer: 'Under the Lunar New Year convention, the Year of the Fire Goat (Ding Wei) starts on Saturday, February 6, 2027, and runs through January 25, 2028. Birthdays from January 1 through February 5, 2027 still fall in the Fire Horse year.',
+  },
+];
+---
+
+<BaseLayout
+  title="2027 Horoscope: All 12 Zodiac Signs & Forecast"
+  description="Explore the complete 2027 horoscope for all 12 zodiac signs: five major planetary shifts, Aries vs. Leo comparison, element forecasts, and Fire Goat year."
+  canonicalPath="/horoscope/2027/"
+  ogType="article"
+  schemaType="Article"
+  publishedDate={earliestDate}
+  modifiedDate={latestDate}
+  ymylContext="wellness-finance"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Daily Horoscope', path: '/horoscope/' },
+    { name: '2027 Horoscope', path: '/horoscope/2027/' },
+  ]}
+  faqs={faqs}
+>
+  <header class="bg-hero-lavender border-b border-[#20174d]/8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
+      <span class="eyebrow-label block mb-2">Annual Ephemeris Guide · Whole-Sign Houses</span>
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        2027 Horoscope: All 12 Zodiac Signs
+      </h1>
+      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        From Mars retrograde across Virgo and Leo to Jupiter’s move into Virgo and August’s total solar eclipse, explore your sign’s complete quarter-by-quarter 2027 roadmap.
+      </p>
+      <ArticleDateBadge publishedDate={earliestDate} modifiedDate={latestDate} align="center" />
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-bold">
+        <a href="#all-12-signs" class="btn-cta-gradient px-6 py-2.5">Jump to Your Sign ↓</a>
+        <a href="/astrology-calendar-2027/" class="px-5 py-2.5 rounded-full bg-white border border-[#20174d]/14 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors">
+          2027 Astro Calendar
+        </a>
+        <a href="/chiron-calculator/" class="px-5 py-2.5 rounded-full bg-white border border-[#20174d]/14 text-[#5c31f6] hover:border-[#5c31f6] transition-colors">
+          Find Your Rising &amp; Chiron
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+    <!-- 5 Major Shifts of 2027 Table -->
+    <section aria-labelledby="shifts-heading">
+      <div class="max-w-3xl mb-6">
+        <span class="eyebrow-label block mb-1.5">2027 Sky Architecture</span>
+        <h2 id="shifts-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Five Major Planetary Shifts Defining 2027
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+          Every individual sign forecast below is anchored to these five verified tropical transits. Cross-reference exact UTC or local times in the <a href="/astrology-calendar-2027/" class="font-semibold text-[#5c31f6] hover:underline">interactive 2027 Astrology Calendar</a>.
+        </p>
+      </div>
+
+      <div class="surface-card overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-[#f7f6ff] border-b border-[#20174d]/10 text-xs uppercase tracking-wider text-[#6b748a]">
+              <th scope="col" class="py-3.5 px-5">2027 Window</th>
+              <th scope="col" class="py-3.5 px-5">Planetary Shift</th>
+              <th scope="col" class="py-3.5 px-5">Tropical Degrees</th>
+              <th scope="col" class="py-3.5 px-5">Collective Theme</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#20174d]/8">
+            {majorShifts.map((row) => (
+              <tr>
+                <td class="py-4 px-5 font-semibold text-[#20174d] whitespace-nowrap">{row.window}</td>
+                <td class="py-4 px-5 font-bold text-[#5c31f6]">{row.transit}</td>
+                <td class="py-4 px-5 text-[#51596b] tabular-nums">{row.degrees}</td>
+                <td class="py-4 px-5 text-[#51596b] leading-relaxed">{row.meaning}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- All 12 Signs Grouped by Element -->
+    <section id="all-12-signs" class="scroll-mt-24 space-y-10" aria-labelledby="signs-grid-heading">
+      <div class="max-w-3xl">
+        <span class="eyebrow-label block mb-1.5">Choose Your Sun or Rising Sign</span>
+        <h2 id="signs-grid-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          2027 Forecasts by Element (All 12 Signs)
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+          Each 2027 sign guide provides dedicated Love, Career, Quarter-by-Quarter Roadmap, and Jungian Archetype shadow insights mapped to that sign’s whole-sign houses.
+        </p>
+      </div>
+
+      <div class="space-y-9">
+        {groupedByElement.map(({ element, meta, items }) => (
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class:list={['px-3.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider', meta.badge]}>
+                {element} Signs
+              </span>
+              <p class="text-sm text-[#51596b]">{meta.desc}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {items.map(({ entry, sign, archetype }) => (
+                <a
+                  href={`/horoscope/2027/${sign.slug}/`}
+                  data-track-related="horoscope_2027_hub"
+                  data-track-label={`${sign.name} 2027 Horoscope`}
+                  class="surface-card surface-card-hover p-6 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-3 mb-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-[#efedff] flex items-center justify-center shrink-0">
+                          <ZodiacIcon sign={sign.slug} colored={true} class="w-7 h-7" />
+                        </div>
+                        <div>
+                          <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+                            {sign.name} 2027
+                          </h3>
+                          <p class="text-xs text-[#6b748a]">{sign.dateRange}</p>
+                        </div>
+                      </div>
+                      <span class="text-xs font-bold text-[#5c31f6]" aria-hidden="true">→</span>
+                    </div>
+                    <p class="text-sm font-semibold text-[#20174d] leading-snug mb-2">
+                      “{entry.theme}”
+                    </p>
+                    <p class="text-xs sm:text-sm text-[#51596b] leading-relaxed">
+                      {entry.description}
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-[#6b748a]">Best: <strong class="text-[#20174d]">{entry.bestMonths}</strong></span>
+                    {archetype && (
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#f5f3ff] text-[#5c31f6] font-semibold">
+                        {archetype.title}
+                      </span>
+                    )}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Spotlight Comparison: Aries vs. Leo in 2027 -->
+    <section class="surface-card p-6 sm:p-9 bg-hero-lavender border-[#5c31f6]/15" aria-labelledby="aries-vs-leo-heading">
+      <span class="eyebrow-label block mb-1.5">2027 Fire-Sign Spotlight</span>
+      <h2 id="aries-vs-leo-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        Aries vs. Leo in 2027: Two Different Kinds of Courage
+      </h2>
+      <p class="text-sm sm:text-base text-[#51596b] mt-2.5 max-w-3xl leading-relaxed">
+        No two signs hold more of 2027’s outer-planet weight than Aries and Leo. Because they form a natural 120° Fire trine, their storylines echo each other—yet demand opposite disciplines.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <div class="rounded-2xl bg-white p-6 border border-[#20174d]/8 space-y-3">
+          <div class="flex items-center gap-3">
+            <ZodiacIcon sign="aries" colored={true} class="w-8 h-8" />
+            <h3 class="font-editorial text-xl font-bold text-[#20174d]">Aries in 2027: Self-Mastery Under Saturn</h3>
+          </div>
+          <p class="text-sm text-[#51596b] leading-relaxed">
+            With <strong>Saturn and Neptune both traveling through Aries</strong> all year—and Chiron leaving Aries for Taurus on April 14—Aries shifts from fighting constant brushfires to defining durable personal standards. Ruler Mars retrograde (Jan 10–Apr 1) clears cluttered schedules so real play and leadership fit in the same week.
+          </p>
+          <a href="/horoscope/2027/aries/" class="inline-block text-sm font-bold text-[#5c31f6] hover:underline">
+            Read Full Aries 2027 Horoscope →
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-white p-6 border border-[#20174d]/8 space-y-3">
+          <div class="flex items-center gap-3">
+            <ZodiacIcon sign="leo" colored={true} class="w-8 h-8" />
+            <h3 class="font-editorial text-xl font-bold text-[#20174d]">Leo in 2027: Spotlight Meets Reinvention</h3>
+          </div>
+          <p class="text-sm text-[#51596b] leading-relaxed">
+            <strong>Jupiter occupies Leo until July 26</strong>, Mars retrogrades back into Leo before stationing direct at 20°55′ Leo on April 1, and the year’s marquee <strong>Total Solar Eclipse lands at 9°55′ Leo on August 2</strong>. Leo’s assignment is trading applause-chasing for bold, unmistakably authentic authorship.
+          </p>
+          <a href="/horoscope/2027/leo/" class="inline-block text-sm font-bold text-[#5c31f6] hover:underline">
+            Read Full Leo 2027 Horoscope →
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-[#20174d]/10 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <span class="text-[#51596b]">Curious how Aries and Leo pair in love or collaboration during 2027?</span>
+        <a href="/love-compatibility/aries-and-leo/" class="font-bold text-[#5c31f6] hover:underline">
+          Explore Aries &amp; Leo Compatibility →
+        </a>
+      </div>
+    </section>
+
+    <!-- Chinese Zodiac 2027 Bridge -->
+    <section class="surface-card p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" aria-labelledby="fire-goat-heading">
+      <div class="lg:col-span-8 space-y-3">
+        <span class="eyebrow-label block">Eastern &amp; Western Calendar Bridge</span>
+        <h2 id="fire-goat-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          Chinese Zodiac 2027: Year of the Fire Goat (Feb 6, 2027)
+        </h2>
+        <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">
+          In the traditional Chinese lunisolar calendar, the <strong>Year of the Fire Goat (丁未, Dīng Wèi)</strong> opens on <strong>Saturday, February 6, 2027</strong>—the exact same day as Western astrology’s Annular Solar Eclipse in Aquarius—and runs through January 25, 2028. Pairing Yin Fire’s steady warmth with the Goat’s emphasis on artistry, craft, and community, it echoes Jupiter’s creative-to-practical arc from Leo into Virgo.
+        </p>
+      </div>
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <a
+          href="/astrology-guides/chinese-zodiac-2027-year-of-fire-goat/"
+          class="btn-cta-gradient px-6 py-3 text-sm text-center"
+        >
+          Read Fire Goat 2027 Guide →
+        </a>
+        <a
+          href="/astrology-basics/"
+          class="px-5 py-2.5 rounded-full bg-[#f7f6ff] border border-[#20174d]/10 text-xs font-bold text-[#20174d] text-center hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors"
+        >
+          New to Astrology? Start With Basics
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <SeoFaqSection title="2027 Horoscope FAQs" eyebrow="Common Questions" faqs={faqs} />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <NewsletterModal
+      heading="Get 2027 Monthly Transit Alerts by Email"
+      description="Receive monthly horoscope shifts, eclipse dates, and Mercury retrograde reminders—free in your inbox."
+      signupLocation="horoscope_2027_hub"
+    />
+  </div>
+</BaseLayout>

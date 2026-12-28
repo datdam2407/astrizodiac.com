@@ -5,7 +5,7 @@ import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
-import { getDailyHoroscope } from '../../utils/dailyContent';
+import { getDailyHoroscope, getPeriodHoroscope } from '../../utils/dailyContent';
 import { getUtcDateParts } from '../../utils/dateUtc';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
 
@@ -19,6 +19,25 @@ export function getStaticPaths() {
   }));
 }
 
+function formatIsoShort(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+function formatMonthName(iso: string): string {
+  const [y, m] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 const { sign } = Astro.props;
 const utcParts = getUtcDateParts();
 const todayFormatted = utcParts.formattedToday;
@@ -26,6 +45,13 @@ const yesterdayFormatted = utcParts.formattedYesterday;
 
 const todayForecast = getDailyHoroscope(sign.slug, 'today', utcParts);
 const yesterdayForecast = getDailyHoroscope(sign.slug, 'yesterday', utcParts);
+const weeklyForecast = getPeriodHoroscope(sign.slug, 'weekly', utcParts);
+const monthlyForecast = getPeriodHoroscope(sign.slug, 'monthly', utcParts);
+
+const weeklyRangeLabel = weeklyForecast
+  ? `${formatIsoShort(weeklyForecast.startUtc)} – ${formatIsoShort(weeklyForecast.endUtc)}`
+  : 'This Week';
+const monthlyLabel = monthlyForecast ? formatMonthName(monthlyForecast.startUtc) : 'This Month';
 
 const bestMatches = zodiacSigns.filter((s) => sign.compatibleSigns.includes(s.slug));
 const challengingMatches = zodiacSigns.filter((s) => (sign.challengingSigns ?? []).includes(s.slug));
@@ -34,7 +60,7 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
 
 <BaseLayout
   title={`${sign.name} Daily Horoscope: Love & Career`}
-  description={`Read today's ${sign.name} daily horoscope for ${todayFormatted}: Today's cosmic reading, Daily Love, Daily Career, Daily Dating, Yesterday's forecast, About ${sign.name}, and Compatibility.`}
+  description={`Read today's ${sign.name} daily, weekly, and monthly horoscope for ${todayFormatted}: love, career, dating, yesterday's archive, and 2027 cosmic forecast.`}
   canonicalPath={`/horoscope/${sign.slug}/`}
   ogType="article"
   schemaType="Article"
@@ -70,7 +96,7 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
     </div>
   </div>
 
-  <!-- Main 2-Column Editorial Horoscope Layout (Matched to individualogist.com/horoscope/taurus/) -->
+  <!-- Main 2-Column Editorial Horoscope Layout -->
   <section class="bg-linear-to-b from-[#f7f6ff] via-white to-white pt-10 sm:pt-14 pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-6 flex items-center gap-2">
@@ -94,20 +120,19 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
                 {sign.name} Daily Horoscope
               </h1>
               <p class="text-sm sm:text-base font-semibold text-[#51596b] mt-1">
-                Daily Horoscope For {todayFormatted}
+                Updated <time datetime={utcParts.isoUtcMidnight} class="text-[#20174d]">{todayFormatted}</time> (UTC)
               </p>
-              <p class="sr-only">Updated <time datetime={utcParts.isoUtcMidnight}>{todayFormatted}</time></p>
               <div class="flex flex-wrap items-center gap-2 mt-2.5">
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#efedff] text-[#20174d]">
                   {sign.dateRange}
                 </span>
-                <a href="/element/" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f7f6ff] border border-[#e6e2ff] text-[#5c31f6] hover:bg-[#efedff]">
+                <a href="/elements/" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f7f6ff] border border-[#e6e2ff] text-[#5c31f6] hover:bg-[#efedff]">
                   {sign.element} Element
                 </a>
                 <a href="/modalities/" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f7f6ff] border border-[#e6e2ff] text-[#20174d] hover:border-[#5c31f6]">
                   {sign.modality}
                 </a>
-                <a href="/planet/" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f7f6ff] border border-[#e6e2ff] text-[#20174d] hover:border-[#5c31f6]">
+                <a href="/planets/" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f7f6ff] border border-[#e6e2ff] text-[#20174d] hover:border-[#5c31f6]">
                   Ruled by {sign.rulingPlanet}
                 </a>
               </div>
@@ -116,35 +141,56 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
 
           <!-- Pure CSS Radio Tabs (0 KB JS — zero CLS, full SSR visibility) -->
           <div class="horo-tabs-wrapper">
-            <input type="radio" name="horo-tab" id="horo-radio-about" class="horo-radio-input" />
             <input type="radio" name="horo-tab" id="horo-radio-yesterday" class="horo-radio-input" />
             <input type="radio" name="horo-tab" id="horo-radio-today" class="horo-radio-input" checked />
+            <input type="radio" name="horo-tab" id="horo-radio-weekly" class="horo-radio-input" />
+            <input type="radio" name="horo-tab" id="horo-radio-monthly" class="horo-radio-input" />
+            <input type="radio" name="horo-tab" id="horo-radio-about" class="horo-radio-input" />
             <input type="radio" name="horo-tab" id="horo-radio-compatibility" class="horo-radio-input" />
 
             <div
-              class="horo-tab-bar flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 sm:gap-2 border-b border-[#20174d]/10 mb-7 -mx-1 px-1"
+              class="horo-tab-bar flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 sm:gap-1.5 border-b border-[#20174d]/10 mb-7 -mx-1 px-1"
             >
               <label
-                for="horo-radio-about"
-                class="shrink-0 px-3.5 sm:px-4 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-base font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
-              >
-                About
-              </label>
-              <label
                 for="horo-radio-yesterday"
-                class="shrink-0 px-3.5 sm:px-4 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-base font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
               >
                 Yesterday
               </label>
               <label
                 for="horo-radio-today"
-                class="shrink-0 px-3.5 sm:px-4 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-base font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
               >
                 Today
               </label>
               <label
+                for="horo-radio-weekly"
+                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+              >
+                Weekly
+              </label>
+              <label
+                for="horo-radio-monthly"
+                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+              >
+                Monthly
+              </label>
+              <a
+                href={`/horoscope/2027/${sign.slug}/`}
+                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center gap-1 text-sm sm:text-[0.95rem] font-bold text-[#5c31f6] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors whitespace-nowrap"
+              >
+                2027 <span aria-hidden="true">↗</span>
+              </a>
+              <span class="h-4 w-px bg-[#20174d]/15 mx-1 shrink-0" aria-hidden="true"></span>
+              <label
+                for="horo-radio-about"
+                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+              >
+                About
+              </label>
+              <label
                 for="horo-radio-compatibility"
-                class="shrink-0 px-3.5 sm:px-4 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-base font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
               >
                 Compatibility
               </label>
@@ -294,7 +340,109 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
               </div>
             </div>
 
-            <!-- TAB PANEL 3: ABOUT SIGN -->
+            <!-- TAB PANEL 3: WEEKLY FORECAST -->
+            <div id="tab-panel-weekly" class="horo-tab-panel space-y-6">
+              <div class="surface-card p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#20174d]/8">
+                  <div>
+                    <span class="eyebrow-label block">
+                      {weeklyForecast ? `${weeklyForecast.status} Weekly Horoscope · ${weeklyRangeLabel}` : 'Weekly Horoscope'}
+                    </span>
+                    <h2 class="font-editorial text-2xl font-bold text-[#081a44] mt-0.5">
+                      {sign.name} Weekly Forecast
+                    </h2>
+                  </div>
+                  <a href="/astrology-calendar-2027/" class="text-xs font-bold px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white transition-colors">
+                    2027 Astro Calendar →
+                  </a>
+                </div>
+
+                {weeklyForecast ? (
+                  <>
+                    <p class="text-lg font-semibold text-[#20174d] leading-relaxed">
+                      {weeklyForecast.reading.headline}
+                    </p>
+                    <p class="text-[#51596b] text-base leading-[1.8]">
+                      {weeklyForecast.reading.overview[0]}
+                    </p>
+                    <p class="text-[#51596b] text-base leading-[1.8]">
+                      {weeklyForecast.reading.overview[1]}
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                      <div class="rounded-xl bg-[#fdf2f8]/70 border border-[#d83692]/15 p-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#d83692] mb-1.5">Weekly Love &amp; Bonds</h3>
+                        <p class="text-sm text-[#51596b] leading-relaxed">{weeklyForecast.reading.love}</p>
+                      </div>
+                      <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/15 p-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Weekly Career &amp; Focus</h3>
+                        <p class="text-sm text-[#51596b] leading-relaxed">{weeklyForecast.reading.career}</p>
+                      </div>
+                    </div>
+                    <div class="rounded-xl bg-[#20174d] text-white p-4 sm:p-5">
+                      <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1">Key Action This Week</span>
+                      <p class="text-sm sm:text-base text-slate-100 leading-relaxed">{weeklyForecast.reading.action}</p>
+                    </div>
+                  </>
+                ) : (
+                  <p class="text-sm text-[#51596b] leading-relaxed">
+                    This week's {sign.name} guidance updates every Monday UTC alongside live planetary transits. Check our <a href="/astrology-calendar-2027/" class="text-[#5c31f6] font-semibold hover:underline">2027 Astrology Calendar</a> or your full <a href={`/horoscope/2027/${sign.slug}/`} class="text-[#5c31f6] font-semibold hover:underline">{sign.name} 2027 Horoscope</a>.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <!-- TAB PANEL 4: MONTHLY FORECAST -->
+            <div id="tab-panel-monthly" class="horo-tab-panel space-y-6">
+              <div class="surface-card p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#20174d]/8">
+                  <div>
+                    <span class="eyebrow-label block">
+                      {monthlyForecast ? `${monthlyForecast.status} Monthly Horoscope · ${monthlyLabel}` : 'Monthly Horoscope'}
+                    </span>
+                    <h2 class="font-editorial text-2xl font-bold text-[#081a44] mt-0.5">
+                      {sign.name} {monthlyLabel} Horoscope
+                    </h2>
+                  </div>
+                  <a href={`/horoscope/2027/${sign.slug}/`} class="text-xs font-bold px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white transition-colors">
+                    Full 2027 Forecast →
+                  </a>
+                </div>
+
+                {monthlyForecast ? (
+                  <>
+                    <p class="text-lg font-semibold text-[#20174d] leading-relaxed">
+                      {monthlyForecast.reading.headline}
+                    </p>
+                    <p class="text-[#51596b] text-base leading-[1.8]">
+                      {monthlyForecast.reading.overview[0]}
+                    </p>
+                    <p class="text-[#51596b] text-base leading-[1.8]">
+                      {monthlyForecast.reading.overview[1]}
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                      <div class="rounded-xl bg-[#fdf2f8]/70 border border-[#d83692]/15 p-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#d83692] mb-1.5">Monthly Love &amp; Relationships</h3>
+                        <p class="text-sm text-[#51596b] leading-relaxed">{monthlyForecast.reading.love}</p>
+                      </div>
+                      <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/15 p-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Monthly Career &amp; Money</h3>
+                        <p class="text-sm text-[#51596b] leading-relaxed">{monthlyForecast.reading.career}</p>
+                      </div>
+                    </div>
+                    <div class="rounded-xl bg-[#20174d] text-white p-4 sm:p-5">
+                      <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1">Key Action for {monthlyLabel}</span>
+                      <p class="text-sm sm:text-base text-slate-100 leading-relaxed">{monthlyForecast.reading.action}</p>
+                    </div>
+                  </>
+                ) : (
+                  <p class="text-sm text-[#51596b] leading-relaxed">
+                    Monthly {sign.name} forecasts refresh on the first of each month (UTC). Explore the full <a href={`/horoscope/2027/${sign.slug}/`} class="text-[#5c31f6] font-semibold hover:underline">{sign.name} 2027 Horoscope</a> in the meantime.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <!-- TAB PANEL 5: ABOUT SIGN -->
             <div id="tab-panel-about" class="horo-tab-panel space-y-6">
               <div class="surface-card p-6 sm:p-8 space-y-6">
                 <div>
@@ -477,6 +625,17 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
                 );
               })}
             </div>
+          </div>
+
+          <div class="surface-card p-5 text-center bg-hero-lavender border-[#5c31f6]/20">
+            <span class="eyebrow-label block mb-1">Annual Outlook</span>
+            <h3 class="font-editorial text-lg font-bold text-[#081a44]">{sign.name} 2027 Horoscope</h3>
+            <p class="text-xs text-[#51596b] mt-1.5 leading-relaxed">
+              See how Mars retrograde, Jupiter’s shift into Virgo, and 2027’s five eclipses reshape your year quarter by quarter.
+            </p>
+            <a href={`/horoscope/2027/${sign.slug}/`} class="mt-4 inline-block btn-cta-gradient px-5 py-2.5 text-xs">
+              Read {sign.name} 2027 Forecast →
+            </a>
           </div>
 
           <div class="surface-card p-5 text-center">

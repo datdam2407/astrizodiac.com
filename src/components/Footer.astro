@@ -1,5 +1,46 @@
 ---
 const currentYear = new Date().getUTCFullYear();
+const columns = [
+  {
+    title: 'Horoscopes & Astrology',
+    links: [
+      ['Daily Horoscope', '/horoscope/'],
+      ['2027 Horoscope', '/horoscope/2027/'],
+      ['2027 Astro Calendar', '/astrology-calendar-2027/'],
+      ['12 Zodiac Signs', '/zodiac-sign/'],
+      ['Birth Chart & Chiron Calculator', '/chiron-calculator/'],
+      ['Astrology Basics', '/astrology-basics/'],
+      ['Astrology Guides', '/astrology-guides/'],
+      ['Birth Chart Guides', '/birth-chart/'],
+    ],
+  },
+  {
+    title: 'Tarot & Oracles',
+    links: [
+      ['Daily 3-Card Tarot', '/daily-tarot/'],
+      ['Yes / No Tarot', '/yes-no-tarot/'],
+      ['Tarot Birth Card Calculator', '/tarot-birth-card-calculator/'],
+      ['78 Tarot Meanings', '/tarot-card-meanings/'],
+      ['Tarot Cheat Sheet', '/tarot-cheat-sheet/'],
+      ['Magic 8 Ball Online', '/magic-8-ball/'],
+      ['Angel Numbers', '/angel-number/'],
+    ],
+  },
+  {
+    title: 'Self & Relationships',
+    links: [
+      ['12 Archetypes', '/12-archetypes/'],
+      ['Daily Archetypes', '/daily-archetypes/'],
+      ['Archetype Guide', '/archetype-guide/'],
+      ['Love Compatibility', '/love-compatibility/'],
+      ['Friendship Compatibility', '/friendship-compatibility/'],
+      ['Work Compatibility', '/work-compatibility/'],
+      ['Pet Compatibility', '/pet-compatibility/'],
+      ['Relationship Astrology', '/relationships/'],
+      ['Compatibility Guides', '/compatibility/'],
+    ],
+  },
+];
 ---
 
 <footer class="bg-[#0b1739] text-slate-200 mt-16 border-t border-white/10">
@@ -68,60 +109,33 @@ const currentYear = new Date().getUTCFullYear();
       </div>
 
       <!-- Focused Link Columns -->
-      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
-        <!-- Column 1: Astrology & Archetypes -->
-        <div>
-          <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#d4b3ff] mb-4">
-            Astrology &amp; Archetypes
-          </h2>
-          <ul class="space-y-3 text-sm text-slate-200">
-            <li><a href="/horoscope/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Daily Horoscopes</a></li>
-            <li><a href="/zodiac-sign/" class="hover:text-white hover:underline underline-offset-4 transition-colors">12 Zodiac Signs</a></li>
-            <li><a href="/12-archetypes/" class="hover:text-white hover:underline underline-offset-4 transition-colors">12 Archetypes</a></li>
-            <li><a href="/daily-archetypes/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Daily Archetypes</a></li>
-            <li><a href="/archetype-guide/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Archetype Guide</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 2: Tarot & Compatibility -->
-        <div>
-          <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#d4b3ff] mb-4">
-            Tarot &amp; Compatibility
-          </h2>
-          <ul class="space-y-3 text-sm text-slate-200">
-            <li><a href="/daily-tarot/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Daily 3-Card Tarot</a></li>
-            <li><a href="/yes-no-tarot/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Yes / No Tarot</a></li>
-            <li><a href="/tarot-birth-card-calculator/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Tarot Birth Cards</a></li>
-            <li><a href="/magic-8-ball/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Magic 8 Ball Online</a></li>
-            <li><a href="/tarot-card-meanings/" class="hover:text-white hover:underline underline-offset-4 transition-colors">78 Tarot Meanings</a></li>
-            <li><a href="/love-compatibility/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Love &amp; Work Match</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 3: Resources & Company -->
-        <div class="col-span-2 sm:col-span-1">
-          <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#d4b3ff] mb-4">
-            Resources
-          </h2>
-          <ul class="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-3 text-sm text-slate-200">
-            <li><a href="/astrology-guides/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Astrology Guides</a></li>
-            <li><a href="/birth-chart/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Birth Chart Guides</a></li>
-            <li><a href="/angel-number/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Angel Numbers</a></li>
-            <li><a href="/tarot-cheat-sheet/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Tarot Cheat Sheet</a></li>
-            <li><a href="/about/" class="hover:text-white hover:underline underline-offset-4 transition-colors">About Us</a></li>
-            <li><a href="/contact/" class="hover:text-white hover:underline underline-offset-4 transition-colors">Contact Us</a></li>
-          </ul>
-        </div>
+      <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-y-8 gap-x-4 sm:gap-x-8">
+        {columns.map(({ title, links }, index) => (
+          <div class:list={[index === columns.length - 1 && 'col-span-2 sm:col-span-1']}>
+            <h2 class="font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#d4b3ff] mb-4">
+              {title}
+            </h2>
+            <ul class:list={[
+              'grid gap-x-4 gap-y-3 text-sm text-slate-200',
+              index === columns.length - 1 && 'grid-cols-2 sm:grid-cols-1',
+            ]}>
+              {links.map(([label, href]) => (
+                <li><a href={href} class="hover:text-white hover:underline underline-offset-4 transition-colors">{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
 
     <!-- Bottom Legal Row -->
-    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
+    <div class="pt-7 flex flex-col xl:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
       <p class="text-center sm:text-left">
         © {currentYear} AstriZodiac.com · Crafted for self-discovery &amp; reflection.
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="/about/" class="text-slate-200 hover:text-white transition-colors">About Us</a>
         <a href="/contact/" class="text-slate-200 hover:text-white transition-colors">Contact</a>
         <a href="/privacy-policy/" class="text-slate-200 hover:text-white transition-colors">Privacy Policy</a>
         <a href="/terms-and-conditions/" class="text-slate-200 hover:text-white transition-colors">Terms</a>

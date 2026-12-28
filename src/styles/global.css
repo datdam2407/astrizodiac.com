@@ -226,6 +226,8 @@
   #horo-radio-about:checked ~ #tab-panel-about,
   #horo-radio-yesterday:checked ~ #tab-panel-yesterday,
   #horo-radio-today:checked ~ #tab-panel-today,
+  #horo-radio-weekly:checked ~ #tab-panel-weekly,
+  #horo-radio-monthly:checked ~ #tab-panel-monthly,
   #horo-radio-compatibility:checked ~ #tab-panel-compatibility {
     display: block;
   }
@@ -233,6 +235,8 @@
   #horo-radio-about:checked ~ .horo-tab-bar label[for="horo-radio-about"],
   #horo-radio-yesterday:checked ~ .horo-tab-bar label[for="horo-radio-yesterday"],
   #horo-radio-today:checked ~ .horo-tab-bar label[for="horo-radio-today"],
+  #horo-radio-weekly:checked ~ .horo-tab-bar label[for="horo-radio-weekly"],
+  #horo-radio-monthly:checked ~ .horo-tab-bar label[for="horo-radio-monthly"],
   #horo-radio-compatibility:checked ~ .horo-tab-bar label[for="horo-radio-compatibility"] {
     color: #5c31f6;
     font-weight: 700;
@@ -242,10 +246,445 @@
   #horo-radio-about:focus-visible ~ .horo-tab-bar label[for="horo-radio-about"],
   #horo-radio-yesterday:focus-visible ~ .horo-tab-bar label[for="horo-radio-yesterday"],
   #horo-radio-today:focus-visible ~ .horo-tab-bar label[for="horo-radio-today"],
+  #horo-radio-weekly:focus-visible ~ .horo-tab-bar label[for="horo-radio-weekly"],
+  #horo-radio-monthly:focus-visible ~ .horo-tab-bar label[for="horo-radio-monthly"],
   #horo-radio-compatibility:focus-visible ~ .horo-tab-bar label[for="horo-radio-compatibility"] {
     outline: 2px solid #5c31f6;
     outline-offset: -2px;
     border-radius: 6px 6px 0 0;
+  }
+
+  /* Chiron & Birth Chart Calculator native component styling */
+  .az-natal .natal-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(32, 23, 77, 0.16);
+    background-color: #ffffff;
+    color: #20174d;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .az-natal .natal-input:focus {
+    outline: none;
+    border-color: #5c31f6;
+    box-shadow: 0 0 0 3px rgba(92, 49, 246, 0.14);
+  }
+
+  .az-natal .natal-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(92, 49, 246, 0.28);
+    background-color: #ffffff;
+    color: #20174d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .az-natal .natal-action-btn:hover {
+    background-color: #5c31f6;
+    border-color: #5c31f6;
+    color: #ffffff;
+  }
+
+  .az-natal .natal-table th[scope="row"],
+  .az-natal .natal-table td {
+    padding: 0.62rem 0.75rem 0.62rem 0;
+    vertical-align: middle;
+  }
+
+  .az-natal .natal-table th[scope="row"] > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: #20174d;
+  }
+
+  .az-natal .natal-table th[scope="row"] svg {
+    width: 18px;
+    height: 18px;
+    color: #5c31f6;
+    flex-shrink: 0;
+  }
+
+  .az-natal .natal-table tr.natal-chiron-row {
+    background-color: #f4f1ff;
+  }
+
+  .az-natal .natal-table tr.natal-chiron-row th[scope="row"] {
+    padding-left: 0.5rem;
+    border-radius: 0.5rem 0 0 0.5rem;
+  }
+
+  .az-natal .natal-table tr.natal-chiron-row td:last-child {
+    padding-right: 0.5rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+
+  .az-natal .natal-table abbr {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    background-color: #ffe4e8;
+    color: #9f1239;
+    font-weight: 800;
+    font-size: 0.74rem;
+    text-decoration: none;
+  }
+
+  .az-natal .natal-compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+  }
+
+  .az-natal .natal-compact-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.38rem;
+    border-bottom: 1px solid rgba(32, 23, 77, 0.07);
+    color: #51596b;
+  }
+
+  .az-natal .natal-compact-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .az-natal .natal-compact-list b {
+    color: #20174d;
+    font-weight: 700;
+  }
+
+  /* 2027 Astrology Calendar native component styling */
+  .az-calendar .cal-zone {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 9999px;
+    background-color: #f3f2ff;
+    border: 1px solid rgba(32, 23, 77, 0.1);
+  }
+
+  .az-calendar .cal-zone label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #51596b;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .az-calendar .cal-zone label:has(input:checked) {
+    background-color: #5c31f6;
+    color: #ffffff;
+  }
+
+  .az-calendar .cal-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1rem;
+  }
+
+  .az-calendar .cal-months button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    padding: 0.4rem 0.82rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(32, 23, 77, 0.12);
+    background-color: #ffffff;
+    color: #20174d;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .az-calendar .cal-months button:hover {
+    border-color: rgba(92, 49, 246, 0.45);
+    color: #5c31f6;
+  }
+
+  .az-calendar .cal-months button[aria-pressed="true"] {
+    background-color: #5c31f6;
+    border-color: #5c31f6;
+    color: #ffffff;
+  }
+
+  .az-calendar .cal-text-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #5c31f6;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    padding: 0.25rem 0.4rem;
+    border-radius: 0.5rem;
+  }
+
+  .az-calendar .cal-text-action:hover {
+    background-color: #efedff;
+  }
+
+  .az-calendar .cal-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 9999px;
+    background: linear-gradient(63.09deg, #5c31f6 0%, #6169f6 50%, #bf8cfe 100%);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(92, 49, 246, 0.22);
+    transition: transform 160ms ease, filter 160ms ease;
+  }
+
+  .az-calendar .cal-download:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+
+  .az-calendar .cal-controls label[for="cal-group"],
+  .az-calendar .cal-controls label[for="cal-body"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #20174d;
+  }
+
+  .az-calendar .cal-controls select {
+    min-height: 42px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(32, 23, 77, 0.16);
+    background-color: #ffffff;
+    color: #20174d;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .az-calendar #cal-overview > div {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 11rem) 1fr;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid rgba(32, 23, 77, 0.07);
+  }
+
+  .az-calendar #cal-overview > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .az-calendar #cal-overview dt {
+    font-weight: 700;
+    color: #20174d;
+  }
+
+  .az-calendar #cal-overview dd {
+    color: #51596b;
+  }
+
+  .az-calendar details.cal-month {
+    border-top: 1px solid rgba(32, 23, 77, 0.08);
+  }
+
+  .az-calendar details.cal-month > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.25rem;
+    background-color: #faf9ff;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #20174d;
+    cursor: pointer;
+  }
+
+  .az-calendar details.cal-month > summary span {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #5c31f6;
+    background-color: #efedff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+  }
+
+  .az-calendar details.cal-month table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .az-calendar details.cal-month thead th {
+    padding: 0.55rem 1.25rem;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b748a;
+    border-bottom: 1px solid rgba(32, 23, 77, 0.08);
+  }
+
+  .az-calendar details.cal-month tbody tr {
+    border-bottom: 1px solid rgba(32, 23, 77, 0.06);
+  }
+
+  .az-calendar details.cal-month tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .az-calendar details.cal-month tbody td {
+    padding: 0.75rem 1.25rem;
+    vertical-align: top;
+  }
+
+  .az-calendar details.cal-month tbody td:first-child {
+    width: 9.25rem;
+    white-space: nowrap;
+  }
+
+  .az-calendar details.cal-month time {
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .az-calendar details.cal-month time b {
+    color: #20174d;
+    font-weight: 700;
+  }
+
+  .az-calendar details.cal-month time span {
+    font-size: 0.76rem;
+    color: #6b748a;
+  }
+
+  .az-calendar details.cal-month td:nth-child(2) > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .az-calendar details.cal-month td:nth-child(2) strong {
+    color: #20174d;
+    font-weight: 700;
+  }
+
+  .az-calendar details.cal-month td:nth-child(2) span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5c31f6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .az-calendar details.cal-month tr[data-type="eclipse"] {
+    background-color: #f6f3ff;
+  }
+
+  .az-calendar details.cal-month tr[data-type="station"][data-motion="retrograde"] td:nth-child(2) strong {
+    color: #9f1239;
+  }
+
+  .az-calendar #planet-motion table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .az-calendar #planet-motion thead th {
+    padding: 0.45rem 0.5rem 0.45rem 0;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b748a;
+    border-bottom: 1px solid rgba(32, 23, 77, 0.1);
+  }
+
+  .az-calendar #planet-motion tbody tr {
+    border-bottom: 1px solid rgba(32, 23, 77, 0.07);
+  }
+
+  .az-calendar #planet-motion tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .az-calendar #planet-motion th[scope="row"],
+  .az-calendar #planet-motion td {
+    padding: 0.55rem 0.5rem 0.55rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .az-calendar #planet-motion th[scope="row"] {
+    font-weight: 700;
+    color: #20174d;
+  }
+
+  .az-calendar #planet-motion td[data-retrograde="yes"] {
+    color: #9f1239;
+    font-weight: 700;
+  }
+
+  .az-calendar #planet-motion td[data-retrograde="no"] {
+    color: #166534;
+    font-weight: 600;
+  }
+
+  @media (max-width: 639px) {
+    .az-calendar #cal-overview > div {
+      grid-template-columns: 1fr;
+    }
+    .az-calendar details.cal-month tbody td:first-child {
+      width: auto;
+      padding-right: 0.6rem;
+    }
+    .az-calendar details.cal-month tbody td,
+    .az-calendar details.cal-month thead th,
+    .az-calendar details.cal-month > summary {
+      padding-left: 0.9rem;
+      padding-right: 0.9rem;
+    }
   }
 }
 

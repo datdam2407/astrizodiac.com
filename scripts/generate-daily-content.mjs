@@ -8,6 +8,7 @@
  *   and emits a GitHub Actions `::warning::` annotation so you are notified without downtime.
  * - Call 1: Generates all 12 Daily Horoscopes for todayUtc.
  * - Call 2: Generates all 12 Daily Archetypes for todayUtc.
+ * - On Mondays and month starts only, independently generate missing weekly/monthly forecasts.
  * - Shifts previous `today` -> `yesterday` when entering a new UTC day.
  * - Validates strictly before writing; falls back gracefully on error/missing key so `npm run build` never fails.
  * - NEVER logs or embeds secrets in URLs. Uses `x-goog-api-key` HTTP header.
@@ -15,6 +16,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { getUtcDateParts } from '../src/utils/dateUtc.ts';
+import { getHoroscopePeriods, isPeriodReading } from '../src/utils/horoscopePeriods.ts';
 
 const DATA_PATH = path.resolve('src/data/daily-live.json');
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
@@ -73,22 +76,24 @@ function loadDotEnvIfPresent() {
   }
 }
 
-function getTodayUtcKey() {
-  const now = new Date();
-  const y = now.getUTCFullYear();
-  const m = String(now.getUTCMonth() + 1).padStart(2, '0');
-  const d = String(now.getUTCDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-
-function formatUtcReadable(dateKey) {
-  const dt = new Date(`${dateKey}T00:00:00Z`);
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(dt);
+// A week may straddle two year files, only one of which has been published.
+function getSkyEvents({ startUtc, endUtc }) {
+  const events = [];
+  for (const year of new Set([startUtc.slice(0, 4), endUtc.slice(0, 4)])) {
+    const file = path.resolve(`src/data/astro-calendar-${year}.json`);
+    if (!fs.existsSync(file)) continue;
+    const calendar = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!Array.isArray(calendar)) throw new Error(`Invalid calendar for ${year}`);
+    for (const event of calendar) {
+      if (typeof event?.utc !== 'string' || typeof event.title !== 'string' || !event.title.trim()) continue;
+      const instant = new Date(event.utc);
+      if (Number.isNaN(instant.getTime())) continue;
+      const utc = instant.toISOString();
+      if (utc.slice(0, 10) < startUtc || utc.slice(0, 10) > endUtc) continue;
+      events.push({ utc, title: event.title, position: event.position });
+    }
+  }
+  return events.sort((a, b) => a.utc.localeCompare(b.utc));
 }
 
 function cleanTrailingDots(str) {
@@ -117,18 +122,10 @@ function readExistingStore() {
       yesterday: null,
     };
   }
-  try {
-    return JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
-  } catch {
-    return {
-      dateUtc: '',
-      yesterdayDateUtc: '',
-      source: 'fallback',
-      generatedAt: '',
-      today: null,
-      yesterday: null,
-    };
-  }
+  // Never replace a damaged store with a partial, newly generated payload.
+  const store = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
+  if (!store || typeof store !== 'object' || Array.isArray(store)) throw new Error('Invalid daily-live.json');
+  return store;
 }
 
 function getGenerateEndpoint(modelName) {
@@ -470,24 +467,61 @@ function validateAndNormalizeArchetypes(raw) {
   return map;
 }
 
-async function main() {
-  loadDotEnvIfPresent();
-
-  const todayUtc = getTodayUtcKey();
-  const readableDate = formatUtcReadable(todayUtc);
-  const existing = readExistingStore();
-
-  if (!FORCE && existing.dateUtc === todayUtc && existing.source === GEMINI_MODEL) {
-    console.log(`[DailyGen] Already up to date for ${todayUtc} (${GEMINI_MODEL}). Skipping API calls.`);
-    return;
+async function generatePeriod(client, cadence, period) {
+  const monthly = cadence === 'monthly';
+  const events = getSkyEvents(period);
+  const prompt = [
+    `Write original ${cadence} horoscopes in US English for AstriZodiac, ${period.startUtc} through ${period.endUtc} inclusive (UTC).`,
+    `Give each of these signs exactly one distinct reading: ${ZODIAC_SLUGS.join(', ')}. Use the sign's ruler or a whole-sign house to explain the theme.`,
+    `Verified sky events (UTC): ${JSON.stringify(events)}`,
+    events.length
+      ? 'Use one or two supplied events with their exact UTC dates per reading. Do not invent other transits, positions or dates.'
+      : 'No events are available. Base the reading on the sign alone. Do not claim any transits, positions or moon phases.',
+    `Each sign needs a short headline, two overview paragraphs totaling ${monthly ? '110–145' : '75–95'} words moving from early to late ${monthly ? 'month' : 'week'},`,
+    'love and career paragraphs (25–35 words each) with concrete examples, and one achievable action. No clichés or repeated templates.',
+    'Write warm, practical reflections, not certainties, medical, legal or investment advice. Plain text only, strictly JSON matching the schema.',
+  ].join('\n');
+  const fields = {
+    slug: { type: 'STRING', enum: ZODIAC_SLUGS },
+    headline: { type: 'STRING' },
+    overview: { type: 'ARRAY', items: { type: 'STRING' }, minItems: 2, maxItems: 2 },
+    love: { type: 'STRING' },
+    career: { type: 'STRING' },
+    action: { type: 'STRING' },
+  };
+  const responseSchema = {
+    type: 'OBJECT',
+    required: ['items'],
+    properties: {
+      items: {
+        type: 'ARRAY', minItems: ZODIAC_SLUGS.length, maxItems: ZODIAC_SLUGS.length,
+        items: { type: 'OBJECT', required: Object.keys(fields), properties: fields },
+      },
+    },
+  };
+  const { parsed, usedModel } = await callGeminiStructured({ ...client, prompt, responseSchema, label: `${cadence} horoscopes` });
+  if (!Array.isArray(parsed?.items) || parsed.items.length !== ZODIAC_SLUGS.length) {
+    throw new Error(`Expected exactly 12 ${cadence} readings`);
   }
-
-  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
-  if (!apiKey) {
-    console.warn(`[DailyGen] GEMINI_API_KEY is not set. Keeping existing src/data/daily-live.json and falling back cleanly.`);
-    return;
+  const horoscopes = {};
+  const headlines = new Set();
+  for (const item of parsed.items) {
+    const slug = item?.slug;
+    if (!ZODIAC_SLUGS.includes(slug) || horoscopes[slug] || !isPeriodReading(item)) {
+      throw new Error(`Invalid, duplicate or incomplete ${cadence} reading for ${slug}`);
+    }
+    const { headline, overview, love, career, action } = item;
+    const text = [headline, ...overview, love, career, action].join(' ');
+    if (countWords(text) < (monthly ? 135 : 105) || hasStrayPunctuation(text) || headlines.has(headline.trim())) {
+      throw new Error(`Short, malformed or repetitive ${cadence} reading for ${slug}`);
+    }
+    headlines.add(headline.trim());
+    horoscopes[slug] = { headline, overview, love, career, action };
   }
+  return { ...period, source: usedModel, generatedAt: new Date().toISOString(), horoscopes };
+}
 
+async function generateDaily({ apiKey, preferredModel }, existing, { todayUtc, formattedToday: readableDate }) {
   console.log(`[DailyGen] Generating fresh daily horoscopes & archetypes for ${todayUtc} (${readableDate})...`);
 
   const horoscopePrompt = [
@@ -522,57 +556,74 @@ async function main() {
     `Frame all copy strictly as self-reflection and personal growth (not clinical therapy or medical diagnosis). Return strictly JSON matching the schema.`,
   ].join('\n');
 
-  const preferredModel = (process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL).trim();
-  console.log(`[DailyGen] Preferred model: ${preferredModel}`);
-
-  try {
-    const horoscopeRes = await callGeminiStructured({
-      apiKey,
-      preferredModel,
-      prompt: horoscopePrompt,
-      responseSchema: buildHoroscopeSchema(),
-      label: 'Horoscopes',
-    });
-    const archetypeRes = await callGeminiStructured({
-      apiKey,
-      preferredModel,
-      prompt: archetypePrompt,
-      responseSchema: buildArchetypeSchema(),
-      label: 'Archetypes',
-    });
-
-    const horoscopes = validateAndNormalizeHoroscopes(horoscopeRes.parsed);
-    const archetypes = validateAndNormalizeArchetypes(archetypeRes.parsed);
-    const activeModel = archetypeRes.usedModel || horoscopeRes.usedModel || preferredModel;
-
-    const shouldShift =
-      existing.dateUtc &&
-      existing.dateUtc !== todayUtc &&
-      existing.today &&
-      existing.today.horoscopes &&
-      existing.today.archetypes;
-
-    const nextStore = {
-      dateUtc: todayUtc,
-      yesterdayDateUtc: shouldShift ? existing.dateUtc : existing.yesterdayDateUtc || '',
-      source: activeModel,
-      generatedAt: new Date().toISOString(),
-      today: { horoscopes, archetypes },
-      yesterday: shouldShift ? existing.today : existing.yesterday || null,
-    };
-
-    fs.mkdirSync(path.dirname(DATA_PATH), { recursive: true });
-    fs.writeFileSync(DATA_PATH, JSON.stringify(nextStore, null, 2) + '\n', 'utf8');
-    console.log(
-      `[DailyGen] ✓ Wrote 12 horoscopes + 12 archetypes for ${todayUtc} via model "${activeModel}" to src/data/daily-live.json (shifted yesterday: ${shouldShift ? existing.dateUtc : 'none'}).`
-    );
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    console.warn(`::warning title=DailyGen Fallback Active::Gemini generation failed (${msg.slice(0, 220)}). Preserved existing daily-live.json.`);
-    console.warn(`[DailyGen] Generation failed; preserving existing src/data/daily-live.json for safe fallback build. Reason: ${msg}`);
-    // Exit 0 intentionally so `npm run build` never breaks on transient Gemini errors
-    process.exit(0);
-  }
+  const horoscopeRes = await callGeminiStructured({
+    apiKey, preferredModel, prompt: horoscopePrompt, responseSchema: buildHoroscopeSchema(), label: 'Horoscopes',
+  });
+  const horoscopes = validateAndNormalizeHoroscopes(horoscopeRes.parsed);
+  const archetypeRes = await callGeminiStructured({
+    apiKey, preferredModel, prompt: archetypePrompt, responseSchema: buildArchetypeSchema(), label: 'Archetypes',
+  });
+  const archetypes = validateAndNormalizeArchetypes(archetypeRes.parsed);
+  const shouldShift = existing.dateUtc && existing.dateUtc !== todayUtc &&
+    existing.today?.horoscopes && existing.today?.archetypes;
+  return {
+    dateUtc: todayUtc,
+    yesterdayDateUtc: shouldShift ? existing.dateUtc : existing.yesterdayDateUtc || '',
+    source: archetypeRes.usedModel || horoscopeRes.usedModel || preferredModel,
+    generatedAt: new Date().toISOString(),
+    today: { horoscopes, archetypes },
+    yesterday: shouldShift ? existing.today : existing.yesterday || null,
+  };
 }
 
-main();
+async function main() {
+  loadDotEnvIfPresent();
+  const utc = getUtcDateParts();
+  const periods = getHoroscopePeriods(utc.todayDateObj);
+  const existing = readExistingStore();
+  const due = [];
+  // --force applies only to the daily pair. A repeat dispatch may still need a
+  // missing Monday or first-of-month batch even if today's content succeeded.
+  if (FORCE || existing.dateUtc !== utc.todayUtc || !existing.today?.horoscopes || !existing.today?.archetypes) {
+    due.push('daily');
+  }
+  if (periods.weekly.startUtc === utc.todayUtc && existing.weekly?.weekId !== periods.weekly.weekId) due.push('weekly');
+  if (periods.monthly.startUtc === utc.todayUtc && existing.monthly?.monthId !== periods.monthly.monthId) due.push('monthly');
+  if (!due.length) {
+    console.log(`[DailyGen] Already up to date for ${utc.todayUtc}. Skipping API calls.`);
+    return;
+  }
+
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey) {
+    console.warn('[DailyGen] GEMINI_API_KEY is not set. Preserved existing daily-live.json.');
+    return;
+  }
+  const client = { apiKey, preferredModel: (process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL).trim() };
+  const nextStore = { ...existing };
+  const completed = [];
+  for (const cadence of due) {
+    try {
+      if (cadence === 'daily') Object.assign(nextStore, await generateDaily(client, existing, utc));
+      else nextStore[cadence] = await generatePeriod(client, cadence, periods[cadence]);
+      completed.push(cadence);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn(`::warning title=DailyGen Fallback Active::Preserving previous ${cadence} data: ${msg.slice(0, 220)}`);
+    }
+  }
+  if (!completed.length) return;
+
+  fs.mkdirSync(path.dirname(DATA_PATH), { recursive: true });
+  const temporary = `${DATA_PATH}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(temporary, JSON.stringify(nextStore, null, 2) + '\n', 'utf8');
+    fs.renameSync(temporary, DATA_PATH);
+  } finally {
+    fs.rmSync(temporary, { force: true });
+  }
+  console.log(`[DailyGen] Updated ${completed.join(', ')} for ${utc.todayUtc}.`);
+}
+
+// Exit successfully so a transient generator error cannot prevent an offline build.
+await main().catch((err) => console.warn(`::warning title=DailyGen Fallback Active::Preserved daily-live.json: ${err.message}`));

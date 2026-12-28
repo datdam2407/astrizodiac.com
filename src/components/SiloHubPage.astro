@@ -11,6 +11,14 @@ export interface Props {
 const { silo } = Astro.props;
 const meta = SILO_META[silo];
 const entries = await getPublishedSiloEntries(silo);
+const earliestDate = entries
+  .map((e) => e.data.pubDate.toISOString().slice(0, 10))
+  .sort()
+  .at(0) ?? '2026-01-15';
+const latestDate = entries
+  .map((e) => (e.data.updatedDate ?? e.data.pubDate).toISOString().slice(0, 10))
+  .sort()
+  .at(-1) ?? earliestDate;
 const peerSilos = (Object.keys(SILO_META) as SiloKey[])
   .filter((k) => k !== silo)
   .map((k) => SILO_META[k]);
@@ -20,10 +28,10 @@ const peerSilos = (Object.keys(SILO_META) as SiloKey[])
   title={meta.title}
   description={meta.description}
   canonicalPath={meta.path}
-  modifiedDate="2026-12-21"
+  modifiedDate={latestDate}
   ogType="article"
   schemaType="Article"
-  publishedDate="2026-01-15"
+  publishedDate={earliestDate}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: meta.name, path: meta.path },
@@ -38,7 +46,7 @@ const peerSilos = (Object.keys(SILO_META) as SiloKey[])
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         {meta.intro}
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge publishedDate={earliestDate} modifiedDate={latestDate} />
     </div>
   </section>
 

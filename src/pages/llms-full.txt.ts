@@ -16,10 +16,12 @@ export const GET: APIRoute = () => {
     `Description: ${SEO_CONFIG.brandDescription}`,
     '',
     '---',
+    '## Astrology Tools & Guides',
+    `- Astrology Basics (For Beginners): ${base}/astrology-basics/\n- Birth Chart & Chiron Calculator: ${base}/chiron-calculator/\n- 2027 Astro Calendar: ${base}/astrology-calendar-2027/\n- 2027 Horoscope (All 12 Signs): ${base}/horoscope/2027/`,
     '## 12 Zodiac Signs Quick Reference',
     ...zodiacSigns.map(
       (s) =>
-        `### ${s.name} (${s.dateRange})\n- URL: ${base}/zodiac-sign/${s.slug}/\n- Daily Horoscope: ${base}/horoscope/${s.slug}/\n- Element: ${s.element} | Modality: ${s.modality} | Ruling Planet: ${s.rulingPlanet} | House: ${s.house}\n- Strengths: ${s.strengths.join(', ')}\n- Best Matches: ${s.compatibleSigns.join(', ')}\n- Summary: ${s.summary}`
+        `### ${s.name} (${s.dateRange})\n- URL: ${base}/zodiac-sign/${s.slug}/\n- Daily Horoscope: ${base}/horoscope/${s.slug}/\n- 2027 Horoscope: ${base}/horoscope/2027/${s.slug}/\n- Element: ${s.element} | Modality: ${s.modality} | Ruling Planet: ${s.rulingPlanet} | House: ${s.house}\n- Strengths: ${s.strengths.join(', ')}\n- Best Matches: ${s.compatibleSigns.join(', ')}\n- Summary: ${s.summary}`
     ),
     '',
     '---',

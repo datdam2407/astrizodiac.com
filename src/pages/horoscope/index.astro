@@ -4,7 +4,7 @@ import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
-import { getDailyHoroscope } from '../../utils/dailyContent';
+import { getDailyHoroscope, getPeriodHoroscope } from '../../utils/dailyContent';
 import { getUtcDateParts } from '../../utils/dateUtc';
 
 const utcParts = getUtcDateParts();
@@ -12,12 +12,41 @@ const todayDate = utcParts.formattedToday;
 const signsWithDaily = zodiacSigns.map((sign) => ({
   ...sign,
   today: getDailyHoroscope(sign.slug, 'today', utcParts),
+  weekly: getPeriodHoroscope(sign.slug, 'weekly', utcParts),
+  monthly: getPeriodHoroscope(sign.slug, 'monthly', utcParts),
 }));
+
+const sampleWeekly = signsWithDaily[0].weekly;
+const sampleMonthly = signsWithDaily[0].monthly;
+
+function formatIsoShort(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+function formatMonthName(iso: string): string {
+  const [y, m] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+const weeklyRange = sampleWeekly
+  ? `${formatIsoShort(sampleWeekly.startUtc)} – ${formatIsoShort(sampleWeekly.endUtc)}`
+  : 'This Week';
+const monthlyName = sampleMonthly ? formatMonthName(sampleMonthly.startUtc) : 'This Month';
 ---
 
 <BaseLayout
-  title="Today's Daily Horoscope for All 12 Signs"
-  description="Read your Free Daily Horoscope for all 12 zodiac signs, updated today with love, career & mood insights—plus pull an instant Yes/No Tarot reading."
+  title="Daily, Weekly & Monthly Horoscope (12 Signs)"
+  description="Read your free Daily, Weekly, and Monthly Horoscope for all 12 zodiac signs—updated daily in UTC with love, career, mood insights, and 2027 forecasts."
   canonicalPath="/horoscope/"
   ogType="article"
   schemaType="Article"
@@ -30,13 +59,26 @@ const signsWithDaily = zodiacSigns.map((sign) => ({
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Daily Forecast · {todayDate}</span>
+      <span class="eyebrow-label block mb-2">
+        Updated <time datetime={utcParts.isoUtcMidnight}>{todayDate}</time> (UTC)
+      </span>
       <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
         Today's Daily Horoscope
       </h1>
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Choose your Sun or Rising sign below to explore today’s grounded astrological guidance for love, career, dating, and yesterday's archive.
+        Choose your Sun or Rising sign below to explore today’s grounded astrological guidance for love, career, and dating—plus Weekly, Monthly, and 2027 outlooks.
       </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-bold">
+        <a href="#weekly-monthly" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors">
+          Weekly &amp; Monthly Highlights ↓
+        </a>
+        <a href="/horoscope/2027/" class="px-4 py-2 rounded-full bg-[#5c31f6] text-white hover:bg-[#4b23db] transition-colors">
+          2027 Horoscope (All 12 Signs) →
+        </a>
+        <a href="/astrology-calendar-2027/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-[#5c31f6] hover:border-[#5c31f6] transition-colors">
+          2027 Astro Calendar
+        </a>
+      </div>
     </div>
   </section>
 
@@ -73,6 +115,62 @@ const signsWithDaily = zodiacSigns.map((sign) => ({
           </div>
         </a>
       ))}
+    </div>
+  </section>
+
+  <!-- Weekly & Monthly Overview Section (#weekly-monthly) -->
+  <section id="weekly-monthly" class="scroll-mt-24 bg-[#f9f8ff] border-y border-[#20174d]/8 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <span class="eyebrow-label block mb-1.5">Extended Cycles · Ephemeris-Aligned</span>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-[#20174d]">
+            Weekly &amp; Monthly Horoscopes
+          </h2>
+          <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+            Every sign page includes dedicated <strong>Weekly ({weeklyRange})</strong> and <strong>Monthly ({monthlyName})</strong> tabs anchored to live tropical sky events—refreshed every Monday and on the 1st of each month (UTC).
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="/astrology-calendar-2027/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors">
+            View 2027 Sky Calendar →
+          </a>
+          <a href="/horoscope/2027/" class="px-4 py-2 rounded-full bg-[#5c31f6] text-xs sm:text-sm font-bold text-white hover:bg-[#4b23db] transition-colors">
+            All 12 Signs for 2027 →
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {signsWithDaily.map((sign) => (
+          <div class="surface-card p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <a href={`/horoscope/${sign.slug}/`} class="inline-flex items-center gap-2 font-editorial text-lg font-bold text-[#20174d] hover:text-[#5c31f6]">
+                  <ZodiacIcon sign={sign.slug} colored={true} class="w-5 h-5" />
+                  {sign.name}
+                </a>
+                <a href={`/horoscope/2027/${sign.slug}/`} class="text-[0.7rem] font-bold px-2.5 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white transition-colors">
+                  2027 Outlook ↗
+                </a>
+              </div>
+              {sign.weekly && (
+                <p class="text-xs sm:text-sm text-[#51596b] leading-relaxed">
+                  <strong class="text-[#20174d]">This Week:</strong> {sign.weekly.reading.headline}
+                </p>
+              )}
+              {sign.monthly && (
+                <p class="text-xs sm:text-sm text-[#51596b] leading-relaxed mt-2">
+                  <strong class="text-[#20174d]">{monthlyName}:</strong> {sign.monthly.reading.headline}
+                </p>
+              )}
+            </div>
+            <a href={`/horoscope/${sign.slug}/`} class="text-xs font-bold text-[#5c31f6] hover:underline pt-2 border-t border-[#20174d]/8">
+              Open {sign.name} Weekly &amp; Monthly Tabs →
+            </a>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 

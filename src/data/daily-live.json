@@ -710,5 +710,263 @@
         ]
       }
     }
+  },
+  "weekly": {
+    "weekId": "2026-W53",
+    "startUtc": "2026-12-28",
+    "endUtc": "2027-01-03",
+    "source": "editorial-ephemeris-seed",
+    "generatedAt": "2026-12-28T00:00:00.000Z",
+    "horoscopes": {
+      "aries": {
+        "headline": "Clarify your 2027 career priorities before Jupiter opens your creative confidence.",
+        "overview": [
+          "As 2026 closes, Capricorn energy anchors your tenth house of career and public direction, culminating on January 1 when the Sun meets Mercury at 11° Capricorn. Use the opening days of the week to edit goals down to two measurable priorities rather than scattering momentum across ten promises.",
+          "By January 3, Jupiter in Leo forms an energizing trine to Chiron in your sign. Old self-doubt loosens when you let creative boldness and honest mentorship take center stage over perfectionism."
+        ],
+        "love": "Honest plans beat grand gestures this week. Talk openly about shared schedules and future milestones, then save room on Sunday for a playful, pressure-free date.",
+        "career": "The January 1 Sun–Mercury conjunction sharpens pitches, portfolios, and performance reviews. Write down your Q1 non-negotiables while executive focus is unusually clear.",
+        "action": "Draft a one-page Q1 roadmap on January 1 with one primary career outcome and two weekly habits."
+      },
+      "taurus": {
+        "headline": "Stretch your perspective early, then anchor peace at home by Sunday.",
+        "overview": [
+          "Your ninth house of study, travel, and big-picture strategy lights up around the January 1 Sun–Mercury conjunction in Capricorn. Conversations about education, publishing, or long-distance plans move from daydream to concrete timeline if you ask sharp practical questions.",
+          "On January 3, Jupiter in your fourth house trines Chiron in your twelfth, offering quiet emotional relief around family memories. A calm boundary at home restores more energy than over-explaining yourself."
+        ],
+        "love": "Shared curiosity sparks warmth between you and a partner. Explore a new neighborhood, book, or travel plan together instead of rehashing December logistics.",
+        "career": "Think beyond routine tasks: January 1 favors mapping certifications, international outreach, or editorial projects that raise your long-term authority.",
+        "action": "Choose one skill, course, or trip to commit to for 2027 and schedule its first milestone before January 3."
+      },
+      "gemini": {
+        "headline": "Untangle shared finances and let trusted allies mirror your next leap.",
+        "overview": [
+          "Your ruler Mercury meets the Sun in Capricorn on January 1 inside your eighth house of shared resources, budgets, and deeper commitments. Reviewing subscriptions, debts, or joint contracts now prevents quiet leaks from dragging into the new year.",
+          "On January 3, Jupiter in your communication sector trines Chiron in your community house. A candid conversation with a friend or peer group reframes an old insecurity into an actionable collaboration."
+        ],
+        "love": "Intimacy grows through transparency rather than mind-reading. Naming one financial or emotional expectation clearly invites surprisingly steady reassurance.",
+        "career": "Audit recurring expenses, freelance rates, or equity terms around January 1. Clarity over numbers strengthens your negotiating hand before January accelerates.",
+        "action": "Spend thirty minutes reviewing joint expenses or pricing tables and cancel one energy-draining obligation."
+      },
+      "cancer": {
+        "headline": "Reset partnership agreements cleanly and claim fair value for your work.",
+        "overview": [
+          "Capricorn sits directly across from your sign in your seventh house of partnerships, making the January 1 Sun–Mercury conjunction a pivotal moment for clear agreements. Whether in romance or business, spell out who owns what instead of relying on unspoken habits.",
+          "On January 3, Jupiter in your second house of income trines Chiron in your tenth house of vocation. Recognizing your real market worth heals an old hesitation around asking for visibility or fairer pay."
+        ],
+        "love": "Listen for what your partner is trying to build with you in 2027. A five-minute check-in on shared rhythms beats guessing how they feel.",
+        "career": "One-on-one client negotiations and co-founder alignments benefit from written summaries on January 1. Price your expertise with calm confidence.",
+        "action": "Send one clear follow-up message confirming timelines, roles, or boundaries with a key partner."
+      },
+      "leo": {
+        "headline": "Streamline daily routines so Jupiter in your sign has room to shine.",
+        "overview": [
+          "The January 1 Sun–Mercury conjunction lands in your sixth house of workflows, health rhythms, and everyday craft. Cutting two cluttered tasks from your weekly calendar creates the structure your big 2027 ambitions actually need to thrive.",
+          "By January 3, Jupiter in Leo forms a supportive trine to Chiron in Aries, activating your ninth house of meaning and reach. Sharing what you learned through past challenges inspires people far more than polished perfection."
+        ],
+        "love": "Small acts of daily reliability carry extra romance now. Cooking together, running an errand, or protecting shared downtime deepens trust.",
+        "career": "Refine your operating system before January ramps up: templates, calendars, and realistic deadlines will multiply your creative output all quarter.",
+        "action": "Simplify your morning workflow to three repeatable steps and test it from January 1 through January 3."
+      },
+      "virgo": {
+        "headline": "Turn a playful idea into a real plan while releasing behind-the-scenes worry.",
+        "overview": [
+          "Your ruler Mercury meets the Sun in fellow Earth sign Capricorn on January 1, spotlighting your fifth house of creativity, romance, and joyful self-expression. Treat a passion project with the same disciplined schedule you normally reserve for obligations.",
+          "On January 3, Jupiter in your twelfth house of rest trines Chiron in your eighth house of deep emotional renewal. Stepping back from over-analysis helps an old trust knot unwind on its own."
+        ],
+        "love": "Lighthearted honesty dissolves tension quickly. Plan something creative or nostalgic rather than treating date night like a problem-solving meeting.",
+        "career": "Pitch a fresh angle or prototype on January 1. Your eye for craft shines brightest when you protect uninterrupted studio time.",
+        "action": "Block two distraction-free hours this week exclusively for a creative project or personal joy."
+      },
+      "libra": {
+        "headline": "Reorganize your home base and welcome generous support from your circle.",
+        "overview": [
+          "Attention turns inward to your fourth house of home, roots, and emotional stability as the Sun and Mercury unite in Capricorn on January 1. Clearing one physical corner or settling a household plan restores instant mental spaciousness.",
+          "On January 3, Jupiter in your eleventh house of friendships and future networks trines Chiron in your partnership house. Trusted friends offer perspective that helps heal old people-pleasing patterns in one-on-one ties."
+        ],
+        "love": "Cozy conversations at home foster deeper honesty than crowded outings. Express what you need to feel emotionally grounded rather than smoothing over discomfort.",
+        "career": "Working behind the scenes on infrastructure—files, workspace ergonomics, or remote routines—sets you up to collaborate effortlessly later in January.",
+        "action": "Declutter one workspace surface or household bottleneck before January 2 and invite a friend to catch up."
+      },
+      "scorpio": {
+        "headline": "Sharpen your message early and let visible progress speak for itself.",
+        "overview": [
+          "Your third house of writing, agreements, and local connections catches fire on January 1 when the Sun aligns with Mercury in Capricorn. An email, outline, or direct conversation delivers uncommon clarity if you keep it concise and factual.",
+          "On January 3, Jupiter at the top of your chart in Leo trines Chiron in your sixth house of daily craft. Your professional stature rises when you let sustainable work habits replace quiet burnout."
+        ],
+        "love": "Curious questions unlock closeness faster than guarded silence. Share a thought you have been sitting on for weeks with warmth and brevity.",
+        "career": "Publishing, pitching, and tightening documentation pay immediate dividends. Leaders notice steady follow-through paired with crisp communication.",
+        "action": "Write and send one important message or proposal you postponed during December."
+      },
+      "sagittarius": {
+        "headline": "Ground your financial plan before Jupiter lifts your horizon on Sunday.",
+        "overview": [
+          "Capricorn governs your second house of income, values, and material security, and the January 1 Sun–Mercury conjunction brings practical clarity to cash flow and pricing. Setting a realistic monthly budget gives your spontaneity sturdier wings.",
+          "On January 3, your ruling planet Jupiter in fellow Fire sign Leo forms a liberating trine to Chiron in your fifth house of creativity and heart. Boldly sharing your voice—without waiting to feel fearless—reignites joy."
+        ],
+        "love": "Generosity feels best when paired with realism. Talk openly about shared spending or future adventures so enthusiasm stays aligned with reality.",
+        "career": "Review rates, savings goals, and tangible deliverables around January 1. Aligning your time with high-value work frees energy for visionary projects.",
+        "action": "Set up one automated savings transfer or clarify your core Q1 income target on January 1."
+      },
+      "capricorn": {
+        "headline": "Step into the new year with unmistakable clarity and quiet emotional courage.",
+        "overview": [
+          "The spotlight rests squarely on your first house of identity and personal direction as the Sun and Mercury meet in Capricorn at 11° on January 1. Your judgment is crisp, making this a prime moment to name what you are building—and what you are officially retiring.",
+          "On January 3, Jupiter in your eighth house of shared trust trines Chiron in your fourth house of roots. Accepting emotional or practical backing from people you trust softens an old habit of carrying everything solo."
+        ],
+        "love": "Lead with authenticity rather than armor. Letting someone close see what matters most to you invites loyalty and genuine tenderness.",
+        "career": "Personal branding, leadership announcements, and annual planning carry extra gravity this week. State your priorities plainly and watch others fall into step.",
+        "action": "Write a short personal manifesto for 2027 naming three things you will say yes to and three you will decline."
+      },
+      "aquarius": {
+        "headline": "Rest and edit behind the scenes before partnerships bring fresh warmth.",
+        "overview": [
+          "With Capricorn activating your twelfth house of reflection and closure, the January 1 Sun–Mercury conjunction works best in quiet focus. Journaling, tying up loose ends, and guarding sleep give you sharper insight than forcing social noise.",
+          "On January 3, Jupiter in your seventh house of relationships trines Chiron in your third house of voice. A candid heart-to-heart with a partner or close collaborator heals an old misunderstanding effortlessly."
+        ],
+        "love": "Gentle honesty outperforms detachment right now. Let a partner or close friend know where you need solitude and where you crave company.",
+        "career": "Wrap up background research and audit unfinished drafts before your solar season begins later in January. Quiet preparation yields smoother launches.",
+        "action": "Take one screen-free hour on January 1 to list lingering 2026 tasks and consciously close or delete them."
+      },
+      "pisces": {
+        "headline": "Align with the right allies and recognize the real worth of your craft.",
+        "overview": [
+          "The January 1 Sun–Mercury conjunction illuminates your eleventh house of community, audiences, and long-term visions. Reconnecting with mentors or mapping a collaborative goal turns abstract inspiration into a shared blueprint.",
+          "On January 3, your traditional ruler Jupiter in your sixth house of daily craft trines Chiron in your second house of self-worth. Practical pride in your daily skills quiets old money worries and builds durable confidence."
+        ],
+        "love": "Friendship forms the sweetest bridge in love this week. Group plans, shared causes, or honest laughter keep romantic bonds light and resilient.",
+        "career": "Network thoughtfully around January 1—one focused conversation with a peer can open a door you could not push open alone.",
+        "action": "Reach out to two collaborators or mentors whose work you respect and propose a concrete 2027 touchpoint."
+      }
+    }
+  },
+  "monthly": {
+    "monthId": "2027-01",
+    "startUtc": "2027-01-01",
+    "endUtc": "2027-01-31",
+    "source": "editorial-ephemeris-seed",
+    "generatedAt": "2026-12-28T00:00:00.000Z",
+    "horoscopes": {
+      "aries": {
+        "headline": "Recalibrate ambition under the Capricorn New Moon and pace your Mars retrograde rhythm.",
+        "overview": [
+          "January opens with high career traction: Chiron stations direct in your sign on January 6, followed immediately by the Capricorn New Moon on January 7 in your tenth house of public leadership. Seed bold professional goals early, knowing that your ruling planet Mars stations retrograde in Virgo on January 10 in your sixth house of work routines and wellness. Instead of pushing harder, use mid-month to debug schedules, hand off bottlenecks, and protect your stamina.",
+          "After the Sun enters Aquarius on January 20, attention shifts to community alliances and long-term reach. The Full Moon in fellow Fire sign Leo on January 22 ignites your fifth house of creativity and romance, while the January 25 Sun–Pluto conjunction in Aquarius urges you to back only networks that match your real future."
+        ],
+        "love": "Venus entering Sagittarius on January 7 sparks curiosity and travel-minded romance, while the January 22 Leo Full Moon brings a joyful turning point in dating or creative intimacy.",
+        "career": "Launch visible proposals around January 7, then shift into refinement mode once Mars turns retrograde on January 10. Quality systems will outperform raw hustle all month.",
+        "action": "Audit your daily workload after January 10 and cut or automate one repetitive task draining your energy."
+      },
+      "taurus": {
+        "headline": "Expand your worldview early, then claim bold authority as Aquarius season peaks.",
+        "overview": [
+          "The January 7 New Moon in fellow Earth sign Capricorn opens your ninth house of travel, study, and publishing—an ideal moment to commit to a course, book, or cross-border strategy. On January 10, Mars stations retrograde in Virgo inside your fifth house of creative projects and romance, inviting you to revisit an unfinished passion or refine how you spend leisure energy rather than rushing outcomes.",
+          "When the Sun enters Aquarius on January 20 and meets Pluto on January 25 at the top of your chart, career reinvention takes center stage. The Leo Full Moon on January 22 illuminates your fourth house of home and family, asking you to balance rising public visibility with genuine sanctuary."
+        ],
+        "love": "With your ruler Venus entering Sagittarius on January 7, deeper emotional honesty feels refreshing. Mars retrograde from January 10 rewards slow, attentive romance over impulsive drama.",
+        "career": "January 20–25 carries powerful leadership momentum in your tenth house. Step forward with clear standards and decline commitments that undervalue your steady craft.",
+        "action": "Pair one career visibility milestone near January 25 with a deliberate home-rest ritual around the January 22 Full Moon."
+      },
+      "gemini": {
+        "headline": "Rework home and financial foundations before bold ideas catch wind late in the month.",
+        "overview": [
+          "January begins deep inside your eighth house of shared finances, contracts, and emotional trust, peaking with the January 7 Capricorn New Moon. Set transparent terms around budgets, loans, or joint ventures early. On January 10, Mars stations retrograde in your fourth house of home and family, encouraging patient home repairs, boundary tweaks, or family conversations rather than forcing rushed relocations.",
+          "Your ruler Mercury enters fellow Air sign Aquarius on January 13, followed by the Sun on January 20 and a potent Sun–Pluto conjunction on January 25 in your ninth house of big ideas. The January 22 Leo Full Moon highlights your third house of voice, making late January golden for writing, speaking, and publishing."
+        ],
+        "love": "Venus enters your partnership house in Sagittarius on January 7, warming one-on-one bonds with humor and honesty. Give domestic tensions extra grace after Mars turns retrograde on January 10.",
+        "career": "Finalize financial agreements around January 7, then lean into teaching, media, or long-range strategy after January 13 as Aquarius air clears mental fog.",
+        "action": "Publish, pitch, or finalize one cornerstone piece of writing or presentation around the January 22 Full Moon."
+      },
+      "cancer": {
+        "headline": "Renew key partnerships early and reclaim financial clarity under the Leo Full Moon.",
+        "overview": [
+          "Partnerships dominate early January as the Capricorn New Moon on January 7 resets your seventh house of committed relationships and client alliances. Make explicit, mutual agreements while goodwill is high. On January 10, Mars stations retrograde in Virgo inside your third house of communication and short trips—double-check contracts, pace your inbox, and revisit conversations that deserve more nuance.",
+          "When the Sun enters Aquarius on January 20 and meets Pluto on January 25 in your eighth house, shared resources and deeper trust undergo honest transformation. Right in between, the January 22 Leo Full Moon lights up your second house of income and self-worth, showing clearly which efforts truly pay off."
+        ],
+        "love": "The January 7 New Moon favors fresh vows, clearer expectations, or meeting someone grounded. Mid-month invites slower, kinder listening whenever words get tangled.",
+        "career": "Venus moving into Sagittarius on January 7 smoothes daily workplace flow, while the January 22 Full Moon spotlighting earnings helps you renegotiate scope or raise rates.",
+        "action": "Review recurring contracts and pricing around January 22, keeping only arrangements that honor your time."
+      },
+      "leo": {
+        "headline": "Upgrade daily systems and money habits ahead of your radiant Leo Full Moon.",
+        "overview": [
+          "Practical momentum arrives with the January 7 Capricorn New Moon in your sixth house of daily workflow, craft, and physical stamina—an ideal reset for schedules and wellness habits. Three days later on January 10, Mars stations retrograde in Virgo inside your second house of income and spending, prompting a smart audit of pricing, budgets, and where your effort delivers genuine return before Mars backs into Leo next month.",
+          "Aquarius season begins on January 20 in your partnership house, followed immediately by the luminous Full Moon in your own sign on January 22. Expect a clear personal culmination around identity and creative visibility, reinforced on January 25 when the Sun meets Pluto to deepen your most important alliances."
+        ],
+        "love": "Venus enters fellow Fire sign Sagittarius on January 7, turning up romance and playfulness. Around January 22–25, honest power-sharing transforms a close partnership for the better.",
+        "career": "Tighten systems on January 7 and inspect cash flow carefully after January 10. Use the January 22 Leo Full Moon to showcase completed work with unmistakable confidence.",
+        "action": "Track every business or personal expense for two weeks after January 10 and trim one low-return commitment."
+      },
+      "virgo": {
+        "headline": "Pace yourself through Mars retrograde in Virgo and honor quiet restoration.",
+        "overview": [
+          "Early January opens brightly as the Capricorn New Moon on January 7 activates your fifth house of creativity, joy, and romance, while Venus enters Sagittarius to warm your home life. The month’s signature turning point arrives on January 10 when Mars stations retrograde at 10°25′ Virgo—right inside your first house of energy and initiative. Rather than sprinting into brand-new battles, treat mid-January onward as a strategic pit stop to refine plans and protect your nervous system.",
+          "Once your ruler Mercury (January 13) and the Sun (January 20) enter Aquarius in your sixth house, smarter workflows emerge, culminating in the Sun–Pluto conjunction on January 25. Meanwhile, the January 22 Leo Full Moon illuminates your twelfth house of rest, making downtime non-negotiable."
+        ],
+        "love": "Creative warmth peaks around January 7, while Mars retrograde invites you to express frustration directly instead of bottling irritation into polite silence.",
+        "career": "Redesign workflows and focus on editing, auditing, and strengthening flagship projects rather than overcommitting to rushed launches after January 10.",
+        "action": "Build an extra 20% buffer into your January schedule starting January 10 and guard a full rest day near January 22."
+      },
+      "libra": {
+        "headline": "Fortify home foundations early, then watch creative passion surge in Aquarius season.",
+        "overview": [
+          "The January 7 Capricorn New Moon anchors your fourth house of home, family, and emotional roots—perfect for organizing your living space or setting calm family boundaries. On January 10, Mars stations retrograde in your twelfth house of rest and subconscious patterns, reminding you that hidden exhaustion or unresolved resentments need quiet processing rather than forced productivity.",
+          "As your fellow Air sign Aquarius welcomes Mercury (January 13) and the Sun (January 20), your fifth house of romance, artistry, and self-expression awakens, intensifying at the January 25 Sun–Pluto conjunction. The January 22 Leo Full Moon shines in your eleventh house of community, celebrating a collaborative win or meaningful friendship milestone."
+        ],
+        "love": "Your ruler Venus enters lively Sagittarius on January 7, brightening banter and dates. Late January brings magnetic romantic intensity as the Sun meets Pluto in your pleasure sector.",
+        "career": "Quiet behind-the-scenes prep early in the month sets up standout creative leadership after January 20. Lean on allies around January 22 to amplify your work.",
+        "action": "Clear one lingering home project around January 7 so late January stays open for creative play and community."
+      },
+      "scorpio": {
+        "headline": "Sharpen agreements early and rebuild home power as Aquarius season deepens.",
+        "overview": [
+          "Clear communication sets the tone as the January 7 Capricorn New Moon revitalizes your third house of writing, negotiations, and everyday logistics, while Venus entering Sagittarius boosts financial resourcefulness. On January 10, your traditional ruler Mars stations retrograde in Virgo inside your eleventh house of teams, audiences, and long-range goals—ideal for revising group roles and revisiting dormant network leads.",
+          "Mid-to-late January turns profound: the Sun enters Aquarius on January 20 and joins your modern ruler Pluto on January 25 at the base of your chart, reshaping home life and inner security. Right before that, the January 22 Leo Full Moon illuminates your tenth house of career, bringing public recognition for persistent effort."
+        ],
+        "love": "Direct, reassuring words work wonders around January 7. Late-month conversations at home ask for emotional honesty rather than testing each other from a distance.",
+        "career": "Expect a career milestone or clear public decision near the January 22 Leo Full Moon. Re-evaluate team dynamics patiently once Mars turns retrograde on January 10.",
+        "action": "Prepare your key achievement or proposal for visibility around January 22, backed by crisp written numbers."
+      },
+      "sagittarius": {
+        "headline": "Welcome Venus in your sign, steady your income, and rethink long-term career pace.",
+        "overview": [
+          "Personal charm and optimism get an immediate lift on January 7 when Venus enters Sagittarius on the very same day the Capricorn New Moon activates your second house of earnings, pricing, and practical security. Pair fresh confidence with concrete financial habits. On January 10, Mars stations retrograde in Virgo at the top of your chart in your tenth house of career, asking you to refine leadership strategy rather than charging impatiently at obstacles.",
+          "After the Sun enters Aquarius on January 20 and meets Pluto on January 25 in your third house, your ideas carry persuasive punch. The Leo Full Moon on January 22 illuminates your ninth house of travel, study, and publishing, rewarding bold perspective."
+        ],
+        "love": "With Venus gracing your sign from January 7, affection flows naturally—just back up playful warmth with steady follow-through.",
+        "career": "Use the January 7 New Moon to reset income targets, then treat Mars retrograde after January 10 as a valuable review of executive direction and unfinished projects.",
+        "action": "Lock in a realistic 2027 budget around January 7 and pitch one big-picture writing, speaking, or travel plan near January 22."
+      },
+      "capricorn": {
+        "headline": "Launch your personal New Year on January 7 and transform how you value your resources.",
+        "overview": [
+          "January belongs to your fresh start: the Capricorn New Moon on January 7 at 17°18′ lands directly in your first house, empowering clean decisions around identity, health, and flagship goals. On January 10, Mars stations retrograde in fellow Earth sign Virgo inside your ninth house of travel, higher learning, and legal/publishing matters—expect schedules to shift and give long-distance or academic plans extra review time.",
+          "As Mercury (January 13) and the Sun (January 20) enter Aquarius, attention moves into your second house of income and assets, peaking with the January 25 Sun–Pluto conjunction. The January 22 Leo Full Moon highlights your eighth house of shared finances, helping you close a debt, settle a split, or deepen mutual trust."
+        ],
+        "love": "Venus entering your twelfth house on January 7 favors tender, private closeness. Around January 22, honest talk about emotional vulnerability strengthens real intimacy.",
+        "career": "Set your personal flag in the ground on January 7, then audit pricing, revenue streams, and financial leverage around January 25 for lasting sovereignty.",
+        "action": "Commit to one flagship personal goal on January 7 and verify every detail of travel or publishing timelines after January 10."
+      },
+      "aquarius": {
+        "headline": "Rest through early January, then step boldly into your transformative solar season.",
+        "overview": [
+          "Early January invites deliberate quiet as the Capricorn New Moon on January 7 lands in your twelfth house of closure, dreams, and behind-the-scenes planning, while Venus in Sagittarius keeps friendships lively. On January 10, Mars stations retrograde in your eighth house of shared money, taxes, and emotional entanglements—review joint agreements patiently and avoid rushed financial gambles.",
+          "Momentum flips dramatically once Mercury (January 13) and the Sun (January 20) enter Aquarius, culminating in the powerhouse Sun–Pluto conjunction in your sign on January 25. Between those dates, the January 22 Leo Full Moon illuminates your seventh house of partnerships, clarifying who is truly aligned for your next chapter."
+        ],
+        "love": "The January 22 Leo Full Moon puts a spotlight on your closest bond, bringing heartfelt truth to the surface so both people can grow honestly.",
+        "career": "Finish quiet research early, untangle shared budgets after January 10, and unveil bold personal direction around January 20–25.",
+        "action": "Reclaim full ownership of one personal project or boundary around the January 25 Sun–Pluto reset in your sign."
+      },
+      "pisces": {
+        "headline": "Rally supportive allies early, pace partnership friction, and protect daily balance.",
+        "overview": [
+          "Community and career visibility brighten together on January 7 as the Capricorn New Moon activates your eleventh house of networks and future goals while Venus glides into Sagittarius at the top of your chart. On January 10, Mars stations retrograde in Virgo inside your seventh house of partnerships—old unspoken frustrations with a partner or client may resurface so you can renegotiate fairer rhythms instead of avoiding conflict.",
+          "When the Sun enters Aquarius on January 20 and joins Pluto on January 25 in your twelfth house, deep psychological renewal and quiet creative gestation take priority. Right alongside it, the January 22 Leo Full Moon highlights your sixth house of health and workflow, showing which daily habit needs an upgrade."
+        ],
+        "love": "With Mars turning retrograde in your relationship house on January 10, slow down during disagreements and ask what both sides genuinely need to feel respected.",
+        "career": "Venus at the top of your chart from January 7 boosts diplomacy and reputation, while the January 22 Full Moon helps you complete a demanding project cleanly.",
+        "action": "Schedule a calm, structured check-in with an important partner after January 10 and simplify one draining daily routine by January 22."
+      }
+    }
   }
 }

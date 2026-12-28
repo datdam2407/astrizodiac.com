@@ -53,7 +53,7 @@ If you cannot find your birth certificate, check baby books or hospital records,
 
 Every placement in your natal chart can be translated into plain English using three questions:
 
-1. **The Planet = What.** Each planet represents a psychological drive. The Sun is core identity, the Moon is emotional safety, Mercury is communication, Venus is love and values, and Mars is drive and desire. Review our full [Planets in Astrology guide](/planet/) to see all ten bodies.
+1. **The Planet = What.** Each planet represents a psychological drive. The Sun is core identity, the Moon is emotional safety, Mercury is communication, Venus is love and values, and Mars is drive and desire. Review our full [Planets in Astrology guide](/planets/) to see all ten bodies.
 2. **The Zodiac Sign = How.** The sign a planet sits in flavors its style. For example, Mars in Aries acts quickly and directly, while Mars in Taurus moves steadily with quiet persistence. You can explore every sign's style in our [All 12 Zodiac Signs encyclopedia](/zodiac-sign/).
 3. **The House = Where.** The [12 Astrological Houses](/houses/) divide the wheel into real-world arenas—self-image (1st), finances (2nd), communication (3rd), home (4th), romance and creativity (5th), career (10th), and community (11th).
 
@@ -82,4 +82,4 @@ Do not fear red lines in a chart. Easy trines can sometimes make us coast on aut
 
 ## Step 5: Notice Elemental Balance and Repeated Themes
 
-Step back and count how many personal planets sit in **Fire, Earth, Air, and Water** signs (see our [Astrology Elements guide](/element/)). A heavy Fire-and-Air chart thrives on momentum and ideas, whereas strong Earth-and-Water energy values loyalty, depth, and tangible results. Look for repeated themes—three or more planets in the same sign or house form a **stellium**, marking a headline chapter of your life story.
+Step back and count how many personal planets sit in **Fire, Earth, Air, and Water** signs (see our [Astrology Elements guide](/elements/)). A heavy Fire-and-Air chart thrives on momentum and ideas, whereas strong Earth-and-Water energy values loyalty, depth, and tangible results. Look for repeated themes—three or more planets in the same sign or house form a **stellium**, marking a headline chapter of your life story.

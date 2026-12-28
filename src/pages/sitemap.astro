@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DiscoverUniverse from '../components/DiscoverUniverse.astro';
 import zodiacSigns from '../data/zodiac-signs.json';
 import archetypes from '../data/archetypes.json';
 import { allTarotCards as tarotCards } from '../data/tarot/index';
@@ -29,7 +28,7 @@ for (let i = 0; i < zodiacSigns.length; i++) {
 
 <BaseLayout
   title="HTML Sitemap: Complete Site Directory"
-  description="Browse every page, horoscope, psychological archetype profile, tarot card meaning, 78 zodiac compatibility pair guide, and angel number on AstriZodiac."
+  description="Find daily and 2027 horoscopes, birth chart tools, archetype profiles, tarot meanings, 78 unique sign pairs and angel numbers on AstriZodiac."
   canonicalPath="/sitemap/"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -43,7 +42,7 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         AstriZodiac Sitemap
       </h1>
       <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Every psychological archetype profile, daily horoscope, astrology guide, 78-card tarot reading, compatibility pair, and angel number page—organized for effortless exploration.
+        Browse horoscopes by sign and year, learn how to read a birth chart, or find a specific tarot card, archetype, sign pairing or angel number.
       </p>
     </div>
   </section>
@@ -68,7 +67,8 @@ for (let i = 0; i < zodiacSigns.length; i++) {
             <li><a href="/tarot-cheat-sheet/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">78-Card Tarot Cheat Sheet</a></li>
             <li><a href="/past-lover-tarot-reading/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Past Lover Tarot Reading</a></li>
             <li><a href="/mysterious-lover-tarot-reading/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Mysterious Lover Tarot Reading</a></li>
-            <li><a href="/love-compatibility/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Love Compatibility</a></li>
+            <li><a href="/chiron-calculator/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Birth Chart &amp; Chiron Calculator</a></li>
+            <li><a href="/astrology-calendar-2027/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">2027 Astro Calendar</a></li>
             <li><a href="/friendship-compatibility/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Friendship Compatibility</a></li>
             <li><a href="/work-compatibility/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Work Compatibility</a></li>
             <li><a href="/pet-compatibility/" class="text-[#20174d] font-medium hover:text-[#5c31f6]">Pet Compatibility</a></li>
@@ -88,14 +88,15 @@ for (let i = 0; i < zodiacSigns.length; i++) {
             In-Depth Astrology &amp; Relationship Guides
           </h2>
           <div class="space-y-4">
+            <a href="/astrology-basics/" class="block text-sm font-bold text-[#20174d] hover:text-[#5c31f6]">
+              Astrology Basics (For Beginners)
+            </a>
             {siloGroups.map(({ meta, entries }) => (
               <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <a href={meta.path} class="text-sm font-bold text-[#20174d] hover:text-[#5c31f6]">
-                    {meta.name}
-                  </a>
-                  <a href={meta.path} class="text-xs font-bold text-[#5c31f6] hover:underline">Hub →</a>
-                </div>
+                <a href={meta.path} class="flex items-center justify-between mb-1.5 text-sm font-bold text-[#20174d] hover:text-[#5c31f6]">
+                  {meta.name}
+                  <span class="text-[#5c31f6]" aria-hidden="true">→</span>
+                </a>
                 <ul class="space-y-1 text-sm pl-2 border-l-2 border-[#efedff]">
                   {entries.map((entry) => (
                     <li>
@@ -164,22 +165,26 @@ for (let i = 0; i < zodiacSigns.length; i++) {
 
       <!-- RIGHT COLUMN -->
       <div class="space-y-7">
-        <!-- Daily Horoscopes -->
-        <div class="surface-card p-6 sm:p-7">
-          <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
-            <h2 class="font-editorial text-2xl font-bold text-[#20174d]">Daily Horoscopes</h2>
-            <a href="/horoscope/" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
+        <!-- Separate daily and annual forecasts without maintaining two lists of signs. -->
+        {[
+          { title: 'Daily Horoscopes', path: '/horoscope/', period: 'Daily' },
+          { title: '2027 Horoscopes', path: '/horoscope/2027/', period: '2027' },
+        ].map(({ title, path, period }) => (
+          <div class="surface-card p-6 sm:p-7">
+            <h2 class="font-editorial text-2xl font-bold text-[#20174d] pb-3 border-b border-[#20174d]/8 mb-4">
+              <a href={path} class="hover:text-[#5c31f6]">{title} <span aria-hidden="true">→</span></a>
+            </h2>
+            <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+              {zodiacSigns.map((sign) => (
+                <li>
+                  <a href={`${path}${sign.slug}/`} class="text-[#51596b] hover:text-[#5c31f6]">
+                    {sign.name} {period} Horoscope
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
-            {zodiacSigns.map((s) => (
-              <li>
-                <a href={`/horoscope/${s.slug}/`} class="text-[#51596b] hover:text-[#5c31f6]">
-                  {s.name} Horoscope
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        ))}
 
         <!-- Astrology & Zodiac Signs -->
         <div class="surface-card p-6 sm:p-7">
@@ -188,8 +193,8 @@ for (let i = 0; i < zodiacSigns.length; i++) {
             <a href="/zodiac-sign/" class="text-xs font-bold text-[#5c31f6] hover:underline">Index →</a>
           </div>
           <div class="flex flex-wrap gap-2 mb-4 pb-4 border-b border-[#20174d]/6">
-            <a href="/planet/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Planets</a>
-            <a href="/element/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Elements</a>
+            <a href="/planets/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Planets</a>
+            <a href="/elements/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Elements</a>
             <a href="/modalities/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Modalities</a>
             <a href="/houses/" class="px-3 py-1 rounded-full bg-[#ebecff] text-xs font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white">Houses</a>
           </div>
@@ -224,7 +229,7 @@ for (let i = 0; i < zodiacSigns.length; i++) {
         <div class="surface-card p-6 sm:p-7">
           <div class="flex items-center justify-between pb-3 border-b border-[#20174d]/8 mb-4">
             <h2 class="font-editorial text-2xl font-bold text-[#20174d]">78 Zodiac Compatibility Pairs</h2>
-            <a href="/love-compatibility/" class="text-xs font-bold text-[#5c31f6] hover:underline">Calculator →</a>
+            <a href="/love-compatibility/" class="text-xs font-bold text-[#5c31f6] hover:underline">Love Compatibility Calculator →</a>
           </div>
           <ul class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 text-xs">
             {compatibilityPairs.map((pair) => (
@@ -239,6 +244,4 @@ for (let i = 0; i < zodiacSigns.length; i++) {
       </div>
     </div>
   </section>
-
-  <DiscoverUniverse />
 </BaseLayout>

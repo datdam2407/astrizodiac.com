@@ -3,6 +3,7 @@ import zodiacSigns from '../data/zodiac-signs.json';
 import archetypes from '../data/archetypes.json';
 import { getDailyItem } from './dailyRotation';
 import { getUtcDateParts, type UtcDateParts } from './dateUtc';
+import { getHoroscopePeriods, isPeriodReading, type PeriodReading } from './horoscopePeriods';
 
 export interface LiveHoroscopeEntry {
   cosmicEnergy: number;
@@ -33,6 +34,13 @@ export interface DailyLivePayload {
   archetypes: Record<string, LiveArchetypeEntry>;
 }
 
+type Periods = ReturnType<typeof getHoroscopePeriods>;
+interface ForecastBatch {
+  source: string;
+  generatedAt: string;
+  horoscopes: Record<string, PeriodReading>;
+}
+
 interface DailyLiveStore {
   dateUtc: string;
   yesterdayDateUtc: string;
@@ -40,9 +48,24 @@ interface DailyLiveStore {
   generatedAt: string;
   today: DailyLivePayload | null;
   yesterday: DailyLivePayload | null;
+  weekly?: Periods['weekly'] & ForecastBatch;
+  monthly?: Periods['monthly'] & ForecastBatch;
 }
 
 const dailyLive = dailyLiveRaw as DailyLiveStore;
+
+/** Retain a dated preview or archive rather than relabeling it as a current reading. */
+export function getPeriodHoroscope(signSlug: string, cadence: keyof Periods, utc = getUtcDateParts()) {
+  const batch = dailyLive[cadence];
+  const reading = batch?.horoscopes?.[signSlug];
+  if (!batch || !isPeriodReading(reading)) return null;
+  const start = new Date(`${batch.startUtc}T00:00:00Z`);
+  if (Number.isNaN(start.getTime())) return null;
+  const period = getHoroscopePeriods(start)[cadence];
+  if (batch.startUtc !== period.startUtc || batch.endUtc !== period.endUtc) return null;
+  const status = utc.todayUtc < period.startUtc ? 'Preview' : utc.todayUtc > period.endUtc ? 'Archive' : 'Current';
+  return { reading, status, startUtc: period.startUtc, endUtc: period.endUtc };
+}
 
 export function cleanFragment(raw: string): string {
   const trimmed = String(raw ?? '').trim().replace(/[.!?]+$/, '');
