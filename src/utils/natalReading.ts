@@ -150,7 +150,7 @@ function chartNotices(input: NatalViewInput, { meta }: NatalChartResult): ChartN
     );
     notices.push({
       title: 'Birth time unknown',
-      text: `${lead} this chart leaves out your Rising sign, Midheaven, and houses. Planets are placed for 12:00 noon, which can put the Moon up to about 8° off.${changes.join('')}`,
+      text: `${lead} this chart leaves out your Rising sign, Midheaven, and houses. Planets are placed for noon that day, which can put the Moon up to about 8° off.${changes.join('')}`,
     });
   }
   if (input.cityMissing) {
@@ -294,7 +294,7 @@ export function buildNatalView(input: NatalViewInput) {
   const lonLabel = `${degrees(meta.lon)}${meta.lon >= 0 ? 'E' : 'W'}`;
   const utcShort = meta.utcIso.slice(0, 16).replace('T', ' ') + ' UTC';
   const metaLine = meta.unknownTime
-    ? `${meta.birthDate} · Unknown time (12:00 noon · ${utcShort}) · ${meta.locationName} · ${meta.zodiacSystem} · Houses omitted`
+    ? `${meta.birthDate} · Birth time unknown · ${meta.locationName} · ${meta.zodiacSystem} · Houses omitted · Planets placed for noon (${utcShort})`
     : `${meta.birthDate} · ${meta.birthTime} (UTC${meta.tzOffsetLabel}${meta.dstApplied ? ' DST' : ''} · ${utcShort}) · ${meta.locationName} (${latLabel}, ${lonLabel}) · ${meta.zodiacSystem} · ${meta.houseSystem}`;
 
   const notes: string[] = [];
@@ -427,7 +427,7 @@ export function buildNatalView(input: NatalViewInput) {
       placement: chiron
         ? `Chiron in ${chiron.formatted}${chiron.house ? ` · House ${chiron.house}` : ''}${chiron.retrograde ? ' (R)' : ''}`
         : `Birth chart for ${meta.birthDate}`,
-      systemBadge: houses ? `${meta.zodiacSystem} · ${houses.system}` : `${meta.zodiacSystem} · Noon Estimate`,
+      systemBadge: houses ? `${meta.zodiacSystem} · ${houses.system}` : `${meta.zodiacSystem} · Time unknown`,
       notes: notes.join(' '),
       sunVal: bigThree.sun.formatted,
       sunMeta: bigThree.sun.house ? `House ${bigThree.sun.house} · ${bigThree.sun.element}` : bigThree.sun.element,

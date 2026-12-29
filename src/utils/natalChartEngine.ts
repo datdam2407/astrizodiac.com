@@ -783,7 +783,7 @@ export function computeNatalChart(input: NatalChartInput): NatalChartResult {
   return {
     meta: {
       birthDate: input.birthDate,
-      birthTime: unknownTime ? 'Unknown (12:00 noon)' : input.birthTime,
+      birthTime: unknownTime ? 'Unknown' : input.birthTime,
       unknownTime,
       utcIso: date.toISOString().slice(0, 19) + 'Z',
       tzOffsetMinutes: chosen.tzOffsetMinutes,

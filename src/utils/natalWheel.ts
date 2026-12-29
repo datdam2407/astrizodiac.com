@@ -132,11 +132,11 @@ export function natalWheel(
   const latStr = `${Math.abs(meta.lat).toFixed(2)}°${meta.lat >= 0 ? 'N' : 'S'}`;
   const lonStr = `${Math.abs(meta.lon).toFixed(2)}°${meta.lon >= 0 ? 'E' : 'W'}`;
   const captionLine1 = meta.unknownTime
-    ? `${meta.birthDate} · Birth time unknown (12:00 noon) · ${meta.locationName} · ${meta.utcIso.slice(0, 16).replace('T', ' ')} UTC`
+    ? `${meta.birthDate} · Birth time unknown · ${meta.locationName} · Planets placed for noon (${meta.utcIso.slice(11, 16)} UTC)`
     : `${meta.birthDate} · ${meta.birthTime} (${meta.tzOffsetLabel}${meta.dstApplied ? ' DST' : ''}) · ${meta.locationName} (${latStr}, ${lonStr})`;
   const captionLine2 = houses
     ? `${meta.zodiacSystem} · ${houses.system}${houses.system === houses.requestedSystem ? '' : ` (${houses.requestedSystem} unavailable)`} · ASC ${houses.angles.asc.formatted} · MC ${houses.angles.mc.formatted} · AstriZodiac.com`
-    : `${meta.zodiacSystem} · Noon Estimate (Houses omitted) · AstriZodiac.com`;
+    : `${meta.zodiacSystem} · Houses omitted · AstriZodiac.com`;
 
   const parts = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 806" role="img" aria-labelledby="natal-wheel-title" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="Plus Jakarta Sans, Arial, sans-serif">',
