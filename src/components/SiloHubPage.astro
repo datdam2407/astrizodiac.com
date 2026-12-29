@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from './ArticleDateBadge.astro';
 import NewsletterModal from './NewsletterModal.astro';
+import SeoFaqSection from './SeoFaqSection.astro';
+import { SILO_HUB_COPY } from '../data/siloHubs';
 import { SILO_META, getPublishedSiloEntries, type SiloKey } from '../utils/silos';
+import { latestDay, resolvePageDates } from '../config/pageDates.mjs';
 
 export interface Props {
   silo: SiloKey;
@@ -10,15 +13,14 @@ export interface Props {
 
 const { silo } = Astro.props;
 const meta = SILO_META[silo];
+const copy = SILO_HUB_COPY[silo];
 const entries = await getPublishedSiloEntries(silo);
-const earliestDate = entries
-  .map((e) => e.data.pubDate.toISOString().slice(0, 10))
-  .sort()
-  .at(0) ?? '2026-01-15';
-const latestDate = entries
-  .map((e) => (e.data.updatedDate ?? e.data.pubDate).toISOString().slice(0, 10))
-  .sort()
-  .at(-1) ?? earliestDate;
+const hubDates = resolvePageDates(meta.path);
+// A hub moves forward when its own copy changes or when a newer guide is published inside it.
+const latestDate = latestDay(
+  hubDates.modified,
+  ...entries.map((e) => (e.data.updatedDate ?? e.data.pubDate).toISOString())
+);
 const peerSilos = (Object.keys(SILO_META) as SiloKey[])
   .filter((k) => k !== silo)
   .map((k) => SILO_META[k]);
@@ -31,75 +33,162 @@ const peerSilos = (Object.keys(SILO_META) as SiloKey[])
   modifiedDate={latestDate}
   ogType="article"
   schemaType="Article"
-  publishedDate={earliestDate}
+  publishedDate={hubDates.published}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: meta.name, path: meta.path },
   ]}
+  faqs={copy.faqs}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6">
+  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#1F1A17]/6">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">{meta.eyebrow}</span>
-      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         {meta.name}
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#524A42] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         {meta.intro}
       </p>
-      <ArticleDateBadge publishedDate={earliestDate} modifiedDate={latestDate} />
+      <ArticleDateBadge publishedDate={hubDates.published} modifiedDate={latestDate} />
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-    <div class="flex items-center justify-between gap-4 mb-6">
-      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
-        Featured {meta.name}
-      </h2>
-      <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] bg-[#efedff] px-3 py-1 rounded-full">
-        {entries.length} {entries.length === 1 ? 'Guide' : 'Guides'}
-      </span>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {entries.map((entry) => (
-        <a
-          href={`/${silo}/${entry.id}/`}
-          data-track-related="silo_hub_card"
-          data-track-label={entry.data.title}
-          class="surface-card surface-card-hover p-6 sm:p-7 flex flex-col justify-between group"
-        >
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold uppercase tracking-wider">
-                {entry.data.category}
-              </span>
-              <span class="text-xs font-semibold text-[#6b748a]">{entry.data.readTime}</span>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-14">
+    <section aria-labelledby="start-here">
+      <h2 id="start-here" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">Start Here</h2>
+      <p class="mt-2 text-base text-[#524A42] leading-relaxed max-w-3xl">{copy.readingOrderIntro}</p>
+      <ol class="mt-5 surface-card divide-y divide-[#1F1A17]/8">
+        {copy.readingOrder.map((step, i) => (
+          <li class="p-5 sm:p-6 flex gap-4">
+            <span
+              class="shrink-0 w-8 h-8 rounded-full bg-[#FEF3C7] text-[#1C1917] text-sm font-bold flex items-center justify-center"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <div>
+              <a
+                href={step.href}
+                data-track-related="silo_hub_start"
+                data-track-label={step.title}
+                class="font-editorial text-lg font-bold text-[#1F1A17] underline decoration-[#B45309]/40 underline-offset-4 hover:text-[#B45309]"
+              >
+                {step.title}
+              </a>
+              <p class="mt-1 text-sm sm:text-base text-[#524A42] leading-relaxed">{step.why}</p>
             </div>
-            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors leading-snug">
-              {entry.data.title}
-            </h3>
-            <p class="text-sm sm:text-base text-[#51596b] mt-2.5 leading-relaxed">
-              {entry.data.description}
-            </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-[#20174d]/8 flex items-center justify-between text-xs font-semibold">
-            <time datetime={entry.data.pubDate.toISOString()} class="text-[#6b748a]">
-              {entry.data.pubDate.toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-                timeZone: 'UTC',
-              })}
-            </time>
-            <span class="text-[#5c31f6] font-bold">Read full guide →</span>
-          </div>
-        </a>
-      ))}
-    </div>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-    <!-- Explore Peer Silos -->
-    <div class="mt-14 pt-10 border-t border-[#20174d]/10">
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-5">
+    <section aria-labelledby="all-guides">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 id="all-guides" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
+          All {meta.name}
+        </h2>
+        <span class="text-xs font-bold text-[#92400E] bg-[#FEF3C7] px-3 py-1 rounded-full">
+          {entries.length} {entries.length === 1 ? 'guide' : 'guides'}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {entries.map((entry) => (
+          <a
+            href={`/${silo}/${entry.id}/`}
+            data-track-related="silo_hub_card"
+            data-track-label={entry.data.title}
+            class="surface-card surface-card-hover p-6 sm:p-7 flex flex-col justify-between group"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs font-bold uppercase tracking-wider">
+                  {entry.data.category}
+                </span>
+                <span class="text-xs font-semibold text-[#6E655B]">{entry.data.readTime}</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors leading-snug">
+                {entry.data.title}
+              </h3>
+              <p class="text-sm sm:text-base text-[#524A42] mt-2.5 leading-relaxed">
+                {entry.data.description}
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#1F1A17]/8 flex items-center justify-between text-xs font-semibold">
+              <time datetime={entry.data.pubDate.toISOString()} class="text-[#6E655B]">
+                {entry.data.pubDate.toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+              <span class="text-[#B45309] font-bold">Read full guide →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {copy.sections.map((section) => (
+      <section class="max-w-3xl">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">{section.heading}</h2>
+        {section.body.map((text) => (
+          <p class="mt-3 text-base text-[#524A42] leading-relaxed">{text}</p>
+        ))}
+        {section.table && (
+          <div
+            class="mt-5 surface-card overflow-x-auto"
+            tabindex="0"
+            role="region"
+            aria-label={section.table.caption}
+          >
+            <table class="w-full text-left border-collapse text-sm text-[#524A42]">
+              <caption class="sr-only">{section.table.caption}</caption>
+              <thead>
+                <tr class="border-b-2 border-[#1F1A17]/12 bg-[#FFFBEB] text-[#1F1A17]">
+                  {section.table.columns.map((column) => (
+                    <th scope="col" class="py-3 px-4 font-bold">{column}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#1F1A17]/8">
+                {section.table.rows.map((row) => (
+                  <tr class="align-top">
+                    {row.map((cell) => (
+                      <td class="py-3 px-4 leading-relaxed first:font-semibold first:text-[#1F1A17]">
+                        {typeof cell === 'string' ? (
+                          cell
+                        ) : (
+                          <a href={cell.href} class="font-semibold text-[#B45309] underline underline-offset-2 hover:text-[#92400E]">
+                            {cell.text}
+                          </a>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {section.steps && (
+          <ol class="mt-4 list-decimal pl-6 space-y-2.5 text-base text-[#524A42] leading-relaxed marker:font-bold marker:text-[#B45309]">
+            {section.steps.map((step) => (
+              <li class="pl-1">{step}</li>
+            ))}
+          </ol>
+        )}
+        {section.after?.map((text) => (
+          <p class="mt-4 text-base text-[#524A42] leading-relaxed">{text}</p>
+        ))}
+      </section>
+    ))}
+
+    <SeoFaqSection title={`${meta.name} FAQs`} eyebrow="Common Questions" faqs={copy.faqs} compact={true} />
+
+    <section aria-labelledby="other-topics">
+      <h2 id="other-topics" class="font-editorial text-2xl font-bold text-[#1F1A17] mb-5">
         Explore Other Astrology Topics
       </h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -110,20 +199,20 @@ const peerSilos = (Object.keys(SILO_META) as SiloKey[])
             data-track-label={peer.name}
             class="surface-card surface-card-hover p-5 group"
           >
-            <span class="block text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6] mb-1">
+            <span class="block text-xs font-bold uppercase tracking-wider text-[#B45309] mb-1">
               {peer.eyebrow}
             </span>
-            <h3 class="font-editorial text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+            <h3 class="font-editorial text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors">
               {peer.name} →
             </h3>
-            <p class="text-xs sm:text-sm text-[#51596b] mt-1.5 leading-relaxed">
-              {peer.description}
+            <p class="text-sm text-[#524A42] mt-1.5 leading-relaxed">
+              {peer.intro}
             </p>
           </a>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
     <NewsletterModal />

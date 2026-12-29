@@ -49,13 +49,6 @@ export const ARCHETYPE_TO_TAROT: Record<string, { slug: string; name: string }> 
   sage: { slug: 'the-hermit', name: 'The Hermit' },
 };
 
-export const ELEMENT_TO_SUIT: Record<string, { suit: string; key: string }> = {
-  Fire: { suit: 'Wands', key: 'wands' },
-  Water: { suit: 'Cups', key: 'cups' },
-  Air: { suit: 'Swords', key: 'swords' },
-  Earth: { suit: 'Pentacles', key: 'pentacles' },
-};
-
 const SIGN_ORDER = [
   'aries',
   'taurus',

@@ -6,8 +6,12 @@ import HomeHoroscopeWidget from '../components/HomeHoroscopeWidget.astro';
 import HomeTarotReveal from '../components/HomeTarotReveal.astro';
 import DiscoverUniverse from '../components/DiscoverUniverse.astro';
 import NewsletterModal from '../components/NewsletterModal.astro';
+import EditorialCover from '../components/EditorialCover.astro';
 import archetypes from '../data/archetypes.json';
 import zodiacSigns from '../data/zodiac-signs.json';
+import { getAllPublishedPosts } from '../utils/editorialPosts';
+
+const latestPosts = (await getAllPublishedPosts()).slice(0, 6);
 ---
 
 <BaseLayout
@@ -16,17 +20,17 @@ import zodiacSigns from '../data/zodiac-signs.json';
   canonicalPath="/"
   schemaType="WebSite"
 >
-  <!-- 1. HERO SECTION: 3 FLAGSHIP INTERACTIVE TOOLS + 12-SIGN QUICK PICKER ABOVE THE FOLD -->
-  <section class="relative overflow-hidden bg-hero-lavender pt-10 pb-14 sm:pt-14 sm:pb-18 border-b border-[#20174d]/6">
-    <!-- Layered Celestial Radial Glows & Constellation SVG Accents -->
+  {/* 1. HERO SECTION: 3 FLAGSHIP INTERACTIVE TOOLS + 12-SIGN QUICK PICKER ABOVE THE FOLD */}
+  <section class="relative overflow-hidden bg-hero-lavender pt-10 pb-14 sm:pt-14 sm:pb-18 border-b border-[#1F1A17]/6">
+    {/* Layered Celestial Radial Glows & Constellation SVG Accents */}
     <div
       class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full opacity-55 blur-3xl"
-      style="background: radial-gradient(circle, rgba(191,140,254,0.34) 0%, rgba(247,223,153,0.16) 50%, rgba(255,255,255,0) 75%);"
+      style="background: radial-gradient(circle, rgba(245,197,66,0.34) 0%, rgba(247,223,153,0.16) 50%, rgba(255,255,255,0) 75%);"
       aria-hidden="true"
     ></div>
 
     <svg
-      class="pointer-events-none absolute top-0 right-0 w-[440px] h-[440px] text-[#5c31f6]/14"
+      class="pointer-events-none absolute top-0 right-0 w-[440px] h-[440px] text-[#B45309]/14"
       viewBox="0 0 420 420"
       fill="none"
       aria-hidden="true"
@@ -43,7 +47,7 @@ import zodiacSigns from '../data/zodiac-signs.json';
     </svg>
 
     <svg
-      class="pointer-events-none absolute bottom-0 -left-12 w-[320px] h-[320px] text-[#5c31f6]/12"
+      class="pointer-events-none absolute bottom-0 -left-12 w-[320px] h-[320px] text-[#B45309]/12"
       viewBox="0 0 320 320"
       fill="none"
       aria-hidden="true"
@@ -54,33 +58,33 @@ import zodiacSigns from '../data/zodiac-signs.json';
     </svg>
 
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#5c31f6]/15 shadow-xs mb-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#B45309]/15 shadow-xs mb-4">
         <span class="eyebrow-label tracking-[0.14em]">Free Daily Astrology · Tarot · Oracles</span>
       </div>
 
-      <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-[#081a44] leading-[1.12] max-w-3xl mx-auto">
+      <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-[#1F1A17] leading-[1.12] max-w-3xl mx-auto">
         Welcome to AstriZodiac
       </h1>
 
-      <p class="mt-3 text-base sm:text-lg text-[#51596b] max-w-2xl mx-auto leading-relaxed">
+      <p class="mt-3 text-base sm:text-lg text-[#524A42] max-w-2xl mx-auto leading-relaxed">
         Pull an instant Tarot or Magic 8 Ball answer, calculate your lifelong Birth Cards, or select your zodiac sign for today’s horoscope.
       </p>
 
-      <!-- Flagship 3 Interactive Tools Above the Fold -->
+      {/* Flagship 3 Interactive Tools Above the Fold */}
       <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto text-left">
         <a
           href="/yes-no-tarot/"
           data-track-related="home_hero_flagship_tools"
           data-track-label="Yes or No Tarot"
-          class="bg-white/95 rounded-2xl border border-[#5c31f6]/18 shadow-[0_8px_28px_rgba(8,26,68,0.08)] hover:-translate-y-1 hover:border-[#5c31f6] transition-all p-5 flex items-start gap-4 group"
+          class="bg-white/95 rounded-2xl border border-[#B45309]/18 shadow-[0_8px_28px_rgba(120,80,10,0.08)] hover:-translate-y-1 hover:border-[#B45309] transition-all p-5 flex items-start gap-4 group"
         >
           <span class="w-11 h-11 rounded-xl bg-[#fff5f5] text-xl flex items-center justify-center shrink-0" aria-hidden="true">❓</span>
           <div>
-            <span class="block text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6]">1-Card Oracle</span>
-            <h2 class="font-editorial text-lg font-bold text-[#081a44] group-hover:text-[#5c31f6] transition-colors">
+            <span class="block text-[0.65rem] font-bold uppercase tracking-wider text-[#B45309]">1-Card Oracle</span>
+            <h2 class="font-editorial text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors">
               Yes / No Tarot
             </h2>
-            <p class="text-xs sm:text-sm text-[#51596b] mt-1 leading-snug">
+            <p class="text-xs sm:text-sm text-[#524A42] mt-1 leading-snug">
               Instant Yes, No, or Maybe pull + 78-card chart.
             </p>
           </div>
@@ -90,15 +94,15 @@ import zodiacSigns from '../data/zodiac-signs.json';
           href="/magic-8-ball/"
           data-track-related="home_hero_flagship_tools"
           data-track-label="Magic 8 Ball Online"
-          class="bg-white/95 rounded-2xl border border-[#5c31f6]/18 shadow-[0_8px_28px_rgba(8,26,68,0.08)] hover:-translate-y-1 hover:border-[#5c31f6] transition-all p-5 flex items-start gap-4 group"
+          class="bg-white/95 rounded-2xl border border-[#B45309]/18 shadow-[0_8px_28px_rgba(120,80,10,0.08)] hover:-translate-y-1 hover:border-[#B45309] transition-all p-5 flex items-start gap-4 group"
         >
-          <span class="w-11 h-11 rounded-xl bg-[#1d164c] text-[#f7df99] font-editorial font-bold text-lg flex items-center justify-center shrink-0" aria-hidden="true">8</span>
+          <span class="w-11 h-11 rounded-xl bg-[#1F1A17] text-[#f7df99] font-editorial font-bold text-lg flex items-center justify-center shrink-0" aria-hidden="true">8</span>
           <div>
-            <span class="block text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6]">Classic &amp; Love Mode</span>
-            <h2 class="font-editorial text-lg font-bold text-[#081a44] group-hover:text-[#5c31f6] transition-colors">
+            <span class="block text-[0.65rem] font-bold uppercase tracking-wider text-[#B45309]">Classic &amp; Love Mode</span>
+            <h2 class="font-editorial text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors">
               Magic 8 Ball Online
             </h2>
-            <p class="text-xs sm:text-sm text-[#51596b] mt-1 leading-snug">
+            <p class="text-xs sm:text-sm text-[#524A42] mt-1 leading-snug">
               Shake the 20-face orb for fast love &amp; life clarity.
             </p>
           </div>
@@ -108,28 +112,28 @@ import zodiacSigns from '../data/zodiac-signs.json';
           href="/tarot-birth-card-calculator/"
           data-track-related="home_hero_flagship_tools"
           data-track-label="Tarot Birth Card Calculator"
-          class="bg-white/95 rounded-2xl border border-[#5c31f6]/18 shadow-[0_8px_28px_rgba(8,26,68,0.08)] hover:-translate-y-1 hover:border-[#5c31f6] transition-all p-5 flex items-start gap-4 group"
+          class="bg-white/95 rounded-2xl border border-[#B45309]/18 shadow-[0_8px_28px_rgba(120,80,10,0.08)] hover:-translate-y-1 hover:border-[#B45309] transition-all p-5 flex items-start gap-4 group"
         >
-          <span class="w-11 h-11 rounded-xl bg-[#efedff] text-[#5c31f6] text-xl flex items-center justify-center shrink-0" aria-hidden="true">✦</span>
+          <span class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#B45309] text-xl flex items-center justify-center shrink-0" aria-hidden="true">✦</span>
           <div>
-            <span class="block text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6]">1909 RWS System</span>
-            <h2 class="font-editorial text-lg font-bold text-[#081a44] group-hover:text-[#5c31f6] transition-colors">
+            <span class="block text-[0.65rem] font-bold uppercase tracking-wider text-[#B45309]">1909 RWS System</span>
+            <h2 class="font-editorial text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors">
               Tarot Birth Cards
             </h2>
-            <p class="text-xs sm:text-sm text-[#51596b] mt-1 leading-snug">
+            <p class="text-xs sm:text-sm text-[#524A42] mt-1 leading-snug">
               Calculate your 2 lifelong Personality &amp; Soul cards.
             </p>
           </div>
         </a>
       </div>
 
-      <!-- 12-Sign Quick Picker (Direct Clean Links to /horoscope/[sign]/ with Date Ranges) -->
+      {/* 12-Sign Quick Picker (Direct Clean Links to /horoscope/[sign]/ with Date Ranges) */}
       <div class="mt-9 max-w-5xl mx-auto">
         <div class="flex items-center justify-between gap-2 mb-3.5 px-1">
-          <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#5c31f6]">
+          <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#B45309]">
             Today’s Horoscope — 12-Sign Quick Picker
           </span>
-          <a href="/horoscope/" class="text-xs font-bold text-[#20174d] hover:text-[#5c31f6] hover:underline">
+          <a href="/horoscope/" class="text-xs font-bold text-[#1F1A17] hover:text-[#B45309] hover:underline">
             All 12 Signs →
           </a>
         </div>
@@ -137,13 +141,13 @@ import zodiacSigns from '../data/zodiac-signs.json';
           {zodiacSigns.map((sign) => (
             <a
               href={`/horoscope/${sign.slug}/`}
-              class="bg-white/92 hover:bg-white rounded-xl border border-[#20174d]/8 hover:border-[#5c31f6]/45 shadow-2xs hover:shadow-sm px-2.5 py-2.5 flex flex-col items-center text-center transition-all group"
+              class="bg-white/92 hover:bg-white rounded-xl border border-[#1F1A17]/8 hover:border-[#B45309]/45 shadow-2xs hover:shadow-sm px-2.5 py-2.5 flex flex-col items-center text-center transition-all group"
             >
               <ZodiacIcon sign={sign.slug} colored={true} class="w-7 h-7 mb-1 group-hover:scale-110 transition-transform" />
-              <span class="text-xs sm:text-sm font-bold text-[#20174d] group-hover:text-[#5c31f6] leading-tight">
+              <span class="text-xs sm:text-sm font-bold text-[#1F1A17] group-hover:text-[#B45309] leading-tight">
                 {sign.name}
               </span>
-              <span class="text-[0.65rem] font-medium text-[#474f63] mt-0.5 leading-tight">
+              <span class="text-[0.65rem] font-medium text-[#524A42] mt-0.5 leading-tight">
                 {sign.dateRange}
               </span>
             </a>
@@ -151,7 +155,7 @@ import zodiacSigns from '../data/zodiac-signs.json';
         </div>
       </div>
 
-      <!-- Compact Primary CTA Row -->
+      {/* Compact Primary CTA Row */}
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <a
           href="/archetype-quiz/"
@@ -161,7 +165,7 @@ import zodiacSigns from '../data/zodiac-signs.json';
         </a>
         <a
           href="/horoscope/2027/"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#20174d] font-semibold text-sm sm:text-base border border-[#20174d]/14 hover:border-[#5c31f6] hover:text-[#5c31f6] shadow-xs transition-all"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1F1A17] font-semibold text-sm sm:text-base border border-[#1F1A17]/14 hover:border-[#B45309] hover:text-[#B45309] shadow-xs transition-all"
         >
           Explore 2027 Horoscopes (All 12 Signs)
         </a>
@@ -169,21 +173,21 @@ import zodiacSigns from '../data/zodiac-signs.json';
     </div>
   </section>
 
-  <!-- 2. UPGRADED 2-COLUMN INTERACTIVE HOROSCOPE WIDGET -->
+  {/* 2. UPGRADED 2-COLUMN INTERACTIVE HOROSCOPE WIDGET */}
   <HomeHoroscopeWidget />
 
-  <!-- 3. INTERACTIVE "CARD OF THE DAY" TAROT SECTION -->
+  {/* 3. INTERACTIVE "CARD OF THE DAY" TAROT SECTION */}
   <HomeTarotReveal />
 
-  <!-- 4. EXPLORE THE 12 PSYCHOLOGICAL ARCHETYPES SECTION -->
-  <section class="py-16 sm:py-20 bg-[#f9f9ff] border-y border-[#20174d]/6">
+  {/* 4. EXPLORE THE 12 PSYCHOLOGICAL ARCHETYPES SECTION */}
+  <section class="py-16 sm:py-20 bg-[#FFFDF5] border-y border-[#1F1A17]/6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="eyebrow-label block mb-2">Jungian Personality Architecture</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1A17]">
           Explore the 12 Psychological Archetypes
         </h2>
-        <p class="text-[#51596b] mt-3 leading-relaxed">
+        <p class="text-[#524A42] mt-3 leading-relaxed">
           Rooted in Carl Jung's depth psychology, your dominant archetype illuminates the core desire shaping your choices, gifts, and growth edge.
         </p>
       </div>
@@ -196,34 +200,34 @@ import zodiacSigns from '../data/zodiac-signs.json';
           >
             <div>
               <div class="flex items-center justify-between mb-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-[#f7f6ff] border border-[#e6e2ff] flex items-center justify-center group-hover:scale-105 transition-transform">
+                <div class="w-12 h-12 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center group-hover:scale-105 transition-transform">
                   <ArchetypeEmblem slug={arch.slug} colored={true} class="w-7 h-7" />
                 </div>
-                <span class="text-[0.66rem] font-bold uppercase tracking-wider text-[#433878] bg-[#efedff] px-2.5 py-1 rounded-full">
+                <span class="text-[0.66rem] font-bold uppercase tracking-wider text-[#92400E] bg-[#FEF3C7] px-2.5 py-1 rounded-full">
                   {arch.group}
                 </span>
               </div>
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+              <h3 class="font-editorial text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors">
                 {arch.title}
               </h3>
-              <p class="text-xs italic text-[#5c31f6] mt-1 font-medium">
+              <p class="text-xs italic text-[#B45309] mt-1 font-medium">
                 “{arch.motto}”
               </p>
-              <p class="text-sm text-[#51596b] mt-2.5 line-clamp-2 leading-relaxed">
+              <p class="text-sm text-[#524A42] mt-2.5 line-clamp-2 leading-relaxed">
                 {arch.coreDesire}
               </p>
             </div>
-            <span class="mt-4 inline-flex items-center text-xs font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+            <span class="mt-4 inline-flex items-center text-xs font-bold text-[#1F1A17] group-hover:text-[#B45309]">
               Explore Archetype →
             </span>
           </a>
         ))}
       </div>
 
-      <!-- Highlighted Archetype Quiz Banner -->
-      <div class="mt-10 rounded-2xl bg-[#20174d] text-white p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-[0_14px_36px_rgba(8,26,68,0.18)]">
+      {/* Highlighted Archetype Quiz Banner */}
+      <div class="mt-10 rounded-2xl bg-[#1F1A17] text-white p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-[0_14px_36px_rgba(120,80,10,0.18)]">
         <div class="max-w-2xl">
-          <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#bf8cfe] block mb-2">
+          <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#F5C542] block mb-2">
             3-Minute Psychological Assessment
           </span>
           <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-white leading-snug">
@@ -248,12 +252,12 @@ import zodiacSigns from '../data/zodiac-signs.json';
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE SPIRITUAL TOOLS STRIP WITH BESPOKE MYSTICAL ARTWORK -->
+  {/* 5. INTERACTIVE SPIRITUAL TOOLS STRIP WITH BESPOKE MYSTICAL ARTWORK */}
   <section class="py-16 sm:py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="eyebrow-label block mb-2">Interactive Self-Discovery Tools</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1A17]">
           Free Instant Readings &amp; Cosmic Calculators
         </h2>
       </div>
@@ -261,103 +265,103 @@ import zodiacSigns from '../data/zodiac-signs.json';
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <a href="/love-compatibility/" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="h-28 bg-linear-to-br from-[#35135e] via-[#6b21a8] to-[#ec4899] flex items-center justify-center relative overflow-hidden">
+            <div class="h-28 bg-linear-to-br from-[#3B1520] via-[#7F1D3A] to-[#C2416C] flex items-center justify-center relative overflow-hidden">
               <svg class="w-24 h-24 text-white/90" viewBox="0 0 96 96" fill="none" aria-hidden="true">
                 <circle cx="48" cy="48" r="34" stroke="#f9a8d4" stroke-opacity="0.4" stroke-dasharray="3 4" />
                 <path d="M48 67S27 54 27 39c0-6.8 5.2-11.5 11.5-11.5 4.2 0 7.6 2.2 9.5 5.6 1.9-3.4 5.3-5.6 9.5-5.6 6.3 0 11.5 4.7 11.5 11.5 0 15-21 28-21 28Z" fill="#fbcfe8" fill-opacity="0.28" stroke="#fde68a" stroke-width="2" />
               </svg>
             </div>
             <div class="p-6">
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+              <h3 class="font-editorial text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">
                 Love Compatibility
               </h3>
-              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+              <p class="text-sm text-[#524A42] mt-2 leading-relaxed">
                 Compare any two zodiac signs across all 78 unique sign pairs (144 ordered combinations) for romantic chemistry and harmony.
               </p>
-              <span class="mt-4 inline-block text-sm font-bold text-[#5c31f6]">Check Love Score →</span>
+              <span class="mt-4 inline-block text-sm font-bold text-[#B45309]">Check Love Score →</span>
             </div>
           </div>
         </a>
 
         <a href="/work-compatibility/" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="h-28 bg-linear-to-br from-[#081a44] via-[#1d3b8a] to-[#5c31f6] flex items-center justify-center relative overflow-hidden">
+            <div class="h-28 bg-linear-to-br from-[#1F1A17] via-[#4A3219] to-[#B45309] flex items-center justify-center relative overflow-hidden">
               <svg class="w-24 h-24 text-white/90" viewBox="0 0 96 96" fill="none" aria-hidden="true">
                 <circle cx="38" cy="48" r="20" stroke="#93c5fd" stroke-width="1.8" fill="#60a5fa" fill-opacity="0.18" />
-                <circle cx="58" cy="48" r="20" stroke="#fde68a" stroke-width="1.8" fill="#bf8cfe" fill-opacity="0.22" />
+                <circle cx="58" cy="48" r="20" stroke="#fde68a" stroke-width="1.8" fill="#F5C542" fill-opacity="0.22" />
                 <path d="M48 36l2 9 9 2-9 2-2 9-2-9-9-2 9-2 2-9Z" fill="#ffffff" />
               </svg>
             </div>
             <div class="p-6">
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+              <h3 class="font-editorial text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">
                 Work Compatibility
               </h3>
-              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+              <p class="text-sm text-[#524A42] mt-2 leading-relaxed">
                 Discover co-founder, colleague, and leadership synergy scores with practical communication insights.
               </p>
-              <span class="mt-4 inline-block text-sm font-bold text-[#5c31f6]">Check Work Synergy →</span>
+              <span class="mt-4 inline-block text-sm font-bold text-[#B45309]">Check Work Synergy →</span>
             </div>
           </div>
         </a>
 
         <a href="/angel-number/" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="h-28 bg-linear-to-br from-[#191246] via-[#43239d] to-[#818cf8] flex items-center justify-center relative overflow-hidden">
+            <div class="h-28 bg-linear-to-br from-[#241D16] via-[#5C3A14] to-[#D97706] flex items-center justify-center relative overflow-hidden">
               <svg class="w-32 h-24 text-white/90" viewBox="0 0 128 96" fill="none" aria-hidden="true">
                 <circle cx="64" cy="48" r="34" stroke="#fde68a" stroke-opacity="0.45" stroke-dasharray="3 4" />
                 <text x="64" y="56" text-anchor="middle" fill="#fef3c7" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="2">1111</text>
               </svg>
             </div>
             <div class="p-6">
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+              <h3 class="font-editorial text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">
                 Angel Numbers
               </h3>
-              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+              <p class="text-sm text-[#524A42] mt-2 leading-relaxed">
                 Spotting 111, 444, 777, or 1111 everywhere? Decode recurring synchronicities for love and purpose.
               </p>
-              <span class="mt-4 inline-block text-sm font-bold text-[#5c31f6]">Decode Numbers →</span>
+              <span class="mt-4 inline-block text-sm font-bold text-[#B45309]">Decode Numbers →</span>
             </div>
           </div>
         </a>
 
         <a href="/tarot-card-meanings/" class="surface-card surface-card-hover overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="h-28 bg-linear-to-br from-[#0d1735] via-[#271b68] to-[#6169f6] flex items-center justify-center relative overflow-hidden">
+            <div class="h-28 bg-linear-to-br from-[#1C1917] via-[#3E2A14] to-[#A16207] flex items-center justify-center relative overflow-hidden">
               <svg class="w-24 h-24 text-white/90" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-                <rect x="28" y="16" width="40" height="64" rx="6" fill="#131f47" stroke="#f3d485" stroke-width="1.8" />
+                <rect x="28" y="16" width="40" height="64" rx="6" fill="#2B2118" stroke="#f3d485" stroke-width="1.8" />
                 <circle cx="48" cy="42" r="10" stroke="#f3d485" stroke-width="1.4" />
                 <path d="M48 30l2 9 9 2-9 2-2 9-2-9-9-2 9-2 2-9Z" fill="#f3d485" />
-                <line x1="36" y1="68" x2="60" y2="68" stroke="#bf8cfe" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="36" y1="68" x2="60" y2="68" stroke="#F5C542" stroke-width="1.6" stroke-linecap="round" />
               </svg>
             </div>
             <div class="p-6">
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+              <h3 class="font-editorial text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">
                 Tarot Card Meanings
               </h3>
-              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+              <p class="text-sm text-[#524A42] mt-2 leading-relaxed">
                 Browse upright, reversed, love, wealth, and Yes/No interpretations across all 78 Rider-Waite cards.
               </p>
-              <span class="mt-4 inline-block text-sm font-bold text-[#5c31f6]">Explore Library →</span>
+              <span class="mt-4 inline-block text-sm font-bold text-[#B45309]">Explore Library →</span>
             </div>
           </div>
         </a>
       </div>
 
-      <!-- Friendship & Pet Compatibility Feature Row -->
+      {/* Friendship & Pet Compatibility Feature Row */}
       <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
         <a
           href="/friendship-compatibility/"
           class="surface-card surface-card-hover p-5 sm:p-6 flex items-center gap-4 group"
         >
-          <div class="w-13 h-13 rounded-2xl bg-[#efedff] text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
+          <div class="w-13 h-13 rounded-2xl bg-[#FEF3C7] text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
             🤝
           </div>
           <div class="min-w-0">
             <span class="eyebrow-label block mb-0.5">Platonic Synastry</span>
-            <h3 class="font-editorial text-lg sm:text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+            <h3 class="font-editorial text-lg sm:text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">
               Friendship Compatibility
             </h3>
-            <p class="text-xs sm:text-sm text-[#51596b] mt-1">
+            <p class="text-xs sm:text-sm text-[#524A42] mt-1">
               Discover best-friend trust, humor, communication rhythm, and hangout ideas across all 78 unique sign pairs (144 ordered combinations).
             </p>
           </div>
@@ -372,17 +376,17 @@ import zodiacSigns from '../data/zodiac-signs.json';
           </div>
           <div class="min-w-0">
             <span class="eyebrow-label block mb-0.5">Pet Astrology</span>
-            <h3 class="font-editorial text-lg sm:text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+            <h3 class="font-editorial text-lg sm:text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">
               Pet Compatibility
             </h3>
-            <p class="text-xs sm:text-sm text-[#51596b] mt-1">
+            <p class="text-xs sm:text-sm text-[#524A42] mt-1">
               Match your zodiac sign with ideal dog &amp; cat breeds, small pets, and your companion's own zodiac sign.
             </p>
           </div>
         </a>
       </div>
 
-      <!-- 2027 Astrology Tools Feature Row -->
+      {/* 2027 Astrology Tools Feature Row */}
       <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
         <a
           href="/chiron-calculator/"
@@ -390,15 +394,15 @@ import zodiacSigns from '../data/zodiac-signs.json';
           data-track-label="Birth Chart & Chiron Calculator"
           class="surface-card surface-card-hover p-5 sm:p-6 flex items-center gap-4 group"
         >
-          <div class="w-13 h-13 rounded-2xl bg-[#f3efff] text-[#5c31f6] text-2xl font-bold flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
+          <div class="w-13 h-13 rounded-2xl bg-[#FEF3C7] text-[#B45309] text-2xl font-bold flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
             ⚷
           </div>
           <div class="min-w-0">
-            <span class="eyebrow-label block mb-0.5">Tropical Ephemeris · 1920–2040</span>
-            <h3 class="font-editorial text-lg sm:text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+            <span class="eyebrow-label block mb-0.5">Real Planet Positions · 1800–2100</span>
+            <h3 class="font-editorial text-lg sm:text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">
               Birth Chart &amp; Chiron Calculator
             </h3>
-            <p class="text-xs sm:text-sm text-[#51596b] mt-1">
+            <p class="text-xs sm:text-sm text-[#524A42] mt-1">
               Generate your natal wheel SVG, Sun through Pluto, Ascendant, 12 houses, and Jungian Chiron Wounded Healer guide.
             </p>
           </div>
@@ -410,15 +414,15 @@ import zodiacSigns from '../data/zodiac-signs.json';
           data-track-label="2027 Astrology Calendar"
           class="surface-card surface-card-hover p-5 sm:p-6 flex items-center gap-4 group"
         >
-          <div class="w-13 h-13 rounded-2xl bg-[#eef2ff] text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
+          <div class="w-13 h-13 rounded-2xl bg-[#FEF3C7] text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
             📅
           </div>
           <div class="min-w-0">
             <span class="eyebrow-label block mb-0.5">Live UTC &amp; Local Time · iCal (.ics)</span>
-            <h3 class="font-editorial text-lg sm:text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+            <h3 class="font-editorial text-lg sm:text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">
               2027 Astrology Calendar
             </h3>
-            <p class="text-xs sm:text-sm text-[#51596b] mt-1">
+            <p class="text-xs sm:text-sm text-[#524A42] mt-1">
               Browse all 12 months of 2027 retrogrades, eclipses, and moon phases in your time zone and export to your calendar.
             </p>
           </div>
@@ -427,11 +431,76 @@ import zodiacSigns from '../data/zodiac-signs.json';
     </div>
   </section>
 
-  <!-- 6. REUSABLE "DISCOVER WHAT'S HAPPENING IN THE UNIVERSE NOW" -->
+  {/* 6. LATEST FROM THE ASTRIZODIAC BLOG (AUTO-SYNCED FROM ALL CONTENT COLLECTIONS) */}
+  {latestPosts.length > 0 && (
+    <section class="py-16 sm:py-20 bg-[#FFFDF5] border-t border-[#1F1A17]/8" aria-labelledby="home-latest-blog-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="eyebrow-label block mb-2">Fresh 2027 Astrology &amp; Guides</span>
+            <h2 id="home-latest-blog-heading" class="font-editorial text-3xl sm:text-4xl font-bold text-[#1F1A17]">
+              Latest from the AstriZodiac Blog
+            </h2>
+            <p class="text-[#524A42] mt-2.5 text-sm sm:text-base leading-relaxed">
+              Verified 2027 moon &amp; eclipse calendars, planetary transits, birth chart walkthroughs, and love synastry guides.
+            </p>
+          </div>
+          <a
+            href="/blog/"
+            data-track-related="home_latest_blog_cta"
+            data-track-label="View All Blog Articles"
+            class="btn-cta-gradient px-6 py-3 text-sm shrink-0 inline-flex items-center gap-1.5"
+          >
+            View All Blog Articles →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {latestPosts.map((post) => (
+            <a
+              href={post.href}
+              data-track-related="home_latest_blog"
+              data-track-label={post.title}
+              class="surface-card surface-card-hover overflow-hidden flex flex-col group"
+            >
+              <EditorialCover
+                motif={post.coverMotif}
+                categoryLabel={post.primaryCategoryLabel}
+                title={post.title}
+                image={post.image}
+                isNew={post.isNew}
+                is2027={post.is2027}
+              />
+              <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[0.68rem] font-bold uppercase tracking-[0.11em] text-[#B45309] mb-2">
+                    <span>AstriZodiac Editorial Team</span>
+                    <span class="text-[#6E655B] font-semibold normal-case tracking-normal shrink-0">{post.readTime}</span>
+                  </div>
+                  <h3 class="font-editorial text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors leading-snug line-clamp-2">
+                    {post.title}
+                  </h3>
+                  <p class="text-sm text-[#524A42] mt-2 leading-relaxed line-clamp-2">
+                    {post.description}
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#1F1A17]/8 flex items-center justify-between text-xs">
+                  <time datetime={post.updatedIso} class="font-medium text-[#6E655B]">{post.displayDateLabel}</time>
+                  <span class="font-bold text-[#B45309]">Read →</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* 7. REUSABLE "DISCOVER WHAT'S HAPPENING IN THE UNIVERSE NOW" */}
   <DiscoverUniverse />
 
-  <!-- 7. NEWSLETTER BANNER & ACCESSIBLE MODAL -->
-  <div class="bg-[#ebeff5]/60 pb-6">
+  {/* 8. NEWSLETTER BANNER & ACCESSIBLE MODAL */}
+  <div class="bg-[#FFF9E6]/60 pb-6">
     <NewsletterModal />
   </div>
 </BaseLayout>

@@ -105,6 +105,11 @@ export function initCalendarControls() {
   let lastOverviewText = '';
   let lastMatchedEntries: Transit[] = [];
 
+  /** Period label for GA4 `action_detail`; the tracker drops any key it does not know. */
+  function periodSlug(): string {
+    return activeMonth === 0 ? 'annual' : months[activeMonth - 1].toLowerCase();
+  }
+
   function zoneName(): string {
     return activeZone === 'local' ? localZone : 'UTC';
   }
@@ -139,7 +144,7 @@ export function initCalendarControls() {
       copyBtnSpan.textContent = activeMonth === 0 ? 'Copy Annual Highlights' : 'Copy Monthly Overview';
     }
     const overviewRows = overview(allEvents, activeMonth);
-    overviewEl.innerHTML = overviewRows
+    overviewEl!.innerHTML = overviewRows
       .map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`)
       .join('');
     lastOverviewText = [
@@ -234,8 +239,8 @@ export function initCalendarControls() {
       render();
       window.astriTrack?.('tool_interaction', {
         tool_name: 'astrology_calendar_2027',
-        action: 'toggle_timezone',
-        timezone: zoneName(),
+        action_type: 'toggle_timezone',
+        action_detail: activeZone,
       });
     });
   }
@@ -249,8 +254,8 @@ export function initCalendarControls() {
       render();
       window.astriTrack?.('tool_interaction', {
         tool_name: 'astrology_calendar_2027',
-        action: 'select_month',
-        month: activeMonth === 0 ? 'annual' : months[activeMonth - 1],
+        action_type: 'select_month',
+        action_detail: periodSlug(),
       });
     });
   }
@@ -260,8 +265,8 @@ export function initCalendarControls() {
     render();
     window.astriTrack?.('tool_interaction', {
       tool_name: 'astrology_calendar_2027',
-      action: 'filter_group',
-      group: activeGroup,
+      action_type: 'filter_group',
+      action_detail: activeGroup,
     });
   });
 
@@ -270,8 +275,8 @@ export function initCalendarControls() {
     render();
     window.astriTrack?.('tool_interaction', {
       tool_name: 'astrology_calendar_2027',
-      action: 'filter_planet',
-      planet: activeBody,
+      action_type: 'filter_planet',
+      action_detail: activeBody,
     });
   });
 
@@ -298,8 +303,8 @@ export function initCalendarControls() {
     }
     window.astriTrack?.('result_share_copy', {
       tool_name: 'astrology_calendar_2027',
-      action: 'copy_overview',
-      month: activeMonth === 0 ? 'annual' : months[activeMonth - 1],
+      action_type: 'copy_overview',
+      action_detail: periodSlug(),
     });
   });
 
@@ -324,8 +329,8 @@ export function initCalendarControls() {
     }
     window.astriTrack?.('result_share_copy', {
       tool_name: 'astrology_calendar_2027',
-      action: 'download_ics',
-      event_count: lastMatchedEntries.length,
+      action_type: 'download_ics',
+      action_detail: `${periodSlug()} | ${lastMatchedEntries.length} events`,
     });
   });
 

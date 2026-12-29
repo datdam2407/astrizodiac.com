@@ -30,6 +30,7 @@ const articleSchema = z.object({
       })
     )
     .default([]),
+  year: z.number().optional(),
   draft: z.boolean().default(false),
 });
 

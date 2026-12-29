@@ -8,7 +8,7 @@ Tài liệu này ánh xạ đầy đủ **12 trụ cột SEO** từ cấu trúc 
 - **Phân cụm từ khóa (Topic Clustering):** Website được cấu trúc thành 5 cụm chủ đề lớn nhắm tới nhóm từ khóa ý định tìm kiếm (Search Intent) rõ ràng:
   1. **Tarot (Informational + Transactional Free Tool):** 78 trang chi tiết lá bài (`/tarot-card-meanings/[slug]/`), bảng tra cứu in ấn (`/tarot-cheat-sheet/`), rút bài (`/daily-tarot/`, `/yes-no-tarot/`, `/past-lover-tarot-reading/`, `/mysterious-lover-tarot-reading/`).
   2. **Compatibility (Long-tail ít cạnh tranh — Programmatic SEO):** 78 trang cặp cung hoàng đạo riêng biệt (`/love-compatibility/[pair]/`, ví dụ `aries-and-leo`, `taurus-and-scorpio`) + 2 công cụ tính toán (`/love-compatibility/`, `/work-compatibility/`).
-  3. **Horoscope & Astrology (Daily Freshness + Evergreen):** 12 trang tử vi hàng ngày xoay vòng theo ngày UTC (`/horoscope/[sign]/`) + 12 trang hồ sơ cung hoàng đạo (`/zodiac-sign/[sign]/`) + 4 trụ cột kiến thức (`/planet/`, `/element/`, `/modalities/`, `/houses/`).
+  3. **Horoscope & Astrology (Daily Freshness + Evergreen):** 12 trang tử vi hàng ngày xoay vòng theo ngày UTC (`/horoscope/[sign]/`) + 12 trang hồ sơ cung hoàng đạo (`/zodiac-sign/[sign]/`) + 4 trụ cột kiến thức (`/planets/`, `/elements/`, `/modalities/`, `/houses/`).
   4. **Jungian Archetypes (High-Engagement Quiz + Depth Content):** Quiz tương tác (`/archetype-quiz/`) + 12 trang phân tích (`/12-archetypes/[slug]/`) + 12 thông điệp hàng ngày (`/daily-archetypes/[slug]/`).
   5. **Angel Numbers (Featured Snippet Intent):** 11 trang giải mã số thiên thần phổ biến nhất (`/angel-number/[number]/`).
 
@@ -22,12 +22,12 @@ Tài liệu này ánh xạ đầy đủ **12 trụ cột SEO** từ cấu trúc 
 ## 3. SEO Kỹ Thuật (Technical SEO & Security)
 - **Thu thập & Lập chỉ mục:** `public/robots.txt`, `src/pages/404.astro` (`noindex, follow`), và `@astrojs/sitemap` phân cấp `priority` + `changefreq` + `lastmod` tự động.
 - **Canonical chuẩn hóa 100%:** `BaseLayout.astro` chuẩn hóa canonical trailing-slash khớp tuyệt đối với `sitemap-0.xml`, tránh lỗi trùng lặp canonical trên Google Search Console.
-- **Chuyển hướng 301 & Bảo mật HTTPS:** `public/_redirects` xử lý 18 đường dẫn rút gọn/sai chính tả phổ biến bằng `301`; `public/_headers` bật HSTS (`Strict-Transport-Security`), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` và `Cache-Control: immutable` cho tài nguyên tĩnh trên Cloudflare Pages.
-- **Tốc độ trang & Mobile:** Static Site Generation (SSG), bật `compressHTML: true`, hơn 90% trang đọc nội dung có **0 KB JavaScript thực thi**.
+- **Chuyển hướng 301 & Bảo mật HTTPS:** `public/_redirects` xử lý các đường dẫn rút gọn, sai chính tả và cặp cung đảo thứ tự bằng `301`; `public/_headers` bật HSTS (`Strict-Transport-Security`), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` trên Netlify; chỉ file có mã hash trong `/_astro/*` mới dùng `Cache-Control: immutable`.
+- **Tốc độ trang & Mobile:** Static Site Generation (SSG), bật `compressHTML: true`, font tự lưu trên cùng tên miền. Trang đọc nội dung chỉ có một đoạn script đo lường nhỏ, cùng GTM và AdSense.
 
 ## 4. SEO Nội Dung & Programmatic SEO
 - **Uy tín chuyên môn (E-E-A-T):** Trang `/about/` trình bày rõ phương pháp biên tập (Jungian Archetypes, 1909 Rider-Waite-Smith Public Domain, Chiêm tinh học cổ điển) và cam kết quyền riêng tư.
-- **Làm mới nội dung tự động (Content Freshness):** `src/utils/dailyRotation.ts` tự xoay vòng tử vi & thông điệp Archetype mỗi ngày UTC; kết hợp GitHub Actions cron `.github/workflows/seo-ci-and-refresh.yml` tự kích hoạt Cloudflare Deploy Hook lúc `00:05 UTC`.
+- **Làm mới nội dung tự động (Content Freshness):** lúc `00:05 UTC`, hàm Netlify `daily-rebuild` gọi `.github/workflows/seo-ci-and-refresh.yml`. Workflow sinh bài bằng Gemini, kiểm bằng `scripts/daily-content-gate.mjs`, rồi đẩy `src/data/daily-live.json` để Netlify build lại. Bài không đạt thì giữ bản cũ; `src/utils/dailyRotation.ts` là nội dung dự phòng.
 
 ## 5. SEO Off-Page & Tài Nguyên Thu Hút Liên Kết (Linkable Assets)
 - **Tài nguyên thu hút backlink tự nhiên:**
@@ -46,7 +46,7 @@ Tài liệu này ánh xạ đầy đủ **12 trụ cột SEO** từ cấu trúc 
 - **Dữ liệu có cấu trúc `@graph`:** Liên kết thực thể `Organization` ↔ `WebSite` (`SearchAction`) ↔ `Article` / `WebApplication` ↔ `FAQPage` ↔ `BreadcrumbList`.
 
 ## 9. Phân Tích SEO & Công Cụ Đo Lường (GA4, GSC, Bing Webmaster)
-Chỉ cần thêm các biến môi trường sau trong **Cloudflare Pages → Settings → Environment variables** (không cần sửa code):
+Chỉ cần thêm các biến môi trường sau trong **Netlify → Site configuration → Environment variables** (không cần sửa code):
 - `PUBLIC_GA4_ID` — Mã đo lường Google Analytics 4 (ví dụ `G-XXXXXXXXXX`)
 - `PUBLIC_GSC_VERIFICATION` — Mã xác minh thẻ meta Google Search Console
 - `PUBLIC_BING_VERIFICATION` — Mã xác minh thẻ meta Bing Webmaster Tools (`msvalidate.01`)
@@ -57,4 +57,4 @@ Sau khi deploy:
 
 ## 10. Tự Động Hóa SEO (SEO Automation)
 - **Kiểm toán tự động (`npm run seo:audit`):** Chạy `scripts/seo-audit.mjs` kiểm tra toàn bộ tiêu đề, meta description, H1, canonical khớp sitemap, hreflang, OG image, JSON-LD, ảnh `alt`/`width`/`height`, broken link/anchor và trang mồ côi.
-- **CI/CD & Làm mới hàng ngày:** `.github/workflows/seo-ci-and-refresh.yml` tự build + chạy `seo:audit` trên mỗi commit và gọi `CLOUDFLARE_DEPLOY_HOOK_URL` mỗi ngày lúc `00:05 UTC`.
+- **CI/CD & Làm mới hàng ngày:** `.github/workflows/seo-ci-and-refresh.yml` tự build + chạy `verify:chart`, `verify:daily` và `seo:audit` trên mỗi commit; mỗi ngày lúc `00:05 UTC` sinh bài mới và đẩy lên `main` để Netlify deploy.

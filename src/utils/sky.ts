@@ -27,12 +27,20 @@ function lastTransition<T>(table: (T | string)[][], iso: string, initial: T): T 
   return lo ? table[lo - 1][1] as T : initial;
 }
 
+const chironStep = (date: Date) => (date.getTime() - epoch) / (chiron.stepDays * 86_400_000);
+
+/** The JPL samples cover 1920–2040 only. Outside that range Chiron is left out, never extrapolated. */
+export function hasChiron(date: Date): boolean {
+  const start = Math.floor(chironStep(date)) - 3;
+  return start >= 0 && start + 7 < chiron.microdegrees.length;
+}
+
 /** Interpolate unwrapped Horizons samples. Classify using the separate high-resolution
  * crossings, so thinning the positions cannot move a sign or retrograde boundary. */
 export function chironPosition(date: Date) {
-  const x = (date.getTime() - epoch) / (chiron.stepDays * 86_400_000);
+  const x = chironStep(date);
   const start = Math.floor(x) - 3;
-  if (!Number.isFinite(x) || start < 0 || start + 7 >= chiron.microdegrees.length) {
+  if (!hasChiron(date)) {
     throw new RangeError('Chiron is available for birth years 1920–2040.');
   }
   let degrees = 0;
@@ -64,7 +72,8 @@ export function motion(body: SkyBody, date: Date): number {
 }
 
 export function skyPositions(date: Date) {
-  return bodies.map(body => body === 'Chiron' ? chironPosition(date) : {
+  const covered = hasChiron(date) ? bodies : bodies.filter(body => body !== 'Chiron');
+  return covered.map(body => body === 'Chiron' ? chironPosition(date) : {
     body, longitude: longitude(body, date),
     retrograde: body !== Body.Sun && body !== Body.Moon && motion(body, date) < 0,
   });

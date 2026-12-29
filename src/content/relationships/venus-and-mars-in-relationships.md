@@ -1,8 +1,8 @@
 ---
 title: "Venus and Mars in Relationships: Love Guide"
 description: "Discover how Venus and Mars placements shape romantic attraction, love languages, intimacy, and conflict styles in relationship astrology."
-pubDate: 2026-01-20
-updatedDate: 2026-12-16
+pubDate: 2026-12-17
+updatedDate: 2026-12-17
 author: "AstriZodiac Editorial Team"
 category: "Relationships"
 readTime: "6 min read"

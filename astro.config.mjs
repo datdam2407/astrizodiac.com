@@ -1,19 +1,29 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DAILY_LASTMOD = `${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`;
-const EVERGREEN_LASTMOD = '2026-12-21T00:00:00.000Z';
-const RELEASE_2027_LASTMOD = '2026-12-28T00:00:00.000Z';
+import { latestDay, resolvePageDates } from './src/config/pageDates.mjs';
 
-/** @returns {Map<string, string>} */
+/** @param {string} day */
+const toLastmod = (day) => `${day}T00:00:00.000Z`;
+
+const DAILY_LASTMOD = toLastmod(new Date().toISOString().slice(0, 10));
+
+/**
+ * Routes whose edit date comes from their own data: Markdown articles, the hubs that list them,
+ * and the 2027 sign pages. Every other route resolves through src/config/pageDates.mjs.
+ * @returns {Map<string, string>}
+ */
 function buildContentLastmodMap() {
+  /** @type {Map<string, string>} */
   const map = new Map();
-  const hubMax = new Map();
+  /** @type {Map<string, string>} */
+  const newestInHub = new Map();
   const contentRoot = path.resolve('./src/content');
   if (fs.existsSync(contentRoot)) {
     for (const collection of fs.readdirSync(contentRoot)) {
@@ -26,46 +36,32 @@ function buildContentLastmodMap() {
         const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
         if (!fmMatch) continue;
         const fm = fmMatch[1];
+        if (/^draft:\s*true\b/m.test(fm)) continue;
         const upd = fm.match(/^updatedDate:\s*['"]?(\d{4}-\d{2}-\d{2})/m);
         const pub = fm.match(/^pubDate:\s*['"]?(\d{4}-\d{2}-\d{2})/m);
-        const dateStr = upd?.[1] || pub?.[1];
-        if (dateStr) {
-          const iso = `${dateStr}T00:00:00.000Z`;
-          map.set(`/${collection}/${slug}/`, iso);
-          const hubPath = `/${collection}/`;
-          if (!hubMax.has(hubPath) || iso > hubMax.get(hubPath)) {
-            hubMax.set(hubPath, iso);
-          }
-        }
+        const day = upd?.[1] || pub?.[1];
+        if (!day) continue;
+        map.set(`/${collection}/${slug}/`, day);
+        const hubPath = `/${collection}/`;
+        newestInHub.set(hubPath, latestDay(newestInHub.get(hubPath), day));
       }
     }
   }
-  for (const [hubPath, iso] of hubMax.entries()) {
-    map.set(hubPath, iso);
-  }
 
-  // Beginner hub derives its lastmod from the freshest Astrology Guides / Birth Chart article.
-  const basicsCandidates = [hubMax.get('/astrology-guides/'), hubMax.get('/birth-chart/'), RELEASE_2027_LASTMOD].filter(Boolean);
-  map.set('/astrology-basics/', basicsCandidates.sort().at(-1) || RELEASE_2027_LASTMOD);
+  // A hub moves forward when its own copy changes or when a newer article is published inside it.
+  /** @param {string} route @param {(string | undefined)[]} days */
+  const setHub = (route, ...days) => map.set(route, latestDay(resolvePageDates(route).modified, ...days));
+  for (const [hubPath, day] of newestInHub) setHub(hubPath, day);
+  setHub('/blog/', ...newestInHub.values());
+  setHub('/astrology-basics/', newestInHub.get('/astrology-guides/'), newestInHub.get('/birth-chart/'));
 
-  // New interactive 2027 tools keep their true release/edit date (never fake-bumped daily).
-  map.set('/chiron-calculator/', RELEASE_2027_LASTMOD);
-  map.set('/astrology-calendar-2027/', RELEASE_2027_LASTMOD);
-
-  // 2027 Horoscope cluster derives its true dates from src/data/horoscope-2027.json.
+  // 2027 sign pages carry their dates in src/data/horoscope-2027.json.
   const h2027Path = path.resolve('./src/data/horoscope-2027.json');
   if (fs.existsSync(h2027Path)) {
+    /** @type {{ slug: string, pubDate: string, updatedDate?: string }[]} */
     const entries = JSON.parse(fs.readFileSync(h2027Path, 'utf8'));
-    let max2027 = RELEASE_2027_LASTMOD;
-    for (const entry of entries) {
-      const dateStr = entry.updatedDate || entry.pubDate;
-      if (dateStr) {
-        const iso = `${String(dateStr).slice(0, 10)}T00:00:00.000Z`;
-        map.set(`/horoscope/2027/${entry.slug}/`, iso);
-        if (iso > max2027) max2027 = iso;
-      }
-    }
-    map.set('/horoscope/2027/', max2027);
+    for (const entry of entries) map.set(`/horoscope/2027/${entry.slug}/`, latestDay(entry.updatedDate, entry.pubDate));
+    setHub('/horoscope/2027/', ...entries.map((entry) => entry.updatedDate || entry.pubDate));
   }
 
   return map;
@@ -73,13 +69,52 @@ function buildContentLastmodMap() {
 
 const contentLastmodMap = buildContentLastmodMap();
 
+/** @param {any} node @returns {string} */
+const textOf = (node) => (node.type === 'text' ? node.value : (node.children ?? []).map(textOf).join(''));
+
+/** @param {any} node @param {string} tagName @returns {any[]} */
+const findAll = (node, tagName) =>
+  (node.children ?? []).flatMap((/** @type {any} */ child) =>
+    child.tagName === tagName ? [child] : findAll(child, tagName)
+  );
+
+/**
+ * Wide Markdown tables scroll sideways on phones. The wrapper keeps the table's own semantics and lets
+ * keyboard users focus and scroll it. Styles: `.table-scroll` in ArticleLayout.astro.
+ */
+const scrollableTables = {
+  name: 'scrollable-tables',
+  element: {
+    filter: ['table'],
+    /** @param {any} table @param {any} ctx */
+    visit(table, ctx) {
+      const columns = findAll(table, 'th').map((cell) => textOf(cell).trim()).filter(Boolean);
+      ctx.wrapNode(table, {
+        type: 'element',
+        tagName: 'div',
+        properties: {
+          className: ['table-scroll'],
+          role: 'region',
+          ariaLabel: columns.length ? `Table: ${columns.join(', ')}` : 'Table',
+          tabIndex: 0,
+        },
+        children: [],
+      });
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://astrizodiac.com',
   output: 'static',
   trailingSlash: 'always',
   compressHTML: true,
+  markdown: {
+    processor: satteri({ hastPlugins: [scrollableTables] }),
+  },
   build: {
-    inlineStylesheets: 'always',
+    // The shared stylesheet is one cached file; only very small page styles stay inline.
+    inlineStylesheets: 'auto',
   },
   integrations: [
     sitemap({
@@ -100,21 +135,18 @@ export default defineConfig({
           (!isAnnual2027 && pathname.startsWith('/horoscope/')) ||
           pathname.startsWith('/daily-archetypes/');
 
-        if (isDailyDynamic) {
-          item.lastmod = DAILY_LASTMOD;
-        } else if (contentLastmodMap.has(pathname)) {
-          item.lastmod = contentLastmodMap.get(pathname);
-        } else {
-          item.lastmod = EVERGREEN_LASTMOD;
-        }
+        item.lastmod = isDailyDynamic
+          ? DAILY_LASTMOD
+          : toLastmod(contentLastmodMap.get(pathname) ?? resolvePageDates(pathname).modified);
 
         if (url === 'https://astrizodiac.com/') {
-          item.changefreq = 'daily';
+          item.changefreq = ChangeFreqEnum.DAILY;
           item.priority = 1.0;
         } else if (isDailyDynamic) {
-          item.changefreq = 'daily';
+          item.changefreq = ChangeFreqEnum.DAILY;
           item.priority = 0.9;
         } else if (
+          pathname === '/blog/' ||
           pathname === '/horoscope/2027/' ||
           pathname === '/chiron-calculator/' ||
           pathname === '/astrology-calendar-2027/' ||
@@ -138,7 +170,7 @@ export default defineConfig({
           url.endsWith('/compatibility/') ||
           url.endsWith('/astrology-guides/')
         ) {
-          item.changefreq = 'weekly';
+          item.changefreq = ChangeFreqEnum.WEEKLY;
           item.priority = 0.9;
         } else if (
           isAnnual2027 ||
@@ -152,17 +184,17 @@ export default defineConfig({
           url.includes('/compatibility/') ||
           url.includes('/astrology-guides/')
         ) {
-          item.changefreq = 'monthly';
+          item.changefreq = ChangeFreqEnum.MONTHLY;
           item.priority = 0.8;
         } else if (
           url.includes('/privacy-policy/') ||
           url.includes('/terms-and-conditions/') ||
           url.includes('/disclaimer/')
         ) {
-          item.changefreq = 'yearly';
+          item.changefreq = ChangeFreqEnum.YEARLY;
           item.priority = 0.3;
         } else {
-          item.changefreq = 'weekly';
+          item.changefreq = ChangeFreqEnum.WEEKLY;
           item.priority = 0.7;
         }
 

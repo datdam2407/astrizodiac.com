@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import angelNumbers from '../../data/angel-numbers.json';
 ---
@@ -8,7 +9,6 @@ import angelNumbers from '../../data/angel-numbers.json';
   title="Angel Number Meanings: 111 to 1111 Guide"
   description="Discover the spiritual meaning behind recurring angel numbers including 111, 222, 333, 444, 555, 666, 777, 888, 999, 1111, and 1212 for love, twin flame, and career."
   canonicalPath="/angel-number/"
-  modifiedDate="2026-12-21"
   ogType="article"
   schemaType="Article"
   breadcrumbs={[
@@ -19,12 +19,13 @@ import angelNumbers from '../../data/angel-numbers.json';
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Numerology &amp; Synchronicity</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         Angel Number Meanings
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#524A42] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Notice the same repeating digits on clocks, receipts, or license plates? Select a number below to decode its grounded spiritual, love, and career message.
       </p>
+      <ArticleDateBadge />
     </div>
   </section>
 
@@ -34,24 +35,21 @@ import angelNumbers from '../../data/angel-numbers.json';
         <a href={`/angel-number/${item.number}/`} class="surface-card surface-card-hover p-6 flex flex-col justify-between group">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="font-editorial text-4xl font-bold text-[#5c31f6]">{item.number}</span>
-              <span class="text-[0.68rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#ebecff] text-[#20174d]">
+              <span class="font-editorial text-4xl font-bold text-[#B45309]">{item.number}</span>
+              <span class="text-[0.68rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FEF3C7] text-[#1F1A17]">
                 Angel Number
               </span>
             </div>
-            <h2 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6] leading-snug">
+            <h2 class="font-editorial text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309] leading-snug">
               {item.title}
             </h2>
-            <p class="text-sm text-[#51596b] mt-2.5 leading-relaxed">{item.summary}</p>
+            <p class="text-sm text-[#524A42] mt-2.5 leading-relaxed">{item.summary}</p>
           </div>
-          <span class="mt-5 text-xs font-bold text-[#5c31f6]">Decode {item.number} Meaning →</span>
+          <span class="mt-5 text-xs font-bold text-[#B45309]">Decode {item.number} Meaning →</span>
         </a>
       ))}
     </div>
   </section>
 
-  <NewsletterModal
-    heading="Join our Newsletter!"
-    description="Get daily zodiac readings, angel number synchronicities, and tarot guidance straight to your inbox."
-  />
+  <NewsletterModal />
 </BaseLayout>

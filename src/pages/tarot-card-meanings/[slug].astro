@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
@@ -59,7 +60,6 @@ const faqs = [
   title={`${card.name} Tarot Meaning & Yes/No`}
   description={`Complete ${card.name} (${card.suit}) tarot card meaning: 1909 Rider-Waite symbolism, upright & reversed love, career & wealth advice, and Yes/No answer (${card.yesNo}).`}
   canonicalPath={`/tarot-card-meanings/${card.slug}/`}
-  modifiedDate="2026-12-21"
   ogType="article"
   ogImage={`/assets/cards/${card.slug}.jpg`}
   schemaType="Article"
@@ -79,13 +79,13 @@ const faqs = [
     { name: card.name, path: `/tarot-card-meanings/${card.slug}/` },
   ]}
 >
-  <!-- 1. CARD HERO (.tc-hero) -->
-  <section class="tc-hero bg-hero-lavender py-12 sm:py-16 border-b border-[#20174d]/6">
+  {/* 1. CARD HERO (.tc-hero) */}
+  <section class="tc-hero bg-hero-lavender py-12 sm:py-16 border-b border-[#1F1A17]/6">
     <div class="max-w-[820px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-center md:items-start gap-8 sm:gap-10 text-center md:text-left">
-        <!-- Left: Framed 1909 Rider-Waite Card Artwork -->
+        {/* Left: Framed 1909 Rider-Waite Card Artwork */}
         <div class="w-[190px] sm:w-[220px] shrink-0">
-          <div class="aspect-[2/3.4] rounded-[14px] overflow-hidden bg-white p-1.5 border border-[#e6e2ff] shadow-[0_16px_40px_rgba(8,26,68,0.16)]">
+          <div class="aspect-[2/3.4] rounded-[14px] overflow-hidden bg-white p-1.5 border border-[#FDE68A] shadow-[0_16px_40px_rgba(120,80,10,0.16)]">
             <picture>
               <source srcset={`/assets/cards/${card.slug}.webp`} type="image/webp" />
               <img
@@ -102,24 +102,22 @@ const faqs = [
           </div>
         </div>
 
-        <!-- Right: Title, Meta Row & Keyword Chips -->
+        {/* Right: Title, Meta Row & Keyword Chips */}
         <div class="flex-1 pt-1">
           <span class="eyebrow-label block mb-2">
             {card.arcana} Arcana · Card {card.number}
           </span>
-          <h1 class="font-editorial text-4xl sm:text-[3rem] font-bold text-[#20174d] leading-[1.12]">
+          <h1 class="font-editorial text-4xl sm:text-[3rem] font-bold text-[#1F1A17] leading-[1.12]">
             {card.name}
           </h1>
 
-          <!-- .meta row -->
-          <div class="meta mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-sm font-medium text-[#51596b]">
-            <span class="px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold">
+          {/* .meta row */}
+          <div class="meta mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-sm font-medium text-[#524A42]">
+            <span class="px-3 py-1 rounded-full bg-[#FEF3C7] text-[#B45309] text-xs font-bold">
               {card.suit}
             </span>
             <span aria-hidden="true">·</span>
             <span>{card.readTime}</span>
-            <span aria-hidden="true">·</span>
-            <time datetime="2026-01-15T00:00:00Z" class="text-xs font-semibold text-[#6b748a]">Updated 2026</time>
             <span aria-hidden="true">·</span>
             <span
               class:list={[
@@ -134,26 +132,27 @@ const faqs = [
               Yes/No: {card.yesNo}
             </span>
           </div>
+          <ArticleDateBadge align="center-to-left" />
 
-          <p class="text-xs font-semibold text-[#6b748a] mt-3">
-            Element: <a href="/elements/" class="font-bold text-[#20174d] hover:text-[#5c31f6]">{card.element}</a>
-            {' · '}Correspondence: <strong class="text-[#20174d]">{card.astrology}</strong>
+          <p class="text-xs font-semibold text-[#6E655B] mt-3">
+            Element: <a href="/elements/" class="font-bold text-[#1F1A17] hover:text-[#B45309]">{card.element}</a>
+            {' · '}Correspondence: <strong class="text-[#1F1A17]">{card.astrology}</strong>
           </p>
 
-          <!-- Compact Upright & Reversed Keywords -->
+          {/* Compact Upright & Reversed Keywords */}
           <div class="mt-5 space-y-2.5 text-left">
             <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5">
-              <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6] mr-1">Upright:</span>
+              <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#B45309] mr-1">Upright:</span>
               {card.keywordsUpright.map((kw) => (
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#dcd6ff] text-[0.72rem] font-semibold text-[#20174d]">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#FDE68A] text-[0.72rem] font-semibold text-[#1F1A17]">
                   {kw}
                 </span>
               ))}
             </div>
             <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5">
-              <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a] mr-1">Reversed:</span>
+              <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B] mr-1">Reversed:</span>
               {card.keywordsReversed.map((kw) => (
-                <span class="px-2.5 py-0.5 rounded-full bg-[#ebeff5] text-[0.72rem] font-semibold text-[#51596b]">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FFF9E6] text-[0.72rem] font-semibold text-[#524A42]">
                   {kw}
                 </span>
               ))}
@@ -164,56 +163,56 @@ const faqs = [
     </div>
   </section>
 
-  <!-- 2. BREADCRUMB + COLLAPSIBLE TOC + QUICK FACTS + EDITORIAL BODY -->
+  {/* 2. BREADCRUMB + COLLAPSIBLE TOC + QUICK FACTS + EDITORIAL BODY */}
   <div class="max-w-[760px] mx-auto px-4 sm:px-6 pt-8 pb-16">
-    <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-semibold text-[#6b748a] mb-6 flex flex-wrap items-center gap-2">
-      <a href="/" class="text-[#5c31f6] hover:underline">Home</a>
+    <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-semibold text-[#6E655B] mb-6 flex flex-wrap items-center gap-2">
+      <a href="/" class="text-[#B45309] hover:underline">Home</a>
       <span aria-hidden="true">›</span>
-      <a href="/tarot-card-meanings/" class="text-[#5c31f6] hover:underline">Tarot Card Meanings</a>
+      <a href="/tarot-card-meanings/" class="text-[#B45309] hover:underline">Tarot Card Meanings</a>
       <span aria-hidden="true">›</span>
-      <span class="text-[#20174d]">{card.name}</span>
+      <span class="text-[#1F1A17]">{card.name}</span>
     </nav>
 
-    <!-- 3. Collapsible Table of Contents -->
-    <details class="toc surface-card p-5 sm:p-6 mb-8 border border-[#e6e2ff]" open>
-      <summary class="cursor-pointer flex items-center justify-between font-editorial text-lg font-bold text-[#20174d]">
+    {/* 3. Collapsible Table of Contents */}
+    <details class="toc surface-card p-5 sm:p-6 mb-8 border border-[#FDE68A]" open>
+      <summary class="-my-2 py-2 cursor-pointer flex items-center justify-between font-editorial text-lg font-bold text-[#1F1A17]">
         <span>In this article</span>
-        <svg class="w-4 h-4 text-[#5c31f6]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="w-4 h-4 text-[#B45309]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </summary>
-      <ol class="mt-4 pt-3 border-t border-[#20174d]/8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm font-semibold text-[#51596b] list-decimal list-inside">
-        <li><a href="#overview" class="hover:text-[#5c31f6]">Overview</a></li>
-        <li><a href="#love-up" class="hover:text-[#5c31f6]">Love — Upright</a></li>
-        <li><a href="#love-rev" class="hover:text-[#5c31f6]">Love — Reversed</a></li>
-        <li><a href="#wealth-up" class="hover:text-[#5c31f6]">Wealth — Upright</a></li>
-        <li><a href="#wealth-rev" class="hover:text-[#5c31f6]">Wealth — Reversed</a></li>
+      <ol class="mt-4 pt-3 border-t border-[#1F1A17]/8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 lg:gap-y-2 text-sm font-semibold text-[#524A42] list-decimal list-inside">
+        <li><a href="#overview" class="tap hover:text-[#B45309]">Overview</a></li>
+        <li><a href="#love-up" class="tap hover:text-[#B45309]">Love — Upright</a></li>
+        <li><a href="#love-rev" class="tap hover:text-[#B45309]">Love — Reversed</a></li>
+        <li><a href="#wealth-up" class="tap hover:text-[#B45309]">Wealth — Upright</a></li>
+        <li><a href="#wealth-rev" class="tap hover:text-[#B45309]">Wealth — Reversed</a></li>
       </ol>
     </details>
 
-    <!-- Quick Reference Fact Table (Featured Snippet & AI Overview Optimization) -->
-    <div class="rounded-2xl bg-[#f7f6ff] border border-[#e6e2ff] p-5 mb-10">
-      <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#5c31f6] mb-3">
+    {/* Quick Reference Fact Table (Featured Snippet & AI Overview Optimization) */}
+    <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-5 mb-10">
+      <h2 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#B45309] mb-3">
         {card.name} At a Glance
       </h2>
       <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Suit / Arcana</dt>
-          <dd class="font-bold text-[#20174d] mt-0.5">{card.suit}</dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Suit / Arcana</dt>
+          <dd class="font-bold text-[#1F1A17] mt-0.5">{card.suit}</dd>
         </div>
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Element</dt>
-          <dd class="font-bold text-[#20174d] mt-0.5"><a href="/elements/" class="hover:text-[#5c31f6]">{card.element}</a></dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Element</dt>
+          <dd class="font-bold text-[#1F1A17] mt-0.5"><a href="/elements/" class="hover:text-[#B45309]">{card.element}</a></dd>
         </div>
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Yes / No</dt>
-          <dd class="font-bold text-[#5c31f6] mt-0.5">{card.yesNo}</dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Yes / No</dt>
+          <dd class="font-bold text-[#B45309] mt-0.5">{card.yesNo}</dd>
         </div>
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Astrology</dt>
-          <dd class="font-bold text-[#20174d] mt-0.5">
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Astrology</dt>
+          <dd class="font-bold text-[#1F1A17] mt-0.5">
             {matchedSignSlug && matchedSignName ? (
-              <a href={`/zodiac-sign/${matchedSignSlug}/`} class="text-[#5c31f6] hover:underline">{card.astrology}</a>
+              <a href={`/zodiac-sign/${matchedSignSlug}/`} class="text-[#B45309] hover:underline">{card.astrology}</a>
             ) : (
               card.astrology
             )}
@@ -222,22 +221,22 @@ const faqs = [
       </dl>
     </div>
 
-    <!-- 4. Editorial Reading Body -->
-    <div class="space-y-11 text-[1.04rem] leading-[1.78] text-[#51596b]">
+    {/* 4. Editorial Reading Body */}
+    <div class="space-y-11 text-[1.04rem] leading-[1.78] text-[#524A42]">
       <article id="overview" class="scroll-mt-24 space-y-4">
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Overview &amp; Rider-Waite Symbolism
         </h2>
         {card.overview.map((paragraph) => (
           <p>{paragraph}</p>
         ))}
-        <div class="rounded-2xl bg-[#f7f6ff] border border-[#dcd6ff] p-5 text-sm sm:text-base text-[#20174d]">
-          <strong class="text-[#5c31f6]">Yes / No Tarot Answer ({card.yesNo}):</strong> {card.yesNoExplanation}
+        <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-5 text-sm sm:text-base text-[#1F1A17]">
+          <strong class="text-[#B45309]">Yes / No Tarot Answer ({card.yesNo}):</strong> {card.yesNoExplanation}
         </div>
       </article>
 
-      <section id="love-up" class="scroll-mt-24 pt-8 border-t border-[#20174d]/8 space-y-4">
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] flex items-center gap-2.5">
+      <section id="love-up" class="scroll-mt-24 pt-8 border-t border-[#1F1A17]/8 space-y-4">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17] flex items-center gap-2.5">
           <span aria-hidden="true">❤</span>
           <span>Love — Upright</span>
         </h2>
@@ -246,8 +245,8 @@ const faqs = [
         ))}
       </section>
 
-      <section id="love-rev" class="scroll-mt-24 pt-8 border-t border-[#20174d]/8 space-y-4">
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] flex items-center gap-2.5">
+      <section id="love-rev" class="scroll-mt-24 pt-8 border-t border-[#1F1A17]/8 space-y-4">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17] flex items-center gap-2.5">
           <span aria-hidden="true">💔</span>
           <span>Love — Reversed</span>
         </h2>
@@ -256,8 +255,8 @@ const faqs = [
         ))}
       </section>
 
-      <section id="wealth-up" class="scroll-mt-24 pt-8 border-t border-[#20174d]/8 space-y-4">
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] flex items-center gap-2.5">
+      <section id="wealth-up" class="scroll-mt-24 pt-8 border-t border-[#1F1A17]/8 space-y-4">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17] flex items-center gap-2.5">
           <span aria-hidden="true">💰</span>
           <span>Wealth — Upright</span>
         </h2>
@@ -266,8 +265,8 @@ const faqs = [
         ))}
       </section>
 
-      <section id="wealth-rev" class="scroll-mt-24 pt-8 border-t border-[#20174d]/8 space-y-4">
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] flex items-center gap-2.5">
+      <section id="wealth-rev" class="scroll-mt-24 pt-8 border-t border-[#1F1A17]/8 space-y-4">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17] flex items-center gap-2.5">
           <span aria-hidden="true">⚠️</span>
           <span>Wealth — Reversed</span>
         </h2>
@@ -278,25 +277,25 @@ const faqs = [
 
       <YmylDisclaimer context="tarot-wealth" />
 
-      <!-- Practical Takeaway Banner -->
-      <div class="rounded-2xl bg-[#20174d] text-white p-6 sm:p-7">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1.5">
+      {/* Practical Takeaway Banner */}
+      <div class="rounded-2xl bg-[#1F1A17] text-white p-6 sm:p-7">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#F5C542] block mb-1.5">
           Key Takeaway for {card.name}
         </span>
         <p class="text-base text-white/90 leading-relaxed">{card.advice}</p>
       </div>
     </div>
 
-    <!-- FAQ Section (Paired with FAQPage JSON-LD) -->
+    {/* FAQ Section (Paired with FAQPage JSON-LD) */}
     <SeoFaqSection title={`${card.name} FAQ`} faqs={faqs} compact={true} />
 
-    <!-- Automated Topic Cluster Internal Linking -->
-    <section class="mt-10 pt-8 border-t border-[#20174d]/10">
+    {/* Automated Topic Cluster Internal Linking */}
+    <section class="mt-10 pt-8 border-t border-[#1F1A17]/10">
       <div class="flex items-center justify-between gap-2 mb-4">
-        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#1F1A17]">
           More Cards in {card.suit}
         </h2>
-        <a href="/tarot-cheat-sheet/" class="text-xs font-bold text-[#5c31f6] hover:underline">
+        <a href="/tarot-cheat-sheet/" class="text-xs font-bold text-[#B45309] hover:underline">
           78-Card Cheat Sheet →
         </a>
       </div>
@@ -306,7 +305,7 @@ const faqs = [
             href={`/tarot-card-meanings/${rel.slug}/`}
             class="surface-card surface-card-hover p-2.5 text-center group"
           >
-            <div class="aspect-[2/3.4] rounded-lg overflow-hidden bg-[#f7f6ff] mb-2">
+            <div class="aspect-[2/3.4] rounded-lg overflow-hidden bg-[#FFFBEB] mb-2">
               <picture>
                 <source srcset={`/assets/cards/${rel.slug}.webp`} type="image/webp" />
                 <img
@@ -320,7 +319,7 @@ const faqs = [
                 />
               </picture>
             </div>
-            <span class="font-editorial text-xs sm:text-sm font-bold text-[#20174d] group-hover:text-[#5c31f6] block leading-snug">
+            <span class="font-editorial text-xs sm:text-sm font-bold text-[#1F1A17] group-hover:text-[#B45309] block leading-snug">
               {rel.name}
             </span>
           </a>
@@ -328,34 +327,34 @@ const faqs = [
       </div>
 
       {matchedSignSlug && matchedSignName && (
-        <div class="mt-5 rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <span class="text-[#20174d]">
+        <div class="mt-5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <span class="text-[#1F1A17]">
             <strong>Astrology Connection:</strong> {card.name} resonates with <strong>{matchedSignName}</strong>.
           </span>
           <div class="flex items-center gap-3 text-xs font-bold">
-            <a href={`/horoscope/${matchedSignSlug}/`} class="text-[#5c31f6] hover:underline">{matchedSignName} Horoscope →</a>
-            <a href={`/zodiac-sign/${matchedSignSlug}/`} class="text-[#20174d] hover:text-[#5c31f6] underline">{matchedSignName} Traits</a>
+            <a href={`/horoscope/${matchedSignSlug}/`} class="text-[#B45309] hover:underline">{matchedSignName} Horoscope →</a>
+            <a href={`/zodiac-sign/${matchedSignSlug}/`} class="text-[#1F1A17] hover:text-[#B45309] underline">{matchedSignName} Traits</a>
           </div>
         </div>
       )}
     </section>
 
-    <!-- 5. Related Tarot Action Cards (.related-tarot) -->
-    <div class="related-tarot mt-10 pt-8 border-t border-[#20174d]/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    {/* 5. Related Tarot Action Cards (.related-tarot) */}
+    <div class="related-tarot mt-10 pt-8 border-t border-[#1F1A17]/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
       <a
         href="/daily-tarot/"
         data-track-related="tarot_card_cross_tool"
         data-track-label="Daily Tarot"
         class="surface-card surface-card-hover p-5 flex items-center gap-3.5 group"
       >
-        <span class="w-11 h-11 rounded-xl bg-[#efedff] text-xl flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-xl flex items-center justify-center shrink-0" aria-hidden="true">
           🃏
         </span>
         <div>
-          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309]">
             Daily Tarot
           </h3>
-          <p class="text-xs text-[#6b748a] mt-0.5">
+          <p class="text-xs text-[#6E655B] mt-0.5">
             3-card past/present/future spread
           </p>
         </div>
@@ -371,10 +370,10 @@ const faqs = [
           ❓
         </span>
         <div>
-          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309]">
             Yes / No Tarot
           </h3>
-          <p class="text-xs text-[#6b748a] mt-0.5">
+          <p class="text-xs text-[#6E655B] mt-0.5">
             Draw one card for a clear answer
           </p>
         </div>
@@ -386,14 +385,14 @@ const faqs = [
         data-track-label="Tarot Birth Card Calculator"
         class="surface-card surface-card-hover p-5 flex items-center gap-3.5 group"
       >
-        <span class="w-11 h-11 rounded-xl bg-[#f5f3ff] text-xl flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-xl flex items-center justify-center shrink-0" aria-hidden="true">
           ✦
         </span>
         <div>
-          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309]">
             Tarot Birth Cards
           </h3>
-          <p class="text-xs text-[#6b748a] mt-0.5">
+          <p class="text-xs text-[#6E655B] mt-0.5">
             Find your 2 lifelong Soul cards
           </p>
         </div>
@@ -405,26 +404,26 @@ const faqs = [
         data-track-label="Magic 8 Ball Online"
         class="surface-card surface-card-hover p-5 flex items-center gap-3.5 group"
       >
-        <span class="w-11 h-11 rounded-xl bg-[#1d164c] text-[#f7df99] font-editorial font-bold text-lg flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="w-11 h-11 rounded-xl bg-[#1F1A17] text-[#f7df99] font-editorial font-bold text-lg flex items-center justify-center shrink-0" aria-hidden="true">
           8
         </span>
         <div>
-          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#20174d] group-hover:text-[#5c31f6]">
+          <h3 class="font-editorial text-base sm:text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309]">
             Magic 8 Ball Online
           </h3>
-          <p class="text-xs text-[#6b748a] mt-0.5">
+          <p class="text-xs text-[#6E655B] mt-0.5">
             Classic &amp; Love 20-face oracle
           </p>
         </div>
       </a>
     </div>
 
-    <!-- 6. Previous / Next Card Navigation + Centered Back Pill Button -->
-    <div class="mt-10 pt-6 border-t border-[#20174d]/8 flex items-center justify-between gap-4 text-sm">
-      <a href={`/tarot-card-meanings/${prevCard.slug}/`} class="font-semibold text-[#51596b] hover:text-[#5c31f6]">
+    {/* 6. Previous / Next Card Navigation + Centered Back Pill Button */}
+    <div class="mt-10 pt-6 border-t border-[#1F1A17]/8 flex items-center justify-between gap-4 text-sm">
+      <a href={`/tarot-card-meanings/${prevCard.slug}/`} class="font-semibold text-[#524A42] hover:text-[#B45309]">
         ← {prevCard.name}
       </a>
-      <a href={`/tarot-card-meanings/${nextCard.slug}/`} class="font-semibold text-[#51596b] hover:text-[#5c31f6] text-right">
+      <a href={`/tarot-card-meanings/${nextCard.slug}/`} class="font-semibold text-[#524A42] hover:text-[#B45309] text-right">
         {nextCard.name} →
       </a>
     </div>
@@ -432,13 +431,13 @@ const faqs = [
     <div class="mt-8 text-center">
       <a
         href="/tarot-card-meanings/"
-        class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#efedff] text-[#5c31f6] font-bold text-sm hover:bg-[#5c31f6] hover:text-white transition-colors"
+        class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#FEF3C7] text-[#B45309] font-bold text-sm hover:bg-[#F5C542] hover:text-[#1C1917] transition-colors"
       >
         ← Back to all 78 cards
       </a>
     </div>
   </div>
 
-  <!-- 7. Bottom Universe Feed -->
+  {/* 7. Bottom Universe Feed */}
   <DiscoverUniverse />
 </BaseLayout>

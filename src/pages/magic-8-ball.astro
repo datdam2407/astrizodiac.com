@@ -3,8 +3,6 @@ import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
 
-const PUBLISHED_ISO = '2026-12-17T09:30:00Z';
-const MODIFIED_ISO = '2026-12-17T09:30:00Z';
 
 interface OracleAnswer {
   text: string;
@@ -108,8 +106,6 @@ const faqs: FaqItem[] = [
   schemaType="WebApplication"
   webAppName="AstriZodiac Magic 8 Ball Online"
   includeArticleSchema={true}
-  publishedDate={PUBLISHED_ISO}
-  modifiedDate={MODIFIED_ISO}
   keywords={[
     'magic 8 ball online',
     'free magic 8 ball',
@@ -123,30 +119,30 @@ const faqs: FaqItem[] = [
     { name: 'Magic 8 Ball Online', path: '/magic-8-ball/' },
   ]}
 >
-  <!-- Interactive Ad-Safe Zone: Above-the-Fold Oracle (margin-bottom >= 48px buffer before editorial guide) -->
-  <!-- AD-SAFE-ZONE: Do not place display/in-article ads within 150px of interactive buttons -->
+  {/* Interactive Ad-Safe Zone: Above-the-Fold Oracle (margin-bottom >= 48px buffer before editorial guide) */}
+  {/* AD-SAFE-ZONE: Do not place display/in-article ads within 150px of interactive buttons */}
   <section class="bg-hero-lavender pt-10 pb-12 sm:pt-12 sm:pb-14 mb-12" data-ad-safe-zone="interactive-tool">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-6">
         <span class="eyebrow-label block mb-2">Free 20-Face Celestial Oracle</span>
-        <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
           Magic 8 Ball Online
         </h1>
-        <p class="text-[#51596b] mt-2.5 text-base sm:text-lg leading-relaxed">
+        <p class="text-[#524A42] mt-2.5 text-base sm:text-lg leading-relaxed">
           Switch between Classic and Love modes, focus on one yes-or-no question, and shake the orb for an instant answer.
         </p>
-        <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
+        <ArticleDateBadge />
       </div>
 
-      <div class="surface-card p-5 sm:p-8 border border-[#5c31f6]/12">
-        <!-- Mode Switcher (Buttons only — zero ?mode= links) -->
+      <div class="surface-card p-5 sm:p-8 border border-[#B45309]/12">
+        {/* Mode Switcher (Buttons only — zero ?mode= links) */}
         <div class="flex items-center justify-center gap-2.5 mb-6" role="group" aria-label="Oracle mode switcher">
           <button
             type="button"
             id="m8b-mode-classic"
             data-mode="classic"
             aria-pressed="true"
-            class="m8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#5c31f6] text-white shadow-xs transition-all cursor-pointer border border-transparent"
+            class="tool-tab border border-[#B45309]/18"
           >
             ✦ Classic Mode (20 Faces)
           </button>
@@ -155,31 +151,31 @@ const faqs: FaqItem[] = [
             id="m8b-mode-love"
             data-mode="love"
             aria-pressed="false"
-            class="m8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#f5f3ff] text-[#20174d] hover:border-[#5c31f6] transition-all cursor-pointer border border-[#5c31f6]/18"
+            class="tool-tab border border-[#B45309]/18"
           >
             💖 Love Mode (20 Faces)
           </button>
         </div>
 
-        <!-- Optional Question Input + 4 One-Click Sample Questions -->
+        {/* Optional Question Input + 4 One-Click Sample Questions */}
         <div class="max-w-2xl mx-auto mb-7 space-y-3">
-          <label for="m8b-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d]">
+          <label for="m8b-question" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17]">
             Your Yes-or-No Question (Optional &amp; Private)
           </label>
           <input
             id="m8b-question"
             type="text"
             placeholder="e.g., Should I say yes to this new opportunity?"
-            class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+            class="w-full px-4 py-3 rounded-xl border border-[#1F1A17]/50 text-[#1F1A17] placeholder:text-[#6E655B] text-base focus:border-[#B45309] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40"
           />
           <div class="flex flex-wrap items-center gap-2 pt-0.5">
-            <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Try a prompt:</span>
+            <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6E655B]">Try a prompt:</span>
             {samplePrompts.map((p) => (
               <button
                 type="button"
                 data-sample-question={p.text}
                 data-sample-label={p.label}
-                class="m8b-sample-btn px-3 py-1.5 rounded-full bg-[#f5f3ff] hover:bg-[#ebecff] border border-[#5c31f6]/15 text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors cursor-pointer"
+                class="m8b-sample-btn min-h-11 px-4 py-1.5 rounded-full bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#B45309]/15 text-xs font-semibold text-[#1F1A17] hover:text-[#B45309] transition-colors cursor-pointer"
               >
                 {p.label}
               </button>
@@ -187,41 +183,41 @@ const faqs: FaqItem[] = [
           </div>
         </div>
 
-        <!-- Original AstriZodiac Celestial Mystic Orb (Fixed dimensions for CLS = 0) -->
+        {/* Original AstriZodiac Celestial Mystic Orb (Fixed dimensions for CLS = 0) */}
         <div class="flex flex-col items-center">
           <button
             type="button"
             id="m8b-orb-btn"
-            aria-label="Shake the celestial oracle orb to reveal your answer"
-            class="group relative w-[240px] h-[240px] sm:w-[272px] sm:h-[272px] rounded-full cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40 focus-visible:ring-4 focus-visible:ring-[#5c31f6]/40 border-0 bg-transparent p-0"
+            class="group relative w-[240px] h-[240px] sm:w-[272px] sm:h-[272px] rounded-full cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40 focus-visible:ring-4 focus-visible:ring-[#B45309]/40 border-0 bg-transparent p-0"
           >
-            <!-- Outer Celestial Halo & Deep Indigo Sphere -->
+            {/* Outer sphere */}
             <div
               id="m8b-orb-shell"
-              class="w-full h-full rounded-full relative flex items-center justify-center shadow-[0_20px_50px_rgba(8,26,68,0.34)] transition-transform duration-300 group-hover:scale-[1.02]"
-              style="background: radial-gradient(circle at 32% 26%, #4535a8 0%, #1d164c 42%, #09102d 82%, #050819 100%);"
+              class="w-full h-full rounded-full relative flex items-center justify-center shadow-[0_20px_50px_rgba(120,80,10,0.34)] transition-transform duration-300 group-hover:scale-[1.02]"
+              style="background: radial-gradient(circle at 32% 26%, #6B4718 0%, #1F1A17 44%, #14110E 82%, #0B0907 100%);"
             >
-              <!-- Decorative Golden Orbit Ring SVG (Original AstriZodiac Artwork) -->
+              {/* Decorative Golden Orbit Ring SVG (Original AstriZodiac Artwork) */}
               <svg viewBox="0 0 280 280" class="pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
                 <circle cx="140" cy="140" r="131" stroke="#f3d485" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6" />
-                <circle cx="140" cy="140" r="82" stroke="#bf8cfe" stroke-opacity="0.32" stroke-width="1" />
+                <circle cx="140" cy="140" r="82" stroke="#F5C542" stroke-opacity="0.32" stroke-width="1" />
                 <path d="M140 16l2.4 7.6 7.6 2.4-7.6 2.4-2.4 7.6-2.4-7.6-7.6-2.4 7.6-2.4 2.4-7.6Z" fill="#f3d485" fill-opacity="0.85" />
                 <circle cx="52" cy="74" r="2.2" fill="#f3d485" fill-opacity="0.7" />
-                <circle cx="228" cy="204" r="2.4" fill="#bf8cfe" fill-opacity="0.75" />
+                <circle cx="228" cy="204" r="2.4" fill="#F5C542" fill-opacity="0.75" />
                 <path d="M222 62a11 11 0 1 0 10 18 8.5 8.5 0 1 1-10-18Z" fill="#f3d485" fill-opacity="0.6" />
               </svg>
 
-              <!-- Inner Mystic Aperture Window -->
+              {/* Inner Mystic Aperture Window */}
               <div
-                class="w-[144px] h-[144px] sm:w-[162px] sm:h-[162px] rounded-full flex items-center justify-center p-4 text-center border-2 border-[#bf8cfe]/35 shadow-inner"
-                style="background: radial-gradient(circle at 50% 40%, #241d66 0%, #0b1236 80%);"
+                class="w-[144px] h-[144px] sm:w-[162px] sm:h-[162px] rounded-full flex items-center justify-center p-4 text-center border-2 border-[#F5C542]/45 shadow-inner"
+                style="background: radial-gradient(circle at 50% 40%, #3E2A14 0%, #17120D 80%);"
               >
                 <div id="m8b-window-content" class="transition-all duration-300">
                   <span class="block font-editorial text-4xl sm:text-5xl font-bold text-[#f7df99] leading-none">8</span>
-                  <span class="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#d4b3ff] mt-2">
+                  <span class="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#F5C542] mt-2">
                     Tap to Shake
                   </span>
                 </div>
+                <span class="sr-only">Magic 8 Ball</span>
               </div>
             </div>
           </button>
@@ -237,30 +233,30 @@ const faqs: FaqItem[] = [
             <button
               type="button"
               id="m8b-reset-btn"
-              class="hidden px-5 py-3 rounded-full bg-[#f4f5fb] hover:bg-[#ebecff] text-[#20174d] font-semibold text-sm transition-colors cursor-pointer border border-[#20174d]/10"
+              class="hidden px-5 py-3 rounded-full bg-[#FBF8F1] hover:bg-[#FEF3C7] text-[#1F1A17] font-semibold text-sm transition-colors cursor-pointer border border-[#1F1A17]/10"
             >
               Ask Again ↻
             </button>
           </div>
         </div>
 
-        <!-- Accessible Live Result Breakdown + 2 Editorial Bridge Links -->
-        <div id="m8b-result-card" class="hidden mt-7 pt-6 border-t border-[#20174d]/10 text-center space-y-4" aria-live="polite">
+        {/* Accessible Live Result Breakdown + 2 Editorial Bridge Links */}
+        <div id="m8b-result-card" class="hidden mt-7 pt-6 border-t border-[#1F1A17]/10 text-center space-y-4" aria-live="polite">
           <div class="flex flex-wrap items-center justify-center gap-2.5">
             <span id="m8b-polarity-badge" class="px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider"></span>
-            <span id="m8b-mode-label" class="text-xs font-semibold text-[#6b748a]"></span>
+            <span id="m8b-mode-label" class="text-xs font-semibold text-[#6E655B]"></span>
           </div>
-          <p id="m8b-question-echo" class="hidden text-xs italic text-[#6b748a]"></p>
-          <h2 id="m8b-answer-title" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]"></h2>
-          <p id="m8b-answer-note" class="text-sm sm:text-base text-[#51596b] max-w-xl mx-auto leading-relaxed"></p>
+          <p id="m8b-question-echo" class="hidden text-xs italic text-[#6E655B]"></p>
+          <h2 id="m8b-answer-title" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">Your Magic 8 Ball Answer</h2>
+          <p id="m8b-answer-note" class="text-sm sm:text-base text-[#524A42] max-w-xl mx-auto leading-relaxed"></p>
 
-          <!-- 2 Editorial Bridge Links (tracked with related_post_click) -->
+          {/* 2 Editorial Bridge Links (tracked with related_post_click) */}
           <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href="/yes-no-tarot/"
               data-track-related="magic_8_ball_result"
               data-track-label="Want Deeper Clarity? Pull a Yes/No Tarot Card"
-              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#efedff] hover:bg-[#5c31f6] text-[#5c31f6] hover:text-white font-bold text-xs sm:text-sm transition-colors"
+              class="tap inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#FEF3C7] hover:bg-[#F5C542] text-[#92400E] hover:text-[#1C1917] font-bold text-xs sm:text-sm transition-colors"
             >
               Want Deeper Clarity? Pull a Yes/No Tarot Card →
             </a>
@@ -268,7 +264,7 @@ const faqs: FaqItem[] = [
               href="/love-compatibility/"
               data-track-related="magic_8_ball_result"
               data-track-label="Check Your Zodiac Compatibility"
-              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-white border border-[#20174d]/15 hover:border-[#5c31f6] text-[#20174d] hover:text-[#5c31f6] font-bold text-xs sm:text-sm transition-colors"
+              class="tap inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-white border border-[#1F1A17]/15 hover:border-[#B45309] text-[#1F1A17] hover:text-[#B45309] font-bold text-xs sm:text-sm transition-colors"
             >
               Check Your Zodiac Compatibility →
             </a>
@@ -278,49 +274,49 @@ const faqs: FaqItem[] = [
     </div>
   </section>
 
-  <!-- Deep Static Editorial Guide Below Interactive Tool (Googlebot & AdSense Compliant) -->
+  {/* Deep Static Editorial Guide Below Interactive Tool (Googlebot & AdSense Compliant) */}
   <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-10">
-    <!-- 1. History & 20-Sided Probability Mechanics -->
+    {/* 1. History & 20-Sided Probability Mechanics */}
     <section class="surface-card p-6 sm:p-9 space-y-4">
       <span class="eyebrow-label block">How It Works</span>
-      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
         The 20-Sided Oracle Tradition &amp; Exact Odds
       </h2>
-      <p class="text-[#51596b] leading-relaxed">
-        The modern 20-answer fortune orb grew out of a mid-20th-century parlor novelty inspired by clairvoyant slate-writing devices. Inside a liquid-filled sphere floats a <strong class="text-[#20174d]">20-sided die (an icosahedron)</strong> printed with twenty short replies. What makes the design timeless—and psychologically satisfying—is its balanced probability distribution rather than a simple 50/50 coin flip.
+      <p class="text-[#524A42] leading-relaxed">
+        The modern 20-answer fortune orb grew out of a mid-20th-century parlor novelty inspired by clairvoyant slate-writing devices. Inside a liquid-filled sphere floats a <strong class="text-[#1F1A17]">20-sided die (an icosahedron)</strong> printed with twenty short replies. What makes the design timeless—and psychologically satisfying—is its balanced probability distribution rather than a simple 50/50 coin flip.
       </p>
-      <p class="text-[#51596b] leading-relaxed">
-        Half of the twenty facets (<strong class="text-[#20174d]">10 faces, or 50%</strong>) deliver an affirmative green light, a quarter (<strong class="text-[#20174d]">5 faces, or 25%</strong>) offer a non-committal pause inviting patience, and the final quarter (<strong class="text-[#20174d]">5 faces, or 25%</strong>) express clear caution or a firm no. That 50 / 25 / 25 blend mirrors real-life decision-making: many ideas are worth testing, some need better timing, and a handful deserve an honest boundary. Our <strong class="text-[#20174d]">Love Mode</strong> keeps that exact same 10 / 5 / 5 structure while tailoring all twenty messages to dating, emotional reciprocity, and relationship pacing.
+      <p class="text-[#524A42] leading-relaxed">
+        Half of the twenty facets (<strong class="text-[#1F1A17]">10 faces, or 50%</strong>) deliver an affirmative green light, a quarter (<strong class="text-[#1F1A17]">5 faces, or 25%</strong>) offer a non-committal pause inviting patience, and the final quarter (<strong class="text-[#1F1A17]">5 faces, or 25%</strong>) express clear caution or a firm no. That 50 / 25 / 25 blend mirrors real-life decision-making: many ideas are worth testing, some need better timing, and a handful deserve an honest boundary. Our <strong class="text-[#1F1A17]">Love Mode</strong> keeps that exact same 10 / 5 / 5 structure while tailoring all twenty messages to dating, emotional reciprocity, and relationship pacing.
       </p>
     </section>
 
-    <!-- 2. Complete 20 Classic Answers Reference Table -->
+    {/* 2. Complete 20 Classic Answers Reference Table */}
     <section class="surface-card p-6 sm:p-8 space-y-4">
       <div>
         <span class="eyebrow-label block mb-1">All 20 Responses</span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Complete List of 20 Classic Magic 8 Ball Answers
         </h2>
-        <p class="text-sm text-[#51596b] mt-1.5">
+        <p class="text-sm text-[#524A42] mt-1.5">
           Every face in Classic Mode grouped by polarity—10 Affirmative (50%), 5 Non-Committal (25%), and 5 Negative (25%).
         </p>
       </div>
 
-      <div class="overflow-x-auto -mx-2 px-2">
+      <div class="overflow-x-auto -mx-2 px-2" tabindex="0" role="region" aria-label="The 20 classic answers and what they mean">
         <table class="w-full min-w-[640px] text-left border-collapse text-sm">
           <thead>
-            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+            <tr class="border-b-2 border-[#1F1A17]/12 text-xs uppercase tracking-wider text-[#1F1A17]">
               <th class="py-3 pr-3 font-bold">#</th>
               <th class="py-3 px-3 font-bold">Classic Answer</th>
               <th class="py-3 px-3 font-bold">Category</th>
               <th class="py-3 pl-4 font-bold">Reflective Meaning</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+          <tbody class="divide-y divide-[#1F1A17]/8 text-[#524A42]">
             {classicAnswers.map((item, idx) => (
-              <tr class="align-top hover:bg-[#f9f8ff] transition-colors">
-                <td class="py-2.5 pr-3 text-xs font-bold text-[#6b748a] tabular-nums">{idx + 1}</td>
-                <td class="py-2.5 px-3 font-semibold text-[#20174d] whitespace-nowrap">{item.text}</td>
+              <tr class="align-top hover:bg-[#FFFBEB] transition-colors">
+                <td class="py-2.5 pr-3 text-xs font-bold text-[#6E655B] tabular-nums">{idx + 1}</td>
+                <td class="py-2.5 px-3 font-semibold text-[#1F1A17] whitespace-nowrap">{item.text}</td>
                 <td class="py-2.5 px-3 whitespace-nowrap">
                   <span
                     class:list={[
@@ -343,26 +339,26 @@ const faqs: FaqItem[] = [
       </div>
     </section>
 
-    <!-- 3. Combining Magic 8 Ball With Tarot & Astrology -->
+    {/* 3. Combining Magic 8 Ball With Tarot & Astrology */}
     <section class="surface-card p-6 sm:p-9 space-y-4">
       <span class="eyebrow-label block">Smart Reflection Workflow</span>
-      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
         How to Pair Magic 8 Ball With Yes/No Tarot for Better Decisions
       </h2>
-      <p class="text-[#51596b] leading-relaxed">
+      <p class="text-[#524A42] leading-relaxed">
         The most revealing moment in any Magic 8 Ball shake happens in the half-second <em>after</em> the answer appears: notice whether you feel instant relief or sudden disappointment. Psychologists call this intuitive feedback—when an external prompt breaks analysis paralysis, your real preference surfaces immediately.
       </p>
-      <p class="text-[#51596b] leading-relaxed">
-        Use a two-step rhythm when a choice genuinely matters. Start with a quick shake here to break mental gridlock, then open our <a href="/yes-no-tarot/" data-track-related="magic_8_ball_guide" data-track-label="Yes or No Tarot" class="text-[#5c31f6] font-semibold hover:underline">Free Yes or No Tarot Reading</a> to uncover the underlying symbolism, timing, and practical advice behind that answer. For big-picture self-awareness, explore your lifelong cards with our <a href="/tarot-birth-card-calculator/" data-track-related="magic_8_ball_guide" data-track-label="Tarot Birth Card Calculator" class="text-[#5c31f6] font-semibold hover:underline">Tarot Birth Card Calculator</a>, check relational chemistry in our <a href="/love-compatibility/" data-track-related="magic_8_ball_guide" data-track-label="Zodiac Love Compatibility" class="text-[#5c31f6] font-semibold hover:underline">Love Compatibility Calculator</a>, or read your <a href="/horoscope/" class="text-[#5c31f6] font-semibold hover:underline">Daily Horoscope</a>.
+      <p class="text-[#524A42] leading-relaxed">
+        Use a two-step rhythm when a choice genuinely matters. Start with a quick shake here to break mental gridlock, then open our <a href="/yes-no-tarot/" data-track-related="magic_8_ball_guide" data-track-label="Yes or No Tarot" class="text-[#B45309] font-semibold hover:underline">Free Yes or No Tarot Reading</a> to uncover the underlying symbolism, timing, and practical advice behind that answer. For big-picture self-awareness, explore your lifelong cards with our <a href="/tarot-birth-card-calculator/" data-track-related="magic_8_ball_guide" data-track-label="Tarot Birth Card Calculator" class="text-[#B45309] font-semibold hover:underline">Tarot Birth Card Calculator</a>, check relational chemistry in our <a href="/love-compatibility/" data-track-related="magic_8_ball_guide" data-track-label="Zodiac Love Compatibility" class="text-[#B45309] font-semibold hover:underline">Love Compatibility Calculator</a>, or read your <a href="/horoscope/" class="text-[#B45309] font-semibold hover:underline">Daily Horoscope</a>.
       </p>
     </section>
 
-    <!-- 4. 5-Question FAQ Section -->
+    {/* 4. 5-Question FAQ Section */}
     <SeoFaqSection title="Magic 8 Ball Online FAQ" eyebrow="Common Questions" faqs={faqs} compact={true} />
 
-    <!-- 5. Independent Trademark Disclaimer -->
-    <aside class="rounded-xl bg-[#f8f9fc] border border-[#20174d]/10 p-5 text-xs sm:text-sm text-[#6b748a] leading-relaxed">
-      <strong class="text-[#20174d]">Trademark &amp; Entertainment Disclaimer:</strong> AstriZodiac’s Magic 8 Ball Online is an independent digital self-reflection and entertainment tool created solely by AstriZodiac. It is not affiliated with, endorsed by, or sponsored by Mattel, Inc., owner of the registered Magic 8 Ball® trademark. For more details, please read our <a href="/disclaimer/" class="text-[#5c31f6] font-semibold hover:underline">Disclaimer</a>.
+    {/* 5. Independent Trademark Disclaimer */}
+    <aside class="rounded-xl bg-[#FBF8F1] border border-[#1F1A17]/10 p-5 text-xs sm:text-sm text-[#6E655B] leading-relaxed">
+      <strong class="text-[#1F1A17]">Trademark &amp; Entertainment Disclaimer:</strong> AstriZodiac’s Magic 8 Ball Online is an independent digital self-reflection and entertainment tool created solely by AstriZodiac. It is not affiliated with, endorsed by, or sponsored by Mattel, Inc., owner of the registered Magic 8 Ball® trademark. For more details, please read our <a href="/disclaimer/" class="text-[#B45309] font-semibold hover:underline">Disclaimer</a>.
     </aside>
   </article>
 
@@ -420,11 +416,7 @@ const faqs: FaqItem[] = [
       currentMode = mode;
       [classicBtn, loveBtn].forEach((btn) => {
         if (!btn) return;
-        const active = btn.getAttribute('data-mode') === mode;
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.className = active
-          ? 'm8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#5c31f6] text-white shadow-xs transition-all cursor-pointer border border-transparent'
-          : 'm8b-mode-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#f5f3ff] text-[#20174d] hover:border-[#5c31f6] transition-all cursor-pointer border border-[#5c31f6]/18';
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-mode') === mode ? 'true' : 'false');
       });
       if (trackSwitch && changed) {
         window.astriTrack?.('tool_interaction', {
@@ -517,7 +509,7 @@ const faqs: FaqItem[] = [
       if (windowContent) {
         windowContent.innerHTML = `
           <span class="block font-editorial text-4xl sm:text-5xl font-bold text-[#f7df99] leading-none">8</span>
-          <span class="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#d4b3ff] mt-2">Tap to Shake</span>
+          <span class="block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#F5C542] mt-2">Tap to Shake</span>
         `;
       }
       resultCard?.classList.add('hidden');
@@ -533,7 +525,11 @@ const faqs: FaqItem[] = [
     loveBtn?.addEventListener('click', () => setMode('love', true));
     orbBtn?.addEventListener('click', () => shakeOrb('orb_tap'));
     shakeBtn?.addEventListener('click', () => shakeOrb('button_shake'));
-    resetBtn?.addEventListener('click', resetOrb);
+    resetBtn?.addEventListener('click', () => {
+      resetOrb();
+      // The reset button hides itself; hand focus back to the orb.
+      orbBtn?.focus({ preventScroll: true });
+    });
     questionInput?.addEventListener('input', () => {
       activePromptTopic = '';
     });

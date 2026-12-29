@@ -53,7 +53,6 @@ const faqs = [
   title={`The ${archetype.name} Archetype: Traits & Shadow`}
   description={`Deep dive into ${archetype.title} Jungian archetype: motto (“${archetype.motto}”), core desire, hidden gifts, shadow traits, relationships, and career alignment.`}
   canonicalPath={`/12-archetypes/${archetype.slug}/`}
-  modifiedDate="2026-12-21"
   ogType="article"
   schemaType="Article"
   inlineYmylHandled={true}
@@ -67,25 +66,25 @@ const faqs = [
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center gap-2">
-        <a href="/" class="hover:text-[#5c31f6]">Home</a>
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6E655B] mb-5 flex items-center gap-2">
+        <a href="/" class="hover:text-[#B45309]">Home</a>
         <span>/</span>
-        <a href="/12-archetypes/" class="hover:text-[#5c31f6]">12 Archetypes</a>
+        <a href="/12-archetypes/" class="hover:text-[#B45309]">12 Archetypes</a>
         <span>/</span>
-        <span class="text-[#20174d]">{archetype.name}</span>
+        <span class="text-[#1F1A17]">{archetype.name}</span>
       </nav>
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#5c31f6]/15 flex items-center justify-center shrink-0">
+        <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-[#B45309]/15 flex items-center justify-center shrink-0">
           <ArchetypeEmblem slug={archetype.slug} colored={true} class="w-9 h-9" />
         </div>
         <div>
           <span class="eyebrow-label block mb-1">Jungian Archetype · {archetype.group}</span>
-          <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+          <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
             {archetype.title} Archetype
           </h1>
-          <p class="text-[#5c31f6] font-semibold mt-1">{archetype.tagline}</p>
-          <ArticleDateBadge align="left" publishedDate="2026-01-15" />
+          <p class="text-[#B45309] font-semibold mt-1">{archetype.tagline}</p>
+          <ArticleDateBadge align="left" />
         </div>
       </div>
     </div>
@@ -93,47 +92,47 @@ const faqs = [
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
     <div class="surface-card p-6 sm:p-9 space-y-7">
-      <blockquote class="rounded-xl bg-[#f7f7ff] border-l-4 border-[#5c31f6] px-5 py-4 font-editorial text-xl text-[#20174d] italic">
+      <blockquote class="rounded-xl bg-[#FFFBEB] border-l-4 border-[#B45309] px-5 py-4 font-editorial text-xl text-[#1F1A17] italic">
         “{archetype.motto}”
       </blockquote>
 
-      <p class="text-[#51596b] text-base leading-relaxed">{archetype.description}</p>
+      <p class="text-[#524A42] text-base leading-relaxed">{archetype.description}</p>
 
-      <!-- Core Archetype Anatomy (Featured Snippet Definition List) -->
+      {/* Core Archetype Anatomy (Featured Snippet Definition List) */}
       <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="rounded-xl border border-[#20174d]/8 p-4">
-          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Core Desire</dt>
-          <dd class="text-sm text-[#20174d] font-medium mt-1">{archetype.coreDesire}</dd>
+        <div class="rounded-xl border border-[#1F1A17]/8 p-4">
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#B45309]">Core Desire</dt>
+          <dd class="text-sm text-[#1F1A17] font-medium mt-1">{archetype.coreDesire}</dd>
         </div>
-        <div class="rounded-xl border border-[#20174d]/8 p-4">
-          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Greatest Fear</dt>
-          <dd class="text-sm text-[#20174d] font-medium mt-1">{archetype.greatestFear}</dd>
+        <div class="rounded-xl border border-[#1F1A17]/8 p-4">
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#B45309]">Greatest Fear</dt>
+          <dd class="text-sm text-[#1F1A17] font-medium mt-1">{archetype.greatestFear}</dd>
         </div>
-        <div class="rounded-xl border border-[#20174d]/8 p-4">
-          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Life Strategy</dt>
-          <dd class="text-sm text-[#20174d] font-medium mt-1">{archetype.strategy}</dd>
+        <div class="rounded-xl border border-[#1F1A17]/8 p-4">
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#B45309]">Life Strategy</dt>
+          <dd class="text-sm text-[#1F1A17] font-medium mt-1">{archetype.strategy}</dd>
         </div>
-        <div class="rounded-xl border border-[#20174d]/8 p-4">
-          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6]">Highest Gift</dt>
-          <dd class="text-sm text-[#20174d] font-medium mt-1">{archetype.gift}</dd>
+        <div class="rounded-xl border border-[#1F1A17]/8 p-4">
+          <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-[#B45309]">Highest Gift</dt>
+          <dd class="text-sm text-[#1F1A17] font-medium mt-1">{archetype.gift}</dd>
         </div>
       </dl>
 
-      <!-- Strengths & Shadow Traits -->
+      {/* Strengths & Shadow Traits */}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-5">
-          <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">Signature Strengths</h2>
-          <ul class="space-y-2 text-sm text-[#20174d]">
+        <div class="rounded-xl bg-[#FFFBEB] border border-[#B45309]/12 p-5">
+          <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#B45309] mb-3">Signature Strengths</h2>
+          <ul class="space-y-2 text-sm text-[#1F1A17]">
             {archetype.strengths.map((s) => (
-              <li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>{s}</span></li>
+              <li class="flex gap-2"><span class="text-[#B45309]">✦</span><span>{s}</span></li>
             ))}
           </ul>
         </div>
-        <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
-          <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">Shadow Patterns to Watch</h2>
-          <ul class="space-y-2 text-sm text-[#51596b]">
+        <div class="rounded-xl bg-[#FFF9E6]/75 border border-[#1F1A17]/8 p-5">
+          <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-3">Shadow Patterns to Watch</h2>
+          <ul class="space-y-2 text-sm text-[#524A42]">
             {archetype.shadowTraits.map((t) => (
-              <li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>{t}</span></li>
+              <li class="flex gap-2"><span class="text-[#6E655B]">•</span><span>{t}</span></li>
             ))}
           </ul>
         </div>
@@ -141,53 +140,53 @@ const faqs = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">Relationships &amp; Intimacy</h2>
-          <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{archetype.relationships}</p>
+          <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2">Relationships &amp; Intimacy</h2>
+          <p class="text-sm sm:text-base text-[#524A42] leading-relaxed">{archetype.relationships}</p>
         </div>
         <div>
-          <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">Career &amp; Vocation</h2>
-          <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{archetype.careerPath}</p>
+          <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2">Career &amp; Vocation</h2>
+          <p class="text-sm sm:text-base text-[#524A42] leading-relaxed">{archetype.careerPath}</p>
         </div>
       </div>
 
-      <!-- Deep Editorial Expansion: Everyday Expression & Psychological Dynamics -->
-      <div class="pt-4 border-t border-[#20174d]/8 space-y-4">
+      {/* Deep Editorial Expansion: Everyday Expression & Psychological Dynamics */}
+      <div class="pt-4 border-t border-[#1F1A17]/8 space-y-4">
         <span class="eyebrow-label block">In Everyday Life</span>
-        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">
           How {archetype.title} Shows Up Under Calm vs. Pressure
         </h2>
-        <p class="text-sm sm:text-base text-[#51596b] leading-[1.8]">
+        <p class="text-sm sm:text-base text-[#524A42] leading-[1.8]">
           In Carl Jung’s analytical psychology, archetypes are not rigid personality boxes—they are dynamic inner energies that become louder or quieter depending on your current chapter of life. When {archetype.title} operates from a grounded, centered place within the <strong>{archetype.group}</strong> motivational quadrant, your life strategy (<em>{strategyText}</em>) expresses effortlessly as {giftText}. People around you immediately feel your signature traits: {archetype.strengths.slice(0, 3).join(', ').toLowerCase()}.
         </p>
-        <p class="text-sm sm:text-base text-[#51596b] leading-[1.8]">
+        <p class="text-sm sm:text-base text-[#524A42] leading-[1.8]">
           When stress, fatigue, or fear of <em>{greatestFearText}</em> takes the wheel, that same motivational engine can overcorrect into its shadow side: {shadowText}. Recognizing the earliest behavioral warning signs—especially {archetype.shadowTraits[0].toLowerCase()} and {archetype.shadowTraits[1].toLowerCase()}—gives you immediate leverage to pause and choose a wiser response before burnout or relational tension builds.
         </p>
       </div>
 
-      <!-- Practical 3-Step Shadow Integration Practice -->
-      <div class="rounded-2xl bg-[#f9f8ff] border border-[#e6e2ff] p-5 sm:p-6 space-y-3">
+      {/* Practical 3-Step Shadow Integration Practice */}
+      <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-5 sm:p-6 space-y-3">
         <span class="eyebrow-label block">Practical Shadow Work</span>
-        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#1F1A17]">
           3 Ways to Integrate {archetype.title} Energy This Week
         </h2>
-        <ol class="space-y-3 text-sm sm:text-base text-[#51596b]">
+        <ol class="space-y-3 text-sm sm:text-base text-[#524A42]">
           <li class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span class="w-6 h-6 rounded-full bg-[#F5C542] text-[#1C1917] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
             <span><strong>Audit your core motivation:</strong> Before committing to a major obligation this week, ask whether you are acting from your true goal (<em>{goalText}</em>) or reacting out of fear of {greatestFearText}.</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span class="w-6 h-6 rounded-full bg-[#F5C542] text-[#1C1917] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
             <span><strong>Name your shadow early:</strong> When you catch yourself drifting into {archetype.shadowTraits[0].toLowerCase()}, pause for two minutes and write down what boundary, rest, or honest conversation you actually need.</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-[#5c31f6] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span class="w-6 h-6 rounded-full bg-[#F5C542] text-[#1C1917] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
             <span><strong>Channel your highest gift deliberately:</strong> Pick one small project or conversation today where your strength in <strong>{archetype.strengths[0].toLowerCase()}</strong> can make a clear, sustainable difference without overextending yourself.</span>
           </li>
         </ol>
       </div>
 
-      <div class="rounded-2xl bg-[#20174d] text-white p-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#d4b3ff] block mb-1.5">
+      <div class="rounded-2xl bg-[#1F1A17] text-white p-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#F5C542] block mb-1.5">
           Path to Integration &amp; Growth
         </span>
         <p class="text-sm sm:text-base text-white/95 leading-relaxed">{archetype.growthAdvice}</p>
@@ -196,13 +195,13 @@ const faqs = [
       {tarotMatch && (
         <a
           href={`/tarot-card-meanings/${tarotMatch.slug}/`}
-          class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-4 hover:border-[#5c31f6] transition-colors flex items-center justify-between"
+          class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-4 hover:border-[#B45309] transition-colors flex items-center justify-between"
         >
           <div>
-            <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Mirror Tarot Archetype</span>
-            <strong class="font-editorial text-lg text-[#20174d]">{tarotMatch.name} Tarot Card Meaning</strong>
+            <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#B45309] block">Mirror Tarot Archetype</span>
+            <strong class="font-editorial text-lg text-[#1F1A17]">{tarotMatch.name} Tarot Card Meaning</strong>
           </div>
-          <span class="text-xs font-bold text-[#5c31f6]">Explore Card →</span>
+          <span class="text-xs font-bold text-[#B45309]">Explore Card →</span>
         </a>
       )}
 
@@ -210,23 +209,23 @@ const faqs = [
 
       <SeoFaqSection title={`${archetype.title} FAQ`} faqs={faqs} compact={true} />
 
-      <div class="pt-4 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-4">
+      <div class="pt-4 border-t border-[#1F1A17]/8 flex flex-wrap items-center justify-between gap-4">
         <a href={`/daily-archetypes/${archetype.slug}/`} class="btn-cta-gradient px-6 py-3 text-sm">
           Read Today's {archetype.name} Message →
         </a>
-        <a href="/archetype-quiz/" class="text-sm font-bold text-[#5c31f6] hover:underline">
+        <a href="/archetype-quiz/" class="text-sm font-bold text-[#B45309] hover:underline">
           Verify Your Archetype with the Quiz →
         </a>
       </div>
     </div>
 
     <div class="surface-card p-6 sm:p-7">
-      <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-4">Explore Other Archetypes</h2>
+      <h2 class="font-editorial text-xl font-bold text-[#1F1A17] mb-4">Explore Other Archetypes</h2>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
         {others.map((a) => (
           <a
             href={`/12-archetypes/${a.slug}/`}
-            class="px-3.5 py-2.5 rounded-xl bg-[#f7f7ff] hover:bg-[#ebecff] text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors"
+            class="tap px-3.5 py-2.5 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] text-xs font-semibold text-[#1F1A17] hover:text-[#B45309] transition-colors"
           >
             {a.title}
           </a>

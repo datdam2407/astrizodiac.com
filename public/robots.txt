@@ -1,7 +1,6 @@
 # AstriZodiac — Search Engine & AI Citation Crawler Policy
 User-agent: *
 Allow: /
-Disallow: /404
 
 # Explicit welcome for AI Search & Answer Engines (GEO / AI Citations)
 User-agent: OAI-SearchBot

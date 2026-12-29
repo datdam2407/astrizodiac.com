@@ -1,40 +1,37 @@
 ---
 import zodiacSigns from '../data/zodiac-signs.json';
+import { SEO_CONFIG } from '../config/seo';
 
+/**
+ * The form sends one email to our own inbox, and a person adds the address to the list. The copy must stay true to
+ * that: no "subscribed" message, no fixed schedule, and no one-click unsubscribe until a mailing service does it.
+ */
 export interface Props {
-  eyebrow?: string;
-  heading?: string;
-  description?: string;
   signupLocation?: string;
   defaultSign?: string;
 }
 
-const {
-  eyebrow = 'Cosmic Dispatch',
-  heading = 'Join our Newsletter!',
-  description = 'Personalized Daily, Weekly, & Monthly Horoscopes, Archetype Insights, and Tarot Prompts—100% Free.',
-  signupLocation = '',
-  defaultSign = '',
-} = Astro.props;
+const { signupLocation = '', defaultSign = '' } = Astro.props;
+const contactEmail = SEO_CONFIG.contactEmail;
 ---
 
-<!-- Floating Elevated Newsletter Banner -->
+{/* Floating Elevated Newsletter Banner */}
 <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mb-6 pt-8">
-  <div class="newsletter-elevated p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#20174d]/8">
+  <div class="newsletter-elevated p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#1F1A17]/8">
     <div class="flex items-start gap-4">
-      <div class="w-12 h-12 rounded-2xl bg-[#ebecff] text-[#5c31f6] flex items-center justify-center shrink-0">
+      <div class="w-12 h-12 rounded-2xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="M3 7l9 6 9-6" />
         </svg>
       </div>
       <div>
-        <span class="eyebrow-label block mb-1">{eyebrow}</span>
-        <h2 class="text-2xl sm:text-[1.75rem] font-bold text-[#20174d] leading-snug">
-          {heading}
+        <span class="eyebrow-label block mb-1">Free Email List</span>
+        <h2 class="text-2xl sm:text-[1.75rem] font-bold text-[#1F1A17] leading-snug">
+          Hear From Us When It Matters
         </h2>
-        <p class="text-[#51596b] mt-1 text-sm sm:text-base leading-relaxed">
-          {description}
+        <p class="text-[#524A42] mt-1 text-sm sm:text-base leading-relaxed">
+          Leave your email and we will write when there is something worth reading, such as a new guide or a big sky event. No fixed schedule, and never spam.
         </p>
       </div>
     </div>
@@ -44,29 +41,29 @@ const {
       type="button"
       class="btn-cta-gradient w-full md:w-auto min-h-[48px] px-7 py-3.5 text-sm sm:text-base whitespace-nowrap cursor-pointer shrink-0 text-center"
     >
-      Subscribe Now →
+      Join the List →
     </button>
   </div>
 </section>
 
-<!-- Accessible Blurred-Backdrop Newsletter Modal -->
+{/* Accessible Blurred-Backdrop Newsletter Modal */}
 <div
   id="newsletter-modal"
   role="dialog"
   aria-modal="true"
   aria-labelledby="newsletter-modal-title"
   aria-hidden="true"
-  class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#081a44]/55 backdrop-blur-xs"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1F1A17]/55 backdrop-blur-xs"
 >
   <div
     id="newsletter-modal-panel"
-    class="relative w-full max-w-md bg-white rounded-2xl shadow-[0_24px_60px_rgba(8,26,68,0.3)] border border-[#20174d]/10 p-6 sm:p-8 max-h-[92dvh] overflow-y-auto"
+    class="relative w-full max-w-md bg-white rounded-2xl shadow-[0_24px_60px_rgba(120,80,10,0.3)] border border-[#1F1A17]/10 p-6 sm:p-8 max-h-[92dvh] overflow-y-auto"
   >
     <button
       id="close-newsletter-modal"
       type="button"
-      aria-label="Close newsletter signup modal"
-      class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full flex items-center justify-center text-[#6b748a] hover:text-[#20174d] hover:bg-[#ebecff]/60 transition-colors cursor-pointer"
+      aria-label="Close email list signup"
+      class="absolute top-3 right-3 w-11 h-11 rounded-full flex items-center justify-center text-[#6E655B] hover:text-[#1F1A17] hover:bg-[#FEF3C7]/60 transition-colors cursor-pointer"
     >
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M6 6l12 12M18 6l-12 12" />
@@ -74,12 +71,12 @@ const {
     </button>
 
     <div class="mb-6 pr-6">
-      <span class="eyebrow-label block mb-2">Free Celestial Briefings</span>
-      <h3 id="newsletter-modal-title" class="text-2xl font-bold text-[#20174d] leading-tight">
-        Receive Your Personalized Horoscope
+      <span class="eyebrow-label block mb-2">Free Email List</span>
+      <h3 id="newsletter-modal-title" class="text-2xl font-bold text-[#1F1A17] leading-tight">
+        Join the AstriZodiac Email List
       </h3>
-      <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
-        Get daily zodiac forecasts, Jungian archetype prompts, and new-moon tarot guidance delivered directly to your inbox.
+      <p class="text-sm text-[#524A42] mt-2 leading-relaxed">
+        We add every address by hand, so there is no instant welcome email. Expect an occasional note, not a daily one.
       </p>
     </div>
 
@@ -87,20 +84,17 @@ const {
       id="newsletter-form"
       name="newsletter"
       method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
+      action={`https://formsubmit.co/${contactEmail}`}
       data-signup-location={signupLocation}
       data-default-sign={defaultSign}
       novalidate
       class="space-y-4"
     >
-      <input type="hidden" name="form-name" value="newsletter" />
-      <input type="hidden" name="source_page" value="" />
       <div class="hidden" aria-hidden="true" data-nosnippet>
         <input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-label="Website" />
       </div>
       <div>
-        <label for="newsletter-email" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+        <label for="newsletter-email" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
           Email Address
         </label>
         <input
@@ -110,18 +104,18 @@ const {
           required
           autocomplete="email"
           placeholder="you@example.com"
-          class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 text-[#20174d] placeholder:text-[#6b748a]/70 text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+          class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#1F1A17]/50 text-[#1F1A17] placeholder:text-[#6E655B] text-base sm:text-sm focus:border-[#B45309] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40"
         />
       </div>
 
       <div>
-        <label for="newsletter-sign" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+        <label for="newsletter-sign" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
           Your Zodiac Sign (Optional)
         </label>
         <select
           id="newsletter-sign"
           name="sign"
-          class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#20174d]/18 text-[#20174d] bg-white text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+          class="w-full min-h-[46px] px-4 py-3 rounded-xl border border-[#1F1A17]/50 text-[#1F1A17] bg-white text-base sm:text-sm focus:border-[#B45309] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40"
         >
           <option value="">Choose your sign...</option>
           {zodiacSigns.map((s) => (
@@ -137,18 +131,20 @@ const {
         type="submit"
         class="w-full min-h-[48px] py-3.5 px-6 btn-cta-gradient text-sm sm:text-base cursor-pointer disabled:opacity-65"
       >
-        Unlock Free Horoscopes →
+        Add Me to the List →
       </button>
 
-      <p class="text-[0.75rem] text-[#6b748a] text-center">
-        Zero spam. Unsubscribe anytime with one click. Read our{' '}
-        <a href="/privacy-policy/" class="underline hover:text-[#5c31f6]">Privacy Policy</a>.
+      <p class="text-[0.75rem] text-[#6E655B] text-center">
+        To leave the list, write to{' '}
+        <a href={`mailto:${contactEmail}`} class="underline hover:text-[#B45309]">{contactEmail}</a>.
+        Read our <a href="/privacy-policy/" class="underline hover:text-[#B45309]">Privacy Policy</a>.
       </p>
     </form>
   </div>
 </div>
 
 <script>
+  const REQUEST_RECEIVED = 'Thank you. We received your request and will add your address to the list.';
   const NEWSLETTER_RECIPIENT_EMAIL = 'support@astrizodiac.com';
   const NEWSLETTER_WEBHOOK_ENDPOINT = `https://formsubmit.co/ajax/${NEWSLETTER_RECIPIENT_EMAIL}`;
 
@@ -239,7 +235,7 @@ const {
     event.preventDefault();
     const botField = form.querySelector<HTMLInputElement>('input[name="bot-field"]');
     if (botField && botField.value.trim().length > 0) {
-      setStatus('Welcome! You are subscribed to our daily horoscope & cosmic newsletter.', false);
+      setStatus(REQUEST_RECEIVED, false);
       form.reset();
       return;
     }
@@ -263,11 +259,11 @@ const {
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Subscribing...';
+      submitBtn.textContent = 'Sending...';
     }
 
     const fsData = new FormData();
-    fsData.append('_subject', `Newsletter Signup (${sign}): ${email}`);
+    fsData.append('_subject', `Email List Request (${sign}): ${email}`);
     fsData.append('_template', 'table');
     fsData.append('_captcha', 'false');
     fsData.append('subscriber_email', email);
@@ -293,9 +289,9 @@ const {
     }
 
     if (!ok) {
-      setStatus('Could not complete your signup right now. Please try again in a moment.', true);
+      setStatus(`We could not send your request right now. Please try again, or write to ${NEWSLETTER_RECIPIENT_EMAIL}.`, true);
     } else {
-      setStatus('Welcome! You are subscribed to our daily horoscope & cosmic newsletter.', false);
+      setStatus(REQUEST_RECEIVED, false);
       (window as any).astriTrack?.('newsletter_signup', {
         signup_location: resolveSignupLocation(),
         zodiac_sign: selectedSign || 'unspecified',
@@ -305,7 +301,7 @@ const {
 
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Unlock Free Horoscopes →';
+      submitBtn.textContent = 'Add Me to the List →';
     }
   });
 </script>

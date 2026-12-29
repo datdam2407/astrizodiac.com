@@ -27,7 +27,6 @@ const faqs = [
   title="78-Card Tarot Meanings Cheat Sheet"
   description="Complete 78-card 1909 RWS Tarot Cheat Sheet with upright, reversed & Yes/No meanings for every Major and Minor Arcana card. Free printable chart."
   canonicalPath="/tarot-cheat-sheet/"
-  modifiedDate="2026-12-21"
   ogType="article"
   ogImage="/assets/cards/the-magician.jpg"
   schemaType="Article"
@@ -39,16 +38,16 @@ const faqs = [
     { name: '78-Card Tarot Cheat Sheet', path: '/tarot-cheat-sheet/' },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6 print:bg-white print:py-4">
+  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#1F1A17]/6 print:bg-white print:py-4">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Free Study Resource · Linkable Reference</span>
-      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         The Complete 78-Card Tarot Meanings Cheat Sheet
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#524A42] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Every card in the 1909 Rider-Waite-Smith Tarot deck in one clean, printable reference chart—including Suit, Element, Yes/No answer, Upright keywords, and Reversed themes.
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge />
 
       <div class="mt-7 flex flex-wrap items-center justify-center gap-3 print:hidden">
         <button
@@ -60,7 +59,7 @@ const faqs = [
         </button>
         <a
           href="/tarot-card-meanings/"
-          class="px-6 py-3 rounded-full bg-white border border-[#20174d]/15 text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]"
+          class="px-6 py-3 rounded-full bg-white border border-[#1F1A17]/15 text-sm font-semibold text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309]"
         >
           Visual 78-Card Gallery →
         </a>
@@ -69,36 +68,36 @@ const faqs = [
   </section>
 
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <!-- Suit Quick-Jump Chips -->
+    {/* Suit Quick-Jump Chips */}
     <div class="flex flex-wrap items-center justify-center gap-2 mb-8 print:hidden">
       {SUIT_META.map((meta) => (
         <a
           href={`#suit-${meta.key}`}
-          class="px-4 py-2 rounded-full bg-[#efedff] text-[#20174d] hover:bg-[#5c31f6] hover:text-white text-xs sm:text-sm font-bold transition-colors"
+          class="tap px-4 py-2 rounded-full bg-[#FEF3C7] text-[#1F1A17] hover:bg-[#F5C542] hover:text-[#1C1917] text-xs sm:text-sm font-bold transition-colors"
         >
           {meta.suit} ({meta.count})
         </a>
       ))}
     </div>
 
-    <!-- Structured Semantic Reference Table (Featured Snippet & Citation Friendly) -->
+    {/* Structured Semantic Reference Table (Featured Snippet & Citation Friendly) */}
     <div class="space-y-10">
       {SUIT_META.map((meta) => {
         const cards = allTarotCards.filter((c) => c.suit === meta.suit);
         return (
           <div id={`suit-${meta.key}`} class="scroll-mt-24 surface-card overflow-hidden">
-            <div class="px-6 py-5 bg-[#f7f6ff] border-b border-[#e6e2ff] flex flex-wrap items-center justify-between gap-2">
+            <div class="px-6 py-5 bg-[#FFFBEB] border-b border-[#FDE68A] flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="eyebrow-label block">{meta.element}</span>
-                <h2 class="font-editorial text-2xl font-bold text-[#20174d]">{meta.suit} ({meta.count} Cards)</h2>
+                <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">{meta.suit} ({meta.count} Cards)</h2>
               </div>
-              <p class="text-xs sm:text-sm text-[#51596b] max-w-md">{meta.description}</p>
+              <p class="text-xs sm:text-sm text-[#524A42] max-w-md">{meta.description}</p>
             </div>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label={`${meta.suit} card meanings`}>
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr class="border-b border-[#20174d]/10 bg-white text-[0.72rem] uppercase tracking-wider text-[#6b748a]">
+                  <tr class="border-b border-[#1F1A17]/10 bg-white text-[0.72rem] uppercase tracking-wider text-[#6E655B]">
                     <th class="py-3 px-4 font-bold">Card</th>
                     <th class="py-3 px-3 font-bold">Element</th>
                     <th class="py-3 px-3 font-bold">Yes / No</th>
@@ -106,24 +105,24 @@ const faqs = [
                     <th class="py-3 px-4 font-bold">Reversed Meanings</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#20174d]/6">
+                <tbody class="divide-y divide-[#1F1A17]/6">
                   {cards.map((card) => (
-                    <tr class="hover:bg-[#f9f9ff] transition-colors">
-                      <td class="py-3 px-4 font-bold text-[#20174d] whitespace-nowrap">
-                        <a href={`/tarot-card-meanings/${card.slug}/`} class="inline-flex items-center gap-2.5 hover:text-[#5c31f6]">
+                    <tr class="hover:bg-[#FFFDF5] transition-colors">
+                      <td class="py-3 px-4 font-bold text-[#1F1A17] whitespace-nowrap">
+                        <a href={`/tarot-card-meanings/${card.slug}/`} class="inline-flex items-center gap-2.5 hover:text-[#B45309]">
                           <img
                             src={`/assets/cards/${card.slug}.webp`}
-                            alt={card.name}
+                            alt={`${card.name} tarot card`}
                             width="28"
                             height="48"
                             loading="lazy"
                             decoding="async"
-                            class="w-7 h-12 object-cover rounded border border-[#dcd6ff] shrink-0 print:hidden"
+                            class="w-7 h-12 object-cover rounded border border-[#FDE68A] shrink-0 print:hidden"
                           />
                           <span>{card.name}</span>
                         </a>
                       </td>
-                      <td class="py-3 px-3 text-xs font-semibold text-[#51596b] whitespace-nowrap">{card.element}</td>
+                      <td class="py-3 px-3 text-xs font-semibold text-[#524A42] whitespace-nowrap">{card.element}</td>
                       <td class="py-3 px-3 whitespace-nowrap">
                         <span
                           class:list={[
@@ -138,8 +137,8 @@ const faqs = [
                           {card.yesNo}
                         </span>
                       </td>
-                      <td class="py-3 px-4 text-xs sm:text-sm text-[#20174d]">{card.keywordsUpright.join(', ')}</td>
-                      <td class="py-3 px-4 text-xs sm:text-sm text-[#6b748a]">{card.keywordsReversed.join(', ')}</td>
+                      <td class="py-3 px-4 text-xs sm:text-sm text-[#1F1A17]">{card.keywordsUpright.join(', ')}</td>
+                      <td class="py-3 px-4 text-xs sm:text-sm text-[#6E655B]">{card.keywordsReversed.join(', ')}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -151,13 +150,13 @@ const faqs = [
     </div>
 
     <div class="max-w-4xl mx-auto mt-10 print:hidden">
-      <div class="surface-card p-6 bg-[#f7f6ff] border border-[#e6e2ff] flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+      <div class="surface-card p-6 bg-[#FFFBEB] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
         <div>
           <span class="eyebrow-label block mb-1">Interactive Tarot Tools</span>
-          <h2 class="font-editorial text-xl font-bold text-[#20174d]">
+          <h2 class="font-editorial text-xl font-bold text-[#1F1A17]">
             Put These 78 Cards Into Action
           </h2>
-          <p class="text-sm text-[#51596b] mt-1">
+          <p class="text-sm text-[#524A42] mt-1">
             Calculate your two lifelong Birth Cards by birth date or pull an instant Yes/No card.
           </p>
         </div>
@@ -174,7 +173,7 @@ const faqs = [
             href="/yes-no-tarot/"
             data-track-related="tarot_cheat_sheet_cross_tool"
             data-track-label="Yes / No Tarot"
-            class="px-4 py-2.5 rounded-full bg-white border border-[#20174d]/15 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]"
+            class="tap px-4 py-2.5 rounded-full bg-white border border-[#1F1A17]/15 text-xs sm:text-sm font-bold text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309]"
           >
             Yes / No Tarot
           </a>

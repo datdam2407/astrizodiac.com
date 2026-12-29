@@ -43,15 +43,6 @@ export interface ComputedCompatibility {
   friendSubScores: { label: string; val: number }[];
 }
 
-export function getCanonicalZodiacPairKey(slugA: string, slugB: string): string {
-  const i = zodiacSigns.findIndex((s) => s.slug === slugA);
-  const j = zodiacSigns.findIndex((s) => s.slug === slugB);
-  if (i === -1 || j === -1) return `${slugA}-${slugB}`;
-  const lo = Math.min(i, j);
-  const hi = Math.max(i, j);
-  return `${zodiacSigns[lo].slug}-${zodiacSigns[hi].slug}`;
-}
-
 /**
  * Fully symmetric compatibility scoring engine.
  * Guarantees score(A, B) === score(B, A) across all 144 zodiac pairings

@@ -10,7 +10,7 @@ const faqs = [
   {
     question: 'How do I get my detailed Archetype reading?',
     answer:
-      'Take our free 10-question Archetype Quiz and enter your email address on the results screen. Our team will send your full archetype report straight to your inbox.',
+      'Take our free 10-question Archetype Quiz and enter your email address on the results screen. A person on our team prepares each report and emails it to you, so it will not arrive instantly.',
   },
   {
     question: "I can't find my report in my inbox. What should I do?",
@@ -22,8 +22,8 @@ const faqs = [
       'Yes! Every daily horoscope, tarot reading, zodiac guide, and compatibility calculator on AstriZodiac is completely free to use with no account required.',
   },
   {
-    question: 'How do I unsubscribe from emails?',
-    answer: `You can opt out anytime by clicking the unsubscribe link at the bottom of our emails, or simply email us at ${contactEmail} and we will remove your address right away.`,
+    question: 'How do I leave your email list?',
+    answer: `Reply to any email from us or write to ${contactEmail}, and we will remove your address. You can also ask us to delete any message you sent through this page.`,
   },
 ];
 ---
@@ -32,35 +32,34 @@ const faqs = [
   title="Contact Us: Support & Editorial Inquiries"
   description="Have a question about your horoscope, tarot reading, or archetype report? Reach out to the AstriZodiac team and we will reply within 1–2 working days."
   canonicalPath="/contact/"
-  modifiedDate="2026-12-21"
   faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Contact Us', path: '/contact/' },
   ]}
 >
-  <!-- Warm, Simple Hero (Modeled after individualogist.com/contact) -->
+  {/* Hero */}
   <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Get in Touch</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         Got a question or need a hand?
       </h1>
-      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
+      <p class="text-[#524A42] mt-3.5 text-base sm:text-lg leading-relaxed">
         Whether you’re looking for your Archetype report, have a suggestion for our astrology guides, or just want to say hello, fill out the form below and we’ll reply within 1–2 working days.
       </p>
     </div>
   </section>
 
-  <!-- Main 2-Column Contact Section -->
+  {/* Main 2-Column Contact Section */}
   <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-14">
     <div class="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-7 items-start">
-      <!-- Friendly Contact Form (Dual Netlify Forms + FormSubmit Relay) -->
+      {/* Contact form. FormSubmit is the only delivery route; `action` keeps it working without JavaScript. */}
       <div class="surface-card p-6 sm:p-9">
-        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-1.5">
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-1.5">
           Send Us a Message
         </h2>
-        <p class="text-sm text-[#51596b] mb-6">
+        <p class="text-sm text-[#524A42] mb-6">
           Your note goes straight to our friendly support team.
         </p>
 
@@ -68,19 +67,17 @@ const faqs = [
           id="contact-form"
           name="contact"
           method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
+          action={`https://formsubmit.co/${contactEmail}`}
           novalidate
           class="space-y-4"
         >
-          <input type="hidden" name="form-name" value="contact" />
           <div class="hidden" aria-hidden="true" data-nosnippet>
             <input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-label="Website" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
                 Full Name *
               </label>
               <input
@@ -90,12 +87,12 @@ const faqs = [
                 required
                 autocomplete="name"
                 placeholder="Your name"
-                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#1F1A17]/50 bg-white text-[#1F1A17] text-base sm:text-sm focus:border-[#B45309] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40"
               />
             </div>
 
             <div>
-              <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+              <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
                 Email Address *
               </label>
               <input
@@ -105,30 +102,30 @@ const faqs = [
                 required
                 autocomplete="email"
                 placeholder="you@example.com"
-                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+                class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#1F1A17]/50 bg-white text-[#1F1A17] text-base sm:text-sm focus:border-[#B45309] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40"
               />
             </div>
           </div>
 
           <div>
-            <label for="contact-topic" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+            <label for="contact-topic" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
               How can we help? (Optional)
             </label>
             <select
               id="contact-topic"
               name="topic"
-              class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+              class="w-full min-h-[48px] px-4 py-3 rounded-xl border border-[#1F1A17]/50 bg-white text-[#1F1A17] text-base sm:text-sm focus:border-[#B45309] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40"
             >
               <option value="General Question">General Question</option>
               <option value="Archetype Quiz Report">My Archetype Quiz Report</option>
               <option value="Horoscope & Tarot Feedback">Horoscope, Zodiac or Tarot Feedback</option>
-              <option value="Newsletter & Email Preferences">Newsletter or Email Preferences</option>
+              <option value="Newsletter & Email Preferences">Email List Preferences</option>
               <option value="Privacy or Removal Request">Privacy or Data Removal Request</option>
             </select>
           </div>
 
           <div>
-            <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-[#20174d] mb-1.5">
+            <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
               Message *
             </label>
             <textarea
@@ -137,7 +134,7 @@ const faqs = [
               rows="5"
               required
               placeholder="Write your question or message here..."
-              class="w-full px-4 py-3 rounded-xl border border-[#20174d]/18 bg-white text-[#20174d] text-base sm:text-sm focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40 resize-y"
+              class="w-full px-4 py-3 rounded-xl border border-[#1F1A17]/50 bg-white text-[#1F1A17] text-base sm:text-sm focus:border-[#B45309] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40 resize-y"
             ></textarea>
           </div>
 
@@ -153,12 +150,12 @@ const faqs = [
         </form>
       </div>
 
-      <!-- Simple, Friendly Info Cards (Matching individualogist.com/contact) -->
+      {/* Info cards */}
       <div class="space-y-5">
         <div class="surface-card p-6">
           <span class="eyebrow-label block mb-1">Response Time</span>
-          <h2 class="font-editorial text-2xl font-bold text-[#20174d]">1–2 Working Days</h2>
-          <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+          <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">1–2 Working Days</h2>
+          <p class="text-sm text-[#524A42] mt-2 leading-relaxed">
             Every message is read by a real person on our team. While you wait, feel free to pull a daily tarot card or check your sign’s horoscope.
           </p>
         </div>
@@ -167,28 +164,28 @@ const faqs = [
           <span class="eyebrow-label block mb-1">Email Us Directly</span>
           <a
             href={`mailto:${contactEmail}`}
-            class="font-editorial text-lg sm:text-xl font-bold text-[#20174d] hover:text-[#5c31f6] break-all underline underline-offset-4"
+            class="font-editorial text-lg sm:text-xl font-bold text-[#1F1A17] hover:text-[#B45309] break-all underline underline-offset-4"
           >
             {contactEmail}
           </a>
-          <p class="text-sm text-[#51596b] mt-2 leading-relaxed">
+          <p class="text-sm text-[#524A42] mt-2 leading-relaxed">
             Prefer writing from your own inbox? Send an email directly to the address above anytime.
           </p>
         </div>
 
-        <div class="rounded-2xl bg-[#f7f6ff] border border-[#e6e2ff] p-6 space-y-2.5">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Helpful Links</h3>
+        <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-6 space-y-2.5">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">Helpful Links</h3>
           <div class="flex flex-col gap-2 text-sm font-semibold">
-            <a href="/archetype-quiz/" class="text-[#5c31f6] hover:underline">Take the Free Archetype Quiz →</a>
-            <a href="/about/" class="text-[#20174d] hover:text-[#5c31f6] hover:underline">About AstriZodiac →</a>
-            <a href="/privacy-policy/" class="text-[#20174d] hover:text-[#5c31f6] hover:underline">Privacy Policy →</a>
-            <a href="/terms-and-conditions/" class="text-[#20174d] hover:text-[#5c31f6] hover:underline">Terms &amp; Conditions →</a>
+            <a href="/archetype-quiz/" class="text-[#B45309] hover:underline">Take the Free Archetype Quiz →</a>
+            <a href="/about/" class="text-[#1F1A17] hover:text-[#B45309] hover:underline">About AstriZodiac →</a>
+            <a href="/privacy-policy/" class="text-[#1F1A17] hover:text-[#B45309] hover:underline">Privacy Policy →</a>
+            <a href="/terms-and-conditions/" class="text-[#1F1A17] hover:text-[#B45309] hover:underline">Terms &amp; Conditions →</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Frequently Asked Questions -->
+    {/* Frequently Asked Questions */}
     <div class="mt-10 surface-card p-6 sm:p-9">
       <SeoFaqSection title="Frequently Asked Questions" eyebrow="Quick Help" faqs={faqs} compact={true} />
     </div>

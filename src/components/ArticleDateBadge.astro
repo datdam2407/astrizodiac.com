@@ -1,15 +1,22 @@
 ---
+import { resolvePageDates } from '../config/pageDates.mjs';
+
 export interface Props {
+  /** Defaults to this route's entry in src/config/pageDates.mjs. */
   publishedDate?: string;
   modifiedDate?: string;
   author?: string;
-  align?: 'center' | 'left';
+  /** `center-to-left` is centered on phones and left-aligned from the md breakpoint. */
+  align?: 'center' | 'left' | 'center-to-left';
+  /** For pages whose text is written by AI and replaced every day: no author name and no publish date. */
   updatedOnly?: boolean;
 }
 
+const routeDates = resolvePageDates(Astro.url.pathname);
+
 const {
-  publishedDate = '2026-01-15',
-  modifiedDate = publishedDate,
+  publishedDate = routeDates.published,
+  modifiedDate = routeDates.modified,
   author = 'AstriZodiac Editorial Team',
   align = 'center',
   updatedOnly = false,
@@ -37,37 +44,37 @@ const isUpdated = modDay > pubDay;
 
 <div
   class:list={[
-    'flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#6b748a] mt-3',
-    align === 'center' ? 'justify-center' : 'justify-start',
+    'flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#6E655B] mt-3',
+    align === 'left' ? 'justify-start' : align === 'center' ? 'justify-center' : 'justify-center md:justify-start',
   ]}
 >
   <span>
-    By{' '}
+    {updatedOnly ? 'Daily note' : 'By'}{' '}
     <a
       href="/about/#editorial-standards"
-      class="text-[#20174d] font-semibold hover:text-[#5c31f6] underline decoration-[#20174d]/25 underline-offset-2 transition-colors"
+      class="link-tap text-[#1F1A17] font-semibold hover:text-[#B45309] underline decoration-[#1F1A17]/25 underline-offset-2 transition-colors"
     >
-      {author}
+      {updatedOnly ? 'written by AI' : author}
     </a>
   </span>
   <span aria-hidden="true">·</span>
   {updatedOnly ? (
     <span>
-      Updated <time datetime={modIso} class="text-[#5c31f6] font-bold">{formatReadable(modifiedDate)}</time>
+      Updated <time datetime={modIso} class="text-[#B45309] font-bold">{formatReadable(modifiedDate)}</time>
     </span>
   ) : isUpdated ? (
     <>
-      <span class="inline-flex items-center gap-1 text-[#20174d]">
-        Updated <time datetime={modIso} class="text-[#5c31f6] font-bold">{formatReadable(modifiedDate)}</time>
+      <span class="inline-flex items-center gap-1 text-[#1F1A17]">
+        Updated <time datetime={modIso} class="text-[#B45309] font-bold">{formatReadable(modifiedDate)}</time>
       </span>
       <span aria-hidden="true">·</span>
       <span>
-        Published <time datetime={pubIso} class="text-[#6b748a] font-medium">{formatReadable(publishedDate)}</time>
+        Published <time datetime={pubIso} class="text-[#6E655B] font-medium">{formatReadable(publishedDate)}</time>
       </span>
     </>
   ) : (
     <span>
-      Published <time datetime={pubIso} class="text-[#20174d] font-semibold">{formatReadable(publishedDate)}</time>
+      Published <time datetime={pubIso} class="text-[#1F1A17] font-semibold">{formatReadable(publishedDate)}</time>
     </span>
   )}
 </div>

@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${SEO_CONFIG.brandDescription}`,
     '',
-    '## In-Depth Editorial Silos (Birth Chart, Relationships, Compatibility & Guides)',
+    '## Guides (Birth Chart, Relationships, Compatibility & Astrology)',
     ...siloLines,
     '',
     '## Core Tools & Interactive Readings',

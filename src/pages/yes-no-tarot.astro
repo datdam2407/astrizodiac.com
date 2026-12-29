@@ -2,10 +2,7 @@
 import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
-import { tarotToolCards, tarotBySuit, SUIT_META } from '../data/tarot/index';
-
-const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
-const MODIFIED_ISO = '2026-12-17T09:30:00Z';
+import { tarotBySuit, SUIT_META } from '../data/tarot/index';
 
 const sampleQuestions = [
   { label: 'Love', text: 'Are my feelings for them reciprocated right now?' },
@@ -73,8 +70,6 @@ const faqs: FaqItem[] = [
   schemaType="WebApplication"
   webAppName="AstriZodiac Free Yes or No Tarot Reading"
   includeArticleSchema={true}
-  publishedDate={PUBLISHED_ISO}
-  modifiedDate={MODIFIED_ISO}
   keywords={[
     'yes or no tarot',
     'free yes no tarot reading',
@@ -88,41 +83,41 @@ const faqs: FaqItem[] = [
     { name: 'Yes / No Tarot', path: '/yes-no-tarot/' },
   ]}
 >
-  <!-- AD-SAFE-ZONE: Keep display/in-article ads at least 150px away from interactive tool controls -->
+  {/* AD-SAFE-ZONE: Keep display/in-article ads at least 150px away from interactive tool controls */}
   <section class="bg-hero-lavender pt-10 pb-12 sm:pt-12 sm:pb-14 mb-12" data-ad-safe-zone="interactive-tool">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-7">
         <span class="eyebrow-label block mb-2">Instant 78-Card 1909 Rider-Waite Oracle</span>
-        <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+        <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
           Yes or No Tarot Reading
         </h1>
-        <p class="text-[#51596b] mt-3 text-base sm:text-lg leading-relaxed">
+        <p class="text-[#524A42] mt-3 text-base sm:text-lg leading-relaxed">
           Focus on one clear yes-or-no question, toggle reversed cards if desired, and draw 1 card for an instant verdict.
         </p>
-        <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
+        <ArticleDateBadge />
       </div>
 
-      <div class="surface-card p-5 sm:p-8 border border-[#5c31f6]/12">
-        <!-- Question Input + 4 One-Click Sample Questions + Reversed Toggle + Quick Draw -->
+      <div id="yesno-tool" class="surface-card p-5 sm:p-8 border border-[#B45309]/12">
+        {/* Question Input + 4 One-Click Sample Questions + Reversed Toggle + Quick Draw */}
         <div class="max-w-2xl mx-auto mb-7 space-y-4">
           <div class="space-y-2.5">
-            <label for="yesno-question" class="block text-xs font-bold uppercase tracking-wider text-[#20174d]">
+            <label for="yesno-question" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17]">
               Your Question (Optional &amp; Private — Never Stored)
             </label>
             <input
               id="yesno-question"
               type="text"
               placeholder="e.g., Is this month a supportive time to take this creative leap?"
-              class="w-full px-4 py-3 rounded-xl border border-[#20174d]/16 text-[#20174d] placeholder:text-[#6b748a]/70 text-sm sm:text-base focus:border-[#5c31f6] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+              class="w-full px-4 py-3 rounded-xl border border-[#1F1A17]/50 text-[#1F1A17] placeholder:text-[#6E655B] text-base focus:border-[#B45309] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B45309]/40"
             />
             <div class="flex flex-wrap items-center gap-2 pt-0.5">
-              <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6b748a]">Sample prompts:</span>
+              <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#6E655B]">Sample prompts:</span>
               {sampleQuestions.map((sq) => (
                 <button
                   type="button"
                   data-yesno-sample={sq.text}
                   data-yesno-label={sq.label}
-                  class="yesno-sample-btn px-3 py-1.5 rounded-full bg-[#f5f3ff] hover:bg-[#ebecff] border border-[#5c31f6]/15 text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors cursor-pointer"
+                  class="yesno-sample-btn min-h-11 px-4 py-1.5 rounded-full bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#B45309]/15 text-xs font-semibold text-[#1F1A17] hover:text-[#B45309] transition-colors cursor-pointer"
                 >
                   {sq.label}
                 </button>
@@ -131,12 +126,12 @@ const faqs: FaqItem[] = [
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs sm:text-sm font-semibold text-[#20174d]">
+            <label class="inline-flex items-center gap-2.5 min-h-11 cursor-pointer select-none text-xs sm:text-sm font-semibold text-[#1F1A17]">
               <input
                 id="yesno-include-reversed"
                 type="checkbox"
                 checked
-                class="w-4 h-4 rounded accent-[#5c31f6] cursor-pointer"
+                class="w-5 h-5 rounded accent-[#B45309] cursor-pointer"
               />
               <span>Include Reversed Cards (adds timing nuance)</span>
             </label>
@@ -144,16 +139,17 @@ const faqs: FaqItem[] = [
             <button
               id="yesno-quick-draw-btn"
               type="button"
-              class="btn-cta-gradient px-5 py-2.5 text-xs sm:text-sm cursor-pointer border-0"
+              class="btn-cta-gradient min-h-11 px-5 py-2.5 text-xs sm:text-sm cursor-pointer border-0"
             >
               Shuffle &amp; Pull 1 Card →
             </button>
           </div>
+          <p id="yesno-status" role="status" class="hidden text-sm font-semibold text-[#9F1239]"></p>
         </div>
 
-        <!-- Clickable Card Fan Picker (5 mystery cards) -->
+        {/* Clickable Card Fan Picker (5 mystery cards) */}
         <div id="deck-picker" class="mb-2">
-          <p class="text-center text-sm font-semibold text-[#20174d] mb-4">
+          <p class="text-center text-sm font-semibold text-[#1F1A17] mb-4">
             Or tap the face-down card that intuitively draws your eye:
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -162,7 +158,7 @@ const faqs: FaqItem[] = [
                 type="button"
                 data-pick={idx}
                 aria-label={`Choose mystery tarot card ${idx + 1}`}
-                class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-linear-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] border-2 border-[#d8b15a]/55 shadow-[0_10px_24px_rgba(8,26,68,0.2)] hover:-translate-y-2 hover:border-[#f3d485] transition-all cursor-pointer flex items-center justify-center p-2"
+                class="yesno-pick w-24 sm:w-28 h-36 sm:h-44 rounded-xl bg-linear-to-br from-[#1F1A17] via-[#3A2714] to-[#92400E] border-2 border-[#d8b15a]/55 shadow-[0_10px_24px_rgba(120,80,10,0.2)] hover:-translate-y-2 hover:border-[#f3d485] transition-all cursor-pointer flex items-center justify-center p-2"
               >
                 <div class="w-full h-full rounded-lg border border-[#d8b15a]/35 flex flex-col items-center justify-center">
                   <svg class="w-10 h-10 text-[#f3d485]" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -178,31 +174,31 @@ const faqs: FaqItem[] = [
           </div>
         </div>
 
-        <!-- 3D Flip Reveal Area with Real Rider-Waite 1909 Card Art -->
-        <div id="yesno-result-area" class="hidden" aria-live="polite">
+        {/* 3D Flip Reveal Area with Real Rider-Waite 1909 Card Art */}
+        <div id="yesno-result-area" class="hidden">
           <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 items-center">
             <div class="tarot-perspective w-[236px] h-[400px] mx-auto">
               <div id="yesno-card-inner" class="tarot-card-inner">
-                <div class="tarot-card-face bg-[#0d1735] border-2 border-[#d8b15a]/65 flex items-center justify-center">
+                <div class="tarot-card-face bg-[#1F1A17] border-2 border-[#d8b15a]/65 flex items-center justify-center">
                   <span class="text-[#f7df99] text-xs font-bold uppercase tracking-widest">Revealing...</span>
                 </div>
-                <div id="yesno-card-front" class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_14px_34px_rgba(8,26,68,0.16)] p-3 flex flex-col justify-between text-center"></div>
+                <div id="yesno-card-front" class="tarot-card-face tarot-card-front bg-white border-2 border-[#FDE68A] shadow-[0_14px_34px_rgba(120,80,10,0.16)] p-3 flex flex-col justify-between text-center"></div>
               </div>
             </div>
 
             <div class="space-y-4">
               <div class="flex flex-wrap items-center gap-3">
                 <span id="yesno-badge" class="px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider"></span>
-                <span id="yesno-orientation" class="text-xs font-semibold text-[#6b748a]"></span>
+                <span id="yesno-orientation" class="text-xs font-semibold text-[#6E655B]"></span>
               </div>
 
-              <p id="yesno-echo" class="text-xs italic text-[#6b748a] hidden"></p>
+              <p id="yesno-echo" class="text-xs italic text-[#6E655B] hidden"></p>
 
-              <h2 id="yesno-card-name" class="font-editorial text-3xl font-bold text-[#20174d]"></h2>
-              <p id="yesno-verdict" class="text-base font-semibold text-[#20174d] leading-relaxed"></p>
-              <p id="yesno-meaning" class="text-sm text-[#51596b] leading-relaxed"></p>
+              <h2 id="yesno-card-name" tabindex="-1" class="font-editorial text-3xl font-bold text-[#1F1A17] focus:outline-hidden">Your Yes or No Card</h2>
+              <p id="yesno-verdict" class="text-base font-semibold text-[#1F1A17] leading-relaxed"></p>
+              <p id="yesno-meaning" class="text-sm text-[#524A42] leading-relaxed"></p>
 
-              <div class="rounded-xl bg-[#f7f7ff] border border-[#5c31f6]/12 p-4 text-sm text-[#20174d]">
+              <div class="rounded-xl bg-[#FFFBEB] border border-[#B45309]/12 p-4 text-sm text-[#1F1A17]">
                 <strong>Actionable Guidance:</strong> <span id="yesno-advice"></span>
               </div>
 
@@ -218,7 +214,7 @@ const faqs: FaqItem[] = [
                     href="/tarot-card-meanings/"
                     data-track-related="yes_no_result"
                     data-track-label="Read Full Card Meaning"
-                    class="inline-flex items-center px-4 py-2 rounded-full bg-[#efedff] hover:bg-[#5c31f6] text-[#5c31f6] hover:text-white text-xs sm:text-sm font-bold transition-colors"
+                    class="tap inline-flex items-center px-4 py-2 rounded-full bg-[#FEF3C7] hover:bg-[#F5C542] text-[#92400E] hover:text-[#1C1917] text-xs sm:text-sm font-bold transition-colors"
                   >
                     Read Full Card Meaning →
                   </a>
@@ -226,7 +222,7 @@ const faqs: FaqItem[] = [
                     href="/tarot-birth-card-calculator/"
                     data-track-related="yes_no_result"
                     data-track-label="Check Your Tarot Birth Cards"
-                    class="inline-flex items-center px-4 py-2 rounded-full bg-white border border-[#20174d]/15 hover:border-[#5c31f6] text-[#20174d] hover:text-[#5c31f6] text-xs sm:text-sm font-bold transition-colors"
+                    class="tap inline-flex items-center px-4 py-2 rounded-full bg-white border border-[#1F1A17]/15 hover:border-[#B45309] text-[#1F1A17] hover:text-[#B45309] text-xs sm:text-sm font-bold transition-colors"
                   >
                     Check Your Tarot Birth Cards →
                   </a>
@@ -239,20 +235,20 @@ const faqs: FaqItem[] = [
     </div>
   </section>
 
-  <!-- Deep Static Editorial Guide + Complete 78-Card Yes/No/Maybe Reference -->
+  {/* Deep Static Editorial Guide + Complete 78-Card Yes/No/Maybe Reference */}
   <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
-    <!-- 1. How Yes, No & Maybe Work + Reversed Mechanics -->
-    <section class="surface-card p-6 sm:p-9 space-y-6 text-[#51596b] leading-[1.8]">
+    {/* 1. How Yes, No & Maybe Work + Reversed Mechanics */}
+    <section class="surface-card p-6 sm:p-9 space-y-6 text-[#524A42] leading-[1.8]">
       <div>
         <span class="eyebrow-label block mb-1">Editorial Tarot Guide</span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           How Yes, No &amp; Maybe Cards Work in the 1909 Rider-Waite Deck
         </h2>
         <p class="mt-3 text-sm sm:text-base">
           A single-card Yes or No Tarot pull distills the 78-card visual language of the 1909 Rider-Waite-Smith deck into one crisp focal point. Whenever you feel caught in circular second-guessing, drawing one card interrupts mental noise and holds up a clear symbolic mirror—highlighting whether current conditions favor action, caution, or patient preparation.
         </p>
         <p class="mt-3 text-sm sm:text-base">
-          Every card carries a baseline polarity rooted in traditional upright imagery. Expansive cards like <a href="/tarot-card-meanings/the-sun/" class="text-[#5c31f6] font-semibold hover:underline">The Sun</a>, <a href="/tarot-card-meanings/the-star/" class="text-[#5c31f6] font-semibold hover:underline">The Star</a>, <a href="/tarot-card-meanings/two-of-cups/" class="text-[#5c31f6] font-semibold hover:underline">Two of Cups</a>, and <a href="/tarot-card-meanings/nine-of-pentacles/" class="text-[#5c31f6] font-semibold hover:underline">Nine of Pentacles</a> signal an open <strong>Yes</strong>. Disruptive or draining cards like <a href="/tarot-card-meanings/the-tower/" class="text-[#5c31f6] font-semibold hover:underline">The Tower</a>, <a href="/tarot-card-meanings/three-of-swords/" class="text-[#5c31f6] font-semibold hover:underline">Three of Swords</a>, and <a href="/tarot-card-meanings/seven-of-swords/" class="text-[#5c31f6] font-semibold hover:underline">Seven of Swords</a> signal a protective <strong>No</strong>. When you enable <strong>Include Reversed Cards</strong> above, an upright Yes drawn upside down softens into a <strong>Maybe</strong>—indicating that your goal remains reachable once a delay, hesitation, or hidden detail is addressed—while a reversed No signals friction you are beginning to outgrow.
+          Every card carries a baseline polarity rooted in traditional upright imagery. Expansive cards like <a href="/tarot-card-meanings/the-sun/" class="text-[#B45309] font-semibold hover:underline">The Sun</a>, <a href="/tarot-card-meanings/the-star/" class="text-[#B45309] font-semibold hover:underline">The Star</a>, <a href="/tarot-card-meanings/two-of-cups/" class="text-[#B45309] font-semibold hover:underline">Two of Cups</a>, and <a href="/tarot-card-meanings/nine-of-pentacles/" class="text-[#B45309] font-semibold hover:underline">Nine of Pentacles</a> signal an open <strong>Yes</strong>. Disruptive or draining cards like <a href="/tarot-card-meanings/the-tower/" class="text-[#B45309] font-semibold hover:underline">The Tower</a>, <a href="/tarot-card-meanings/three-of-swords/" class="text-[#B45309] font-semibold hover:underline">Three of Swords</a>, and <a href="/tarot-card-meanings/seven-of-swords/" class="text-[#B45309] font-semibold hover:underline">Seven of Swords</a> signal a protective <strong>No</strong>. When you enable <strong>Include Reversed Cards</strong> above, an upright Yes drawn upside down softens into a <strong>Maybe</strong>—indicating that your goal remains reachable once a delay, hesitation, or hidden detail is addressed—while a reversed No signals friction you are beginning to outgrow.
         </p>
       </div>
 
@@ -278,28 +274,28 @@ const faqs: FaqItem[] = [
       </div>
     </section>
 
-    <!-- 2. How to Ask Effective Yes/No Questions -->
+    {/* 2. How to Ask Effective Yes/No Questions */}
     <section class="surface-card p-6 sm:p-9 space-y-5">
       <div>
         <span class="eyebrow-label block mb-1">Better Questions, Clearer Answers</span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           How to Frame Effective Yes or No Tarot Questions
         </h2>
-        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+        <p class="text-sm sm:text-base text-[#524A42] mt-2 leading-relaxed">
           The quality of any tarot pull mirrors the clarity of the question. Before tapping a card, narrow your prompt to one concrete timeframe and one decision within your control:
         </p>
       </div>
 
-      <div class="overflow-x-auto -mx-2 px-2">
+      <div class="overflow-x-auto -mx-2 px-2" role="region" aria-label="Strong and weak yes or no questions" tabindex="0">
         <table class="w-full min-w-[660px] text-left border-collapse text-sm">
           <thead>
-            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+            <tr class="border-b-2 border-[#1F1A17]/12 text-xs uppercase tracking-wider text-[#1F1A17]">
               <th class="py-3 pr-4 font-bold">Strong Yes/No Question</th>
               <th class="py-3 px-4 font-bold">Question to Avoid</th>
               <th class="py-3 pl-4 font-bold">Why It Works Better</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+          <tbody class="divide-y divide-[#1F1A17]/8 text-[#524A42]">
             {questionExamples.map((ex) => (
               <tr class="align-top">
                 <td class="py-3.5 pr-4 font-semibold text-emerald-900">{ex.better}</td>
@@ -312,14 +308,14 @@ const faqs: FaqItem[] = [
       </div>
     </section>
 
-    <!-- 3. Complete 78-Card Yes / No / Maybe Lookup Chart -->
+    {/* 3. Complete 78-Card Yes / No / Maybe Lookup Chart */}
     <section class="surface-card p-6 sm:p-9 space-y-6">
       <div>
         <span class="eyebrow-label block mb-1">Full Deck Directory</span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Complete 78-Card Yes, No &amp; Maybe Tarot Reference Chart
         </h2>
-        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+        <p class="text-sm sm:text-base text-[#524A42] mt-2 leading-relaxed">
           Looking up a card you drew from your own physical deck? Browse the complete upright Yes, No, and Maybe verdict for every card in the 1909 Rider-Waite-Smith Tarot deck, grouped by suit. Click any card for full love, wealth, and reversed guidance.
         </p>
       </div>
@@ -329,33 +325,33 @@ const faqs: FaqItem[] = [
           const cards = tarotBySuit[meta.suit];
           return (
             <div class="space-y-3">
-              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#20174d]/10 pb-2">
-                <h3 class="font-editorial text-xl font-bold text-[#20174d]">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#1F1A17]/10 pb-2">
+                <h3 class="font-editorial text-xl font-bold text-[#1F1A17]">
                   {meta.suit} ({cards.length} Cards)
                 </h3>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#B45309]">
                   {meta.element}
                 </span>
               </div>
 
-              <div class="overflow-x-auto -mx-2 px-2">
+              <div class="overflow-x-auto -mx-2 px-2" role="region" aria-label={`${meta.suit} yes, no, and maybe chart`} tabindex="0">
                 <table class="w-full min-w-[600px] text-left border-collapse text-sm">
                   <thead>
-                    <tr class="border-b border-[#20174d]/10 text-[0.7rem] uppercase tracking-wider text-[#6b748a]">
+                    <tr class="border-b border-[#1F1A17]/10 text-[0.7rem] uppercase tracking-wider text-[#6E655B]">
                       <th class="py-2 pr-3 font-bold">Card</th>
                       <th class="py-2 px-3 font-bold">Upright Verdict</th>
                       <th class="py-2 pl-3 font-bold">Core Upright Keywords</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-[#20174d]/6">
+                  <tbody class="divide-y divide-[#1F1A17]/6">
                     {cards.map((card) => (
-                      <tr class="hover:bg-[#f9f8ff] transition-colors">
+                      <tr class="hover:bg-[#FFFBEB] transition-colors">
                         <td class="py-2.5 pr-3 whitespace-nowrap">
                           <a
                             href={`/tarot-card-meanings/${card.slug}/`}
                             data-track-related="yes_no_78_table"
                             data-track-label={card.name}
-                            class="font-semibold text-[#20174d] hover:text-[#5c31f6] hover:underline"
+                            class="font-semibold text-[#1F1A17] hover:text-[#B45309] hover:underline"
                           >
                             {card.name}
                           </a>
@@ -374,7 +370,7 @@ const faqs: FaqItem[] = [
                             {card.yesNo}
                           </span>
                         </td>
-                        <td class="py-2.5 pl-3 text-xs sm:text-sm text-[#51596b]">
+                        <td class="py-2.5 pl-3 text-xs sm:text-sm text-[#524A42]">
                           {card.keywordsUpright.slice(0, 4).join(', ')}
                         </td>
                       </tr>
@@ -388,11 +384,11 @@ const faqs: FaqItem[] = [
       </div>
     </section>
 
-    <!-- 4. Cross-Tool Callout -->
-    <section class="surface-card p-6 sm:p-8 bg-[#f7f6ff] border border-[#e6e2ff] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    {/* 4. Cross-Tool Callout */}
+    <section class="surface-card p-6 sm:p-8 bg-[#FFFBEB] border border-[#FDE68A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h2 class="font-editorial text-xl font-bold text-[#20174d]">Want Deeper Context Beyond Yes or No?</h2>
-        <p class="text-sm text-[#51596b] mt-1">
+        <h2 class="font-editorial text-xl font-bold text-[#1F1A17]">Want Deeper Context Beyond Yes or No?</h2>
+        <p class="text-sm text-[#524A42] mt-1">
           Discover your lifelong Personality &amp; Soul cards or pull a 3-Card Past, Present &amp; Future spread.
         </p>
       </div>
@@ -409,44 +405,54 @@ const faqs: FaqItem[] = [
           href="/daily-tarot/"
           data-track-related="yes_no_cross_tool"
           data-track-label="3-Card Daily Tarot"
-          class="px-4 py-2.5 rounded-full bg-white border border-[#20174d]/15 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]"
+          class="tap px-4 py-2.5 rounded-full bg-white border border-[#1F1A17]/15 text-xs sm:text-sm font-bold text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309]"
         >
           3-Card Daily Tarot
         </a>
       </div>
     </section>
 
-    <!-- 5. 5-Question FAQ Section -->
+    {/* 5. 5-Question FAQ Section */}
     <SeoFaqSection title="Yes or No Tarot Frequently Asked Questions" eyebrow="Common Questions" faqs={faqs} compact={true} />
   </article>
 
-  <script define:vars={{ tarotCards: tarotToolCards }}>
-    const picker = document.getElementById('deck-picker');
-    const resultArea = document.getElementById('yesno-result-area');
-    const cardInner = document.getElementById('yesno-card-inner');
-    const cardFront = document.getElementById('yesno-card-front');
-    const questionInput = document.getElementById('yesno-question');
-    const includeReversedEl = document.getElementById('yesno-include-reversed');
-    const quickDrawBtn = document.getElementById('yesno-quick-draw-btn');
-    const againBtn = document.getElementById('yesno-again-btn');
+  <script>
+    import { DECK_ERROR, loadTarotDeck, pickRandom, warmTarotDeck } from '../utils/tarotDeck';
+
+    const REVERSED_CHANCE = 0.28;
+
+    const byId = (id: string) => document.getElementById(id);
+    const picker = byId('deck-picker');
+    const resultArea = byId('yesno-result-area');
+    const cardInner = byId('yesno-card-inner');
+    const cardFront = byId('yesno-card-front');
+    const questionInput = byId('yesno-question') as HTMLInputElement | null;
+    const includeReversedEl = byId('yesno-include-reversed') as HTMLInputElement | null;
+    const quickDrawBtn = byId('yesno-quick-draw-btn');
+    const againBtn = byId('yesno-again-btn');
+    const statusEl = byId('yesno-status');
     let pullCount = 0;
     let activePromptTopic = '';
-    let flipRafId = null;
-    let flipTimerId = null;
+    let isLoading = false;
+    let flipTimerId = 0;
 
-    function cancelPendingFlip() {
-      if (flipRafId !== null) {
-        cancelAnimationFrame(flipRafId);
-        flipRafId = null;
-      }
-      if (flipTimerId !== null) {
-        clearTimeout(flipTimerId);
-        flipTimerId = null;
-      }
+    function setText(id: string, text: string) {
+      const el = byId(id);
+      if (el) el.textContent = text;
     }
 
-    function normalizePromptTopic(raw) {
-      const s = String(raw || '').toLowerCase();
+    function track(params: Record<string, string>) {
+      window.astriTrack?.('tool_interaction', { tool_name: 'yes_no_tarot', ...params });
+    }
+
+    function showStatus(message: string) {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.classList.toggle('hidden', !message);
+    }
+
+    function normalizePromptTopic(raw: string) {
+      const s = raw.toLowerCase();
       if (s.includes('ex') || s.includes('reconcil')) return 'ex';
       if (s.includes('love') || s.includes('feel') || s.includes('crush')) return 'love';
       if (s.includes('career') || s.includes('job') || s.includes('work')) return 'career';
@@ -454,19 +460,26 @@ const faqs: FaqItem[] = [
       return s.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'general';
     }
 
-    function revealCard(triggerSource) {
-      cancelPendingFlip();
-      const card = tarotCards[Math.floor(Math.random() * tarotCards.length)];
-      const allowReversed = includeReversedEl && 'checked' in includeReversedEl ? Boolean(includeReversedEl.checked) : true;
-      const isReversed = allowReversed && Math.random() < 0.28;
-
-      let answer = card.yesNo;
-      if (isReversed) {
-        if (answer === 'Yes') answer = 'Maybe';
-        else if (answer === 'No') answer = 'Maybe';
+    async function revealCard(triggerSource: string) {
+      if (isLoading) return;
+      isLoading = true;
+      let deck;
+      try {
+        deck = await loadTarotDeck();
+      } catch {
+        showStatus(DECK_ERROR);
+        return;
+      } finally {
+        isLoading = false;
       }
+      showStatus('');
+      window.clearTimeout(flipTimerId);
 
-      const badge = document.getElementById('yesno-badge');
+      const card = pickRandom(deck);
+      const isReversed = (includeReversedEl?.checked ?? true) && Math.random() < REVERSED_CHANCE;
+      const answer = isReversed ? 'Maybe' : card.yesNo;
+
+      const badge = byId('yesno-badge');
       if (badge) {
         badge.textContent = `Answer: ${answer.toUpperCase()}`;
         badge.className = 'px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider ';
@@ -475,24 +488,11 @@ const faqs: FaqItem[] = [
         else badge.className += 'bg-amber-100 text-amber-800';
       }
 
-      const orientEl = document.getElementById('yesno-orientation');
-      if (orientEl) orientEl.textContent = `${card.suit} · ${isReversed ? 'Reversed' : 'Upright'} · ${card.element}`;
+      setText('yesno-orientation', `${card.suit} · ${isReversed ? 'Reversed' : 'Upright'} · ${card.element}`);
 
-      const echoEl = document.getElementById('yesno-echo');
-      const qVal = questionInput && 'value' in questionInput ? String(questionInput.value).trim() : '';
-      if (echoEl) {
-        if (qVal) {
-          echoEl.textContent = `For your question: “${qVal}”`;
-          echoEl.classList.remove('hidden');
-        } else {
-          echoEl.classList.add('hidden');
-        }
-      }
-
-      const setText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      };
+      const question = questionInput?.value.trim() ?? '';
+      setText('yesno-echo', question ? `For your question: “${question}”` : '');
+      byId('yesno-echo')?.classList.toggle('hidden', !question);
 
       setText('yesno-card-name', card.name);
       setText(
@@ -501,14 +501,14 @@ const faqs: FaqItem[] = [
           ? card.yesNo === 'Yes'
             ? `Maybe — ${card.name} appears reversed, signaling a delay, inner hesitation, or unfinished detail before moving full speed ahead.`
             : card.yesNo === 'No'
-            ? `Maybe (Leaning Caution) — ${card.name} reversed suggests the main obstacle is starting to loosen, though patience and honest boundaries remain essential.`
-            : `Maybe — ${card.name} reversed deepens the call to pause and gather clearer facts before committing.`
+              ? `Maybe (Leaning Caution) — ${card.name} reversed suggests the main obstacle is starting to loosen, though patience and honest boundaries remain essential.`
+              : `Maybe — ${card.name} reversed deepens the call to pause and gather clearer facts before committing.`
           : card.yesNoExplanation
       );
       setText('yesno-meaning', isReversed ? card.reversedLead : card.summary);
       setText('yesno-advice', card.advice);
 
-      const linkEl = document.getElementById('yesno-card-link');
+      const linkEl = byId('yesno-card-link');
       if (linkEl) {
         linkEl.setAttribute('href', `/tarot-card-meanings/${card.slug}/`);
         linkEl.setAttribute('data-track-label', `Read Full ${card.name} Meaning`);
@@ -517,7 +517,7 @@ const faqs: FaqItem[] = [
 
       if (cardFront) {
         cardFront.innerHTML = `
-          <div class="w-full flex-1 overflow-hidden rounded-[10px] bg-[#f7f6ff] border border-[#e6e2ff]">
+          <div class="w-full flex-1 overflow-hidden rounded-[10px] bg-[#FFFBEB] border border-[#FDE68A]">
             <picture>
               <source srcset="/assets/cards/${card.slug}.webp" type="image/webp" />
               <img
@@ -530,8 +530,8 @@ const faqs: FaqItem[] = [
             </picture>
           </div>
           <div class="pt-2.5 pb-1 flex items-center justify-between gap-2 px-1">
-            <span class="font-editorial text-sm font-bold text-[#20174d] truncate">${card.name}</span>
-            <span class="text-[0.65rem] font-bold px-2 py-0.5 rounded-full shrink-0 ${isReversed ? 'bg-amber-100 text-amber-800' : 'bg-[#efedff] text-[#5c31f6]'}">
+            <span class="font-editorial text-sm font-bold text-[#1F1A17] truncate">${card.name}</span>
+            <span class="text-[0.65rem] font-bold px-2 py-0.5 rounded-full shrink-0 ${isReversed ? 'bg-amber-100 text-amber-800' : 'bg-[#FEF3C7] text-[#92400E]'}">
               ${isReversed ? 'Reversed' : 'Upright'}
             </span>
           </div>
@@ -541,44 +541,31 @@ const faqs: FaqItem[] = [
       picker?.classList.add('hidden');
       resultArea?.classList.remove('hidden');
       cardInner?.classList.remove('is-flipped');
-      flipRafId = requestAnimationFrame(() => {
-        flipRafId = null;
-        flipTimerId = setTimeout(() => {
-          flipTimerId = null;
-          cardInner?.classList.add('is-flipped');
-        }, 60);
-      });
+      flipTimerId = window.setTimeout(() => cardInner?.classList.add('is-flipped'), 60);
+      // The picker is gone, so move focus to the result. Screen readers then announce the card.
+      byId('yesno-card-name')?.focus({ preventScroll: true });
 
       pullCount += 1;
-      const trackPayload = {
-        tool_name: 'yes_no_tarot',
+      track({
         action_type: pullCount === 1 ? 'initial_pull' : 'repeat_pull',
         action_detail: `${triggerSource}:${card.slug}:${isReversed ? 'reversed' : 'upright'}:${answer.toLowerCase()}`,
-      };
-      if (activePromptTopic) trackPayload.prompt_topic = activePromptTopic;
-      window.astriTrack?.('tool_interaction', trackPayload);
+        ...(activePromptTopic ? { prompt_topic: activePromptTopic } : {}),
+      });
     }
 
     document.querySelectorAll('.yesno-pick').forEach((btn) => {
       btn.addEventListener('click', () => revealCard('card_draw'));
     });
 
-    document.querySelectorAll('.yesno-sample-btn').forEach((btn) => {
+    document.querySelectorAll<HTMLButtonElement>('.yesno-sample-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const prompt = btn.getAttribute('data-yesno-sample') || '';
-        const label = btn.getAttribute('data-yesno-label') || 'sample';
-        const topic = normalizePromptTopic(label);
+        const topic = normalizePromptTopic(btn.dataset.yesnoLabel || 'sample');
         activePromptTopic = topic;
-        if (questionInput && 'value' in questionInput) {
-          questionInput.value = prompt;
+        if (questionInput) {
+          questionInput.value = btn.dataset.yesnoSample || '';
           questionInput.focus();
         }
-        window.astriTrack?.('tool_interaction', {
-          tool_name: 'yes_no_tarot',
-          action_type: 'prompt_click',
-          prompt_topic: topic,
-          action_detail: `sample_prompt:${topic}`,
-        });
+        track({ action_type: 'prompt_click', prompt_topic: topic, action_detail: `sample_prompt:${topic}` });
       });
     });
 
@@ -587,26 +574,20 @@ const faqs: FaqItem[] = [
     });
 
     includeReversedEl?.addEventListener('change', () => {
-      const enabled = 'checked' in includeReversedEl ? Boolean(includeReversedEl.checked) : true;
-      window.astriTrack?.('tool_interaction', {
-        tool_name: 'yes_no_tarot',
-        action_type: 'reversed_toggle',
-        action_detail: enabled ? 'reversed_on' : 'reversed_off',
-      });
+      track({ action_type: 'reversed_toggle', action_detail: includeReversedEl.checked ? 'reversed_on' : 'reversed_off' });
     });
 
     quickDrawBtn?.addEventListener('click', () => revealCard('quick_draw'));
 
     againBtn?.addEventListener('click', () => {
-      cancelPendingFlip();
+      window.clearTimeout(flipTimerId);
       cardInner?.classList.remove('is-flipped');
       resultArea?.classList.add('hidden');
       picker?.classList.remove('hidden');
-      window.astriTrack?.('tool_interaction', {
-        tool_name: 'yes_no_tarot',
-        action_type: 'repeat_pull',
-        action_detail: 'ask_another_reset',
-      });
+      picker?.querySelector('button')?.focus({ preventScroll: true });
+      track({ action_type: 'repeat_pull', action_detail: 'ask_another_reset' });
     });
+
+    warmTarotDeck(byId('yesno-tool'));
   </script>
 </BaseLayout>

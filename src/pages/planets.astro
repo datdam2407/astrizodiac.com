@@ -4,8 +4,6 @@ import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
 import guides from '../data/astrology-guides.json';
 
-const PUBLISHED_ISO = '2026-01-15T00:00:00Z';
-const MODIFIED_ISO = '2026-12-17T06:55:00Z';
 
 const planetMeta: Record<string, { tier: 'Personal' | 'Social' | 'Outer'; orbit: string; psychRole: string }> = {
   Sun: { tier: 'Personal', orbit: '1 year', psychRole: 'Conscious ego, self-worth & creative purpose' },
@@ -75,8 +73,6 @@ const faqs: FaqItem[] = [
   ogType="article"
   schemaType="Article"
   includeArticleSchema={true}
-  publishedDate={PUBLISHED_ISO}
-  modifiedDate={MODIFIED_ISO}
   keywords={['planets in astrology', 'personal social outer planets', 'planetary rulership', '10 astrology planets']}
   faqs={faqs}
   breadcrumbs={[
@@ -87,42 +83,42 @@ const faqs: FaqItem[] = [
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Astrology Foundations</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         The Planets in Astrology
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#524A42] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         If zodiac signs describe “how” an energy expresses itself, planets represent “what” drives you—from Mercury’s intellect to Venus’s heart and Saturn’s lasting legacy.
       </p>
-      <ArticleDateBadge publishedDate={PUBLISHED_ISO} modifiedDate={MODIFIED_ISO} />
+      <ArticleDateBadge />
     </div>
   </section>
 
   <article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
-    <!-- Planetary Rulership & Orbit Speed -->
+    {/* Planetary Rulership & Orbit Speed */}
     <section class="surface-card p-6 sm:p-9 space-y-4">
-      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
         Understanding Planetary Rulership &amp; Orbital Speed
       </h2>
-      <p class="text-[#51596b] leading-relaxed">
-        In psychological astrology, the <strong class="text-[#20174d]">ten celestial bodies</strong> operate like an inner ensemble cast—each voicing a distinct need inside your psyche. Your Moon asks how you feel safe, Venus asks what you cherish, Mars asks what you are willing to fight for, and Saturn asks what you want to build that will outlast a passing mood. Rather than viewing planets as external forces dictating fate, AstriZodiac treats them as symbolic mirrors aligned with <a href="/12-archetypes/" class="text-[#5c31f6] font-semibold hover:underline">Jungian archetypes</a>.
+      <p class="text-[#524A42] leading-relaxed">
+        In psychological astrology, the <strong class="text-[#1F1A17]">ten celestial bodies</strong> operate like an inner ensemble cast—each voicing a distinct need inside your psyche. Your Moon asks how you feel safe, Venus asks what you cherish, Mars asks what you are willing to fight for, and Saturn asks what you want to build that will outlast a passing mood. Rather than viewing planets as external forces dictating fate, AstriZodiac treats them as symbolic mirrors aligned with <a href="/12-archetypes/" class="text-[#B45309] font-semibold hover:underline">Jungian archetypes</a>.
       </p>
-      <p class="text-[#51596b] leading-relaxed">
-        Two technical concepts unlock fast fluency: <strong class="text-[#20174d]">orbital speed</strong> and <strong class="text-[#20174d]">planetary rulership</strong>. Fast-moving bodies (the Moon changes signs every two and a half days; Mercury and Venus shift every few weeks) produce sharply individual traits. Slow-moving outer bodies stay in a single sign for years, shaping broad cultural eras until their <a href="/houses/" class="text-[#5c31f6] font-semibold hover:underline">birth chart house</a> pins them to your personal story. Meanwhile, every zodiac sign has a planetary ruler—a planet that feels completely "at home" in that sign’s temperament, acting as the host or manager for any chart placements located there.
+      <p class="text-[#524A42] leading-relaxed">
+        Two technical concepts unlock fast fluency: <strong class="text-[#1F1A17]">orbital speed</strong> and <strong class="text-[#1F1A17]">planetary rulership</strong>. Fast-moving bodies (the Moon changes signs every two and a half days; Mercury and Venus shift every few weeks) produce sharply individual traits. Slow-moving outer bodies stay in a single sign for years, shaping broad cultural eras until their <a href="/houses/" class="text-[#B45309] font-semibold hover:underline">birth chart house</a> pins them to your personal story. Meanwhile, every zodiac sign has a planetary ruler—a planet that feels completely "at home" in that sign’s temperament, acting as the host or manager for any chart placements located there.
       </p>
     </section>
 
-    <!-- Master 10-Planet Reference Table -->
+    {/* Master 10-Planet Reference Table */}
     <section class="surface-card p-6 sm:p-8 space-y-4">
       <div>
         <span class="eyebrow-label block mb-1">Complete Overview</span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           All 10 Astrology Planets at a Glance
         </h2>
       </div>
-      <div class="overflow-x-auto -mx-2 px-2">
+      <div class="overflow-x-auto -mx-2 px-2" tabindex="0" role="region" aria-label="Planets, the signs they rule, and their roles">
         <table class="w-full min-w-[740px] text-left border-collapse text-sm">
           <thead>
-            <tr class="border-b-2 border-[#20174d]/12 text-xs uppercase tracking-wider text-[#20174d]">
+            <tr class="border-b-2 border-[#1F1A17]/12 text-xs uppercase tracking-wider text-[#1F1A17]">
               <th class="py-3 pr-4 font-bold">Planet</th>
               <th class="py-3 px-3 font-bold">Category</th>
               <th class="py-3 px-3 font-bold">Ruled Sign(s)</th>
@@ -130,21 +126,21 @@ const faqs: FaqItem[] = [
               <th class="py-3 pl-4 font-bold">Psychological Role</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
+          <tbody class="divide-y divide-[#1F1A17]/8 text-[#524A42]">
             {guides.planets.map((p) => {
               const meta = planetMeta[p.name];
               return (
                 <tr class="align-top">
-                  <td class="py-3.5 pr-4 font-editorial font-bold text-[#20174d] whitespace-nowrap">
-                    <span class="text-[#5c31f6] mr-1.5" aria-hidden="true">{p.symbol}</span>
+                  <td class="py-3.5 pr-4 font-editorial font-bold text-[#1F1A17] whitespace-nowrap">
+                    <span class="text-[#B45309] mr-1.5" aria-hidden="true">{p.symbol}</span>
                     {p.name}
                   </td>
                   <td class="py-3.5 px-3 whitespace-nowrap">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-xs font-bold">
                       {meta.tier}
                     </span>
                   </td>
-                  <td class="py-3.5 px-3 font-semibold text-[#20174d] whitespace-nowrap">{p.rules}</td>
+                  <td class="py-3.5 px-3 font-semibold text-[#1F1A17] whitespace-nowrap">{p.rules}</td>
                   <td class="py-3.5 px-4">{p.domain}</td>
                   <td class="py-3.5 pl-4">{meta.psychRole}</td>
                 </tr>
@@ -155,13 +151,13 @@ const faqs: FaqItem[] = [
       </div>
     </section>
 
-    <!-- 3 Grouped Tiers -->
+    {/* 3 Grouped Tiers */}
     {planetTiers.map((tier) => (
       <section class="space-y-5">
         <div class="max-w-3xl">
           <span class="eyebrow-label block mb-1">{tier.eyebrow}</span>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">{tier.title}</h2>
-          <p class="text-[#51596b] mt-2 text-sm sm:text-base leading-relaxed">{tier.intro}</p>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">{tier.title}</h2>
+          <p class="text-[#524A42] mt-2 text-sm sm:text-base leading-relaxed">{tier.intro}</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -173,20 +169,20 @@ const faqs: FaqItem[] = [
                 <div class="surface-card p-6 sm:p-7">
                   <div class="flex items-center justify-between gap-3 mb-3">
                     <div class="flex items-center gap-3">
-                      <span class="w-11 h-11 rounded-xl bg-[#ebecff] text-[#5c31f6] font-bold text-2xl flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="w-11 h-11 rounded-xl bg-[#FEF3C7] text-[#B45309] font-bold text-2xl flex items-center justify-center shrink-0" aria-hidden="true">
                         {p.symbol}
                       </span>
                       <div>
-                        <h3 class="font-editorial text-2xl font-bold text-[#20174d]">{p.name}</h3>
-                        <p class="text-xs font-bold text-[#5c31f6]">Rules: {p.rules}</p>
+                        <h3 class="font-editorial text-2xl font-bold text-[#1F1A17]">{p.name}</h3>
+                        <p class="text-xs font-bold text-[#B45309]">Rules: {p.rules}</p>
                       </div>
                     </div>
-                    <span class="text-[0.7rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#f4f5fb] text-[#6b748a]">
+                    <span class="text-[0.7rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FBF8F1] text-[#6E655B]">
                       Orbit: {meta.orbit}
                     </span>
                   </div>
-                  <p class="text-xs font-bold uppercase tracking-wider text-[#6b748a] mb-2">{p.domain}</p>
-                  <p class="text-sm text-[#51596b] leading-relaxed">{p.summary}</p>
+                  <p class="text-xs font-bold uppercase tracking-wider text-[#6E655B] mb-2">{p.domain}</p>
+                  <p class="text-sm text-[#524A42] leading-relaxed">{p.summary}</p>
                 </div>
               );
             })}
@@ -194,15 +190,15 @@ const faqs: FaqItem[] = [
       </section>
     ))}
 
-    <!-- Next Step Internal Links -->
+    {/* Next Step Internal Links */}
     <section class="surface-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
       <div>
         <span class="eyebrow-label block mb-1">Put It Into Practice</span>
-        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#1F1A17]">
           Ready to Combine Planets, Signs &amp; Houses?
         </h2>
-        <p class="text-sm text-[#51596b] mt-1">
-          Read our step-by-step <a href="/birth-chart/" class="text-[#5c31f6] font-semibold hover:underline">Birth Chart Guides</a> or explore <a href="/relationships/" class="text-[#5c31f6] font-semibold hover:underline">Venus &amp; Mars in Relationships</a>.
+        <p class="text-sm text-[#524A42] mt-1">
+          Read our step-by-step <a href="/birth-chart/" class="text-[#B45309] font-semibold hover:underline">Birth Chart Guides</a> or explore <a href="/relationships/" class="text-[#B45309] font-semibold hover:underline">Venus &amp; Mars in Relationships</a>.
         </p>
       </div>
       <a href="/astrology-guides/" class="btn-cta-gradient px-6 py-3 text-sm text-center whitespace-nowrap">

@@ -1,20 +1,12 @@
 /**
  * Deterministic UTC Daily Rotation Utility
- * Rotates daily horoscopes (fallback), daily archetype readings (fallback),
- * seasonal zodiac detection, and featured tarot cards based on UTC calendar date.
+ * Picks fallback daily horoscopes, fallback archetype readings, the current zodiac season,
+ * and the featured tarot card from the UTC calendar date.
  */
-import { formatUtcDate, getUtcMidnightDate, toUtcDateKey } from './dateUtc';
+import { getUtcMidnightDate } from './dateUtc';
 
 export function getUtcDateWithOffset(dayOffset: number = 0, baseDate: Date = new Date()): Date {
   return getUtcMidnightDate(dayOffset, baseDate);
-}
-
-export function getUtcDateKey(date: Date = new Date()): string {
-  return toUtcDateKey(date);
-}
-
-export function getFormattedUtcDate(date: Date = new Date()): string {
-  return formatUtcDate(date);
 }
 
 /**
@@ -50,27 +42,6 @@ export function hashString(input: string): number {
 }
 
 /**
- * Mulberry32 PRNG — uniform high-quality 32-bit output without low-bit LCG bias.
- */
-export function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return function () {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/**
- * Returns a deterministic UTC seed for a date and entity salt.
- */
-export function getDailySeed(salt: string = '', date: Date = new Date()): number {
-  const dateKey = getUtcDateKey(date);
-  return hashString(`${dateKey}::${salt.toLowerCase()}`);
-}
-
-/**
  * Selects a deterministic item from an array for the current UTC day
  * (or shifted by dayOffset, e.g. -1 for Yesterday).
  */
@@ -90,23 +61,4 @@ export function getDailyItem<T>(
   const offset = hashString(salt.toLowerCase()) % items.length;
   const index = (((dayNumber + offset) % items.length) + items.length) % items.length;
   return items[index];
-}
-
-/**
- * Selects N distinct items deterministically for the current UTC day using mulberry32.
- */
-export function getDailySubset<T>(
-  items: readonly T[],
-  count: number,
-  salt: string = '',
-  date: Date = new Date()
-): T[] {
-  if (count <= 0 || items.length === 0) return [];
-  const copy = [...items];
-  const rand = mulberry32(getDailySeed(salt, date));
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy.slice(0, Math.min(count, copy.length));
 }

@@ -11,7 +11,6 @@ import encyclopedia from '../../data/zodiac-encyclopedia.json';
   title="All 12 Zodiac Signs: Dates, Traits & Decans"
   description="Complete astrological encyclopedia of all 12 zodiac signs: dates, 3 decans, birthstones, ruling planets, mythology, love, friendship, career, money, wellness, and compatibility."
   canonicalPath="/zodiac-sign/"
-  modifiedDate="2026-12-21"
   ogType="article"
   schemaType="Article"
   breadcrumbs={[
@@ -22,18 +21,18 @@ import encyclopedia from '../../data/zodiac-encyclopedia.json';
   <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Astrology Encyclopedia</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         The 12 Zodiac Signs
       </h1>
-      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#524A42] mt-3.5 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Dive deep into every zodiac sign across Fire, Earth, Air, and Water—including all 3 decans, birthstones, mythology, love &amp; friendship psychology, money habits, wellness, and compatibility.
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge />
       <div class="mt-6 flex flex-wrap justify-center gap-2.5 text-xs font-bold">
-        <a href="/planets/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Planets</a>
-        <a href="/elements/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Elements</a>
-        <a href="/modalities/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">Modalities</a>
-        <a href="/houses/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">12 Houses</a>
+        <a href="/planets/" class="tap px-4 py-2 rounded-full bg-white border border-[#1F1A17]/12 text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309]">Planets</a>
+        <a href="/elements/" class="tap px-4 py-2 rounded-full bg-white border border-[#1F1A17]/12 text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309]">Elements</a>
+        <a href="/modalities/" class="tap px-4 py-2 rounded-full bg-white border border-[#1F1A17]/12 text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309]">Modalities</a>
+        <a href="/houses/" class="tap px-4 py-2 rounded-full bg-white border border-[#1F1A17]/12 text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309]">12 Houses</a>
       </div>
     </div>
   </section>
@@ -47,26 +46,26 @@ import encyclopedia from '../../data/zodiac-encyclopedia.json';
             <div>
               <div class="flex items-center justify-between gap-3 mb-3.5">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-2xl bg-[#efedff] flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div class="w-12 h-12 rounded-2xl bg-[#FEF3C7] flex items-center justify-center group-hover:scale-105 transition-transform">
                     <ZodiacIcon sign={sign.slug} colored={true} class="w-8 h-8" />
                   </div>
                   <div>
-                    <h2 class="font-editorial text-2xl font-bold text-[#20174d] group-hover:text-[#5c31f6]">{sign.name}</h2>
-                    <p class="text-xs font-medium text-[#6b748a]">{sign.dateRange}</p>
+                    <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] group-hover:text-[#B45309]">{sign.name}</h2>
+                    <p class="text-xs font-medium text-[#6E655B]">{sign.dateRange}</p>
                   </div>
                 </div>
-                <span class="text-[0.68rem] font-bold italic px-2.5 py-1 rounded-full bg-[#f7f6ff] text-[#5c31f6] border border-[#e6e2ff]">
+                <span class="text-[0.68rem] font-bold italic px-2.5 py-1 rounded-full bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]">
                   “{extra.motto}”
                 </span>
               </div>
-              <p class="text-xs font-bold text-[#5c31f6] mb-2">
+              <p class="text-xs font-bold text-[#B45309] mb-2">
                 {sign.element} · {sign.modality} · {sign.rulingPlanet}
               </p>
-              <p class="text-sm text-[#51596b] leading-relaxed">{sign.summary}</p>
+              <p class="text-sm text-[#524A42] leading-relaxed">{sign.summary}</p>
             </div>
-            <div class="mt-5 pt-3.5 border-t border-[#20174d]/8 flex items-center justify-between text-xs">
-              <span class="text-[#6b748a] truncate pr-2">Gem: <strong class="text-[#20174d]">{extra.birthstone.split(' &')[0]}</strong></span>
-              <span class="font-bold text-[#5c31f6] shrink-0">Full Encyclopedia →</span>
+            <div class="mt-5 pt-3.5 border-t border-[#1F1A17]/8 flex items-center justify-between text-xs">
+              <span class="text-[#6E655B] truncate pr-2">Gem: <strong class="text-[#1F1A17]">{extra.birthstone.split(' &')[0]}</strong></span>
+              <span class="font-bold text-[#B45309] shrink-0">Full Encyclopedia →</span>
             </div>
           </a>
         );
@@ -74,8 +73,5 @@ import encyclopedia from '../../data/zodiac-encyclopedia.json';
     </div>
   </section>
 
-  <NewsletterModal
-    heading="Join our Newsletter!"
-    description="Receive daily zodiac forecasts, planetary transit breakdowns, and deep astrology lessons every week."
-  />
+  <NewsletterModal />
 </BaseLayout>

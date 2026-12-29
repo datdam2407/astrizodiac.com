@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../../components/ArticleDateBadge.astro';
+import CompatibilitySwitcher from '../../components/CompatibilitySwitcher.astro';
 import CompatibilityCalculator from '../../components/CompatibilityCalculator.astro';
 import ZodiacIcon from '../../components/ZodiacIcon.astro';
 import NewsletterModal from '../../components/NewsletterModal.astro';
 import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
+import { pairReadings } from '../../data/pair-readings';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
 
 const allPairs: { slug: string; s1: (typeof zodiacSigns)[number]; s2: (typeof zodiacSigns)[number] }[] = [];
@@ -42,7 +44,6 @@ const faqs = [
   title="Zodiac Love Compatibility Calculator"
   description="Test romantic zodiac compatibility across all 78 unique sign pairs (144 ordered combinations) with 6-dimension scores, Ptolemaic aspects, and full pair guides."
   canonicalPath="/love-compatibility/"
-  modifiedDate="2026-12-21"
   schemaType="WebApplication"
   includeArticleSchema={true}
   faqs={faqs}
@@ -54,74 +55,63 @@ const faqs = [
   <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Romantic Synastry Calculator</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         Zodiac Love Compatibility
       </h1>
-      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
+      <p class="text-[#524A42] mt-3.5 text-base sm:text-lg leading-relaxed">
         Compare any two signs interactively below across all 78 unique sign pairs (144 ordered combinations) for 6-dimension romantic chemistry, communication flow, and conflict repair—or jump to Friendship, Work &amp; Pet matches.
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge />
 
-      <!-- 4-Category Compatibility Switcher -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
-        <span class="px-4 py-2 rounded-full bg-[#5c31f6] text-white text-xs sm:text-sm font-bold shadow-xs">
-          💖 Love
-        </span>
-        <a href="/friendship-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
-          🤝 Friendship
-        </a>
-        <a href="/work-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
-          💼 Work
-        </a>
-        <a href="/pet-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
-          🐾 Pet
-        </a>
-      </div>
+      <CompatibilitySwitcher current="love" />
     </div>
   </section>
 
   <CompatibilityCalculator mode="love" />
 
-  <!-- Static Calculator Methodology & Ad-Safe Editorial Buffer -->
+  {/* Static Calculator Methodology & Ad-Safe Editorial Buffer */}
   <section data-ad-safe-zone class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pb-10">
     <div class="surface-card p-6 sm:p-8 space-y-4">
       <span class="eyebrow-label block">How to Read Your Match</span>
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">
         How Our Zodiac Love Compatibility Calculator Works
       </h2>
-      <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">
-        Select your Sun sign and your partner's Sun sign above to generate an instant romantic snapshot. Unlike generic percentage generators, AstriZodiac evaluates four classical synastry layers—<strong>Element pairing</strong> (<a href="/elements/" class="text-[#5c31f6] font-semibold hover:underline">Fire, Earth, Air, Water</a>), <strong>Modality rhythm</strong> (<a href="/modalities/" class="text-[#5c31f6] font-semibold hover:underline">Cardinal, Fixed, Mutable</a>), <strong>Planetary Rulership</strong> (<a href="/planets/" class="text-[#5c31f6] font-semibold hover:underline">10 ruling planets</a>), and the exact <strong>Ptolemaic Aspect</strong> (0° to 180°) separating your signs.
+      <p class="text-sm sm:text-base text-[#524A42] leading-relaxed">
+        Select your Sun sign and your partner's Sun sign above to generate an instant romantic snapshot. Unlike generic percentage generators, AstriZodiac evaluates four classical synastry layers—<strong>Element pairing</strong> (<a href="/elements/" class="text-[#B45309] font-semibold hover:underline">Fire, Earth, Air, Water</a>), <strong>Modality rhythm</strong> (<a href="/modalities/" class="text-[#B45309] font-semibold hover:underline">Cardinal, Fixed, Mutable</a>), <strong>Planetary Rulership</strong> (<a href="/planets/" class="text-[#B45309] font-semibold hover:underline">10 ruling planets</a>), and the exact <strong>Ptolemaic Aspect</strong> (0° to 180°) separating your signs.
       </p>
-      <p class="text-sm text-[#51596b] leading-relaxed">
-        Click any of the <strong>78 unique sign pair guides</strong> below for a dedicated breakdown of planetary rulers, modality pacing, friendship &amp; workplace scores, and tailored relationship advice.
+      <p class="text-sm text-[#524A42] leading-relaxed">
+        A score is only a starting point. Each of the <strong>78 sign pair guides</strong> below is written for that pair alone: what draws the two signs together, the argument they tend to repeat, words that help them talk it through, and how they do as friends and coworkers.
       </p>
     </div>
   </section>
 
-  <!-- Programmatic SEO Directory of All 78 Unique Zodiac Pair Guides -->
+  {/* Programmatic SEO Directory of All 78 Unique Zodiac Pair Guides */}
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
     <div class="surface-card p-6 sm:p-9">
       <div class="mb-6">
         <span class="eyebrow-label block mb-1">Complete Synastry Index</span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Browse All 78 Unique Zodiac Sign Pair Guides
         </h2>
-        <p class="text-sm text-[#51596b] mt-1.5">
-          Every unique pairing among all 144 ordered sign combinations—with dedicated Love, Friendship &amp; Work scores, Ptolemaic aspects, planetary rulers, modality dynamics, and FAQs.
+        <p class="text-sm text-[#524A42] mt-1.5">
+          Find your pair below. The order of the signs does not matter, so Leo and Aries is the same guide as Aries and Leo.
         </p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
         {allPairs.map((pair) => (
           <a
             href={`/love-compatibility/${pair.slug}/`}
-            class="rounded-xl bg-[#f7f6ff] hover:bg-[#efedff] border border-[#e6e2ff] hover:border-[#5c31f6]/40 px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-[#20174d] hover:text-[#5c31f6] transition-colors"
+            class="group rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FDE68A] hover:border-[#B45309]/40 px-3 py-3 flex items-start gap-2.5 transition-colors"
           >
-            <span class="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+            <span class="hidden sm:flex items-center -space-x-1 shrink-0 mt-0.5" aria-hidden="true">
               <ZodiacIcon sign={pair.s1.slug} colored={true} class="w-4 h-4" />
               <ZodiacIcon sign={pair.s2.slug} colored={true} class="w-4 h-4" />
             </span>
-            <span class="truncate">{pair.s1.name} &amp; {pair.s2.name}</span>
+            <span class="min-w-0">
+              <span class="block text-xs sm:text-sm font-bold leading-snug text-[#1F1A17] group-hover:text-[#92400E]">{pair.s1.name} &amp; {pair.s2.name}</span>
+              <span class="block mt-0.5 text-[0.72rem] leading-snug text-[#524A42]">{pairReadings[pair.slug].headline}</span>
+            </span>
           </a>
         ))}
       </div>
@@ -132,8 +122,5 @@ const faqs = [
     <SeoFaqSection title="Love Compatibility Calculator FAQ" faqs={faqs} compact={true} />
   </section>
 
-  <NewsletterModal
-    heading="Join our Newsletter!"
-    description="Receive weekly love astrology forecasts, Venus transit alerts, and personalized daily horoscopes."
-  />
+  <NewsletterModal />
 </BaseLayout>

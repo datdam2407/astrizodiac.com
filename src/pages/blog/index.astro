@@ -1,0 +1,554 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialCover from '../../components/EditorialCover.astro';
+import NewsletterModal from '../../components/NewsletterModal.astro';
+import { getAllPublishedPosts, getActiveBlogCategories } from '../../utils/editorialPosts';
+import { SEO_CONFIG } from '../../config/seo';
+import { latestDay, resolvePageDates } from '../../config/pageDates.mjs';
+
+const posts = await getAllPublishedPosts();
+const categories = getActiveBlogCategories(posts);
+const INITIAL_VISIBLE = 18;
+
+const hubDates = resolvePageDates('/blog/');
+const latestDate = latestDay(hubDates.modified, posts[0]?.updatedIso);
+
+const siteUrl = SEO_CONFIG.siteUrl;
+function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+}
+
+const blogHubSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['CollectionPage', 'Blog'],
+      '@id': `${siteUrl}/blog/#collection`,
+      url: `${siteUrl}/blog/`,
+      name: 'AstriZodiac Astrology Blog',
+      description:
+        '2027 horoscopes, planetary transits, moon calendars, birth charts, tarot, and Jungian archetypes written by the AstriZodiac Editorial Team.',
+      inLanguage: SEO_CONFIG.defaultLang,
+      datePublished: hubDates.published,
+      dateModified: latestDate,
+      publisher: { '@id': `${siteUrl}/#organization` },
+      mainEntity: { '@id': `${siteUrl}/blog/#itemlist` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${siteUrl}/blog/#itemlist`,
+      name: 'Latest AstriZodiac Articles',
+      numberOfItems: posts.length,
+      itemListElement: posts.map((post, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: post.title,
+        url: `${siteUrl}${post.href}`,
+      })),
+    },
+  ],
+};
+
+const featuredFallback = posts.slice(0, 3);
+---
+
+<BaseLayout
+  title="Astrology Blog: 2027 Guides & Transits"
+  description="Browse AstriZodiac's latest 2027 horoscopes, moon & eclipse calendars, retrograde guides, birth chart lessons, love synastry, and tarot readings."
+  canonicalPath="/blog/"
+  publishedDate={hubDates.published}
+  modifiedDate={latestDate}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+  ]}
+>
+  <script type="application/ld+json" set:html={safeJsonLd(blogHubSchema)} />
+
+  {/* 1. SUNLIT HERO + INSTANT CLIENT-SIDE SEARCH */}
+  <section class="relative overflow-hidden bg-hero-sunlit border-b border-[#1F1A17]/8 pt-9 pb-11 sm:pt-12 sm:pb-14">
+    <div
+      class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[680px] h-[280px] rounded-full opacity-55 blur-3xl"
+      style="background: radial-gradient(circle, rgba(245,197,66,0.34) 0%, rgba(254,243,199,0.22) 55%, rgba(255,253,247,0) 78%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Visual Breadcrumb */}
+      <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#6E655B] mb-4">
+        <a href="/" class="hover:text-[#B45309] transition-colors">Home</a>
+        <span aria-hidden="true" class="text-[#B45309]">›</span>
+        <span class="text-[#1F1A17]" aria-current="page">Blog</span>
+      </nav>
+
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="font-editorial text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
+          <span class="text-[#1F1A17]">Astrology</span>{' '}
+          <span class="text-[#B45309]">Blog</span>
+        </h1>
+        <p class="mt-3.5 text-sm sm:text-base text-[#524A42] leading-relaxed">
+          2027 horoscopes, planetary transits, moon calendars, birth charts, tarot, and Jungian archetypes — written by the AstriZodiac team.
+        </p>
+
+        {/* Instant Search Form */}
+        <form
+          id="blog-search-form"
+          role="search"
+          aria-label="Search AstriZodiac articles"
+          class="mt-7 max-w-2xl mx-auto"
+        >
+          <div class="flex items-center gap-2 rounded-full bg-white border border-[#A16207]/75 shadow-[0_8px_26px_rgba(120,80,10,0.09)] p-1.5 pl-4 sm:pl-5 focus-within:border-[#B45309] focus-within:ring-2 focus-within:ring-[#B45309]/25 transition-all">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#B45309] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <label for="blog-search-input" class="sr-only">Search articles, 2027 horoscopes, eclipses, tarot</label>
+            <input
+              id="blog-search-input"
+              name="q"
+              type="search"
+              autocomplete="off"
+              placeholder="Search articles, 2027 horoscopes, eclipses, tarot..."
+              class="w-full min-w-0 bg-transparent text-base sm:text-[0.95rem] text-[#1F1A17] placeholder:text-[#6E655B] focus:outline-hidden py-2"
+            />
+            <button
+              id="blog-search-clear"
+              type="button"
+              hidden
+              aria-label="Clear search query"
+              class="w-10 h-10 rounded-full text-[#6E655B] hover:text-[#1F1A17] hover:bg-[#FEF3C7] inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+            >
+              ✕
+            </button>
+            <button
+              type="submit"
+              class="min-h-11 px-5 sm:px-6 py-2.5 rounded-full bg-[#F5C542] hover:bg-[#EAB308] text-[#1C1917] text-xs sm:text-sm font-bold shrink-0 cursor-pointer transition-colors shadow-2xs"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. MAIN 2-COLUMN EDITORIAL HUB (SIDEBAR CATEGORIES + 3-COL ARTICLE GRID) */}
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    {/* Mobile Horizontal Category Pill Strip */}
+    <div role="group" aria-label="Filter blog articles by topic" class="lg:hidden mb-6 -mx-4 px-4 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 w-max pb-1">
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-blog-cat={cat.id}
+            aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+            class="blog-cat-pill shrink-0 min-h-11 bg-white border border-[#1F1A17]/10 rounded-full! py-2! px-3.5! text-xs!"
+          >
+            <span>{cat.shortLabel}</span>
+            <span class="text-[0.7rem] tabular-nums">({cat.count})</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[268px_1fr] gap-8 items-start">
+      {/* Desktop Sticky Left Sidebar */}
+      <aside class="hidden lg:block lg:sticky lg:top-24 space-y-5" aria-label="Blog categories">
+        <div class="surface-card p-5">
+          <div class="pb-3.5 mb-3 border-b border-[#1F1A17]/10">
+            <h2 class="font-editorial text-xl font-bold text-[#1F1A17]">Categories</h2>
+            <p class="text-xs text-[#6E655B] mt-0.5">Browse by topic</p>
+          </div>
+
+          <div class="space-y-1">
+            {categories.map((cat) => (
+              <button
+                type="button"
+                data-blog-cat={cat.id}
+                aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+                class="blog-cat-pill w-full text-left"
+              >
+                <span>{cat.id === 'all' ? 'All' : cat.label}</span>
+                <span class="text-xs tabular-nums shrink-0">{cat.count}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Sidebar Quick Tool Spotlight */}
+        <div class="rounded-2xl bg-[#FFF7DA] border border-[#EAB308]/35 p-5 space-y-3">
+          <span class="eyebrow-label block">Free Interactive Tools</span>
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17] leading-snug">
+            Check Your Birth Chart &amp; 2027 Transits
+          </h3>
+          <p class="text-xs text-[#524A42] leading-relaxed">
+            Pinpoint your Rising sign, Chiron house, and exact 2027 moon dates in your local time zone.
+          </p>
+          <div class="flex flex-col gap-2 pt-1">
+            <a
+              href="/chiron-calculator/"
+              data-track-related="blog_sidebar_tool"
+              data-track-label="Birth Chart & Chiron Calculator"
+              class="btn-cta-gradient px-4 py-2.5 text-xs text-center"
+            >
+              Birth Chart &amp; Chiron Tool →
+            </a>
+            <a
+              href="/astrology-calendar-2027/"
+              data-track-related="blog_sidebar_tool"
+              data-track-label="2027 Astrology Calendar"
+              class="tap px-4 py-2 rounded-full bg-white border border-[#1F1A17]/12 text-xs font-bold text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309] text-center transition-colors"
+            >
+              2027 Astro Calendar
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      {/* Right Column: Live Status Header + 3-Col Article Grid */}
+      <div class="min-w-0">
+        {/* Targets for links such as /blog/#year-2027. The script below reads the same hash to set the filter. */}
+        {categories.map((cat) => <span id={cat.id} class="block scroll-mt-28" />)}
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#1F1A17]/10">
+          <div>
+            <h2 id="blog-active-heading" class="font-editorial text-2xl sm:text-[1.75rem] font-bold text-[#1F1A17]">
+              Latest Astrology Articles
+            </h2>
+            <p id="blog-status-count" role="status" class="text-xs sm:text-sm text-[#6E655B] mt-0.5 tabular-nums">
+              Showing {Math.min(INITIAL_VISIBLE, posts.length)} of {posts.length} published guides · Sorted newest first
+            </p>
+          </div>
+
+          <button
+            id="blog-reset-btn"
+            type="button"
+            hidden
+            class="min-h-11 px-4 py-1.5 rounded-full bg-[#FEF3C7] hover:bg-[#F5C542] text-[#1C1917] text-xs font-bold cursor-pointer transition-colors"
+          >
+            Reset Filters ✕
+          </button>
+        </div>
+
+        {/* SSR 3-Column Card Grid (Every article present in HTML for Googlebot; overflow beyond 18 collapsed smoothly) */}
+        <div id="blog-posts-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          {posts.map((post, idx) => (
+            <article
+              data-blog-card
+              data-categories={post.categories.join(',')}
+              data-search={post.searchIndex}
+              data-overflow={idx >= INITIAL_VISIBLE ? 'true' : 'false'}
+              class:list={[
+                'surface-card surface-card-hover overflow-hidden flex flex-col group',
+                idx >= INITIAL_VISIBLE && 'hidden',
+              ]}
+            >
+              <a
+                href={post.href}
+                data-track-related="blog_hub_card"
+                data-track-label={post.title}
+                class="flex flex-col flex-1"
+              >
+                <EditorialCover
+                  motif={post.coverMotif}
+                  categoryLabel={post.primaryCategoryLabel}
+                  title={post.title}
+                  image={post.image}
+                  isNew={post.isNew}
+                  is2027={post.is2027}
+                  eager={idx < 3}
+                />
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[0.68rem] font-bold uppercase tracking-[0.11em] text-[#B45309] mb-2">
+                      <span>AstriZodiac Editorial Team</span>
+                      <span class="text-[#6E655B] font-semibold normal-case tracking-normal shrink-0">
+                        {post.readTime}
+                      </span>
+                    </div>
+
+                    <h3 class="font-editorial text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors leading-snug line-clamp-2">
+                      {post.title}
+                    </h3>
+
+                    <p class="text-sm text-[#524A42] mt-2 leading-relaxed line-clamp-2">
+                      {post.description}
+                    </p>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-[#1F1A17]/8 flex items-center justify-between gap-2 text-xs">
+                    <time datetime={post.updatedIso} class="font-medium text-[#6E655B]">
+                      {post.displayDateLabel}
+                    </time>
+                    <span class="font-bold text-[#B45309] group-hover:translate-x-0.5 transition-transform">
+                      Read →
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+
+        {/* Load More Button (Shown only when unfiltered & posts > 18) */}
+        {posts.length > INITIAL_VISIBLE && (
+          <div id="blog-load-more-wrap" class="mt-9 text-center">
+            <button
+              id="blog-load-more-btn"
+              type="button"
+              class="btn-cta-gradient px-7 py-3 text-sm cursor-pointer inline-flex items-center gap-2"
+            >
+              Load More Articles ({posts.length - INITIAL_VISIBLE} more) ↓
+            </button>
+          </div>
+        )}
+
+        {/* Friendly Empty State */}
+        <div
+          id="blog-empty-state"
+          hidden
+          class="surface-card p-8 sm:p-10 text-center bg-[#FFFDF7] border-[#EAB308]/35"
+        >
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FEF3C7] text-[#B45309] text-2xl mb-3" aria-hidden="true">
+            ✦
+          </span>
+          <h3 class="font-editorial text-2xl font-bold text-[#1F1A17]">
+            No matching articles found
+          </h3>
+          <p class="text-sm text-[#524A42] mt-2 max-w-md mx-auto leading-relaxed">
+            Try a shorter keyword like <strong>2027</strong>, <strong>eclipse</strong>, <strong>retrograde</strong>, or <strong>birth chart</strong>—or explore one of our popular guides below.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="blog-empty-reset"
+              type="button"
+              class="btn-cta-gradient px-6 py-2.5 text-sm cursor-pointer"
+            >
+              View All {posts.length} Articles
+            </button>
+            <a
+              href="/chiron-calculator/"
+              class="tap px-5 py-2.5 rounded-full bg-white border border-[#1F1A17]/15 text-sm font-bold text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309] transition-colors"
+            >
+              Try Birth Chart &amp; Chiron Calculator →
+            </a>
+          </div>
+          <div class="mt-7 pt-6 border-t border-[#1F1A17]/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+            {featuredFallback.map((item) => (
+              <a
+                href={item.href}
+                class="rounded-xl bg-white border border-[#1F1A17]/10 p-4 hover:border-[#B45309] transition-colors"
+              >
+                <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#B45309] block">
+                  {item.primaryCategoryLabel}
+                </span>
+                <span class="font-editorial text-sm font-bold text-[#1F1A17] mt-1 block line-clamp-2">
+                  {item.title}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Newsletter Dispatch */}
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <NewsletterModal
+      signupLocation="blog_hub"
+    />
+  </div>
+
+  <script define:vars={{ totalPosts: posts.length, initialVisible: INITIAL_VISIBLE, categoryLabels: Object.fromEntries(categories.map((c) => [c.id, c.label])) }}>
+    (function () {
+      const form = document.getElementById('blog-search-form');
+      const input = document.getElementById('blog-search-input');
+      const clearBtn = document.getElementById('blog-search-clear');
+      const resetBtn = document.getElementById('blog-reset-btn');
+      const emptyResetBtn = document.getElementById('blog-empty-reset');
+      const loadMoreWrap = document.getElementById('blog-load-more-wrap');
+      const loadMoreBtn = document.getElementById('blog-load-more-btn');
+      const emptyState = document.getElementById('blog-empty-state');
+      const headingEl = document.getElementById('blog-active-heading');
+      const statusEl = document.getElementById('blog-status-count');
+      const catButtons = Array.from(document.querySelectorAll('[data-blog-cat]'));
+      const cards = Array.from(document.querySelectorAll('[data-blog-card]'));
+
+      const validCategories = new Set(Object.keys(categoryLabels));
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let expandedAll = false;
+
+      // The topic lives in the hash and only a submitted search uses a query, so no crawlable link needs parameters.
+      function syncUrl() {
+        const q = searchQuery.trim();
+        const query = q ? `?q=${encodeURIComponent(q)}` : '';
+        const hash = activeCategory === 'all' ? '' : `#${activeCategory}`;
+        window.history.replaceState(null, '', `${window.location.pathname}${query}${hash}`);
+      }
+
+      function applyFilter(updateUrl) {
+        const q = searchQuery.trim().toLowerCase();
+        const isFiltered = activeCategory !== 'all' || q.length > 0;
+        let matchCount = 0;
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cats = (card.getAttribute('data-categories') || '').split(',');
+          const hay = card.getAttribute('data-search') || '';
+          const matchCat = activeCategory === 'all' || cats.includes(activeCategory);
+          const matchQ = !q || hay.includes(q);
+          const matches = matchCat && matchQ;
+
+          if (matches) {
+            matchCount++;
+            const shouldHideForPagination = !isFiltered && !expandedAll && matchCount > initialVisible;
+            card.classList.toggle('hidden', shouldHideForPagination);
+            if (!shouldHideForPagination) visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        catButtons.forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-blog-cat') === activeCategory;
+          btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        });
+
+        if (clearBtn) clearBtn.hidden = q.length === 0;
+        if (resetBtn) resetBtn.hidden = !isFiltered;
+        if (emptyState) emptyState.hidden = matchCount > 0;
+
+        if (loadMoreWrap) {
+          const remaining = matchCount - visibleCount;
+          loadMoreWrap.classList.toggle('hidden', isFiltered || expandedAll || remaining <= 0);
+          if (loadMoreBtn && remaining > 0) {
+            loadMoreBtn.textContent = `Load More Articles (${remaining} more) ↓`;
+          }
+        }
+
+        if (headingEl) {
+          if (q) {
+            headingEl.textContent =
+              activeCategory === 'all'
+                ? `Search Results for “${searchQuery.trim()}”`
+                : `${categoryLabels[activeCategory] || 'Articles'} · “${searchQuery.trim()}”`;
+          } else if (activeCategory !== 'all') {
+            headingEl.textContent = categoryLabels[activeCategory] || 'Latest Astrology Articles';
+          } else {
+            headingEl.textContent = 'Latest Astrology Articles';
+          }
+        }
+
+        if (statusEl) {
+          if (matchCount === 0) {
+            statusEl.textContent = '0 matching articles';
+          } else if (!isFiltered && visibleCount < matchCount) {
+            statusEl.textContent = `Showing ${visibleCount} of ${matchCount} published guides · Sorted newest first`;
+          } else {
+            statusEl.textContent = `${matchCount} ${matchCount === 1 ? 'article' : 'articles'} · Sorted newest first`;
+          }
+        }
+
+        if (updateUrl) syncUrl();
+      }
+
+      function categoryFromHash() {
+        const id = window.location.hash.slice(1).toLowerCase();
+        return validCategories.has(id) ? id : '';
+      }
+
+      // Start from #category and ?q=... Links shared earlier as ?category=... still work.
+      const initialParams = new URLSearchParams(window.location.search);
+      const paramCat = categoryFromHash() || (initialParams.get('category') || '').toLowerCase();
+      const paramQ = initialParams.get('q') || '';
+      if (validCategories.has(paramCat)) {
+        activeCategory = paramCat;
+      }
+      if (paramQ) {
+        searchQuery = paramQ;
+        if (input) input.value = paramQ;
+      }
+      if (activeCategory !== 'all' || searchQuery) {
+        applyFilter(false);
+      }
+
+      // The menu link to /blog/#year-2027 does not reload the page when the reader is already here.
+      window.addEventListener('hashchange', () => {
+        const next = categoryFromHash();
+        if (!next || next === activeCategory) return;
+        activeCategory = next;
+        applyFilter(false);
+      });
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextCat = btn.getAttribute('data-blog-cat') || 'all';
+          if (!validCategories.has(nextCat)) return;
+          activeCategory = nextCat;
+          applyFilter(true);
+          window.astriTrack?.('tool_interaction', {
+            tool_name: 'blog_hub',
+            action_type: 'category_filter',
+            action_detail: activeCategory,
+          });
+        });
+      });
+
+      if (input) {
+        // Filter while typing, but leave the address alone until the search is submitted.
+        input.addEventListener('input', () => {
+          searchQuery = input.value;
+          applyFilter(false);
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (input) searchQuery = input.value;
+          applyFilter(true);
+          window.astriTrack?.('tool_interaction', {
+            tool_name: 'blog_hub',
+            action_type: 'search',
+            action_detail: searchQuery.trim().slice(0, 60) || 'empty',
+          });
+        });
+      }
+
+      function resetAll() {
+        activeCategory = 'all';
+        searchQuery = '';
+        if (input) input.value = '';
+        applyFilter(true);
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          searchQuery = '';
+          if (input) {
+            input.value = '';
+            input.focus();
+          }
+          applyFilter(true);
+        });
+      }
+
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          expandedAll = true;
+          applyFilter(false);
+          window.astriTrack?.('tool_interaction', {
+            tool_name: 'blog_hub',
+            action_type: 'load_more',
+            action_detail: String(totalPosts),
+          });
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -4,21 +4,21 @@ import ArticleDateBadge from '../../../components/ArticleDateBadge.astro';
 import ZodiacIcon from '../../../components/ZodiacIcon.astro';
 import SeoFaqSection from '../../../components/SeoFaqSection.astro';
 import NewsletterModal from '../../../components/NewsletterModal.astro';
+import EditorialCover from '../../../components/EditorialCover.astro';
 import zodiacSigns from '../../../data/zodiac-signs.json';
 import archetypes from '../../../data/archetypes.json';
 import horoscope2027 from '../../../data/horoscope-2027.json';
+import { get2027Posts } from '../../../utils/editorialPosts';
+import { latestDay, resolvePageDates } from '../../../config/pageDates.mjs';
 
+const posts2027 = await get2027Posts();
 const signBySlug = new Map(zodiacSigns.map((s) => [s.slug, s]));
 const archBySlug = new Map(archetypes.map((a) => [a.slug, a]));
 
-const latestDate = horoscope2027
-  .map((e) => e.updatedDate || e.pubDate)
-  .sort()
-  .at(-1) ?? '2026-12-28';
-const earliestDate = horoscope2027
-  .map((e) => e.pubDate)
-  .sort()
-  .at(0) ?? '2026-12-28';
+const latestDate = latestDay(
+  resolvePageDates('/horoscope/2027/').modified,
+  ...horoscope2027.map((e) => e.updatedDate || e.pubDate)
+);
 
 const elementOrder = ['Fire', 'Earth', 'Air', 'Water'] as const;
 const elementMeta: Record<(typeof elementOrder)[number], { badge: string; desc: string }> = {
@@ -35,7 +35,7 @@ const elementMeta: Record<(typeof elementOrder)[number], { badge: string; desc: 
     desc: 'Gemini, Libra, and Aquarius navigate Uranus in Gemini, Pluto in Aquarius, and three Water-to-Air Mercury retrogrades.',
   },
   Water: {
-    badge: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+    badge: 'bg-sky-50 text-sky-900 border-sky-200',
     desc: 'Cancer, Scorpio, and Pisces convert emotional honesty into practical structure as every Mercury retrograde starts in Water.',
   },
 };
@@ -111,7 +111,6 @@ const faqs: FaqItem[] = [
   canonicalPath="/horoscope/2027/"
   ogType="article"
   schemaType="Article"
-  publishedDate={earliestDate}
   modifiedDate={latestDate}
   ymylContext="wellness-finance"
   breadcrumbs={[
@@ -121,22 +120,22 @@ const faqs: FaqItem[] = [
   ]}
   faqs={faqs}
 >
-  <header class="bg-hero-lavender border-b border-[#20174d]/8">
+  <header class="bg-hero-lavender border-b border-[#1F1A17]/8">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
       <span class="eyebrow-label block mb-2">Annual Ephemeris Guide · Whole-Sign Houses</span>
-      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         2027 Horoscope: All 12 Zodiac Signs
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#524A42] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         From Mars retrograde across Virgo and Leo to Jupiter’s move into Virgo and August’s total solar eclipse, explore your sign’s complete quarter-by-quarter 2027 roadmap.
       </p>
-      <ArticleDateBadge publishedDate={earliestDate} modifiedDate={latestDate} align="center" />
+      <ArticleDateBadge modifiedDate={latestDate} align="center" />
       <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-bold">
         <a href="#all-12-signs" class="btn-cta-gradient px-6 py-2.5">Jump to Your Sign ↓</a>
-        <a href="/astrology-calendar-2027/" class="px-5 py-2.5 rounded-full bg-white border border-[#20174d]/14 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors">
+        <a href="/astrology-calendar-2027/" class="tap px-5 py-2.5 rounded-full bg-white border border-[#1F1A17]/14 text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309] transition-colors">
           2027 Astro Calendar
         </a>
-        <a href="/chiron-calculator/" class="px-5 py-2.5 rounded-full bg-white border border-[#20174d]/14 text-[#5c31f6] hover:border-[#5c31f6] transition-colors">
+        <a href="/chiron-calculator/" class="tap px-5 py-2.5 rounded-full bg-white border border-[#1F1A17]/14 text-[#B45309] hover:border-[#B45309] transition-colors">
           Find Your Rising &amp; Chiron
         </a>
       </div>
@@ -144,35 +143,35 @@ const faqs: FaqItem[] = [
   </header>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-    <!-- 5 Major Shifts of 2027 Table -->
+    {/* 5 Major Shifts of 2027 Table */}
     <section aria-labelledby="shifts-heading">
       <div class="max-w-3xl mb-6">
         <span class="eyebrow-label block mb-1.5">2027 Sky Architecture</span>
-        <h2 id="shifts-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 id="shifts-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Five Major Planetary Shifts Defining 2027
         </h2>
-        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
-          Every individual sign forecast below is anchored to these five verified tropical transits. Cross-reference exact UTC or local times in the <a href="/astrology-calendar-2027/" class="font-semibold text-[#5c31f6] hover:underline">interactive 2027 Astrology Calendar</a>.
+        <p class="text-sm sm:text-base text-[#524A42] mt-2 leading-relaxed">
+          Every individual sign forecast below is anchored to these five verified tropical transits. Cross-reference exact UTC or local times in the <a href="/astrology-calendar-2027/" class="font-semibold text-[#B45309] hover:underline">interactive 2027 Astrology Calendar</a>.
         </p>
       </div>
 
-      <div class="surface-card overflow-x-auto">
+      <div class="surface-card overflow-x-auto" tabindex="0" role="region" aria-label="2027 planetary shifts by date">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
-            <tr class="bg-[#f7f6ff] border-b border-[#20174d]/10 text-xs uppercase tracking-wider text-[#6b748a]">
+            <tr class="bg-[#FFFBEB] border-b border-[#1F1A17]/10 text-xs uppercase tracking-wider text-[#6E655B]">
               <th scope="col" class="py-3.5 px-5">2027 Window</th>
               <th scope="col" class="py-3.5 px-5">Planetary Shift</th>
               <th scope="col" class="py-3.5 px-5">Tropical Degrees</th>
               <th scope="col" class="py-3.5 px-5">Collective Theme</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#20174d]/8">
+          <tbody class="divide-y divide-[#1F1A17]/8">
             {majorShifts.map((row) => (
               <tr>
-                <td class="py-4 px-5 font-semibold text-[#20174d] whitespace-nowrap">{row.window}</td>
-                <td class="py-4 px-5 font-bold text-[#5c31f6]">{row.transit}</td>
-                <td class="py-4 px-5 text-[#51596b] tabular-nums">{row.degrees}</td>
-                <td class="py-4 px-5 text-[#51596b] leading-relaxed">{row.meaning}</td>
+                <td class="py-4 px-5 font-semibold text-[#1F1A17] whitespace-nowrap">{row.window}</td>
+                <td class="py-4 px-5 font-bold text-[#B45309]">{row.transit}</td>
+                <td class="py-4 px-5 text-[#524A42] tabular-nums">{row.degrees}</td>
+                <td class="py-4 px-5 text-[#524A42] leading-relaxed">{row.meaning}</td>
               </tr>
             ))}
           </tbody>
@@ -180,14 +179,14 @@ const faqs: FaqItem[] = [
       </div>
     </section>
 
-    <!-- All 12 Signs Grouped by Element -->
+    {/* All 12 Signs Grouped by Element */}
     <section id="all-12-signs" class="scroll-mt-24 space-y-10" aria-labelledby="signs-grid-heading">
       <div class="max-w-3xl">
         <span class="eyebrow-label block mb-1.5">Choose Your Sun or Rising Sign</span>
-        <h2 id="signs-grid-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 id="signs-grid-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           2027 Forecasts by Element (All 12 Signs)
         </h2>
-        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+        <p class="text-sm sm:text-base text-[#524A42] mt-2 leading-relaxed">
           Each 2027 sign guide provides dedicated Love, Career, Quarter-by-Quarter Roadmap, and Jungian Archetype shadow insights mapped to that sign’s whole-sign houses.
         </p>
       </div>
@@ -199,7 +198,7 @@ const faqs: FaqItem[] = [
               <span class:list={['px-3.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider', meta.badge]}>
                 {element} Signs
               </span>
-              <p class="text-sm text-[#51596b]">{meta.desc}</p>
+              <p class="text-sm text-[#524A42]">{meta.desc}</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
               {items.map(({ entry, sign, archetype }) => (
@@ -212,29 +211,29 @@ const faqs: FaqItem[] = [
                   <div>
                     <div class="flex items-center justify-between gap-3 mb-3">
                       <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-[#efedff] flex items-center justify-center shrink-0">
+                        <div class="w-11 h-11 rounded-2xl bg-[#FEF3C7] flex items-center justify-center shrink-0">
                           <ZodiacIcon sign={sign.slug} colored={true} class="w-7 h-7" />
                         </div>
                         <div>
-                          <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+                          <h3 class="font-editorial text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors">
                             {sign.name} 2027
                           </h3>
-                          <p class="text-xs text-[#6b748a]">{sign.dateRange}</p>
+                          <p class="text-xs text-[#6E655B]">{sign.dateRange}</p>
                         </div>
                       </div>
-                      <span class="text-xs font-bold text-[#5c31f6]" aria-hidden="true">→</span>
+                      <span class="text-xs font-bold text-[#B45309]" aria-hidden="true">→</span>
                     </div>
-                    <p class="text-sm font-semibold text-[#20174d] leading-snug mb-2">
+                    <p class="text-sm font-semibold text-[#1F1A17] leading-snug mb-2">
                       “{entry.theme}”
                     </p>
-                    <p class="text-xs sm:text-sm text-[#51596b] leading-relaxed">
+                    <p class="text-xs sm:text-sm text-[#524A42] leading-relaxed">
                       {entry.description}
                     </p>
                   </div>
-                  <div class="mt-4 pt-3 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span class="text-[#6b748a]">Best: <strong class="text-[#20174d]">{entry.bestMonths}</strong></span>
+                  <div class="mt-4 pt-3 border-t border-[#1F1A17]/8 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-[#6E655B]">Best: <strong class="text-[#1F1A17]">{entry.bestMonths}</strong></span>
                     {archetype && (
-                      <span class="px-2.5 py-0.5 rounded-full bg-[#f5f3ff] text-[#5c31f6] font-semibold">
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] font-semibold">
                         {archetype.title}
                       </span>
                     )}
@@ -247,60 +246,60 @@ const faqs: FaqItem[] = [
       </div>
     </section>
 
-    <!-- Spotlight Comparison: Aries vs. Leo in 2027 -->
-    <section class="surface-card p-6 sm:p-9 bg-hero-lavender border-[#5c31f6]/15" aria-labelledby="aries-vs-leo-heading">
+    {/* Spotlight Comparison: Aries vs. Leo in 2027 */}
+    <section class="surface-card p-6 sm:p-9 bg-hero-lavender border-[#B45309]/15" aria-labelledby="aries-vs-leo-heading">
       <span class="eyebrow-label block mb-1.5">2027 Fire-Sign Spotlight</span>
-      <h2 id="aries-vs-leo-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+      <h2 id="aries-vs-leo-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
         Aries vs. Leo in 2027: Two Different Kinds of Courage
       </h2>
-      <p class="text-sm sm:text-base text-[#51596b] mt-2.5 max-w-3xl leading-relaxed">
+      <p class="text-sm sm:text-base text-[#524A42] mt-2.5 max-w-3xl leading-relaxed">
         No two signs hold more of 2027’s outer-planet weight than Aries and Leo. Because they form a natural 120° Fire trine, their storylines echo each other—yet demand opposite disciplines.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-        <div class="rounded-2xl bg-white p-6 border border-[#20174d]/8 space-y-3">
+        <div class="rounded-2xl bg-white p-6 border border-[#1F1A17]/8 space-y-3">
           <div class="flex items-center gap-3">
             <ZodiacIcon sign="aries" colored={true} class="w-8 h-8" />
-            <h3 class="font-editorial text-xl font-bold text-[#20174d]">Aries in 2027: Self-Mastery Under Saturn</h3>
+            <h3 class="font-editorial text-xl font-bold text-[#1F1A17]">Aries in 2027: Self-Mastery Under Saturn</h3>
           </div>
-          <p class="text-sm text-[#51596b] leading-relaxed">
+          <p class="text-sm text-[#524A42] leading-relaxed">
             With <strong>Saturn and Neptune both traveling through Aries</strong> all year—and Chiron leaving Aries for Taurus on April 14—Aries shifts from fighting constant brushfires to defining durable personal standards. Ruler Mars retrograde (Jan 10–Apr 1) clears cluttered schedules so real play and leadership fit in the same week.
           </p>
-          <a href="/horoscope/2027/aries/" class="inline-block text-sm font-bold text-[#5c31f6] hover:underline">
+          <a href="/horoscope/2027/aries/" class="inline-block text-sm font-bold text-[#B45309] hover:underline">
             Read Full Aries 2027 Horoscope →
           </a>
         </div>
 
-        <div class="rounded-2xl bg-white p-6 border border-[#20174d]/8 space-y-3">
+        <div class="rounded-2xl bg-white p-6 border border-[#1F1A17]/8 space-y-3">
           <div class="flex items-center gap-3">
             <ZodiacIcon sign="leo" colored={true} class="w-8 h-8" />
-            <h3 class="font-editorial text-xl font-bold text-[#20174d]">Leo in 2027: Spotlight Meets Reinvention</h3>
+            <h3 class="font-editorial text-xl font-bold text-[#1F1A17]">Leo in 2027: Spotlight Meets Reinvention</h3>
           </div>
-          <p class="text-sm text-[#51596b] leading-relaxed">
+          <p class="text-sm text-[#524A42] leading-relaxed">
             <strong>Jupiter occupies Leo until July 26</strong>, Mars retrogrades back into Leo before stationing direct at 20°55′ Leo on April 1, and the year’s marquee <strong>Total Solar Eclipse lands at 9°55′ Leo on August 2</strong>. Leo’s assignment is trading applause-chasing for bold, unmistakably authentic authorship.
           </p>
-          <a href="/horoscope/2027/leo/" class="inline-block text-sm font-bold text-[#5c31f6] hover:underline">
+          <a href="/horoscope/2027/leo/" class="inline-block text-sm font-bold text-[#B45309] hover:underline">
             Read Full Leo 2027 Horoscope →
           </a>
         </div>
       </div>
 
-      <div class="mt-5 pt-4 border-t border-[#20174d]/10 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-        <span class="text-[#51596b]">Curious how Aries and Leo pair in love or collaboration during 2027?</span>
-        <a href="/love-compatibility/aries-and-leo/" class="font-bold text-[#5c31f6] hover:underline">
+      <div class="mt-5 pt-4 border-t border-[#1F1A17]/10 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <span class="text-[#524A42]">Curious how Aries and Leo pair in love or collaboration during 2027?</span>
+        <a href="/love-compatibility/aries-and-leo/" class="font-bold text-[#B45309] hover:underline">
           Explore Aries &amp; Leo Compatibility →
         </a>
       </div>
     </section>
 
-    <!-- Chinese Zodiac 2027 Bridge -->
-    <section class="surface-card p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" aria-labelledby="fire-goat-heading">
+    {/* Chinese Zodiac 2027 Bridge */}
+    <section id="chinese-zodiac-2027" class="scroll-mt-24 surface-card p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" aria-labelledby="fire-goat-heading">
       <div class="lg:col-span-8 space-y-3">
         <span class="eyebrow-label block">Eastern &amp; Western Calendar Bridge</span>
-        <h2 id="fire-goat-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 id="fire-goat-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Chinese Zodiac 2027: Year of the Fire Goat (Feb 6, 2027)
         </h2>
-        <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">
+        <p class="text-sm sm:text-base text-[#524A42] leading-relaxed">
           In the traditional Chinese lunisolar calendar, the <strong>Year of the Fire Goat (丁未, Dīng Wèi)</strong> opens on <strong>Saturday, February 6, 2027</strong>—the exact same day as Western astrology’s Annular Solar Eclipse in Aquarius—and runs through January 25, 2028. Pairing Yin Fire’s steady warmth with the Goat’s emphasis on artistry, craft, and community, it echoes Jupiter’s creative-to-practical arc from Leo into Virgo.
         </p>
       </div>
@@ -313,20 +312,81 @@ const faqs: FaqItem[] = [
         </a>
         <a
           href="/astrology-basics/"
-          class="px-5 py-2.5 rounded-full bg-[#f7f6ff] border border-[#20174d]/10 text-xs font-bold text-[#20174d] text-center hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors"
+          class="tap px-5 py-2.5 rounded-full bg-[#FFFBEB] border border-[#1F1A17]/10 text-xs font-bold text-[#1F1A17] text-center hover:border-[#B45309] hover:text-[#B45309] transition-colors"
         >
           New to Astrology? Start With Basics
         </a>
       </div>
     </section>
+
+    {/* Auto-Synced Latest 2027 Editorial Guides & Lunar Calendars */}
+    {posts2027.length > 0 && (
+      <section id="latest-2027-guides" class="scroll-mt-24 space-y-6" aria-labelledby="latest-2027-heading">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="eyebrow-label block mb-1.5">Auto-Synced 2027 Library</span>
+            <h2 id="latest-2027-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
+              Latest 2027 Astrology Guides &amp; Lunar Calendars
+            </h2>
+            <p class="text-sm sm:text-base text-[#524A42] mt-2 leading-relaxed">
+              Every newly published 2027 moon guide, eclipse breakdown, retrograde roadmap, and transit deep dive appears here automatically.
+            </p>
+          </div>
+          <a
+            href="/blog/#year-2027"
+            data-track-related="horoscope_2027_blog_cta"
+            data-track-label="Browse All 2027 Articles"
+            class="btn-cta-gradient px-6 py-2.5 text-sm shrink-0"
+          >
+            Browse All 2027 Articles →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {posts2027.slice(0, 6).map((post) => (
+            <a
+              href={post.href}
+              data-track-related="horoscope_2027_latest_guides"
+              data-track-label={post.title}
+              class="surface-card surface-card-hover overflow-hidden flex flex-col group"
+            >
+              <EditorialCover
+                motif={post.coverMotif}
+                categoryLabel={post.primaryCategoryLabel}
+                title={post.title}
+                image={post.image}
+                isNew={post.isNew}
+                is2027={true}
+              />
+              <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-[#B45309] mb-2">
+                    <span>{post.primaryCategoryLabel}</span>
+                    <span class="text-[#6E655B] font-semibold normal-case tracking-normal">{post.readTime}</span>
+                  </div>
+                  <h3 class="font-editorial text-lg font-bold text-[#1F1A17] group-hover:text-[#B45309] transition-colors leading-snug line-clamp-2">
+                    {post.title}
+                  </h3>
+                  <p class="text-sm text-[#524A42] mt-2 leading-relaxed line-clamp-2">
+                    {post.description}
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-[#1F1A17]/8 flex items-center justify-between text-xs">
+                  <time datetime={post.updatedIso} class="font-medium text-[#6E655B]">{post.displayDateLabel}</time>
+                  <span class="font-bold text-[#B45309]">Read Guide →</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </div>
 
   <SeoFaqSection title="2027 Horoscope FAQs" eyebrow="Common Questions" faqs={faqs} />
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
     <NewsletterModal
-      heading="Get 2027 Monthly Transit Alerts by Email"
-      description="Receive monthly horoscope shifts, eclipse dates, and Mercury retrograde reminders—free in your inbox."
       signupLocation="horoscope_2027_hub"
     />
   </div>

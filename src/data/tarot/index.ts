@@ -41,10 +41,8 @@ export interface TarotToolCard {
   slug: string;
   name: string;
   suit: TarotSuit;
-  arcana: TarotArcana;
   number: string;
   element: 'Fire' | 'Water' | 'Air' | 'Earth';
-  astrology: string;
   yesNo: YesNoValue;
   yesNoExplanation: string;
   keywordsUpright: string[];
@@ -126,19 +124,13 @@ export const SUIT_META: TarotSuitMeta[] = [
   },
 ];
 
-export function getCardBySlug(slug: string): TarotCard | undefined {
-  return allTarotCards.find((card) => card.slug === slug);
-}
-
 function toToolCard(card: TarotCard): TarotToolCard {
   return {
     slug: card.slug,
     name: card.name,
     suit: card.suit,
-    arcana: card.arcana,
     number: card.number,
     element: card.element,
-    astrology: card.astrology,
     yesNo: card.yesNo,
     yesNoExplanation: card.yesNoExplanation,
     keywordsUpright: card.keywordsUpright,

@@ -1,9 +1,12 @@
 ---
 import '../styles/global.css';
+import sansFontUrl from '../assets/fonts/plus-jakarta-sans-latin.woff2?url';
+import serifFontUrl from '../assets/fonts/lora-latin.woff2?url';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import YmylDisclaimer from '../components/YmylDisclaimer.astro';
 import { SEO_CONFIG } from '../config/seo';
+import { resolvePageDates } from '../config/pageDates.mjs';
 
 export interface FaqItem {
   question: string;
@@ -111,8 +114,11 @@ function safeJsonLd(data: unknown): string {
 
 const isArticlePage = schemaType === 'Article' || ogType === 'article' || includeArticleSchema;
 const resolvedOgType = isArticlePage ? 'article' : ogType;
-const publishedIso = toIsoDateTime(publishedDate, '2026-01-15');
-const modifiedIso = toIsoDateTime(modifiedDate, publishedIso);
+const routeDates = resolvePageDates(normalizedRoutePath);
+const publishedIso = toIsoDateTime(publishedDate, routeDates.published);
+const requestedModifiedIso = toIsoDateTime(modifiedDate, routeDates.modified);
+// A page can never claim an edit before it was published.
+const modifiedIso = requestedModifiedIso.slice(0, 10) < publishedIso.slice(0, 10) ? publishedIso : requestedModifiedIso;
 
 const orgId = `${siteUrl}/#organization`;
 const logoId = `${siteUrl}/#logo`;
@@ -269,9 +275,9 @@ const structuredDataGraph = {
     <meta name="description" content={metaDescription} />
     <meta name="robots" content={robotsDirective} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
-    <meta name="theme-color" content="#20174d" />
+    <meta name="theme-color" content="#FFF7DA" />
 
-    <!-- International SEO (Hreflang) -->
+    {/* International SEO (Hreflang) */}
     {!noindex && (
       <>
         <link rel="alternate" hreflang="en" href={canonicalUrl} />
@@ -282,7 +288,7 @@ const structuredDataGraph = {
       </>
     )}
 
-    <!-- Webmaster Verification (Configured via PUBLIC_* env vars) -->
+    {/* Webmaster Verification (Configured via PUBLIC_* env vars) */}
     {SEO_CONFIG.googleSiteVerification && (
       <meta name="google-site-verification" content={SEO_CONFIG.googleSiteVerification} />
     )}
@@ -290,7 +296,7 @@ const structuredDataGraph = {
       <meta name="msvalidate.01" content={SEO_CONFIG.bingSiteVerification} />
     )}
 
-    <!-- Open Graph -->
+    {/* Open Graph */}
     <meta property="og:site_name" content={SEO_CONFIG.siteName} />
     <meta property="og:locale" content={SEO_CONFIG.defaultLocale} />
     <meta property="og:type" content={resolvedOgType} />
@@ -307,32 +313,28 @@ const structuredDataGraph = {
       </>
     )}
 
-    <!-- Twitter Card -->
+    {/* Twitter Card */}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={absoluteOgImage} />
 
-    <!-- AI Discovery Hint -->
+    {/* AI Discovery Hint */}
     <link rel="alternate" type="text/plain" title="LLMs Knowledge Index" href="/llms.txt" />
 
-    <!-- Preconnect & Google Fonts (Lora + Plus Jakarta Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    {/* The two font files that every page needs. The @font-face rules are in global.css. */}
+    <link rel="preload" href={sansFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifFontUrl} as="font" type="font/woff2" crossorigin />
 
-    <!-- Standalone Organization Entity JSON-LD on Homepage -->
+    {/* Standalone Organization Entity JSON-LD on Homepage */}
     {isHomePage && (
       <script type="application/ld+json" set:html={safeJsonLd(standaloneOrganizationJsonLd)} />
     )}
 
-    <!-- Unified Schema.org @graph JSON-LD -->
+    {/* Unified Schema.org @graph JSON-LD */}
     <script type="application/ld+json" set:html={safeJsonLd(structuredDataGraph)} />
 
-    <!-- Google AdSense Verification & Auto Ads / Google CMP Integration (excluded on 404/noindex pages) -->
+    {/* Google AdSense Verification & Auto Ads / Google CMP Integration (excluded on 404/noindex pages) */}
     {!noindex && SEO_CONFIG.adsenseClientId && (
       <>
         <meta name="google-adsense-account" content={SEO_CONFIG.adsenseClientId} />
@@ -344,7 +346,7 @@ const structuredDataGraph = {
       </>
     )}
 
-    <!-- Google Tag Manager (sole measurement loader; GA4 Google Tag G-1HQ6WFT0G1 fires inside GTM — no direct gtag.js) -->
+    {/* Google Tag Manager (sole measurement loader; GA4 Google Tag G-1HQ6WFT0G1 fires inside GTM — no direct gtag.js) */}
     {SEO_CONFIG.gtmContainerId && (
       <script is:inline define:vars={{ gtmId: SEO_CONFIG.gtmContainerId }}>
         window.dataLayer = window.dataLayer || [];
@@ -358,9 +360,9 @@ const structuredDataGraph = {
         })(document, gtmId);
       </script>
     )}
-    <!-- End Google Tag Manager -->
+    {/* End Google Tag Manager */}
   </head>
-  <body class="bg-white text-[#51596b] selection:bg-[#ebecff] selection:text-[#20174d]">
+  <body class="bg-[#FFFDF7] text-[#524A42] selection:bg-[#FEF3C7] selection:text-[#1F1A17]">
     {SEO_CONFIG.gtmContainerId && (
       <noscript><iframe
         src={`https://www.googletagmanager.com/ns.html?id=${SEO_CONFIG.gtmContainerId}`}
@@ -372,7 +374,7 @@ const structuredDataGraph = {
     )}
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#20174d] focus:text-white focus:rounded-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#1F1A17] focus:text-[#FFFDF7] focus:rounded-lg"
     >
       Skip to main content
     </a>

@@ -1,36 +1,142 @@
 @import "tailwindcss";
 
 @theme {
-  --color-indigo-deep: #20174d;
-  --color-navy-midnight: #081a44;
-  --color-slate-muted: #51596b;
-  --color-slate-soft: #6b748a;
-  --color-violet-mystic: #5c31f6;
-  --color-violet-mid: #6169f6;
-  --color-violet-light: #bf8cfe;
-  --color-lavender-soft: #ebecff;
-  --color-ice-soft: #ebeff5;
+  /* Warm Celestial Yellow Design System */
+  --color-brand-canvas: #FFFDF7;
+  --color-brand-soft: #FFF7DA;
+  --color-brand-pill: #FEF3C7;
+  --color-brand-gold: #F5C542;
+  --color-brand-gold-deep: #EAB308;
+  --color-brand-accent: #B45309;
+  --color-brand-ink: #1F1A17;
+  --color-brand-muted: #524A42;
+  --color-brand-subtle: #6E655B;
 
-  --font-serif: "Lora", "Lora Fallback", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", "Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Backwards-compatible token aliases mapped to Warm Celestial Yellow */
+  --color-indigo-deep: #1F1A17;
+  --color-navy-midnight: #1F1A17;
+  --color-slate-muted: #524A42;
+  --color-slate-soft: #6E655B;
+  --color-violet-mystic: #B45309;
+  --color-violet-mid: #D97706;
+  --color-violet-light: #F5C542;
+  --color-lavender-soft: #FFF7DA;
+  --color-ice-soft: #FFF9E6;
+
+  --font-serif: "Lora", "Lora Fallback", "Lora Fallback Android", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Jakarta Fallback", "Jakarta Fallback Android", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Fallback font metrics (Desktop + Android Mobile) to prevent layout shift (CLS = 0) while Google Fonts swap */
+/*
+ * Lora and Plus Jakarta Sans are served from our own domain (SIL Open Font License, see src/assets/fonts).
+ * BaseLayout.astro preloads the two latin files. The other files download only when a page uses their characters.
+ */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("../assets/fonts/lora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("../assets/fonts/lora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/lora-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
+ * System fonts resized to the same width and line height as the web fonts, so text does not move when they load.
+ * Each value comes from the real font metrics: average letter width sets size-adjust, ascent and descent follow it.
+ */
 @font-face {
   font-family: "Lora Fallback";
-  src: local("Georgia"), local("Noto Serif"), local("Droid Serif"), local("Times New Roman");
-  size-adjust: 97.6%;
-  ascent-override: 104%;
-  descent-override: 26%;
+  font-weight: 600 700;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 92.95%;
+  ascent-override: 108.23%;
+  descent-override: 29.48%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lora Fallback Android";
+  font-weight: 600 700;
+  src: local("Noto Serif Bold"), local("NotoSerif-Bold");
+  size-adjust: 94.14%;
+  ascent-override: 106.86%;
+  descent-override: 29.11%;
   line-gap-override: 0%;
 }
 
 @font-face {
   font-family: "Jakarta Fallback";
-  src: local("Roboto"), local("Arial"), local("Helvetica Neue"), local("sans-serif");
-  size-adjust: 102%;
-  ascent-override: 96%;
-  descent-override: 25%;
+  font-weight: 400 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 104.98%;
+  ascent-override: 98.88%;
+  descent-override: 21.15%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Jakarta Fallback";
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 100.84%;
+  ascent-override: 102.94%;
+  descent-override: 22.02%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Jakarta Fallback Android";
+  font-weight: 400 500;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 105.21%;
+  ascent-override: 98.66%;
+  descent-override: 21.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Jakarta Fallback Android";
+  font-weight: 600 700;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 107.04%;
+  ascent-override: 96.97%;
+  descent-override: 20.74%;
   line-gap-override: 0%;
 }
 
@@ -39,11 +145,11 @@
     scroll-behavior: smooth;
     overflow-x: clip;
     font-family: var(--font-sans);
-    color: var(--color-slate-muted);
-    background-color: #ffffff;
+    color: var(--color-brand-muted);
+    background-color: var(--color-brand-canvas);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    -webkit-tap-highlight-color: rgba(92, 49, 246, 0.12);
+    -webkit-tap-highlight-color: rgba(217, 155, 6, 0.16);
     text-size-adjust: 100%;
   }
 
@@ -56,7 +162,7 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
-    color: var(--color-indigo-deep);
+    color: var(--color-brand-ink);
     letter-spacing: -0.015em;
   }
 
@@ -70,7 +176,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-violet-mystic);
+    outline: 2px solid var(--color-brand-accent);
     outline-offset: 2px;
   }
 }
@@ -85,81 +191,165 @@
     scrollbar-width: none;
   }
 
-  /* Signature Individualogist-matched surfaces & gradients */
-  .bg-hero-lavender {
-    background: linear-gradient(180deg, #ebecff 0%, #f7f7ff 58%, #ffffff 100%);
+  /* Warm Celestial Yellow surfaces & gradients */
+  .bg-hero-lavender,
+  .bg-hero-sunlit {
+    background: linear-gradient(180deg, #FFF5D1 0%, #FFFBEB 58%, #FFFFFF 100%);
   }
 
   .bg-discover-ice {
-    background: linear-gradient(180deg, #ffffff 0%, #ebeff5 100%);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9E6 100%);
+  }
+
+  /* Small links and buttons: compact on desktop, a 44px tap area on phones and tablets. */
+  .tap,
+  .btn-cta-gradient {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 1023px) {
+    .tap,
+    .btn-cta-gradient {
+      min-height: 2.75rem;
+    }
+  }
+
+  /* Small text links: the padding grows the tap area and the negative margin keeps the layout still. */
+  [aria-label="Breadcrumb"] a,
+  .link-tap {
+    padding-block: 0.45rem;
+    margin-block: -0.45rem;
+  }
+
+  footer li a {
+    padding-block: 0.3rem;
+    margin-block: -0.3rem;
   }
 
   .btn-cta-gradient {
-    background: linear-gradient(63.09deg, #5c31f6 0%, #6169f6 50%, #bf8cfe 100%);
-    color: #ffffff;
+    background: linear-gradient(90deg, #F8D458 0%, #F2B705 100%);
+    color: #1C1917;
     border-radius: 9999px;
-    font-weight: 600;
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, filter 200ms ease;
-    box-shadow: 0 8px 22px rgba(92, 49, 246, 0.28);
+    font-weight: 700;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background 200ms ease;
+    box-shadow: 0 8px 20px rgba(217, 155, 6, 0.28);
   }
 
   .btn-cta-gradient:hover {
+    background: linear-gradient(90deg, #F5C542 0%, #EAB308 100%);
+    color: #1C1917;
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(92, 49, 246, 0.36);
-    filter: brightness(1.04);
+    box-shadow: 0 12px 26px rgba(217, 155, 6, 0.36);
   }
 
   .btn-cta-gradient:active {
     transform: translateY(0);
   }
 
+  .btn-cta-gradient.is-busy {
+    cursor: progress;
+    opacity: 0.8;
+  }
+
   .surface-card {
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     border-radius: 14px;
-    border: 1px solid rgba(32, 23, 77, 0.06);
-    box-shadow: 0 4px 24px rgba(8, 26, 68, 0.08);
+    border: 1px solid rgba(180, 125, 20, 0.14);
+    box-shadow: 0 4px 24px rgba(120, 80, 10, 0.07);
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
   }
 
   .surface-card-hover:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 36px rgba(8, 26, 68, 0.13);
-    border-color: rgba(92, 49, 246, 0.22);
+    box-shadow: 0 14px 36px rgba(120, 80, 10, 0.13);
+    border-color: rgba(180, 83, 9, 0.32);
   }
 
   .newsletter-elevated {
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     border-radius: 16px;
-    box-shadow: 0 14px 36px rgba(8, 26, 68, 0.2);
+    border: 1px solid rgba(180, 125, 20, 0.16);
+    box-shadow: 0 14px 36px rgba(120, 80, 10, 0.14);
   }
 
   .eyebrow-label {
-    color: #5c31f6;
+    color: #B45309;
     font-weight: 700;
     font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
-  /* Pure CSS accessible desktop dropdowns (0 KB JS) */
-  .nav-item {
-    position: relative;
+  /* Blog Hub active filter pill & New badge (WCAG AA dark ink on warm yellow) */
+  .blog-cat-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.58rem 0.85rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #524A42;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
   }
 
-  .nav-dropdown {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
-    pointer-events: none;
-    transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 160ms ease;
+  .blog-cat-pill:hover {
+    background-color: #FEF3C7;
+    color: #1F1A17;
   }
 
-  .nav-item:hover > .nav-dropdown,
-  .nav-item:focus-within > .nav-dropdown {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    pointer-events: auto;
+  .blog-cat-pill[aria-pressed="true"] {
+    background: linear-gradient(90deg, #FDE68A 0%, #FACC15 100%);
+    color: #1C1917;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(217, 155, 6, 0.22);
+  }
+
+  .badge-new-gold {
+    background-color: #FACC15;
+    color: #1C1917;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  /* Segmented buttons on the tarot tools. The pressed state lives here, where no utility can override it. */
+  .tool-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 1.05rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1F1A17;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .tool-tab:hover {
+    background-color: #FEF3C7;
+    color: #92400E;
+  }
+
+  .tool-tab[aria-pressed="true"] {
+    background-color: #F5C542;
+    color: #1C1917;
+    font-weight: 700;
+  }
+
+  .tool-tab[aria-pressed="true"]:hover {
+    background-color: #EAB308;
+  }
+
+  @media (min-width: 40rem) {
+    .tool-tab {
+      font-size: 0.875rem;
+    }
   }
 
   /* Remove default disclosure triangle on mobile <details> menu */
@@ -232,15 +422,50 @@
     display: block;
   }
 
+  /* Every tab style lives here. Utilities on the labels would beat the active state below,
+     because Tailwind's utilities layer always wins over this one. */
+  .horo-tab-label {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 46px;
+    margin-bottom: -1px;
+    padding: 0.7rem 0.6rem;
+    border-bottom: 3px solid transparent;
+    border-radius: 0.65rem 0.65rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #524A42;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .horo-tab-label:hover {
+    background-color: #FFFBEB;
+    color: #1F1A17;
+  }
+
+  .horo-tab-label[aria-current="page"],
   #horo-radio-about:checked ~ .horo-tab-bar label[for="horo-radio-about"],
   #horo-radio-yesterday:checked ~ .horo-tab-bar label[for="horo-radio-yesterday"],
   #horo-radio-today:checked ~ .horo-tab-bar label[for="horo-radio-today"],
   #horo-radio-weekly:checked ~ .horo-tab-bar label[for="horo-radio-weekly"],
   #horo-radio-monthly:checked ~ .horo-tab-bar label[for="horo-radio-monthly"],
   #horo-radio-compatibility:checked ~ .horo-tab-bar label[for="horo-radio-compatibility"] {
-    color: #5c31f6;
+    background-color: #FEF3C7;
+    border-bottom-color: #B45309;
+    color: #1F1A17;
     font-weight: 700;
-    border-bottom-color: #5c31f6;
+  }
+
+  @media (min-width: 80rem) {
+    .horo-tab-label {
+      padding-inline: 0.9rem;
+      font-size: 0.95rem;
+    }
   }
 
   #horo-radio-about:focus-visible ~ .horo-tab-bar label[for="horo-radio-about"],
@@ -249,7 +474,7 @@
   #horo-radio-weekly:focus-visible ~ .horo-tab-bar label[for="horo-radio-weekly"],
   #horo-radio-monthly:focus-visible ~ .horo-tab-bar label[for="horo-radio-monthly"],
   #horo-radio-compatibility:focus-visible ~ .horo-tab-bar label[for="horo-radio-compatibility"] {
-    outline: 2px solid #5c31f6;
+    outline: 2px solid #B45309;
     outline-offset: -2px;
     border-radius: 6px 6px 0 0;
   }
@@ -260,9 +485,9 @@
     min-height: 44px;
     padding: 0.6rem 0.85rem;
     border-radius: 0.75rem;
-    border: 1px solid rgba(32, 23, 77, 0.16);
-    background-color: #ffffff;
-    color: #20174d;
+    border: 1px solid rgba(31, 26, 23, 0.5);
+    background-color: #FFFFFF;
+    color: #1F1A17;
     font-size: 0.92rem;
     font-weight: 500;
     transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -270,19 +495,21 @@
 
   .az-natal .natal-input:focus {
     outline: none;
-    border-color: #5c31f6;
-    box-shadow: 0 0 0 3px rgba(92, 49, 246, 0.14);
+    border-color: #B45309;
+    box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.16);
   }
 
   .az-natal .natal-action-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
+    min-height: 44px;
     padding: 0.5rem 0.9rem;
     border-radius: 9999px;
-    border: 1px solid rgba(92, 49, 246, 0.28);
-    background-color: #ffffff;
-    color: #20174d;
+    border: 1px solid #B45309;
+    background-color: #FFFFFF;
+    color: #1F1A17;
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
@@ -290,9 +517,9 @@
   }
 
   .az-natal .natal-action-btn:hover {
-    background-color: #5c31f6;
-    border-color: #5c31f6;
-    color: #ffffff;
+    background-color: #F5C542;
+    border-color: #EAB308;
+    color: #1C1917;
   }
 
   .az-natal .natal-table th[scope="row"],
@@ -306,18 +533,18 @@
     align-items: center;
     gap: 0.5rem;
     font-weight: 700;
-    color: #20174d;
+    color: #1F1A17;
   }
 
   .az-natal .natal-table th[scope="row"] svg {
     width: 18px;
     height: 18px;
-    color: #5c31f6;
+    color: #B45309;
     flex-shrink: 0;
   }
 
   .az-natal .natal-table tr.natal-chiron-row {
-    background-color: #f4f1ff;
+    background-color: #FFF7DA;
   }
 
   .az-natal .natal-table tr.natal-chiron-row th[scope="row"] {
@@ -336,8 +563,8 @@
     justify-content: center;
     padding: 0.1rem 0.45rem;
     border-radius: 9999px;
-    background-color: #ffe4e8;
-    color: #9f1239;
+    background-color: #FFE4E8;
+    color: #9F1239;
     font-weight: 800;
     font-size: 0.74rem;
     text-decoration: none;
@@ -356,8 +583,8 @@
     justify-content: space-between;
     gap: 0.75rem;
     padding-bottom: 0.38rem;
-    border-bottom: 1px solid rgba(32, 23, 77, 0.07);
-    color: #51596b;
+    border-bottom: 1px solid rgba(120, 80, 10, 0.1);
+    color: #524A42;
   }
 
   .az-natal .natal-compact-list li:last-child {
@@ -366,8 +593,197 @@
   }
 
   .az-natal .natal-compact-list b {
-    color: #20174d;
+    color: #1F1A17;
     font-weight: 700;
+  }
+
+  .az-natal .natal-table tr.natal-angle-row {
+    background-color: #FFFDF7;
+  }
+
+  .az-natal .natal-quick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    font-size: 0.82rem;
+  }
+
+  .az-natal .natal-quick-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.34rem 0.45rem;
+    border-radius: 0.5rem;
+    border-bottom: 1px solid rgba(120, 80, 10, 0.08);
+  }
+
+  .az-natal .natal-quick-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .az-natal .natal-quick-list li.quick-chiron {
+    background-color: #FFF7DA;
+  }
+
+  .az-natal .natal-quick-list svg {
+    color: #B45309;
+    flex-shrink: 0;
+  }
+
+  .az-natal .natal-quick-list abbr {
+    display: inline-block;
+    padding: 0 0.32rem;
+    border-radius: 9999px;
+    background-color: #FFE4E8;
+    color: #9F1239;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .az-natal .natal-quick-list b {
+    color: #1F1A17;
+    font-weight: 700;
+  }
+
+  /* Pure-CSS 4-Tab Panel Bar for Birth Chart Details (CLS = 0) */
+  .az-natal .natal-tab-panel {
+    display: none;
+  }
+
+  .az-natal .natal-tab-label {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 3px solid transparent;
+    border-radius: 0.65rem 0.65rem 0 0;
+    margin-bottom: -1px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #524A42;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+
+  /* Phones and tablets show every tab at once in a grid, so none is hidden off-screen. */
+  @media (max-width: 1023px) {
+    .az-natal .natal-tab-label {
+      justify-content: center;
+      padding-inline: 0.5rem;
+      line-height: 1.25;
+      text-align: center;
+      white-space: normal;
+    }
+  }
+
+  .az-natal .natal-tab-label:hover {
+    color: #1F1A17;
+  }
+
+  #natal-tab-positions:checked ~ #natal-panel-positions,
+  #natal-tab-aspects:checked ~ #natal-panel-aspects,
+  #natal-tab-balance:checked ~ #natal-panel-balance,
+  #natal-tab-reading:checked ~ #natal-panel-reading {
+    display: block;
+  }
+
+  #natal-tab-positions:checked ~ .natal-tab-bar label[for="natal-tab-positions"],
+  #natal-tab-aspects:checked ~ .natal-tab-bar label[for="natal-tab-aspects"],
+  #natal-tab-balance:checked ~ .natal-tab-bar label[for="natal-tab-balance"],
+  #natal-tab-reading:checked ~ .natal-tab-bar label[for="natal-tab-reading"] {
+    background-color: #FEF3C7;
+    border-bottom-color: #B45309;
+    color: #1F1A17;
+    font-weight: 700;
+  }
+
+  #natal-tab-positions:focus-visible ~ .natal-tab-bar label[for="natal-tab-positions"],
+  #natal-tab-aspects:focus-visible ~ .natal-tab-bar label[for="natal-tab-aspects"],
+  #natal-tab-balance:focus-visible ~ .natal-tab-bar label[for="natal-tab-balance"],
+  #natal-tab-reading:focus-visible ~ .natal-tab-bar label[for="natal-tab-reading"] {
+    outline: 2px solid #B45309;
+    outline-offset: -2px;
+    border-radius: 6px 6px 0 0;
+  }
+
+  /* Upper-Triangular Aspect Grid Matrix */
+  .az-natal .aspect-matrix {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: separate;
+    border-spacing: 3px;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+
+  .az-natal .aspect-matrix thead th {
+    padding: 0.35rem 0.2rem;
+    color: #1F1A17;
+    font-weight: 700;
+  }
+
+  .az-natal .aspect-matrix thead th > span {
+    display: inline-flex;
+    justify-content: center;
+    color: #B45309;
+  }
+
+  .az-natal .aspect-matrix thead th small {
+    display: block;
+    font-size: 0.64rem;
+    color: #6E655B;
+  }
+
+  .az-natal .aspect-matrix tbody th[scope="row"] {
+    padding: 0.3rem 0.45rem;
+    text-align: right;
+    font-weight: 700;
+    color: #1F1A17;
+    white-space: nowrap;
+  }
+
+  .az-natal .aspect-matrix td {
+    min-width: 44px;
+    height: 38px;
+    border-radius: 6px;
+    vertical-align: middle;
+  }
+
+  .az-natal .aspect-matrix td.aspect-diag {
+    background-color: #FEF3C7;
+    color: #B45309;
+  }
+
+  .az-natal .aspect-matrix td.aspect-diag svg {
+    margin: 0 auto;
+  }
+
+  .az-natal .aspect-matrix td.aspect-blank {
+    background-color: #FBF8F1;
+    color: #6E655B;
+  }
+
+  .az-natal .aspect-matrix td.aspect-hit {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(120, 80, 10, 0.14);
+    line-height: 1.1;
+  }
+
+  .az-natal .aspect-matrix td.aspect-hit strong {
+    display: block;
+    font-size: 0.92rem;
+  }
+
+  .az-natal .aspect-matrix td.aspect-hit span {
+    display: block;
+    font-size: 0.62rem;
+    color: #524A42;
+    font-variant-numeric: tabular-nums;
   }
 
   /* 2027 Astrology Calendar native component styling */
@@ -377,25 +793,26 @@
     gap: 0.25rem;
     padding: 0.25rem;
     border-radius: 9999px;
-    background-color: #f3f2ff;
-    border: 1px solid rgba(32, 23, 77, 0.1);
+    background-color: #FFF7DA;
+    border: 1px solid rgba(180, 125, 20, 0.18);
   }
 
   .az-calendar .cal-zone label {
     display: inline-flex;
     align-items: center;
-    padding: 0.42rem 0.85rem;
+    min-height: 44px;
+    padding: 0.42rem 1rem;
     border-radius: 9999px;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #51596b;
+    color: #524A42;
     cursor: pointer;
     transition: background-color 160ms ease, color 160ms ease;
   }
 
   .az-calendar .cal-zone label:has(input:checked) {
-    background-color: #5c31f6;
-    color: #ffffff;
+    background-color: #F5C542;
+    color: #1C1917;
   }
 
   .az-calendar .cal-months {
@@ -409,12 +826,12 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-height: 38px;
-    padding: 0.4rem 0.82rem;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
     border-radius: 9999px;
-    border: 1px solid rgba(32, 23, 77, 0.12);
-    background-color: #ffffff;
-    color: #20174d;
+    border: 1px solid rgba(120, 80, 10, 0.16);
+    background-color: #FFFFFF;
+    color: #1F1A17;
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
@@ -422,14 +839,16 @@
   }
 
   .az-calendar .cal-months button:hover {
-    border-color: rgba(92, 49, 246, 0.45);
-    color: #5c31f6;
+    border-color: rgba(180, 83, 9, 0.48);
+    color: #B45309;
+    background-color: #FFFBEB;
   }
 
   .az-calendar .cal-months button[aria-pressed="true"] {
-    background-color: #5c31f6;
-    border-color: #5c31f6;
-    color: #ffffff;
+    background-color: #F5C542;
+    border-color: #EAB308;
+    color: #1C1917;
+    font-weight: 700;
   }
 
   .az-calendar .cal-text-action {
@@ -438,36 +857,38 @@
     gap: 0.4rem;
     font-size: 0.82rem;
     font-weight: 700;
-    color: #5c31f6;
+    color: #B45309;
     cursor: pointer;
     background: transparent;
     border: 0;
-    padding: 0.25rem 0.4rem;
+    min-height: 44px;
+    padding: 0.25rem 0.6rem;
     border-radius: 0.5rem;
   }
 
   .az-calendar .cal-text-action:hover {
-    background-color: #efedff;
+    background-color: #FEF3C7;
   }
 
   .az-calendar .cal-download {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+    min-height: 44px;
     padding: 0.55rem 1.05rem;
     border-radius: 9999px;
-    background: linear-gradient(63.09deg, #5c31f6 0%, #6169f6 50%, #bf8cfe 100%);
-    color: #ffffff;
+    background: linear-gradient(90deg, #F8D458 0%, #F2B705 100%);
+    color: #1C1917;
     font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(92, 49, 246, 0.22);
-    transition: transform 160ms ease, filter 160ms ease;
+    box-shadow: 0 6px 18px rgba(217, 155, 6, 0.26);
+    transition: transform 160ms ease, background 160ms ease;
   }
 
   .az-calendar .cal-download:hover {
     transform: translateY(-1px);
-    filter: brightness(1.04);
+    background: linear-gradient(90deg, #F5C542 0%, #EAB308 100%);
   }
 
   .az-calendar .cal-controls label[for="cal-group"],
@@ -479,16 +900,16 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #20174d;
+    color: #1F1A17;
   }
 
   .az-calendar .cal-controls select {
-    min-height: 42px;
+    min-height: 44px;
     padding: 0.5rem 0.75rem;
     border-radius: 0.7rem;
-    border: 1px solid rgba(32, 23, 77, 0.16);
-    background-color: #ffffff;
-    color: #20174d;
+    border: 1px solid rgba(31, 26, 23, 0.5);
+    background-color: #FFFFFF;
+    color: #1F1A17;
     font-size: 0.88rem;
     font-weight: 600;
     text-transform: none;
@@ -500,7 +921,7 @@
     grid-template-columns: minmax(7.5rem, 11rem) 1fr;
     gap: 0.5rem 1rem;
     padding-bottom: 0.55rem;
-    border-bottom: 1px solid rgba(32, 23, 77, 0.07);
+    border-bottom: 1px solid rgba(120, 80, 10, 0.1);
   }
 
   .az-calendar #cal-overview > div:last-child {
@@ -510,15 +931,15 @@
 
   .az-calendar #cal-overview dt {
     font-weight: 700;
-    color: #20174d;
+    color: #1F1A17;
   }
 
   .az-calendar #cal-overview dd {
-    color: #51596b;
+    color: #524A42;
   }
 
   .az-calendar details.cal-month {
-    border-top: 1px solid rgba(32, 23, 77, 0.08);
+    border-top: 1px solid rgba(120, 80, 10, 0.1);
   }
 
   .az-calendar details.cal-month > summary {
@@ -526,11 +947,11 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.9rem 1.25rem;
-    background-color: #faf9ff;
+    background-color: #FFFBEB;
     font-family: var(--font-serif);
     font-size: 1.05rem;
     font-weight: 700;
-    color: #20174d;
+    color: #1F1A17;
     cursor: pointer;
   }
 
@@ -538,8 +959,8 @@
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 700;
-    color: #5c31f6;
-    background-color: #efedff;
+    color: #92400E;
+    background-color: #FEF3C7;
     padding: 0.2rem 0.6rem;
     border-radius: 9999px;
   }
@@ -557,12 +978,12 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #6b748a;
-    border-bottom: 1px solid rgba(32, 23, 77, 0.08);
+    color: #6E655B;
+    border-bottom: 1px solid rgba(120, 80, 10, 0.1);
   }
 
   .az-calendar details.cal-month tbody tr {
-    border-bottom: 1px solid rgba(32, 23, 77, 0.06);
+    border-bottom: 1px solid rgba(120, 80, 10, 0.08);
   }
 
   .az-calendar details.cal-month tbody tr:last-child {
@@ -586,13 +1007,13 @@
   }
 
   .az-calendar details.cal-month time b {
-    color: #20174d;
+    color: #1F1A17;
     font-weight: 700;
   }
 
   .az-calendar details.cal-month time span {
     font-size: 0.76rem;
-    color: #6b748a;
+    color: #6E655B;
   }
 
   .az-calendar details.cal-month td:nth-child(2) > div {
@@ -604,23 +1025,23 @@
   }
 
   .az-calendar details.cal-month td:nth-child(2) strong {
-    color: #20174d;
+    color: #1F1A17;
     font-weight: 700;
   }
 
   .az-calendar details.cal-month td:nth-child(2) span {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #5c31f6;
+    color: #B45309;
     font-variant-numeric: tabular-nums;
   }
 
   .az-calendar details.cal-month tr[data-type="eclipse"] {
-    background-color: #f6f3ff;
+    background-color: #FFF7DA;
   }
 
   .az-calendar details.cal-month tr[data-type="station"][data-motion="retrograde"] td:nth-child(2) strong {
-    color: #9f1239;
+    color: #9F1239;
   }
 
   .az-calendar #planet-motion table {
@@ -637,12 +1058,12 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #6b748a;
-    border-bottom: 1px solid rgba(32, 23, 77, 0.1);
+    color: #6E655B;
+    border-bottom: 1px solid rgba(120, 80, 10, 0.12);
   }
 
   .az-calendar #planet-motion tbody tr {
-    border-bottom: 1px solid rgba(32, 23, 77, 0.07);
+    border-bottom: 1px solid rgba(120, 80, 10, 0.08);
   }
 
   .az-calendar #planet-motion tbody tr:last-child {
@@ -658,11 +1079,11 @@
 
   .az-calendar #planet-motion th[scope="row"] {
     font-weight: 700;
-    color: #20174d;
+    color: #1F1A17;
   }
 
   .az-calendar #planet-motion td[data-retrograde="yes"] {
-    color: #9f1239;
+    color: #9F1239;
     font-weight: 700;
   }
 
@@ -694,8 +1115,7 @@
   }
   .surface-card,
   .btn-cta-gradient,
-  .tarot-card-inner,
-  .nav-dropdown {
+  .tarot-card-inner {
     transition: none;
   }
 }

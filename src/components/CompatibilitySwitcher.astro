@@ -1,0 +1,31 @@
+---
+/** Links between the four compatibility tools. */
+export interface Props {
+  current: 'love' | 'friendship' | 'work' | 'pet';
+}
+
+const { current } = Astro.props;
+const tools = [
+  { key: 'love', label: '💖 Love' },
+  { key: 'friendship', label: '🤝 Friendship' },
+  { key: 'work', label: '💼 Work' },
+  { key: 'pet', label: '🐾 Pet' },
+];
+---
+
+<nav aria-label="Compatibility tools" class="mt-6 flex flex-wrap items-center justify-center gap-2">
+  {tools.map(({ key, label }) => (
+    <a
+      href={`/${key}-compatibility/`}
+      aria-current={key === current ? 'page' : undefined}
+      class:list={[
+        'inline-flex items-center min-h-11 px-4 py-2 rounded-full border text-xs sm:text-sm transition-colors',
+        key === current
+          ? 'bg-[#F5C542] border-[#EAB308] text-[#1C1917] font-bold shadow-xs'
+          : 'bg-white border-[#1F1A17]/12 text-[#1F1A17] font-semibold hover:border-[#B45309] hover:text-[#B45309]',
+      ]}
+    >
+      {label}
+    </a>
+  ))}
+</nav>

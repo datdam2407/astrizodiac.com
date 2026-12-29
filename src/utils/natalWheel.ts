@@ -1,7 +1,14 @@
-import { signs, wrap, type Aspect, type Houses, type Position } from './natalChart';
+import {
+  SIGNS,
+  wrap,
+  type ChartAspect,
+  type ChartBody,
+  type ChartHouses,
+  type ChartMetadata,
+} from './natalChartEngine.ts';
 
-// Path glyphs keep the downloadable SVG independent of fonts and emoji support.
-const glyphs: Record<string, string> = {
+// Unified 24x24 single-weight stroke glyphs so Sun–Pluto, Nodes, Lilith, and Chiron share one clean visual voice.
+const GLYPHS: Record<string, string> = {
   Sun: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M13.3 12a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 1 1 2.6 0',
   Moon: 'M15 2a10 10 0 1 0 0 20C6.3 18.4 6.3 5.6 15 2Z',
   Mercury: 'M6 2Q12 10 18 2 M17 11a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 16v6 M8 19h8',
@@ -12,7 +19,10 @@ const glyphs: Record<string, string> = {
   Uranus: 'M4 3v12 M20 3v12 M4 9h16 M12 3v13 M15 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   Neptune: 'M12 2v20 M6 18h12 M4 4v3a8 8 0 0 0 16 0V4 M2 6l2-2 2 2 M18 6l2-2 2 2 M10 4l2-2 2 2',
   Pluto: 'M15.5 6a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M4 6a8 8 0 0 0 16 0 M12 14v8 M8 18h8',
-  Chiron: 'M16.5 17a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0 M12 12.5V2 M18 2l-6 5 6 5',
+  'North Node': 'M7 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M22 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M6.2 15C4.5 9.5 7 4 12 4s7.5 5.5 5.8 11',
+  'South Node': 'M7 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M22 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M6.2 9C4.5 14.5 7 20 12 20s7.5-5.5 5.8-11',
+  Lilith: 'M16 4a6.5 6.5 0 1 0 0 11.5A5.3 5.3 0 1 1 16 4Z M12 15.5V22 M8.5 19h7',
+  Chiron: 'M16 17a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 13V3 M17.5 3.5L12 8.2l5.5 4.8',
   Aries: 'M12 21V10C12 0 1 1 3 9Q4 12 7 10 M12 10C12 0 23 1 21 9Q20 12 17 10',
   Taurus: 'M19 14a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M3 3Q12 12 21 3',
   Gemini: 'M4 3Q12 7 20 3 M4 21Q12 17 20 21 M8 4.5v15 M16 4.5v15',
@@ -27,17 +37,35 @@ const glyphs: Record<string, string> = {
   Pisces: 'M5 3q7 9 0 18 M19 3q-7 9 0 18 M3 12h18',
 };
 
-export function glyphIcon(name: string): string {
-  return `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[name]}"/></svg>`;
+const BODY_TONES: Record<string, { stroke: string; ring: string; bg: string }> = {
+  Sun: { stroke: '#92400E', ring: '#EAB308', bg: '#FFFDF2' },
+  Moon: { stroke: '#4A4139', ring: '#D4C5A3', bg: '#FFFDF7' },
+  Chiron: { stroke: '#B45309', ring: '#D97706', bg: '#FFF7DA' },
+  'North Node': { stroke: '#78350F', ring: '#E5C67E', bg: '#FFFFFF' },
+  'South Node': { stroke: '#78350F', ring: '#E5C67E', bg: '#FFFFFF' },
+  Lilith: { stroke: '#9F1239', ring: '#F3B4C2', bg: '#FFFFFF' },
+};
+const DEFAULT_TONE = { stroke: '#1F1A17', ring: '#DDD2BC', bg: '#FFFFFF' };
+
+export function glyphIcon(name: string, size = 18): string {
+  const d = GLYPHS[name] ?? GLYPHS.Sun;
+  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+}
+
+function escapeXml(str: string): string {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 /**
- * Spread glyphs without changing the planets' actual degree marks. For each
- * possible break in the circle, pool adjacent overlapping labels into blocks
- * centered on their original positions. Stop when the seam is clear as well.
+ * Pool adjacent overlapping glyph angles into balanced clusters around their
+ * true ecliptic longitudes without changing any planet's actual degree tick.
  */
 function labelAngles(values: number[], gap: number): number[] {
-  const order = values.map((value, index) => ({ value, index })).sort((a, b) => a.value - b.value);
+  const order = values.map((value, index) => ({ value: wrap(value), index })).sort((a, b) => a.value - b.value);
   for (let start = 0; start < order.length; start++) {
     const sorted = [...order.slice(start), ...order.slice(0, start)];
     const blocks: { mean: number; count: number }[] = [];
@@ -50,85 +78,198 @@ function labelAngles(values: number[], gap: number): number[] {
       }
       blocks.push(next);
     });
-    const spread = blocks.flatMap(b => Array(b.count).fill(b.mean)).map((n, i) => n + i * gap);
+    const spread = blocks.flatMap((b) => Array(b.count).fill(b.mean)).map((n, i) => n + i * gap);
     if (spread[spread.length - 1] - spread[0] + gap > 360) continue;
     const result: number[] = [];
-    sorted.forEach(({ index }, i) => result[index] = spread[i] + sorted[0].value);
+    sorted.forEach(({ index }, i) => {
+      result[index] = wrap(spread[i] + sorted[0].value);
+    });
     return result;
   }
   return values;
 }
 
-const elements = [
-  ['#fff0ed', '#ba4754'], ['#e7f7f1', '#207863'],
-  ['#fff4da', '#946013'], ['#ebedff', '#4654ad'],
+const ELEMENT_PALETTE = [
+  ['#FFF1EF', '#B84250'], // Fire
+  ['#EAF8F2', '#1D755F'], // Earth
+  ['#FFF6DF', '#966112'], // Air
+  ['#EDF6F8', '#1E607A'], // Water
 ];
-const rounded = (n: number) => Math.round(n * 100) / 100;
 
-/** All marks are in degrees of tropical longitude, increasing counterclockwise. */
-export function natalWheel(positions: Position[], houses: Houses | null, aspects: Aspect[]): string {
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
+export function natalWheel(
+  bodies: ChartBody[],
+  houses: ChartHouses | null,
+  aspects: ChartAspect[],
+  meta: ChartMetadata
+): string {
+  const cx = 380;
+  const cy = 368;
   const origin = houses?.asc ?? 0;
-  function xy(lon: number, radius: number) {
-    const angle = (lon - origin) * Math.PI / 180;
-    return [rounded(340 - radius * Math.cos(angle)), rounded(340 + radius * Math.sin(angle))];
+
+  function xy(lon: number, radius: number): [number, number] {
+    const angle = ((lon - origin) * Math.PI) / 180;
+    return [r2(cx - radius * Math.cos(angle)), r2(cy + radius * Math.sin(angle))];
   }
-  function line(lon: number, inner: number, outer: number) {
-    return `M${xy(lon, inner)}L${xy(lon, outer)}`;
+
+  function line(lon: number, inner: number, outer: number): string {
+    const [x1, y1] = xy(lon, inner);
+    const [x2, y2] = xy(lon, outer);
+    return `M${x1} ${y1}L${x2} ${y2}`;
   }
-  function icon(name: string, lon: number, radius: number, color: string, size: number) {
-    return `<path d="${glyphs[name]}" transform="translate(${xy(lon, radius)}) scale(${size}) translate(-12 -12)" stroke="${color}" stroke-width="1.8"/>`;
-  }
-  function text(value: string, lon: number, radius: number, size: number) {
+
+  function glyph(name: string, lon: number, radius: number, color: string, scale: number): string {
     const [x, y] = xy(lon, radius);
-    return `<text x="${x}" y="${y}" dy=".35em" font-size="${size}" text-anchor="middle" fill="#362d64">${value}</text>`;
+    return `<path d="${GLYPHS[name]}" transform="translate(${x} ${y}) scale(${scale}) translate(-12 -12)" stroke="${color}" stroke-width="1.85"/>`;
   }
-  function circle(lon: number, radius: number, r: number, fill: string) {
+
+  function circlePt(lon: number, radius: number, r: number, fill: string, stroke = 'none', sw = 0): string {
     const [x, y] = xy(lon, radius);
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`;
   }
+
+  const latStr = `${Math.abs(meta.lat).toFixed(2)}°${meta.lat >= 0 ? 'N' : 'S'}`;
+  const lonStr = `${Math.abs(meta.lon).toFixed(2)}°${meta.lon >= 0 ? 'E' : 'W'}`;
+  const captionLine1 = meta.unknownTime
+    ? `${meta.birthDate} · Birth time unknown (12:00 noon) · ${meta.locationName} · ${meta.utcIso.slice(0, 16).replace('T', ' ')} UTC`
+    : `${meta.birthDate} · ${meta.birthTime} (${meta.tzOffsetLabel}${meta.dstApplied ? ' DST' : ''}) · ${meta.locationName} (${latStr}, ${lonStr})`;
+  const captionLine2 = houses
+    ? `${meta.zodiacSystem} · ${houses.system}${houses.system === houses.requestedSystem ? '' : ` (${houses.requestedSystem} unavailable)`} · ASC ${houses.angles.asc.formatted} · MC ${houses.angles.mc.formatted} · AstriZodiac.com`
+    : `${meta.zodiacSystem} · Noon Estimate (Houses omitted) · AstriZodiac.com`;
 
   const parts = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 680" role="img" aria-labelledby="natal-wheel-title" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="Arial, sans-serif" font-weight="600">',
-    `<title id="natal-wheel-title">Tropical natal chart with Chiron highlighted, ${houses ? `${houses.system} houses` : 'birth time unknown, houses omitted'} and ${aspects.length} major aspects</title>`,
-    circle(0, 0, 301, 'white'),
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 806" role="img" aria-labelledby="natal-wheel-title" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="Plus Jakarta Sans, Arial, sans-serif">',
+    `<title id="natal-wheel-title">${escapeXml(meta.zodiacSystem)} natal chart for ${escapeXml(meta.birthDate)} (${houses ? `${houses.system} houses` : 'birth time unknown'}) with Sun–Pluto, Lunar Nodes, Lilith${meta.chironIncluded ? ', Chiron' : ''}, and ${aspects.length} major aspects</title>`,
+    '<rect width="760" height="806" rx="16" fill="#FFFFFF"/>',
+    `<circle cx="${cx}" cy="${cy}" r="306" fill="#FFFFFF"/>`,
   ];
-  signs.forEach((sign, i) => {
+
+  // Outer 12-Sign Zodiac Ring (r = 256..304)
+  SIGNS.forEach((sign, i) => {
     const lon = i * 30;
-    const [tint, ink] = elements[i % 4];
-    parts.push(`<g><title>${sign}</title><path fill="${tint}" d="M${xy(lon, 300)}A300 300 0 0 0 ${xy(lon + 30, 300)}L${xy(lon + 30, 252)}A252 252 0 0 1 ${xy(lon, 252)}Z"/>`,
-      icon(sign, lon + 15, 276, ink, 1.52), `<path d="${line(lon, 238, 300)}" stroke="#c7c5df"/></g>`);
+    const [tint, ink] = ELEMENT_PALETTE[i % 4];
+    const p1 = xy(lon, 304);
+    const p2 = xy(lon + 30, 304);
+    const p3 = xy(lon + 30, 256);
+    const p4 = xy(lon, 256);
+    parts.push(
+      `<g><title>${sign}</title><path fill="${tint}" d="M${p1[0]} ${p1[1]}A304 304 0 0 0 ${p2[0]} ${p2[1]}L${p3[0]} ${p3[1]}A256 256 0 0 1 ${p4[0]} ${p4[1]}Z"/>`,
+      glyph(sign, lon + 15, 280, ink, 1.38),
+      `<path d="${line(lon, 242, 304)}" stroke="#D6C8A9" stroke-width="1.2"/></g>`
+    );
   });
-  const ticks = Array.from({ length: 72 }, (_, i) => line(i * 5, i % 2 ? 245 : 239, 252));
-  parts.push(`<path d="${ticks.join('')}" stroke="#908cb0" stroke-width="1.6"/>`);
-  for (const radius of [300, 252, 238, 144]) {
-    parts.push(`<circle cx="340" cy="340" r="${radius}" stroke="#cac9e3" stroke-width="1.5"/>`);
+
+  // 5° Ecliptic Degree Ticks (r = 242..256)
+  const ticks = Array.from({ length: 72 }, (_, i) => line(i * 5, i % 2 ? 249 : 243, 256));
+  parts.push(`<path d="${ticks.join('')}" stroke="#AE9D7E" stroke-width="1.35"/>`);
+
+  // Structural Concentric Rings
+  for (const [radius, color, sw] of [
+    [304, '#D9CBAF', 1.6],
+    [256, '#D9CBAF', 1.4],
+    [242, '#E5DAC3', 1.2],
+    [138, '#D9CBAF', 1.5],
+  ] as const) {
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${radius}" stroke="${color}" stroke-width="${sw}"/>`);
   }
+
+  // Houses & 4 Cardinal Angles (ASC, DSC, MC, IC with exact degrees/minutes)
   if (houses) {
-    const { asc, mc, cusps } = houses;
-    const numbers = labelAngles(cusps.map((lon, i) => wrap(lon + wrap(cusps[(i + 1) % 12] - lon) / 2)), 7);
+    const { cusps, angles } = houses;
+    const midpoints = cusps.map((lon, i) => wrap(lon + wrap(cusps[(i + 1) % 12] - lon) / 2));
+    const numAngles = labelAngles(midpoints, 7);
     cusps.forEach((lon, i) => {
-      parts.push(`<path d="${line(lon, 144, 238)}" stroke="#cbc9df" stroke-width="1.6"/>`, text(String(i + 1), numbers[i], 222, 18));
+      parts.push(`<path d="${line(lon, 138, 242)}" stroke="#DFD3BC" stroke-width="1.35"/>`);
+      const [nx, ny] = xy(numAngles[i], 226);
+      parts.push(
+        `<text x="${nx}" y="${ny}" dy=".35em" font-size="13.5" font-weight="700" text-anchor="middle" fill="#7D6B52">${i + 1}</text>`
+      );
     });
-    const axes = [line(asc, 144, 301), line(asc + 180, 144, 301), line(mc, 144, 301), line(mc + 180, 144, 301)];
-    parts.push(`<path d="${axes.join('')}" stroke="#51457e" stroke-width="2.3"/>`, text('ASC', asc, 320, 16));
-    const mcLabel = Math.abs(wrap(mc - asc + 180) - 180) < 8 ? asc - 8 : mc;
-    parts.push(text('MC', mcLabel, 319, 16));
+
+    // Emphasized Horizon (ASC–DSC) and Meridian (MC–IC) Axes
+    const axisLines = [
+      line(angles.asc.longitude, 138, 312),
+      line(angles.dsc.longitude, 138, 312),
+      line(angles.mc.longitude, 138, 312),
+      line(angles.ic.longitude, 138, 312),
+    ];
+    parts.push(`<path d="${axisLines.join('')}" stroke="#4A3418" stroke-width="2.2"/>`);
+
+    // 4 Angle Labels outside the outer ring with anti-overlap adjustment for MC/IC
+    const angleBadges = [
+      { key: 'ASC', lon: angles.asc.longitude, deg: angles.asc.degMin, accent: '#B45309' },
+      { key: 'DSC', lon: angles.dsc.longitude, deg: angles.dsc.degMin, accent: '#4A3418' },
+      { key: 'MC', lon: angles.mc.longitude, deg: angles.mc.degMin, accent: '#B45309' },
+      { key: 'IC', lon: angles.ic.longitude, deg: angles.ic.degMin, accent: '#4A3418' },
+    ];
+    const badgeLons = labelAngles(
+      angleBadges.map((b) => b.lon),
+      15
+    );
+    angleBadges.forEach((b, idx) => {
+      const [bx, by] = xy(badgeLons[idx], 338);
+      parts.push(
+        `<g><title>${b.key} ${b.deg}</title>`,
+        `<text x="${bx}" y="${by - 6}" font-size="13" font-weight="800" text-anchor="middle" fill="${b.accent}">${b.key}</text>`,
+        `<text x="${bx}" y="${by + 9}" font-size="10.5" font-weight="600" text-anchor="middle" fill="#524A42">${escapeXml(b.deg)}</text>`,
+        '</g>'
+      );
+    });
   }
-  for (const { a, b, type } of aspects) {
-    const thick = type.angle === 0 ? 5 : 2.4;
-    parts.push(`<path d="M${xy(a.longitude, 143)}L${xy(b.longitude, 143)}" stroke="${type.color}" stroke-opacity=".78" stroke-width="${thick}"><title>${a.body} ${type.name} ${b.body}</title></path>`);
+
+  // Aspect Lines inside Inner Circle (r = 137)
+  for (const asp of aspects) {
+    const [x1, y1] = xy(asp.aLon, 137);
+    const [x2, y2] = xy(asp.bLon, 137);
+    const sw = asp.type.angle === 0 ? 3.2 : asp.orbDeg <= 2 ? 2.2 : 1.5;
+    const dash = asp.type.angle === 60 ? ' stroke-dasharray="4 3"' : '';
+    parts.push(
+      `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${asp.type.color}" stroke-opacity="0.72" stroke-width="${sw}"${dash}><title>${escapeXml(asp.a)} ${asp.type.name} ${escapeXml(asp.b)} (orb ${asp.orbFormatted} ${asp.applying ? 'Applying' : 'Separating'})</title></path>`
+    );
   }
-  const labels = labelAngles(positions.map(p => p.longitude), 14.5);
-  positions.forEach(({ longitude }, i) => {
-    parts.push(`<path d="M${xy(longitude, 144)}L${xy(labels[i], 184)}" stroke="#9993b8" stroke-width="1.6"/>`, circle(longitude, 144, 3.5, '#665e8c'));
+
+  // Spread all 14 bodies (10 Planets + North/South Node + Lilith + Chiron) harmoniously
+  const spreadLons = labelAngles(
+    bodies.map((b) => b.longitude),
+    12.8
+  );
+
+  // Exact degree pointers from inner ring (r = 138) to each glyph token (r = 184)
+  bodies.forEach((b, i) => {
+    const tone = BODY_TONES[b.body] ?? DEFAULT_TONE;
+    const [x1, y1] = xy(b.longitude, 138);
+    const [x2, y2] = xy(spreadLons[i], 184);
+    parts.push(
+      `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${b.body === 'Chiron' ? '#D97706' : '#BBA98A'}" stroke-width="1.35"/>`,
+      circlePt(b.longitude, 138, 3.2, tone.stroke)
+    );
   });
-  positions.forEach(({ body, retrograde }, i) => {
-    const highlighted = body === 'Chiron';
-    const lon = labels[i];
-    parts.push(`<g><title>${highlighted ? '⚷ ' : ''}${body}${retrograde ? ' retrograde' : ''}</title>`,
-      circle(lon, 184, highlighted ? 22 : 19, highlighted ? '#5c31f6' : 'white'),
-      icon(body, lon, 184, highlighted ? 'white' : '#20174d', 1.45), '</g>');
+
+  // Harmonized Planet / Point Glyph Tokens (consistent size, stroke weight, subtle tone accents)
+  bodies.forEach((b, i) => {
+    const tone = BODY_TONES[b.body] ?? DEFAULT_TONE;
+    const lon = spreadLons[i];
+    const [gx, gy] = xy(lon, 184);
+    const ringWidth = b.body === 'Chiron' ? 2.1 : 1.45;
+    parts.push(
+      `<g><title>${escapeXml(b.body)}: ${escapeXml(b.formatted)}${b.house ? ` · House ${b.house}` : ''}${b.retrograde ? ' (Retrograde)' : ''}</title>`,
+      circlePt(lon, 184, 15.5, tone.bg, tone.ring, ringWidth),
+      glyph(b.body, lon, 184, tone.stroke, 1.08),
+      b.retrograde
+        ? `<text x="${r2(gx + 13.5)}" y="${r2(gy + 12.5)}" font-size="9.5" font-weight="800" fill="#BE123C">R</text>`
+        : '',
+      '</g>'
+    );
   });
-  parts.push('</svg>');
+
+  // Embedded Verification Metadata Caption Bar (always visible inside downloaded SVG & PNG!)
+  parts.push(
+    '<rect x="16" y="738" width="728" height="54" rx="10" fill="#FFFBEB" stroke="#E5D9BF" stroke-width="1.2"/>',
+    `<text x="380" y="760" font-size="12" font-weight="700" text-anchor="middle" fill="#1F1A17">${escapeXml(captionLine1)}</text>`,
+    `<text x="380" y="780" font-size="11" font-weight="600" text-anchor="middle" fill="#524A42">${escapeXml(captionLine2)}</text>`,
+    '</svg>'
+  );
+
   return parts.join('');
 }

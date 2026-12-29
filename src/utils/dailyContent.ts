@@ -4,6 +4,7 @@ import archetypes from '../data/archetypes.json';
 import { getDailyItem } from './dailyRotation';
 import { getUtcDateParts, type UtcDateParts } from './dateUtc';
 import { getHoroscopePeriods, isPeriodReading, type PeriodReading } from './horoscopePeriods';
+import { planetInSentence } from './planetInSentence';
 
 export interface LiveHoroscopeEntry {
   cosmicEnergy: number;
@@ -52,7 +53,7 @@ interface DailyLiveStore {
   monthly?: Periods['monthly'] & ForecastBatch;
 }
 
-const dailyLive = dailyLiveRaw as DailyLiveStore;
+const dailyLive = dailyLiveRaw as unknown as DailyLiveStore;
 
 /** Retain a dated preview or archive rather than relabeling it as a current reading. */
 export function getPeriodHoroscope(signSlug: string, cadence: keyof Periods, utc = getUtcDateParts()) {
@@ -145,7 +146,7 @@ function fallbackHoroscope(signSlug: string, utcParts: UtcDateParts, dayOffset: 
     headline: item.snippet,
     overview: [
       item.general,
-      `As a ${sign.modality} ${sign.element} sign guided by ${sign.rulingPlanet}, your strongest alignment comes from honoring your natural rhythm—lean into ${strength} while staying mindful of ${challenge}.`,
+      `As a ${sign.modality} ${sign.element} sign guided by ${planetInSentence(sign.rulingPlanet)}, your strongest alignment comes from honoring your natural rhythm—lean into ${strength} while staying mindful of ${challenge}.`,
     ],
     love: item.love,
     career: item.career,
@@ -211,12 +212,4 @@ export function getDailyArchetype(
     if (isValidArchetype(candidate)) return candidate;
   }
   return fallbackArchetype(slug, utcParts, day === 'today' ? 0 : -1);
-}
-
-export function getDailyContentSource(): { dateUtc: string; yesterdayDateUtc: string; source: string } {
-  return {
-    dateUtc: dailyLive.dateUtc || '',
-    yesterdayDateUtc: dailyLive.yesterdayDateUtc || '',
-    source: dailyLive.source || 'fallback',
-  };
 }

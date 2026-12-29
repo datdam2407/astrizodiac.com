@@ -1,8 +1,8 @@
 ---
 title: "The Big Three in Astrology: Sun, Moon & Rising"
 description: "Understand your Astrology Big Three—Sun, Moon, and Rising signs—how each shapes your personality, and why knowing all three transforms horoscopes."
-pubDate: 2026-01-25
-updatedDate: 2026-12-16
+pubDate: 2026-12-17
+updatedDate: 2026-12-17
 author: "AstriZodiac Editorial Team"
 category: "Astrology Guides"
 readTime: "6 min read"

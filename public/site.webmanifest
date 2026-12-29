@@ -1,11 +1,11 @@
 {
   "name": "AstriZodiac",
   "short_name": "AstriZodiac",
-  "description": "Free daily horoscopes, Jungian psychological archetypes, 78-card Rider-Waite Tarot, and zodiac compatibility.",
+  "description": "Free daily horoscopes, birth charts, tarot readings, Jungian archetypes, and zodiac compatibility.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#20174d",
+  "background_color": "#FFFDF7",
+  "theme_color": "#FFF7DA",
   "icons": [
     {
       "src": "/favicon-192x192.png",

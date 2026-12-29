@@ -26,8 +26,9 @@ on:
 permissions:
   contents: write
 
+# The daily content run waits in its own queue, so a code push can never cancel it.
 concurrency:
-  group: seo-ci-${{ github.ref }}
+  group: ${{ github.event_name == 'workflow_dispatch' && 'daily-content' || format('seo-ci-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
@@ -58,6 +59,12 @@ jobs:
             node scripts/generate-daily-content.mjs
           fi
 
+      - name: Verify birth chart engine & daily content checks
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          npm run verify:chart
+          npm run verify:daily
+
       - name: Build static site
         run: npm run build
 
@@ -78,8 +85,17 @@ jobs:
             git config user.email "support@astrizodiac.com"
             git add src/data/daily-live.json
             git commit -m "chore(daily): refresh daily horoscopes & archetypes for ${DATE_UTC}"
-            git push origin HEAD:main
-            echo "Pushed daily-live.json for ${DATE_UTC}."
+            # Code may have been pushed while this run was building. Put today's file on top of it.
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                echo "Pushed daily-live.json for ${DATE_UTC}."
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            echo "::error::Could not push daily-live.json for ${DATE_UTC}."
+            exit 1
           fi
 
       - name: Trigger Netlify Build Hook (only when daily-live.json unchanged)

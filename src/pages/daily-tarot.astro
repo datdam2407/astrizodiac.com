@@ -1,16 +1,70 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout, { type FaqItem } from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import NewsletterModal from '../components/NewsletterModal.astro';
-import { tarotToolCards } from '../data/tarot/index';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
+
+const spreadTabs = [
+  { key: 'daily', label: 'Daily Past · Present · Future' },
+  { key: 'past-lover', label: 'Past Lover Spread' },
+  { key: 'mysterious-lover', label: 'Mysterious Lover Spread' },
+];
+
+const steps = [
+  {
+    title: 'Pick one situation.',
+    text: 'Turn it into a question that starts with “what” or “how,” such as “What do I need to see about this job offer?”',
+  },
+  {
+    title: 'Turn the cards from left to right.',
+    text: 'Read each one before you reveal the next. Your first reaction to the picture is part of the reading.',
+  },
+  {
+    title: 'Say the spread as one sentence.',
+    text: 'The past card led to the present card, and the present card leans toward the future card.',
+  },
+  {
+    title: 'Write down one small action.',
+    text: 'If the reading gives you nothing to do today, the question was probably too wide. Narrow it and try again tomorrow.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'How often should I pull a 3-card tarot spread?',
+    answer:
+      'Once a day is plenty, and once per question is better. If you shuffle again because you did not like the answer, you learn what you were hoping for, but you no longer have a clear reading. Wait until something in the situation has changed.',
+  },
+  {
+    question: 'Are the cards on this page really random?',
+    answer:
+      'Yes. Each shuffle puts all 78 cards in a random order and deals the first three, so the same card cannot appear twice in one spread. About one card in four comes up reversed. The draw happens in your browser and is not saved.',
+  },
+  {
+    question: 'What does a reversed card mean in a 3-card spread?',
+    answer:
+      'Read it as the same theme held back, delayed, or overdone. A reversed Three of Pentacles, for example, still speaks about teamwork, but it asks where the teamwork is breaking down. A reversed card is not automatically bad news.',
+  },
+  {
+    question: 'What if two cards seem to contradict each other?',
+    answer:
+      'Treat the tension as the message. A restless Knight of Wands beside a patient Seven of Pentacles may show that you want speed while the situation needs time. Ask which of the two you have been ignoring.',
+  },
+  {
+    question: 'Can a tarot spread predict my future?',
+    answer:
+      'No. The third card shows where things may be heading if nothing changes, and you can change it. Use tarot to think, not to decide medical, legal, or money questions. Those belong with a qualified professional.',
+  },
+];
 ---
 
 <BaseLayout
   title="Free Daily 3-Card Tarot Reading Online"
   description="Draw a free interactive 3-card Tarot spread from the full 78-card Rider-Waite 1909 deck with smooth 3D card-flip reveals for Past, Present, and Future clarity."
   canonicalPath="/daily-tarot/"
-  modifiedDate="2026-12-21"
   schemaType="WebApplication"
   includeArticleSchema={true}
+  faqs={faqs}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Daily 3-Card Tarot', path: '/daily-tarot/' },
@@ -19,53 +73,50 @@ import { tarotToolCards } from '../data/tarot/index';
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span id="spread-eyebrow" class="eyebrow-label block mb-2">Interactive 78-Card Tarot Spread</span>
-      <h1 id="spread-heading" class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 id="spread-heading" class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         Daily 3-Card Tarot Reading
       </h1>
-      <p id="spread-subhead" class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p id="spread-subhead" class="text-[#524A42] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Take a calm breath, focus on what matters most today, and click each card below to reveal your Past, Present, and Future guidance.
       </p>
+      <ArticleDateBadge />
 
-      <!-- Spread Switcher -->
-      <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-2 bg-white/90 p-1.5 rounded-full border border-[#20174d]/10 shadow-xs">
-        <button data-spread="daily" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer transition-colors bg-[#5c31f6] text-white hover:bg-[#4c24d9]">
-          Daily Past · Present · Future
-        </button>
-        <button data-spread="past-lover" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer transition-colors text-[#20174d] hover:bg-[#efedff] hover:text-[#5c31f6]">
-          Past Lover Spread
-        </button>
-        <button data-spread="mysterious-lover" type="button" class="spread-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer transition-colors text-[#20174d] hover:bg-[#efedff] hover:text-[#5c31f6]">
-          Mysterious Lover Spread
-        </button>
+      {/* Spread Switcher */}
+      <div role="group" aria-label="Choose a spread" class="mt-7 inline-flex flex-wrap items-center justify-center gap-2 bg-white/90 p-1.5 rounded-3xl sm:rounded-full border border-[#1F1A17]/10 shadow-xs">
+        {spreadTabs.map(({ key, label }, i) => (
+          <button data-spread={key} type="button" aria-pressed={i === 0 ? 'true' : 'false'} class="tool-tab">
+            {label}
+          </button>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
-    <div class="surface-card p-6 sm:p-10">
+    <div id="tarot-tool" class="surface-card p-6 sm:p-10">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <p id="tarot-instruction" class="text-sm font-semibold text-[#20174d]">
+        <p id="tarot-instruction" role="status" class="text-sm font-semibold text-[#1F1A17]">
           Tap each card to flip and reveal your reading (0 of 3 revealed)
         </p>
         <div class="flex items-center gap-3">
           <button
             id="reveal-all-btn"
             type="button"
-            class="px-4 py-2 rounded-full border border-[#5c31f6]/30 text-[#5c31f6] text-xs sm:text-sm font-bold hover:bg-[#ebecff]/60 transition-colors cursor-pointer"
+            class="min-h-11 px-4 py-2 rounded-full border border-[#B45309]/60 text-[#B45309] text-xs sm:text-sm font-bold hover:bg-[#FEF3C7]/60 transition-colors cursor-pointer"
           >
             Reveal All 3
           </button>
           <button
             id="shuffle-deck-btn"
             type="button"
-            class="btn-cta-gradient px-5 py-2 text-xs sm:text-sm cursor-pointer"
+            class="btn-cta-gradient min-h-11 px-5 py-2 text-xs sm:text-sm cursor-pointer"
           >
             Shuffle New Spread ↻
           </button>
         </div>
       </div>
 
-      <!-- 3-Card Interactive Grid -->
+      {/* 3-Card Interactive Grid */}
       <div id="tarot-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
         {[0, 1, 2].map((slot) => (
           <div class="flex flex-col items-center">
@@ -73,21 +124,20 @@ import { tarotToolCards } from '../data/tarot/index';
               id={`slot-label-${slot}`}
               class="eyebrow-label mb-3"
             >
-              {slot === 0 ? 'I · Past' : slot === 1 ? 'II · Present' : 'III · Future'}
+              {slot === 0 ? 'I · Past Influence' : slot === 1 ? 'II · Present Energy' : 'III · Emerging Future'}
             </span>
             <div
               data-slot={slot}
               class="tarot-slot tarot-perspective w-full max-w-[260px] h-[430px] text-left group"
             >
               <div class="tarot-card-inner" id={`card-inner-${slot}`}>
-                <!-- Card Back (semantic button) -->
+                {/* Card Back (semantic button) */}
                 <button
                   type="button"
                   id={`card-back-btn-${slot}`}
                   data-slot-btn={slot}
-                  aria-label={`Flip tarot card ${slot + 1}`}
                   aria-expanded="false"
-                  class="tarot-card-face tarot-card-back w-full h-full cursor-pointer bg-linear-to-br from-[#0d1735] via-[#241c5e] to-[#5c31f6] p-4 shadow-[0_14px_32px_rgba(8,26,68,0.22)] flex flex-col items-center justify-between border-2 border-[#d8b15a]/55 group-hover:border-[#f3d485] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#5c31f6]/40"
+                  class="tarot-card-face tarot-card-back w-full h-full cursor-pointer bg-linear-to-br from-[#1F1A17] via-[#3A2714] to-[#92400E] p-4 shadow-[0_14px_32px_rgba(120,80,10,0.22)] flex flex-col items-center justify-between border-2 border-[#d8b15a]/55 group-hover:border-[#f3d485]"
                 >
                   <div class="w-full h-full rounded-xl border border-[#d8b15a]/35 flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
                     <svg class="w-28 h-28 text-[#f3d485]/85 mb-3" viewBox="0 0 120 120" fill="none" aria-hidden="true">
@@ -97,17 +147,17 @@ import { tarotToolCards } from '../data/tarot/index';
                       <circle cx="60" cy="60" r="6" fill="#ffffff" />
                     </svg>
                     <span class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-[#f7df99]">
-                      Tap to Reveal
+                      Tap to Reveal<span class="sr-only"> card {slot + 1}</span>
                     </span>
                   </div>
                 </button>
 
-                <!-- Card Front (Populated via JS with Real 1909 Rider-Waite Artwork) -->
+                {/* Card front, filled in when the card is turned */}
                 <div
                   id={`card-front-${slot}`}
                   aria-hidden="true"
                   inert
-                  class="tarot-card-face tarot-card-front bg-white border-2 border-[#dcd6ff] shadow-[0_12px_30px_rgba(8,26,68,0.14)] p-4 flex flex-col justify-between"
+                  class="tarot-card-face tarot-card-front bg-white border-2 border-[#FDE68A] shadow-[0_12px_30px_rgba(120,80,10,0.14)] p-4 flex flex-col justify-between"
                 >
                 </div>
               </div>
@@ -116,9 +166,9 @@ import { tarotToolCards } from '../data/tarot/index';
         ))}
       </div>
 
-      <!-- Detailed Reading Interpretations -->
-      <div id="reading-breakdown" class="mt-10 pt-8 border-t border-[#20174d]/10 hidden">
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d] mb-6">
+      {/* Detailed Reading Interpretations */}
+      <div id="reading-breakdown" class="mt-10 pt-8 border-t border-[#1F1A17]/10 hidden">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17] mb-6">
           Your Full Spread Interpretation
         </h2>
         <div id="breakdown-cards" class="space-y-5"></div>
@@ -126,55 +176,105 @@ import { tarotToolCards } from '../data/tarot/index';
     </div>
 
     <div class="mt-8 text-center">
-      <a href="/tarot-card-meanings/" class="text-sm font-bold text-[#5c31f6] hover:underline">
+      <a href="/tarot-card-meanings/" class="inline-flex items-center min-h-11 text-sm font-bold text-[#B45309] hover:underline">
         Explore All 78 Tarot Card Meanings in the Library →
       </a>
     </div>
   </section>
 
-  <!-- Editorial Guide on Reading 3-Card Spreads -->
-  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
-    <div class="surface-card p-6 sm:p-10 space-y-5 text-[#51596b] leading-[1.8]">
+  {/* Editorial Guide on Reading 3-Card Spreads */}
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-8">
+    <div class="surface-card p-6 sm:p-10 space-y-5 text-[#524A42] leading-[1.8]">
       <span class="eyebrow-label block">Tarot Reading Methodology</span>
-      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
         How to Read a 3-Card Past, Present &amp; Future Tarot Spread
       </h2>
       <p class="text-sm sm:text-base">
         The three-card spread is the most versatile layout in modern tarot—deep enough to tell a complete story, yet focused enough for a calm five-minute daily check-in. Drawing from the full 78-card 1909 Rider-Waite-Smith deck (22 Major Arcana and 56 Minor Arcana across Wands, Cups, Swords, and Pentacles), each card illuminates a distinct stage of momentum:
       </p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-        <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1.5">I · Past Influence</h3>
+        <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-5">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17] mb-1.5">I · Past Influence</h3>
           <p class="text-sm leading-relaxed">
             Reveals the root habit, recent event, or unspoken assumption that shaped where you stand today. Look here to see what is ready to be honored—or released.
           </p>
         </div>
-        <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1.5">II · Present Energy</h3>
+        <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-5">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17] mb-1.5">II · Present Energy</h3>
           <p class="text-sm leading-relaxed">
             Captures the core opportunity, emotional climate, or test sitting directly in front of you right now. This card highlights where your conscious focus has the highest leverage.
           </p>
         </div>
-        <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1.5">III · Emerging Future</h3>
+        <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-5">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17] mb-1.5">III · Emerging Future</h3>
           <p class="text-sm leading-relaxed">
             Shows the most likely trajectory if current patterns continue. Rather than fixed fate, it acts as a weather forecast so you can lean into tailwinds or adjust course early.
           </p>
         </div>
       </div>
       <p class="text-sm sm:text-base">
-        Notice the balance of suits across your three cards: multiple <strong>Wands</strong> emphasize action and ambition; <strong>Cups</strong> highlight feelings and relationships; <strong>Swords</strong> focus on clarity, boundaries, and decisions; <strong>Pentacles</strong> point to finances, craft, and health; while two or more <strong>Major Arcana</strong> cards signal a genuinely pivotal turning point.
+        Notice the balance of suits across your three cards: multiple <strong>Wands</strong> emphasize action and ambition; <strong>Cups</strong> highlight feelings and relationships; <strong>Swords</strong> focus on clarity, boundaries, and decisions; <strong>Pentacles</strong> point to money, craft, and home life; while two or more <strong>Major Arcana</strong> cards signal a genuinely pivotal turning point.
       </p>
     </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <section class="surface-card p-6 sm:p-9">
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">A Five-Minute Reading, Step by Step</h2>
+        <ol class="mt-4 space-y-3.5 text-sm sm:text-base text-[#524A42] leading-relaxed">
+          {steps.map(({ title, text }, i) => (
+            <li class="flex gap-3">
+              <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold bg-[#FEF3C7] text-[#92400E]" aria-hidden="true">{i + 1}</span>
+              <span><strong class="text-[#1F1A17]">{title}</strong> {text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="surface-card p-6 sm:p-9 text-sm sm:text-base text-[#524A42] leading-relaxed">
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">A Sample Reading</h2>
+        <p class="mt-4">
+          <strong class="text-[#1F1A17]">Question:</strong> “How should I handle a tense week at work?”
+        </p>
+        <ul class="mt-3 space-y-2.5">
+          <li><strong class="text-[#1F1A17]">Past:</strong> <a href="/tarot-card-meanings/five-of-wands/" class="text-[#B45309] font-semibold underline">Five of Wands</a>. Too many people pushed their own idea at once.</li>
+          <li><strong class="text-[#1F1A17]">Present:</strong> <a href="/tarot-card-meanings/four-of-swords/" class="text-[#B45309] font-semibold underline">Four of Swords</a>. Everyone is tired, and rest comes before the next debate.</li>
+          <li><strong class="text-[#1F1A17]">Future:</strong> <a href="/tarot-card-meanings/queen-of-pentacles/" class="text-[#B45309] font-semibold underline">Queen of Pentacles</a>. Steady, practical care can calm the room.</li>
+        </ul>
+        <p class="mt-3">
+          <strong class="text-[#1F1A17]">In one sentence:</strong> the arguing wore the team out, a pause is the real work right now, and small, reliable help is where this can go. <strong class="text-[#1F1A17]">One action:</strong> cancel a meeting that has no decision to make, and use the hour to finish something a coworker is waiting for.
+        </p>
+      </section>
+    </div>
+
+    <section class="surface-card p-6 sm:p-9 text-sm sm:text-base text-[#524A42] leading-relaxed">
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">Which of the Three Spreads Should You Use?</h2>
+      <p class="mt-3">
+        The <strong class="text-[#1F1A17]">daily spread</strong> suits any everyday question. The <strong class="text-[#1F1A17]">past lover spread</strong> looks at what still feels unfinished, the energy you connect with that person now, and a path to peace or renewal. The <strong class="text-[#1F1A17]">mysterious lover spread</strong> explores what draws you to someone new and what could grow between you.
+      </p>
+      <p class="mt-3">
+        Both love spreads reflect your side of the story. No card can read another person’s mind, so use them to notice your own hopes and patterns, then talk to the person if you can. For a single card with a longer explanation, try the <a href="/past-lover-tarot-reading/" class="text-[#B45309] font-semibold underline">Past Lover reading</a>, the <a href="/mysterious-lover-tarot-reading/" class="text-[#B45309] font-semibold underline">Mysterious Lover reading</a>, or a quick <a href="/yes-no-tarot/" class="text-[#B45309] font-semibold underline">Yes or No pull</a>.
+      </p>
+    </section>
+
+    <SeoFaqSection title="Daily 3-Card Tarot FAQs" eyebrow="Common Questions" faqs={faqs} compact={true} />
   </article>
 
-  <NewsletterModal
-    heading="Join our Newsletter!"
-    description="Get daily tarot prompts, personalized horoscopes, and new-moon spreads delivered free every week."
-  />
+  <NewsletterModal />
 
-  <script define:vars={{ tarotCards: tarotToolCards }}>
-    const spreads = {
+  <script>
+    import type { TarotToolCard } from '../data/tarot/index';
+    import { DECK_ERROR, loadTarotDeck, warmTarotDeck } from '../utils/tarotDeck';
+
+    type TextField = 'summary' | 'uprightLead' | 'wealthUprightLead' | 'loveUprightLead' | 'advice';
+    interface Spread {
+      eyebrow: string;
+      heading: string;
+      subhead: string;
+      labels: [string, string, string];
+      contextField: [TextField, TextField, TextField];
+    }
+
+    const spreads: Record<string, Spread> = {
       daily: {
         eyebrow: 'Interactive 78-Card Tarot Spread',
         heading: 'Daily 3-Card Tarot Reading',
@@ -187,156 +287,161 @@ import { tarotToolCards } from '../data/tarot/index';
         eyebrow: 'Love & Closure Tarot Spread',
         heading: 'Past Lover Tarot Reading',
         subhead:
-          'Uncover what still lingers from a former bond, the hidden lesson it carried, and the healthiest next chapter for your heart.',
-        labels: ['I · Unfinished Chord', 'II · Their Current Energy', 'III · Path to Peace or Renewal'],
+          'Look at what may still linger from a former bond, the lesson it carried, and a healthy next chapter for your heart.',
+        labels: ['I · Unfinished Chord', 'II · The Energy Between You', 'III · Path to Peace or Renewal'],
         contextField: ['summary', 'loveUprightLead', 'advice'],
       },
       'mysterious-lover': {
-        eyebrow: 'Romantic Destiny Tarot Spread',
+        eyebrow: 'New Romance Tarot Spread',
         heading: 'Mysterious Lover Tarot Reading',
         subhead:
-          'Explore the archetype, unspoken intentions, and magnetic trajectory of someone entering—or quietly admiring—your romantic world.',
-        labels: ['I · Their Energy & Aura', 'II · Unspoken Intention', 'III · Potential Between You'],
+          'Explore the kind of person you may be drawn to, what could stay unspoken, and where a new connection might lead.',
+        labels: ['I · Their Energy & Aura', 'II · What May Go Unspoken', 'III · Potential Between You'],
         contextField: ['uprightLead', 'loveUprightLead', 'advice'],
       },
     };
 
-    const params = new URLSearchParams(window.location.search);
-    let activeSpreadKey = spreads[params.get('spread') || ''] ? params.get('spread') : 'daily';
-    let drawn = [];
-    let revealed = [false, false, false];
+    const FLIP_DELAY_MS = 160;
+    const RESHUFFLE_MS = 350;
+    const REVERSED_CHANCE = 0.28;
 
-    const instructionEl = document.getElementById('tarot-instruction');
-    const breakdownSection = document.getElementById('reading-breakdown');
-    const breakdownCards = document.getElementById('breakdown-cards');
-    const spreadTabs = document.querySelectorAll('.spread-tab');
+    const byId = (id: string) => document.getElementById(id);
+    const requested = new URLSearchParams(window.location.search).get('spread') ?? '';
+    let activeSpreadKey = Object.hasOwn(spreads, requested) ? requested : 'daily';
+    let drawn: { card: TarotToolCard; reversed: boolean }[] = [];
+    let revealed = [false, false, false];
+    let pullCount = 0;
+    let isShuffling = false;
+    let revealTimers: number[] = [];
+    /** Goes up with every new spread, so a card that was still loading cannot turn in the next one. */
+    let spreadId = 0;
+
+    const instructionEl = byId('tarot-instruction');
+    const breakdownSection = byId('reading-breakdown');
+    const breakdownCards = byId('breakdown-cards');
+    const spreadTabs = document.querySelectorAll<HTMLButtonElement>('[data-spread]');
+
+    function track(actionType: string, actionDetail: string) {
+      window.astriTrack?.('tool_interaction', {
+        tool_name: 'daily_3_card_tarot',
+        action_type: actionType,
+        action_detail: actionDetail,
+      });
+    }
 
     function applySpreadMeta() {
       const meta = spreads[activeSpreadKey];
-      const eyebrowEl = document.getElementById('spread-eyebrow');
-      const headingEl = document.getElementById('spread-heading');
-      const subheadEl = document.getElementById('spread-subhead');
-      if (eyebrowEl) eyebrowEl.textContent = meta.eyebrow;
-      if (headingEl) headingEl.textContent = meta.heading;
-      if (subheadEl) subheadEl.textContent = meta.subhead;
-
-      meta.labels.forEach((label, i) => {
-        const el = document.getElementById(`slot-label-${i}`);
-        if (el) el.textContent = label;
-      });
-
-      spreadTabs.forEach((tab) => {
-        const key = tab.getAttribute('data-spread');
-        if (key === activeSpreadKey) {
-          tab.classList.add('bg-[#5c31f6]', 'text-white', 'hover:bg-[#4c24d9]');
-          tab.classList.remove('text-[#20174d]', 'hover:text-[#5c31f6]', 'hover:bg-[#efedff]');
-        } else {
-          tab.classList.remove('bg-[#5c31f6]', 'text-white', 'hover:bg-[#4c24d9]');
-          tab.classList.add('text-[#20174d]', 'hover:text-[#5c31f6]', 'hover:bg-[#efedff]');
-        }
-      });
+      const texts: Record<string, string> = {
+        'spread-eyebrow': meta.eyebrow,
+        'spread-heading': meta.heading,
+        'spread-subhead': meta.subhead,
+        'slot-label-0': meta.labels[0],
+        'slot-label-1': meta.labels[1],
+        'slot-label-2': meta.labels[2],
+      };
+      for (const [id, text] of Object.entries(texts)) {
+        const el = byId(id);
+        if (el) el.textContent = text;
+      }
+      spreadTabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.spread === activeSpreadKey)));
     }
 
-    let revealTimers = [];
-    let isShuffling = false;
-    let shuffleTimerId = null;
-
-    function clearRevealTimers() {
-      revealTimers.forEach((id) => clearTimeout(id));
-      revealTimers = [];
+    function setSlotVisibility(slot: number, isRevealed: boolean) {
+      byId(`card-inner-${slot}`)?.classList.toggle('is-flipped', isRevealed);
+      const backBtn = byId(`card-back-btn-${slot}`);
+      const front = byId(`card-front-${slot}`);
+      backBtn?.setAttribute('aria-expanded', String(isRevealed));
+      backBtn?.setAttribute('aria-hidden', String(isRevealed));
+      backBtn?.toggleAttribute('inert', isRevealed);
+      front?.setAttribute('aria-hidden', String(!isRevealed));
+      front?.toggleAttribute('inert', !isRevealed);
     }
 
-    function setSlotVisibility(slot, isRevealed) {
-      const backBtn = document.getElementById(`card-back-btn-${slot}`);
-      const front = document.getElementById(`card-front-${slot}`);
-      if (backBtn) {
-        backBtn.setAttribute('aria-expanded', isRevealed ? 'true' : 'false');
-        backBtn.setAttribute('aria-hidden', isRevealed ? 'true' : 'false');
-        if (isRevealed) backBtn.setAttribute('inert', '');
-        else backBtn.removeAttribute('inert');
-      }
-      if (front) {
-        front.setAttribute('aria-hidden', isRevealed ? 'false' : 'true');
-        if (isRevealed) front.removeAttribute('inert');
-        else front.setAttribute('inert', '');
-      }
+    function populateFace(slot: number) {
+      const front = byId(`card-front-${slot}`);
+      if (!front) return;
+      const { card, reversed } = drawn[slot];
+      const keywords = (reversed ? card.keywordsReversed : card.keywordsUpright).slice(0, 2);
+      front.innerHTML = `
+        <div class="flex items-center justify-between text-[0.65rem] font-bold uppercase tracking-wider">
+          <span class="text-[#B45309]">${card.suit === 'Major Arcana' ? `Major · ${card.number}` : card.suit}</span>
+          <span class="px-2 py-0.5 rounded-full ${reversed ? 'bg-amber-100 text-amber-800' : 'bg-[#FEF3C7] text-[#92400E]'}">
+            ${reversed ? 'Reversed' : 'Upright'}
+          </span>
+        </div>
+        <div class="my-auto py-1.5 text-center">
+          <div class="w-[155px] aspect-[2/3.4] mx-auto mb-2.5 rounded-lg overflow-hidden border border-[#FDE68A] shadow-md bg-[#FFFBEB]">
+            <picture>
+              <source srcset="/assets/cards/${card.slug}.webp" type="image/webp" />
+              <img
+                src="/assets/cards/${card.slug}.jpg"
+                alt="${card.name}${reversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card"
+                width="480"
+                height="805"
+                class="w-full h-full object-cover ${reversed ? 'rotate-180' : ''}"
+              />
+            </picture>
+          </div>
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17] leading-snug">${card.name}</h3>
+          <p class="text-[0.68rem] text-[#6E655B] mt-0.5">${keywords.join(' · ')}</p>
+        </div>
+        <div class="text-center pt-1.5 border-t border-[#1F1A17]/8">
+          <a href="/tarot-card-meanings/${card.slug}/" class="inline-flex items-center min-h-6 text-xs font-bold text-[#B45309] hover:underline">
+            Full Card Guide →
+          </a>
+        </div>
+      `;
     }
 
-    function populateFaces() {
-      for (let i = 0; i < 3; i++) {
-        const front = document.getElementById(`card-front-${i}`);
-        if (front && drawn[i]) {
-          const { card, reversed } = drawn[i];
-          const keywords = (reversed ? card.keywordsReversed : card.keywordsUpright).slice(0, 2);
-          front.innerHTML = `
-            <div class="flex items-center justify-between text-[0.65rem] font-bold uppercase tracking-wider">
-              <span class="text-[#5c31f6]">${card.suit === 'Major Arcana' ? `Major · ${card.number}` : card.suit}</span>
-              <span class="px-2 py-0.5 rounded-full ${reversed ? 'bg-amber-100 text-amber-800' : 'bg-[#ebecff] text-[#5c31f6]'}">
-                ${reversed ? 'Reversed' : 'Upright'}
-              </span>
-            </div>
-            <div class="my-auto py-1.5 text-center">
-              <div class="w-[155px] aspect-[2/3.4] mx-auto mb-2.5 rounded-lg overflow-hidden border border-[#dcd6ff] shadow-md bg-[#f7f6ff]">
-                <picture>
-                  <source srcset="/assets/cards/${card.slug}.webp" type="image/webp" />
-                  <img
-                    src="/assets/cards/${card.slug}.jpg"
-                    alt="${card.name}${reversed ? ' (Reversed)' : ''} — 1909 Rider-Waite Tarot Card"
-                    width="480"
-                    height="805"
-                    class="w-full h-full object-cover ${reversed ? 'rotate-180' : ''}"
-                  />
-                </picture>
-              </div>
-              <h3 class="font-editorial text-lg font-bold text-[#20174d] leading-snug">${card.name}</h3>
-              <p class="text-[0.68rem] text-[#6b748a] mt-0.5">${keywords.join(' · ')}</p>
-            </div>
-            <div class="text-center pt-1.5 border-t border-[#20174d]/8">
-              <a href="/tarot-card-meanings/${card.slug}/" class="text-xs font-bold text-[#5c31f6] hover:underline">
-                Full Card Guide →
-              </a>
-            </div>
-          `;
-        }
-      }
-    }
-
-    function drawNewSpread(skipDelay = false) {
-      clearRevealTimers();
-      if (shuffleTimerId !== null) {
-        clearTimeout(shuffleTimerId);
-        shuffleTimerId = null;
-      }
-
-      const hadRevealed = revealed.some(Boolean);
-      const pool = [...tarotCards];
+    function dealSpread(deck: readonly TarotToolCard[]) {
+      const pool = [...deck];
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      drawn = pool.slice(0, 3).map((card) => ({
-        card,
-        reversed: Math.random() < 0.28,
-      }));
+      drawn = pool.slice(0, 3).map((card) => ({ card, reversed: Math.random() < REVERSED_CHANCE }));
+    }
+
+    function startNewSpread() {
+      spreadId += 1;
+      revealTimers.forEach((id) => window.clearTimeout(id));
+      revealTimers = [];
+      const hadRevealed = revealed.some(Boolean);
+      drawn = [];
       revealed = [false, false, false];
-
-      for (let i = 0; i < 3; i++) {
-        document.getElementById(`card-inner-${i}`)?.classList.remove('is-flipped');
-        setSlotVisibility(i, false);
-      }
+      [0, 1, 2].forEach((slot) => setSlotVisibility(slot, false));
       updateReadingUI();
-
-      if (hadRevealed && !skipDelay) {
-        isShuffling = true;
-        shuffleTimerId = setTimeout(() => {
-          shuffleTimerId = null;
-          populateFaces();
-          isShuffling = false;
-        }, 350);
-      } else {
-        populateFaces();
-        isShuffling = false;
+      // Let the cards turn back before they can be drawn again, so an old face never shows.
+      isShuffling = hadRevealed;
+      if (hadRevealed) {
+        const current = spreadId;
+        window.setTimeout(() => {
+          if (current === spreadId) isShuffling = false;
+        }, RESHUFFLE_MS);
       }
+    }
+
+    /** Deals the spread on the first tap. Resolves to false when the cards are not available. */
+    async function ensureDealt(): Promise<boolean> {
+      if (drawn.length === 3) return true;
+      const current = spreadId;
+      try {
+        const deck = await loadTarotDeck();
+        if (current !== spreadId) return false;
+        if (drawn.length !== 3) dealSpread(deck);
+        return true;
+      } catch {
+        if (instructionEl) instructionEl.textContent = DECK_ERROR;
+        return false;
+      }
+    }
+
+    function reveal(slot: number) {
+      if (revealed[slot]) return;
+      populateFace(slot);
+      revealed[slot] = true;
+      setSlotVisibility(slot, true);
+      updateReadingUI();
     }
 
     function updateReadingUI() {
@@ -349,23 +454,16 @@ import { tarotToolCards } from '../data/tarot/index';
       }
 
       if (!breakdownSection || !breakdownCards) return;
-      if (count === 0) {
-        breakdownSection.classList.add('hidden');
-        breakdownCards.innerHTML = '';
-        return;
-      }
-
-      breakdownSection.classList.remove('hidden');
+      breakdownSection.classList.toggle('hidden', count === 0);
       const meta = spreads[activeSpreadKey];
       breakdownCards.innerHTML = drawn
-        .map((item, idx) => {
+        .map(({ card, reversed }, idx) => {
           if (!revealed[idx]) return '';
-          const { card, reversed } = item;
-          const posText = reversed ? card.reversedLead : (card[meta.contextField[idx]] || card.summary);
+          const posText = reversed ? card.reversedLead : card[meta.contextField[idx]] || card.summary;
           const secondText = reversed ? card.wealthReversedLead : card.loveUprightLead;
           return `
-            <article class="rounded-2xl bg-[#f9f9ff] border border-[#20174d]/8 p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start">
-              <div class="w-16 shrink-0 aspect-[2/3.4] rounded-lg overflow-hidden border border-[#dcd6ff] bg-white shadow-xs">
+            <article class="rounded-2xl bg-[#FFFDF5] border border-[#1F1A17]/8 p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start">
+              <div class="w-16 shrink-0 aspect-[2/3.4] rounded-lg overflow-hidden border border-[#FDE68A] bg-white shadow-xs">
                 <picture>
                   <source srcset="/assets/cards/${card.slug}.webp" type="image/webp" />
                   <img
@@ -380,15 +478,15 @@ import { tarotToolCards } from '../data/tarot/index';
               <div class="flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span class="eyebrow-label">${meta.labels[idx]}</span>
-                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${reversed ? 'bg-amber-100 text-amber-800' : 'bg-[#ebecff] text-[#5c31f6]'}">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${reversed ? 'bg-amber-100 text-amber-800' : 'bg-[#FEF3C7] text-[#92400E]'}">
                     ${card.name} (${reversed ? 'Reversed' : 'Upright'})
                   </span>
                 </div>
-                <p class="text-[#20174d] font-semibold text-base mb-2">${posText}</p>
-                <p class="text-sm text-[#51596b] leading-relaxed">${secondText}</p>
-                <div class="mt-3 pt-3 border-t border-[#20174d]/8 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span class="text-[#20174d]"><strong>Guidance:</strong> ${card.advice}</span>
-                  <a href="/tarot-card-meanings/${card.slug}/" class="font-bold text-[#5c31f6] hover:underline">Read Full Meaning →</a>
+                <p class="text-[#1F1A17] font-semibold text-base mb-2">${posText}</p>
+                <p class="text-sm text-[#524A42] leading-relaxed">${secondText}</p>
+                <div class="mt-3 pt-3 border-t border-[#1F1A17]/8 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="text-[#1F1A17]"><strong>Guidance:</strong> ${card.advice}</span>
+                  <a href="/tarot-card-meanings/${card.slug}/" class="inline-flex items-center min-h-6 font-bold text-[#B45309] hover:underline">Read Full Meaning →</a>
                 </div>
               </div>
             </article>
@@ -397,72 +495,44 @@ import { tarotToolCards } from '../data/tarot/index';
         .join('');
     }
 
-    let pullCount = 0;
-
-    document.querySelectorAll('[data-slot-btn]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (isShuffling) return;
-        const slot = Number(btn.getAttribute('data-slot-btn'));
-        if (revealed[slot]) return;
-        revealed[slot] = true;
-        document.getElementById(`card-inner-${slot}`)?.classList.add('is-flipped');
-        setSlotVisibility(slot, true);
-        updateReadingUI();
+    document.querySelectorAll<HTMLButtonElement>('[data-slot-btn]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const slot = Number(btn.dataset.slotBtn);
+        if (isShuffling || revealed[slot] || !(await ensureDealt()) || revealed[slot]) return;
+        const hadFocus = document.activeElement === btn;
+        reveal(slot);
+        // The button is gone once the card has turned; keep keyboard users on the same card.
+        if (hadFocus) byId(`card-front-${slot}`)?.querySelector('a')?.focus({ preventScroll: true });
         pullCount += 1;
-        window.astriTrack?.('tool_interaction', {
-          tool_name: 'daily_3_card_tarot',
-          action_type: pullCount === 1 ? 'initial_pull' : 'repeat_pull',
-          action_detail: `flip_slot_${slot + 1}`,
-        });
+        track(pullCount === 1 ? 'initial_pull' : 'repeat_pull', `flip_slot_${slot + 1}`);
       });
     });
 
-    document.getElementById('reveal-all-btn')?.addEventListener('click', () => {
-      if (isShuffling) return;
-      clearRevealTimers();
+    byId('reveal-all-btn')?.addEventListener('click', async () => {
+      if (isShuffling || revealed.every(Boolean) || !(await ensureDealt())) return;
+      revealTimers.forEach((id) => window.clearTimeout(id));
+      revealTimers = [0, 1, 2].map((slot) => window.setTimeout(() => reveal(slot), slot * FLIP_DELAY_MS));
       pullCount += 1;
-      window.astriTrack?.('tool_interaction', {
-        tool_name: 'daily_3_card_tarot',
-        action_type: pullCount === 1 ? 'initial_pull' : 'repeat_pull',
-        action_detail: 'reveal_all',
-      });
-      [0, 1, 2].forEach((slot, delay) => {
-        const timerId = setTimeout(() => {
-          revealed[slot] = true;
-          document.getElementById(`card-inner-${slot}`)?.classList.add('is-flipped');
-          setSlotVisibility(slot, true);
-          updateReadingUI();
-        }, delay * 160);
-        revealTimers.push(timerId);
-      });
+      track(pullCount === 1 ? 'initial_pull' : 'repeat_pull', 'reveal_all');
     });
 
-    document.getElementById('shuffle-deck-btn')?.addEventListener('click', () => {
-      drawNewSpread(false);
-      window.astriTrack?.('tool_interaction', {
-        tool_name: 'daily_3_card_tarot',
-        action_type: 'repeat_pull',
-        action_detail: 'shuffle_new_spread',
-      });
+    byId('shuffle-deck-btn')?.addEventListener('click', () => {
+      startNewSpread();
+      track('repeat_pull', 'shuffle_new_spread');
     });
 
     spreadTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const key = tab.getAttribute('data-spread');
-        if (key && spreads[key]) {
-          activeSpreadKey = key;
-          applySpreadMeta();
-          drawNewSpread(false);
-          window.astriTrack?.('tool_interaction', {
-            tool_name: 'daily_3_card_tarot',
-            action_type: 'mode_switch',
-            action_detail: `spread_${key}`,
-          });
-        }
+        const key = tab.dataset.spread ?? '';
+        if (!Object.hasOwn(spreads, key)) return;
+        activeSpreadKey = key;
+        applySpreadMeta();
+        startNewSpread();
+        track('mode_switch', `spread_${key}`);
       });
     });
 
-    applySpreadMeta();
-    drawNewSpread(true);
+    warmTarotDeck(byId('tarot-tool'));
+    if (activeSpreadKey !== 'daily') applySpreadMeta();
   </script>
 </BaseLayout>

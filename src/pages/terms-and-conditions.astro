@@ -1,15 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SEO_CONFIG } from '../config/seo';
+import { resolvePageDates } from '../config/pageDates.mjs';
+import { formatUtcDate } from '../utils/dateUtc';
 
 const contactEmail = SEO_CONFIG.contactEmail;
+const { modified } = resolvePageDates('/terms-and-conditions/');
 ---
 
 <BaseLayout
   title="Terms and Conditions of Use"
   description="Simple, friendly Terms & Conditions for using AstriZodiac's free horoscopes, archetype guides, tarot readings, and compatibility tools."
   canonicalPath="/terms-and-conditions/"
-  modifiedDate="2026-12-21"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Terms & Conditions', path: '/terms-and-conditions/' },
@@ -18,43 +20,43 @@ const contactEmail = SEO_CONFIG.contactEmail;
   <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">House Rules</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d]">Terms &amp; Conditions</h1>
-      <p class="text-sm text-[#6b748a] mt-3">Last Updated: December 16, 2026</p>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17]">Terms &amp; Conditions</h1>
+      <p class="text-sm text-[#6E655B] mt-3">Last Updated: <time datetime={modified}>{formatUtcDate(modified)}</time></p>
     </div>
   </section>
 
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
-    <div class="surface-card p-6 sm:p-10 space-y-5 text-sm sm:text-base text-[#51596b] leading-[1.8]">
+    <div class="surface-card p-6 sm:p-10 space-y-5 text-sm sm:text-base text-[#524A42] leading-[1.8]">
       <p>
         Welcome to <strong>AstriZodiac</strong>! By browsing or using our horoscopes, quizzes, tarot readings, and compatibility guides, you agree to these simple terms and our{' '}
-        <a href="/privacy-policy/" class="text-[#5c31f6] underline">Privacy Policy</a>.
+        <a href="/privacy-policy/" class="text-[#B45309] underline">Privacy Policy</a>.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">1. For Self-Reflection &amp; Inspiration Only</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">1. For Self-Reflection &amp; Inspiration Only</h2>
       <p>
-        Everything on AstriZodiac—including daily horoscopes, Jungian archetype profiles, tarot readings, compatibility scores, and angel number meanings—is created for personal reflection, inspiration, and entertainment. Our content is never meant to replace professional medical, mental health, legal, or financial advice. You are always in charge of your own choices.
+        Everything on AstriZodiac is created for personal reflection, inspiration, and entertainment. That includes our daily, weekly, monthly, and yearly horoscopes, birth charts, Jungian archetype profiles, tarot readings, compatibility scores, and angel number meanings. Our content is never meant to replace professional medical, mental health, legal, or financial advice. You are always in charge of your own choices.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">2. Respecting Our Writing &amp; Artwork</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">2. Respecting Our Writing &amp; Artwork</h2>
       <p>
         You are very welcome to read, share links to, and bookmark our guides for personal use. Please do not copy, scrape, or republish our original articles, layouts, or custom graphics on another website without our permission. The classic 1909 Rider-Waite-Smith Tarot card images displayed in our library are historic public-domain artwork.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">3. Ads &amp; Outside Websites</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">3. Ads &amp; Outside Websites</h2>
       <p>
         To keep AstriZodiac free for everyone, we may show advertisements (such as Google AdSense) and include links to helpful outside resources. We do not control those external websites and cannot be responsible for their content or policies.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">4. Availability &amp; Changes</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">4. Availability &amp; Changes</h2>
       <p>
-        We do our best to keep AstriZodiac running smoothly and accurately every day, though like any website, occasional updates or hiccups can happen. We may refresh these terms from time to time as we add new readings and features.
+        We do our best to keep AstriZodiac running smoothly and accurately, though like any website, occasional updates or hiccups can happen. Birth charts and calendar dates are calculated from astronomical data, but please check anything important, such as an exact birth time, against your own records. We may refresh these terms from time to time as we add new readings and features.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">5. Need to Reach Us?</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">5. Need to Reach Us?</h2>
       <p>
         If you have any questions about these terms, feel free to email us at{' '}
-        <a href={`mailto:${contactEmail}`} class="text-[#5c31f6] font-semibold underline">{contactEmail}</a>{' '}
-        or send a note via our <a href="/contact/" class="text-[#5c31f6] font-semibold underline">Contact page</a>.
+        <a href={`mailto:${contactEmail}`} class="text-[#B45309] font-semibold underline">{contactEmail}</a>{' '}
+        or send a note via our <a href="/contact/" class="text-[#B45309] font-semibold underline">Contact page</a>.
       </p>
     </div>
   </article>

@@ -32,7 +32,6 @@ const quarterTitles = [
   'Q3 2027 (Jul – Sep)',
   'Q4 2027 (Oct – Dec)',
 ];
-const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
 ---
 
 <BaseLayout
@@ -52,8 +51,8 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
   ]}
   faqs={entry.faqs}
 >
-  <!-- Mobile 12-Sign 2027 Strip -->
-  <div class="lg:hidden bg-[#f7f6ff] border-b border-[#e6e2ff] py-3 px-4 overflow-x-auto">
+  {/* Mobile 12-Sign 2027 Strip */}
+  <div class="lg:hidden bg-[#FFFBEB] border-b border-[#FDE68A] py-3 px-4 overflow-x-auto">
     <div class="flex items-center gap-2 min-w-max">
       {zodiacSigns.map((s) => {
         const isCurrent = s.slug === sign.slug;
@@ -61,10 +60,10 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
           <a
             href={`/horoscope/2027/${s.slug}/`}
             class:list={[
-              'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors',
+              'tap gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors',
               isCurrent
-                ? 'bg-[#5c31f6] text-white'
-                : 'bg-white text-[#20174d] border border-[#e6e2ff] hover:border-[#5c31f6]',
+                ? 'bg-[#F5C542] text-[#1C1917]'
+                : 'bg-white text-[#1F1A17] border border-[#FDE68A] hover:border-[#B45309]',
             ]}
           >
             <ZodiacIcon sign={s.slug} colored={!isCurrent} class="w-4 h-4" />
@@ -75,29 +74,29 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
     </div>
   </div>
 
-  <section class="bg-linear-to-b from-[#f7f6ff] via-white to-white pt-10 sm:pt-14 pb-16">
+  <section class="bg-linear-to-b from-[#FFFBEB] via-white to-white pt-10 sm:pt-14 pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-6 flex flex-wrap items-center gap-2">
-        <a href="/" class="hover:text-[#5c31f6]">Home</a>
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6E655B] mb-6 flex flex-wrap items-center gap-2">
+        <a href="/" class="hover:text-[#B45309]">Home</a>
         <span>/</span>
-        <a href="/horoscope/" class="hover:text-[#5c31f6]">Horoscope</a>
+        <a href="/horoscope/" class="hover:text-[#B45309]">Horoscope</a>
         <span>/</span>
-        <a href="/horoscope/2027/" class="hover:text-[#5c31f6]">2027</a>
+        <a href="/horoscope/2027/" class="hover:text-[#B45309]">2027</a>
         <span>/</span>
-        <span class="text-[#20174d]">{sign.name}</span>
+        <span class="text-[#1F1A17]">{sign.name}</span>
       </nav>
 
-      <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 items-start">
-        <!-- MAIN ARTICLE COLUMN -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-10 items-start">
+        {/* MAIN ARTICLE COLUMN */}
         <article class="space-y-8">
           <header class="pb-2">
             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-              <div class="w-18 h-18 rounded-full bg-white border border-[#e6e2ff] shadow-[0_8px_24px_rgba(92,49,246,0.1)] flex items-center justify-center shrink-0">
+              <div class="w-18 h-18 rounded-full bg-white border border-[#FDE68A] shadow-[0_8px_24px_rgba(180,83,9,0.1)] flex items-center justify-center shrink-0">
                 <ZodiacIcon sign={sign.slug} colored={true} class="w-11 h-11" />
               </div>
               <div>
                 <span class="eyebrow-label block mb-1">Annual Tropical Transit Forecast · Whole-Sign Houses</span>
-                <h1 class="font-editorial text-3xl sm:text-[2.6rem] font-bold text-[#081a44] leading-tight">
+                <h1 class="font-editorial text-3xl sm:text-[2.6rem] font-bold text-[#1F1A17] leading-tight">
                   {sign.name} 2027 Horoscope
                 </h1>
                 <ArticleDateBadge publishedDate={entry.pubDate} modifiedDate={entry.updatedDate} align="left" />
@@ -105,92 +104,98 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
             </div>
           </header>
 
-          <!-- Quick 2027 Snapshot -->
-          <section class="surface-card p-5 sm:p-7 bg-hero-lavender border-[#5c31f6]/15" aria-labelledby="snapshot-heading">
-            <h2 id="snapshot-heading" class="font-editorial text-xl sm:text-2xl font-bold text-[#20174d] mb-4">
+          {/* Same tab bar as the daily page, with 2027 as the open tab */}
+          <nav aria-label={`${sign.name} horoscope periods`} class="horo-tab-bar flex items-end gap-0.5 xl:gap-1.5 border-b border-[#1F1A17]/10">
+            <a href={`/horoscope/${sign.slug}/`} class="horo-tab-label">Today, Weekly &amp; Monthly</a>
+            <a href={`/horoscope/2027/${sign.slug}/`} aria-current="page" class="horo-tab-label">2027</a>
+          </nav>
+
+          {/* Quick 2027 Snapshot */}
+          <section class="surface-card p-5 sm:p-7 bg-hero-lavender border-[#B45309]/15" aria-labelledby="snapshot-heading">
+            <h2 id="snapshot-heading" class="font-editorial text-xl sm:text-2xl font-bold text-[#1F1A17] mb-4">
               Quick 2027 Snapshot for {sign.name}
             </h2>
             <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-              <div class="rounded-xl bg-white/90 p-3.5 border border-[#20174d]/8 sm:col-span-2 lg:col-span-3">
-                <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#5c31f6]">Theme of the Year</dt>
-                <dd class="font-editorial text-lg font-bold text-[#20174d] mt-0.5">{entry.theme}</dd>
+              <div class="rounded-xl bg-white/90 p-3.5 border border-[#1F1A17]/8 sm:col-span-2 lg:col-span-3">
+                <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#B45309]">Theme of the Year</dt>
+                <dd class="font-editorial text-lg font-bold text-[#1F1A17] mt-0.5">{entry.theme}</dd>
               </div>
-              <div class="rounded-xl bg-white/90 p-3.5 border border-[#20174d]/8">
-                <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Best Months</dt>
-                <dd class="font-semibold text-[#20174d] mt-0.5">{entry.bestMonths}</dd>
+              <div class="rounded-xl bg-white/90 p-3.5 border border-[#1F1A17]/8">
+                <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Best Months</dt>
+                <dd class="font-semibold text-[#1F1A17] mt-0.5">{entry.bestMonths}</dd>
               </div>
-              <div class="rounded-xl bg-white/90 p-3.5 border border-[#20174d]/8">
-                <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Growth Months</dt>
-                <dd class="font-semibold text-[#20174d] mt-0.5">{entry.growthMonths}</dd>
+              <div class="rounded-xl bg-white/90 p-3.5 border border-[#1F1A17]/8">
+                <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Growth Months</dt>
+                <dd class="font-semibold text-[#1F1A17] mt-0.5">{entry.growthMonths}</dd>
               </div>
-              <div class="rounded-xl bg-white/90 p-3.5 border border-[#20174d]/8">
-                <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Key Planet &amp; Power Archetype</dt>
-                <dd class="font-semibold text-[#20174d] mt-0.5">
-                  {entry.keyPlanet} · <a href={`/12-archetypes/${archetype.slug}/`} class="text-[#5c31f6] hover:underline">{archetype.title}</a>
+              <div class="rounded-xl bg-white/90 p-3.5 border border-[#1F1A17]/8">
+                <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Key Planet &amp; Power Archetype</dt>
+                <dd class="font-semibold text-[#1F1A17] mt-0.5">
+                  {entry.keyPlanet} · <a href={`/12-archetypes/${archetype.slug}/`} class="text-[#B45309] hover:underline">{archetype.title}</a>
                 </dd>
               </div>
             </dl>
           </section>
 
-          <!-- Overview & Major Transits -->
+          {/* Overview & Major Transits */}
           <section class="surface-card p-6 sm:p-8 space-y-4">
             <span class="eyebrow-label block">Major 2027 Transits</span>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#081a44]">
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
               {sign.name} 2027 Overview &amp; Key Planetary Shifts
             </h2>
             {entry.overview.map((paragraph) => (
-              <p class="text-[#51596b] text-base leading-[1.82]">{paragraph}</p>
+              <p class="text-[#524A42] text-base leading-[1.82]">{paragraph}</p>
             ))}
           </section>
 
-          <!-- Love & Career -->
+          {/* Love & Career */}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section class="surface-card p-6 sm:p-7 border-t-4 border-t-[#d83692] space-y-3.5">
-              <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#d83692] block">Relationships</span>
-              <h2 class="font-editorial text-2xl font-bold text-[#081a44]">Love &amp; Relationships 2027</h2>
+            <section class="surface-card p-6 sm:p-7 border-t-4 border-t-[#BE185D] space-y-3.5">
+              <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#BE185D] block">Relationships</span>
+              <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">Love &amp; Relationships 2027</h2>
               {entry.love.map((paragraph) => (
-                <p class="text-sm sm:text-base text-[#51596b] leading-[1.78]">{paragraph}</p>
+                <p class="text-sm sm:text-base text-[#524A42] leading-[1.78]">{paragraph}</p>
               ))}
-              <a href="/love-compatibility/" class="inline-block text-xs font-bold text-[#5c31f6] hover:underline pt-1">
+              <a href="/love-compatibility/" class="inline-block text-xs font-bold text-[#B45309] hover:underline pt-1">
                 Check {sign.name} Love Compatibility →
               </a>
             </section>
 
-            <section class="surface-card p-6 sm:p-7 border-t-4 border-t-[#5c31f6] space-y-3.5">
-              <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Vocation &amp; Finances</span>
-              <h2 class="font-editorial text-2xl font-bold text-[#081a44]">Career, Money &amp; Purpose 2027</h2>
+            <section class="surface-card p-6 sm:p-7 border-t-4 border-t-[#B45309] space-y-3.5">
+              <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#B45309] block">Vocation &amp; Finances</span>
+              <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">Career, Money &amp; Purpose 2027</h2>
               {entry.career.map((paragraph) => (
-                <p class="text-sm sm:text-base text-[#51596b] leading-[1.78]">{paragraph}</p>
+                <p class="text-sm sm:text-base text-[#524A42] leading-[1.78]">{paragraph}</p>
               ))}
-              <a href="/astrology-calendar-2027/" class="inline-block text-xs font-bold text-[#5c31f6] hover:underline pt-1">
+              <a href="/astrology-calendar-2027/" class="inline-block text-xs font-bold text-[#B45309] hover:underline pt-1">
                 Track Exact 2027 Transit Dates →
               </a>
             </section>
           </div>
 
-          <!-- Quarter-by-Quarter Roadmap -->
+          {/* Quarter-by-Quarter Roadmap */}
           <section class="surface-card p-6 sm:p-8 space-y-5">
             <div>
               <span class="eyebrow-label block mb-1">Seasonal Pacing</span>
-              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#081a44]">
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
                 Quarter-by-Quarter 2027 Roadmap
               </h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {entry.quarters.map((text, idx) => (
-                <div class="rounded-xl bg-[#f9f8ff] border border-[#20174d]/8 p-5">
-                  <h3 class="font-editorial text-lg font-bold text-[#5c31f6] mb-2">
+                <div class="rounded-xl bg-[#FFFBEB] border border-[#1F1A17]/8 p-5">
+                  <h3 class="font-editorial text-lg font-bold text-[#B45309] mb-2">
                     {quarterTitles[idx] ?? `Q${idx + 1} 2027`}
                   </h3>
-                  <p class="text-sm text-[#51596b] leading-relaxed">{text}</p>
+                  <p class="text-sm text-[#524A42] leading-relaxed">{text}</p>
                 </div>
               ))}
             </div>
           </section>
 
-          <!-- Jungian Archetype Shadow & Growth Focus -->
-          <section class="rounded-2xl bg-[#20174d] text-white p-6 sm:p-8 space-y-4">
-            <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#bf8cfe] block">
+          {/* Jungian Archetype Shadow & Growth Focus */}
+          <section class="rounded-2xl bg-[#1F1A17] text-white p-6 sm:p-8 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-[#F5C542] block">
               Jungian Shadow &amp; Growth Focus
             </span>
             <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">
@@ -202,44 +207,44 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
             <div class="flex flex-wrap gap-3 pt-2">
               <a
                 href={`/12-archetypes/${archetype.slug}/`}
-                class="px-4 py-2 rounded-full bg-white text-[#20174d] text-xs font-bold hover:bg-[#efedff] transition-colors"
+                class="tap px-4 py-2 rounded-full bg-white text-[#1F1A17] text-xs font-bold hover:bg-[#FEF3C7] transition-colors"
               >
                 Explore {archetype.title} Profile →
               </a>
               <a
                 href="/chiron-calculator/"
-                class="px-4 py-2 rounded-full bg-white/12 text-white text-xs font-bold hover:bg-white/20 transition-colors"
+                class="tap px-4 py-2 rounded-full bg-white/12 text-white text-xs font-bold hover:bg-white/20 transition-colors"
               >
                 Check Your Natal Chiron
               </a>
             </div>
           </section>
 
-          <!-- Sign-Specific FAQs -->
+          {/* Sign-Specific FAQs */}
           <SeoFaqSection title={`${sign.name} 2027 Horoscope FAQs`} eyebrow="Common Questions" faqs={entry.faqs} compact />
 
-          <!-- Useful Next Reads -->
+          {/* Useful Next Reads */}
           <section class="surface-card p-6 sm:p-7">
-            <h2 class="font-editorial text-xl font-bold text-[#20174d] mb-4">
+            <h2 class="font-editorial text-xl font-bold text-[#1F1A17] mb-4">
               Continue Exploring {sign.name}
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm font-semibold">
-              <a href={`/horoscope/${sign.slug}/`} class="p-3.5 rounded-xl bg-[#f7f6ff] text-[#20174d] hover:text-[#5c31f6] border border-[#20174d]/8">
+              <a href={`/horoscope/${sign.slug}/`} class="p-3.5 rounded-xl bg-[#FFFBEB] text-[#1F1A17] hover:text-[#B45309] border border-[#1F1A17]/8">
                 {sign.name} Daily, Weekly &amp; Monthly →
               </a>
-              <a href={`/zodiac-sign/${sign.slug}/`} class="p-3.5 rounded-xl bg-[#f7f6ff] text-[#20174d] hover:text-[#5c31f6] border border-[#20174d]/8">
+              <a href={`/zodiac-sign/${sign.slug}/`} class="p-3.5 rounded-xl bg-[#FFFBEB] text-[#1F1A17] hover:text-[#B45309] border border-[#1F1A17]/8">
                 {sign.name} Sign Traits &amp; Decans →
               </a>
-              <a href="/chiron-calculator/" class="p-3.5 rounded-xl bg-[#f7f6ff] text-[#20174d] hover:text-[#5c31f6] border border-[#20174d]/8">
+              <a href="/chiron-calculator/" class="p-3.5 rounded-xl bg-[#FFFBEB] text-[#1F1A17] hover:text-[#B45309] border border-[#1F1A17]/8">
                 Birth Chart &amp; Chiron Calculator →
               </a>
-              <a href="/astrology-calendar-2027/" class="p-3.5 rounded-xl bg-[#f7f6ff] text-[#20174d] hover:text-[#5c31f6] border border-[#20174d]/8">
+              <a href="/astrology-calendar-2027/" class="p-3.5 rounded-xl bg-[#FFFBEB] text-[#1F1A17] hover:text-[#B45309] border border-[#1F1A17]/8">
                 2027 Astro Calendar →
               </a>
-              <a href="/love-compatibility/" class="p-3.5 rounded-xl bg-[#f7f6ff] text-[#20174d] hover:text-[#5c31f6] border border-[#20174d]/8">
+              <a href="/love-compatibility/" class="p-3.5 rounded-xl bg-[#FFFBEB] text-[#1F1A17] hover:text-[#B45309] border border-[#1F1A17]/8">
                 Love Compatibility Calculator →
               </a>
-              <a href="/horoscope/2027/" class="p-3.5 rounded-xl bg-[#f7f6ff] text-[#5c31f6] hover:underline border border-[#20174d]/8">
+              <a href="/horoscope/2027/" class="p-3.5 rounded-xl bg-[#FFFBEB] text-[#B45309] hover:underline border border-[#1F1A17]/8">
                 All 12 Signs for 2027 →
               </a>
             </div>
@@ -248,10 +253,10 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
           <YmylDisclaimer context="wellness-finance" />
         </article>
 
-        <!-- RIGHT SIDEBAR -->
+        {/* RIGHT SIDEBAR */}
         <aside class="lg:sticky lg:top-24 space-y-5">
-          <div class="rounded-[18px] bg-[#efedff] border border-[#e3deff] p-5 sm:p-6">
-            <h2 class="font-editorial text-xl font-bold text-[#081a44] mb-4">
+          <div class="rounded-[18px] bg-[#FEF3C7] border border-[#FDE68A] p-5 sm:p-6">
+            <h2 class="font-editorial text-xl font-bold text-[#1F1A17] mb-4">
               All 2027 Horoscopes
             </h2>
             <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5">
@@ -264,12 +269,12 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
                     class:list={[
                       'rounded-[12px] py-3 px-2 flex flex-col items-center justify-center text-center transition-all',
                       isActive
-                        ? 'bg-white shadow-[0_6px_18px_rgba(92,49,246,0.14)] ring-1 ring-[#5c31f6]/35'
+                        ? 'bg-white shadow-[0_6px_18px_rgba(180,83,9,0.14)] ring-1 ring-[#B45309]/35'
                         : 'bg-white/65 hover:bg-white hover:shadow-xs',
                     ]}
                   >
                     <ZodiacIcon sign={other.slug} colored={true} class="w-7 h-7 mb-1.5" />
-                    <span class:list={['text-[0.72rem] font-bold', isActive ? 'text-[#5c31f6]' : 'text-[#20174d]']}>
+                    <span class:list={['text-[0.72rem] font-bold', isActive ? 'text-[#B45309]' : 'text-[#1F1A17]']}>
                       {other.name}
                     </span>
                   </a>
@@ -280,24 +285,24 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
 
           <div class="surface-card p-5 text-center space-y-2.5">
             <span class="eyebrow-label block">Daily &amp; Monthly Updates</span>
-            <h3 class="font-editorial text-lg font-bold text-[#081a44]">Read Today’s {sign.name} Horoscope</h3>
-            <p class="text-xs text-[#51596b] leading-relaxed">
+            <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">Read Today’s {sign.name} Horoscope</h3>
+            <p class="text-xs text-[#524A42] leading-relaxed">
               Check your Daily, Weekly, and Monthly tabs updated in UTC alongside 2027’s bigger transits.
             </p>
-            <a href={`/horoscope/${sign.slug}/`} class="inline-block btn-cta-gradient px-5 py-2.5 text-xs">
+            <a href={`/horoscope/${sign.slug}/`} class="btn-cta-gradient px-5 py-2.5 text-xs">
               Open {sign.name} Daily Horoscope →
             </a>
           </div>
 
           <div class="surface-card p-5 space-y-2.5">
             <span class="eyebrow-label block">2027 Planning Tools</span>
-            <h3 class="font-editorial text-lg font-bold text-[#081a44]">Map Your Personal Chart</h3>
-            <p class="text-xs text-[#51596b] leading-relaxed">
+            <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">Map Your Personal Chart</h3>
+            <p class="text-xs text-[#524A42] leading-relaxed">
               Pair this {sign.name} forecast with your Rising sign, Chiron placement, and exact UTC/local transit dates.
             </p>
             <div class="flex flex-col gap-2 pt-1 text-xs font-bold">
-              <a href="/chiron-calculator/" class="text-[#5c31f6] hover:underline">Birth Chart &amp; Chiron Calculator →</a>
-              <a href="/astrology-calendar-2027/" class="text-[#5c31f6] hover:underline">2027 Astrology Calendar (.ics) →</a>
+              <a href="/chiron-calculator/" class="text-[#B45309] hover:underline">Birth Chart &amp; Chiron Calculator →</a>
+              <a href="/astrology-calendar-2027/" class="text-[#B45309] hover:underline">2027 Astrology Calendar (.ics) →</a>
             </div>
           </div>
         </aside>
@@ -307,8 +312,6 @@ const otherSigns = zodiacSigns.filter((s) => s.slug !== sign.slug);
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
     <NewsletterModal
-      heading={`Stay Ahead of ${sign.name} 2027 Transits`}
-      description={`Get free ${sign.name} daily updates, eclipse notes, and retrograde alerts directly in your inbox.`}
       signupLocation="horoscope_2027_sign"
       defaultSign={sign.slug}
     />

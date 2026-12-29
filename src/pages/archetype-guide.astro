@@ -1,104 +1,201 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import SeoFaqSection from '../components/SeoFaqSection.astro';
 import archetypes from '../data/archetypes.json';
 
 const groups = [
   {
     name: 'Yearn for Paradise',
-    focus: 'Meaning, Autonomy & Inner Truth',
-    description: 'Driven by clarity, wholeness, and living an authentic life free of hollow illusions.',
-    items: archetypes.filter((a) => a.group === 'Yearn for Paradise'),
+    focus: 'Meaning, freedom, and inner truth',
+    description: 'These three want a life that feels honest and whole. They leave when a place or a job starts to feel false.',
   },
   {
     name: 'Leave a Mark',
-    focus: 'Mastery, Courage & Transformation',
-    description: 'Driven by bold agency, overturning stagnation, and catalyzing visible change.',
-    items: archetypes.filter((a) => a.group === 'Leave a Mark'),
+    focus: 'Mastery, courage, and change',
+    description: 'These three want proof that they made a difference. They get restless when nothing around them is moving.',
   },
   {
     name: 'Connect to Others',
-    focus: 'Belonging, Intimacy & Shared Joy',
-    description: 'Driven by human warmth, playfulness, devotion, and authentic community.',
-    items: archetypes.filter((a) => a.group === 'Connect to Others'),
+    focus: 'Belonging, closeness, and shared joy',
+    description: 'These three measure a good day by the people in it. Being left out hurts them more than being wrong.',
   },
   {
     name: 'Provide Structure',
-    focus: 'Order, Care & Enduring Craft',
-    description: 'Driven by building beauty, protecting loved ones, and creating stable prosperity.',
-    items: archetypes.filter((a) => a.group === 'Provide Structure'),
+    focus: 'Order, care, and lasting work',
+    description: 'These three want things to hold together after they leave the room. They are often the ones who stay late.',
+  },
+].map((group) => ({ ...group, items: archetypes.filter((a) => a.group === group.name) }));
+
+const lookAlikes = [
+  { pair: 'Hero and Outlaw', shared: 'Both act while others wait.', tell: 'The Hero wants to win at the task. The Outlaw wants to change the rules.' },
+  { pair: 'Caregiver and Lover', shared: 'Both give a lot to other people.', tell: 'The Caregiver wants you to be safe. The Lover wants to be close to you.' },
+  { pair: 'Sage and Magician', shared: 'Both study how things work.', tell: 'The Sage is content to understand it. The Magician wants to use it to change something.' },
+  { pair: 'Innocent and Explorer', shared: 'Both believe a better life is possible.', tell: 'The Innocent looks for it close to home. The Explorer goes out to find it.' },
+  { pair: 'Creator and Ruler', shared: 'Both build things that last.', tell: 'The Creator cares about the work itself. The Ruler cares about keeping it running.' },
+  { pair: 'Jester and Member', shared: 'Both bring people together.', tell: 'The Jester lifts the mood of the room. The Member makes sure everyone has a place in it.' },
+];
+
+const faqs = [
+  {
+    question: 'Did Carl Jung create the 12 archetypes?',
+    answer:
+      'No. Jung developed the idea of archetypes, but he never published a list of 12. Carol S. Pearson described twelve in 1991, and she and Margaret Mark shaped the version most people use today in 2001.',
+  },
+  {
+    question: 'Can I have more than one archetype?',
+    answer:
+      'Yes. Most people recognize one main pattern and a second one that appears in certain roles, such as at work or with family. Our quiz shows you both.',
+  },
+  {
+    question: 'Can my archetype change over time?',
+    answer:
+      'Your result can change. A new job, a move, or a loss can bring a different pattern forward. Read your result as a picture of this season of your life, not as a permanent label.',
+  },
+  {
+    question: 'Is this a scientific personality test?',
+    answer:
+      'No. The 12 archetypes are a way to reflect on your motives. Our quiz has not been tested the way clinical or academic personality tests are, so don’t use it to diagnose anyone or to make hiring decisions.',
+  },
+  {
+    question: 'What is the difference between an archetype and a zodiac sign?',
+    answer:
+      'Your zodiac sign comes from your birth date and never changes. Your archetype comes from what you notice about your own motives, so it depends on your answers. On AstriZodiac we use both as prompts for reflection.',
   },
 ];
 ---
 
 <BaseLayout
   title="Jungian Archetype Guide: All 12 Patterns"
-  description="Learn how Carl Jung’s 12 psychological archetypes work across four core human motivations, how shadow integration creates growth, and how to identify your dominant pattern."
+  description="See how the 12 archetypes work, where the list really comes from, how to tell similar types apart, and how to handle your shadow side under stress."
   canonicalPath="/archetype-guide/"
-  modifiedDate="2026-12-21"
   ogType="article"
   schemaType="Article"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Archetype Guide', path: '/archetype-guide/' },
   ]}
+  faqs={faqs}
 >
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="eyebrow-label block mb-2">Foundations of Depth Psychology</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <span class="eyebrow-label block mb-2">Know Your Pattern</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         The Complete Archetype Guide
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Understand how the 12 universal psychological archetypes operate in your decisions, relationships, shadow reactions, and personal evolution.
+      <p class="text-[#524A42] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        An archetype is a familiar character with a clear motive: the Hero, the Caregiver, the Rebel. This guide shows you which one you act like, and what it does when you are under pressure.
       </p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <ArticleDateBadge />
     </div>
   </section>
 
   <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-8">
-    <div class="surface-card p-6 sm:p-9 space-y-4">
-      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">What Are Psychological Archetypes?</h2>
-      <p class="text-[#51596b] leading-relaxed">
-        Coined in analytical psychology by Carl Jung and later organized into 12 accessible personality patterns by Carol S. Pearson and Margaret Mark, archetypes are universal symbolic templates woven into human storytelling, dreams, and motivation.
+    <section class="surface-card p-6 sm:p-9">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">Where the 12 Archetypes Come From</h2>
+      <p class="mt-4 text-[#524A42] leading-relaxed">
+        Carl Jung used the word archetype for patterns that return again and again in myths, dreams, and stories. He wrote about figures such as the shadow, the persona, the wise old man, and the Self. He never published a list of 12 personality types.
       </p>
-      <p class="text-[#51596b] leading-relaxed">
-        Rather than boxing you into a rigid label, knowing your primary and secondary archetypes acts like a clear mirror: it illuminates your core gifts while giving you compassionate awareness of your predictable shadow traps under stress.
+      <p class="mt-3 text-[#524A42] leading-relaxed">
+        That list came later. Carol S. Pearson described twelve archetypes in <cite>Awakening the Heroes Within</cite> (1991). Margaret Mark and Pearson then sorted them into four motivations in <cite>The Hero and the Outlaw</cite> (2001), a book about stories and brands. We use their four groups here because they make the types easy to compare.
       </p>
-    </div>
+    </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {groups.map((grp) => (
-        <div class="surface-card p-6 sm:p-7">
-          <span class="eyebrow-label block mb-1">{grp.focus}</span>
-          <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">{grp.name}</h2>
-          <p class="text-sm text-[#51596b] leading-relaxed mb-5">{grp.description}</p>
-          <div class="space-y-3">
-            {grp.items.map((a) => (
-              <a
-                href={`/12-archetypes/${a.slug}/`}
-                class="block rounded-xl bg-[#f7f7ff] hover:bg-[#ebecff] p-3.5 transition-colors"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-[#20174d] text-sm">{a.title}</span>
-                  <span class="text-xs font-bold text-[#5c31f6]">Explore →</span>
-                </div>
-                <p class="text-xs text-[#6b748a] mt-1">{a.coreDesire}</p>
-              </a>
-            ))}
+    <section class="surface-card p-6 sm:p-9">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">How to Find Your Archetype</h2>
+      <ol class="mt-4 list-decimal pl-6 space-y-3 text-[#524A42] leading-relaxed marker:font-bold marker:text-[#B45309]">
+        <li class="pl-1">
+          <strong class="text-[#1F1A17]">Notice what you protect.</strong> Think of a choice that cost you something. Were you protecting your freedom, your results, your people, or your order? That points to one of the four groups below.
+        </li>
+        <li class="pl-1">
+          <strong class="text-[#1F1A17]">Take the quiz.</strong> The <a href="/archetype-quiz/" class="font-semibold text-[#B45309] underline underline-offset-2 hover:text-[#92400E]">10-question archetype quiz</a> gives you a main archetype and a secondary one.
+        </li>
+        <li class="pl-1">
+          <strong class="text-[#1F1A17]">Read both profiles.</strong> Mark the lines that describe an ordinary week, not the person you would like to be.
+        </li>
+        <li class="pl-1">
+          <strong class="text-[#1F1A17]">Ask one person who knows you well.</strong> Other people often see your shadow side before you do.
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="four-groups">
+      <h2 id="four-groups" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17] mb-5">The 12 Archetypes in Four Groups</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {groups.map((group) => (
+          <div class="surface-card p-6 sm:p-7">
+            <span class="eyebrow-label block mb-1">{group.focus}</span>
+            <h3 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2">{group.name}</h3>
+            <p class="text-sm text-[#524A42] leading-relaxed mb-5">{group.description}</p>
+            <div class="space-y-3">
+              {group.items.map((a) => (
+                <a
+                  href={`/12-archetypes/${a.slug}/`}
+                  class="block rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] p-3.5 transition-colors"
+                >
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-bold text-[#1F1A17] text-sm">{a.title}</span>
+                    <span class="text-xs font-bold text-[#B45309] shrink-0">Explore →</span>
+                  </div>
+                  <p class="text-sm text-[#524A42] mt-1">{a.coreDesire}</p>
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    </section>
 
-    <div class="rounded-2xl bg-[#20174d] text-white p-8 text-center">
-      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">Ready to Meet Your Dominant Archetype?</h2>
-      <p class="text-white/80 mt-2 max-w-xl mx-auto text-sm sm:text-base">
-        Take our free 10-question assessment to discover both your primary and secondary archetype patterns instantly.
+    <section class="surface-card p-6 sm:p-9">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">Archetypes People Mix Up</h2>
+      <p class="mt-3 text-[#524A42] leading-relaxed">
+        Two types can do the same thing for different reasons. If you are stuck between two profiles, look at the reason.
       </p>
-      <a href="/archetype-quiz/" class="inline-block mt-6 btn-cta-gradient px-8 py-3.5 text-sm sm:text-base">
+      <div class="mt-5 overflow-x-auto" tabindex="0" role="region" aria-label="Archetypes that look alike and how to tell them apart">
+        <table class="w-full min-w-[34rem] text-left border-collapse text-sm text-[#524A42]">
+          <thead>
+            <tr class="border-b-2 border-[#1F1A17]/12 text-[#1F1A17]">
+              <th scope="col" class="py-2.5 pr-4 font-bold">Pair</th>
+              <th scope="col" class="py-2.5 px-4 font-bold">What they share</th>
+              <th scope="col" class="py-2.5 pl-4 font-bold">How to tell them apart</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#1F1A17]/8">
+            {lookAlikes.map((row) => (
+              <tr class="align-top">
+                <th scope="row" class="py-3 pr-4 font-semibold text-[#1F1A17]">{row.pair}</th>
+                <td class="py-3 px-4 leading-relaxed">{row.shared}</td>
+                <td class="py-3 pl-4 leading-relaxed">{row.tell}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="surface-card p-6 sm:p-9">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">The Shadow: Your Strength, Pushed Too Far</h2>
+      <p class="mt-4 text-[#524A42] leading-relaxed">
+        In Jung’s work, the shadow is the part of yourself you would rather not admit to. In this model, every archetype has one you can predict, because it is the same strength without a limit. A Caregiver’s generosity turns into exhaustion. A Sage’s care with facts turns into never deciding. It shows up most when you are tired, rushed, or criticized.
+      </p>
+      <p class="mt-3 text-[#524A42] leading-relaxed">
+        Work with it in small steps. Name what you did without blaming yourself. Ask what you were trying to protect. Then choose one action that leans the other way. If you say yes too fast, wait a day before you agree to the next favor.
+      </p>
+      <p class="mt-3 text-[#524A42] leading-relaxed">
+        This is a way to reflect, not a treatment. If a pattern is causing you real distress, a licensed therapist can help in ways an archetype cannot.
+      </p>
+    </section>
+
+    <div class="rounded-2xl bg-[#1F1A17] text-white p-8 text-center">
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">Which Archetype Are You?</h2>
+      <p class="text-white/85 mt-2 max-w-xl mx-auto text-sm sm:text-base">
+        Answer 10 questions and see your main and secondary archetypes right away. No sign-up needed.
+      </p>
+      <a href="/archetype-quiz/" class="mt-6 btn-cta-gradient px-8 py-3.5 text-sm sm:text-base">
         Take the Free Archetype Quiz →
       </a>
     </div>
+
+    <SeoFaqSection title="Archetype Guide FAQs" eyebrow="Common Questions" faqs={faqs} compact={true} />
   </article>
 </BaseLayout>

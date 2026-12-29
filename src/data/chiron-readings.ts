@@ -153,4 +153,12 @@ export const chironFaqs = [
     question: 'Does everyone have a Chiron placement?',
     answer: 'Yes. Some chart wheels hide minor bodies by default. Look for Chiron, its key-shaped symbol ⚷, or its catalog number, 2060, in the chart settings.',
   },
+  {
+    question: 'Which house system should I choose: Placidus, Whole Sign, or Equal House?',
+    answer: 'Placidus (time-based quadrant division) is the modern Western default and works across latitudes up to ±66.5°. Whole Sign aligns each full 30° zodiac sign with one house starting at your Rising sign, making transit and beginner reading straightforward—and serves as our automatic fallback near the polar circles. Equal House places every house cusp exactly 30° from your exact Ascendant degree. Classical and space-based systems such as Koch, Campanus, Regiomontanus, and Porphyry divide the sky differently around the same four cardinal angles (ASC, DSC, MC, IC).',
+  },
+  {
+    question: 'What is the difference between Tropical and Sidereal (Lahiri) zodiac modes?',
+    answer: 'Western astrology uses the Tropical zodiac anchored to the March equinox (0° Aries) and Earth’s seasons. Vedic astrology uses the Sidereal zodiac (commonly Lahiri Chitrapaksha ayanamsa, currently ~24° behind Tropical) aligned with fixed star constellations. Switching frameworks shifts zodiac sign labels without changing the actual sky or geometric aspects.',
+  },
 ];

@@ -2,9 +2,20 @@
 import archetypes from '../data/archetypes.json';
 import zodiacSigns from '../data/zodiac-signs.json';
 
-// One set of links for the desktop dropdowns and mobile disclosures.
-const calendar = { label: '2027 Astro Calendar', href: '/astrology-calendar-2027/' };
-const sections = [
+interface NavLink {
+  label: string;
+  href: string;
+  showArrow?: boolean;
+}
+
+interface NavSection {
+  label: string;
+  badge?: string;
+  links: NavLink[];
+}
+
+// Every 2027 page is linked once, inside "Year 2027", so no destination appears in two menus.
+const sectionsBeforeBlog: NavSection[] = [
   {
     label: 'Archetypes',
     links: [
@@ -17,16 +28,25 @@ const sections = [
     links: [
       { label: 'Daily Horoscope', href: '/horoscope/' },
       { label: 'Weekly & Monthly', href: '/horoscope/#weekly-monthly' },
-      { label: '2027 Horoscope (All 12 Signs)', href: '/horoscope/2027/' },
-      calendar,
+    ],
+  },
+  {
+    label: 'Year 2027',
+    badge: 'New',
+    links: [
+      { label: 'Horoscope 2027 (All 12 Signs)', href: '/horoscope/2027/', showArrow: true },
+      { label: '2027 Astro & Transit Calendar', href: '/astrology-calendar-2027/', showArrow: true },
+      { label: '2027 Moon & Eclipse Calendar', href: '/astrology-guides/2027-full-moon-new-moon-eclipse-calendar/', showArrow: true },
+      { label: 'Chinese Zodiac 2027 (Fire Goat)', href: '/astrology-guides/chinese-zodiac-2027-year-of-fire-goat/', showArrow: true },
+      { label: '2027 Retrogrades & Transits', href: '/astrology-guides/retrograde-meaning-in-astrology/', showArrow: true },
+      { label: '2027 Birth Chart & Chiron Tool', href: '/chiron-calculator/', showArrow: true },
+      { label: 'All 2027 Articles & Updates', href: '/blog/#year-2027', showArrow: true },
     ],
   },
   {
     label: 'Astrology',
     links: [
       { label: 'Zodiac Signs', href: '/zodiac-sign/' },
-      { label: 'Birth Chart & Chiron Calculator', href: '/chiron-calculator/' },
-      calendar,
       { label: 'Planets', href: '/planets/' },
       { label: 'Elements', href: '/elements/' },
       { label: 'Modalities', href: '/modalities/' },
@@ -57,97 +77,142 @@ const sections = [
       { label: 'Compatibility Guides', href: '/compatibility/' },
     ],
   },
-  {
-    label: 'Learn',
-    links: [
-      { label: 'Astrology Basics (For Beginners)', href: '/astrology-basics/' },
-      { label: 'Astrology Guides', href: '/astrology-guides/' },
-      { label: 'Birth Chart Guides', href: '/birth-chart/' },
-      { label: 'Angel Numbers', href: '/angel-number/' },
-      { label: 'Archetype Guide', href: '/archetype-guide/' },
-      { label: 'About Us', href: '/about/' },
-      { label: 'Contact Us', href: '/contact/' },
-      { label: 'Full Sitemap', href: '/sitemap/' },
-    ],
-  },
 ];
+
+const learnSection: NavSection = {
+  label: 'Learn',
+  links: [
+    { label: 'Astrology Basics (For Beginners)', href: '/astrology-basics/' },
+    { label: 'Astrology Guides', href: '/astrology-guides/' },
+    { label: 'Birth Chart Guides', href: '/birth-chart/' },
+    { label: 'Angel Numbers', href: '/angel-number/' },
+    { label: 'Archetype Guide', href: '/archetype-guide/' },
+    { label: 'About Us', href: '/about/' },
+    { label: 'Contact Us', href: '/contact/' },
+    { label: 'Full Sitemap', href: '/sitemap/' },
+  ],
+};
+
+const allSections = [...sectionsBeforeBlog, learnSection];
 const currentPath = Astro.url.pathname;
-// The calendar has two intentional entry points, but only one active parent.
-const currentSection = sections.find(({ links }) => links.some(({ href }) => currentPath.startsWith(href)));
+const isBlogActive = currentPath === '/blog/' || currentPath.startsWith('/blog/');
+const currentSection = isBlogActive
+  ? undefined
+  : currentPath.startsWith('/horoscope/2027/') || currentPath === '/astrology-calendar-2027/'
+    ? allSections.find((s) => s.label === 'Year 2027')
+    : allSections.find(({ links }) =>
+        links.some(({ href }) => {
+          const clean = href.split('#')[0];
+          return clean !== '/blog/' && currentPath.startsWith(clean);
+        })
+      );
 ---
 
-<header class="sticky top-0 z-40 w-full bg-white border-b border-[#20174d]/10 shadow-[0_2px_14px_rgba(8,26,68,0.05)]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-[72px] gap-3">
-      <!-- Brand Logo Wordmark -->
-      <a href="/" class="flex items-center gap-2.5 shrink-0 group" aria-label="AstriZodiac Home">
-        <svg viewBox="0 0 36 36" class="w-9 h-9 shrink-0" fill="none" aria-hidden="true">
+<header class="sticky top-0 z-40 w-full bg-[#FFFDF7] border-b border-[#1F1A17]/10 shadow-[0_2px_14px_rgba(120,80,10,0.06)]">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 xl:px-7">
+    <div class="flex items-center justify-between h-[72px] gap-2 xl:gap-3">
+      {/* Brand Logo Wordmark */}
+      <a href="/" class="flex items-center gap-2 shrink-0 group" aria-label="AstriZodiac Home">
+        <svg viewBox="0 0 36 36" class="w-8 h-8 xl:w-9 xl:h-9 shrink-0" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="nav-brand-grad" x1="4" y1="32" x2="32" y2="4" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#5c31f6" />
-              <stop offset="50%" stop-color="#6169f6" />
-              <stop offset="100%" stop-color="#bf8cfe" />
+              <stop offset="0%" stop-color="#D97706" />
+              <stop offset="50%" stop-color="#F5C542" />
+              <stop offset="100%" stop-color="#FEF3C7" />
             </linearGradient>
           </defs>
-          <rect width="36" height="36" rx="10" fill="#20174d" />
+          <rect width="36" height="36" rx="10" fill="#1F1A17" />
           <circle cx="18" cy="18" r="11" stroke="url(#nav-brand-grad)" stroke-width="1.6" stroke-dasharray="3 3" />
           <path d="M18 6.5L20.4 15.6L29.5 18L20.4 20.4L18 29.5L15.6 20.4L6.5 18L15.6 15.6L18 6.5Z" fill="url(#nav-brand-grad)" />
-          <circle cx="18" cy="18" r="2.2" fill="#ffffff" />
+          <circle cx="18" cy="18" r="2.2" fill="#FFFDF7" />
         </svg>
-        <span class="font-editorial text-[1.18rem] sm:text-[1.28rem] font-bold tracking-tight text-[#20174d] group-hover:text-[#5c31f6] transition-colors">
+        <span class="font-editorial text-[1.08rem] xl:text-[1.24rem] font-bold tracking-tight text-[#1F1A17] group-hover:text-[#B45309] transition-colors">
           AstriZodiac
         </span>
       </a>
 
-      <!-- A single disclosure controls the same navigation on small screens. -->
-      <details class="peer group order-last xl:hidden">
+      {/* Mobile Menu Toggle (< 1024px) */}
+      <details class="nav-drawer peer group order-last lg:hidden">
         <summary
           aria-label="Toggle navigation menu"
           aria-controls="primary-navigation"
-          class="cursor-pointer flex items-center justify-center w-11 h-11 rounded-xl border border-[#20174d]/14 bg-[#f9f8ff] text-[#20174d] hover:bg-[#ebecff]/70 select-none"
+          class="cursor-pointer flex items-center justify-center w-11 h-11 rounded-xl border border-[#1F1A17]/14 bg-[#FFFBEB] text-[#1F1A17] hover:bg-[#FEF3C7] select-none"
         >
           <svg class="w-5 h-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-          <svg class="w-5 h-5 hidden group-open:block text-[#5c31f6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <svg class="w-5 h-5 hidden group-open:block text-[#B45309]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6l-12 12" />
           </svg>
         </summary>
       </details>
 
+      {/* Single-Row Desktop Nav (lg: 1024px, xl: 1280px, 1440px) & Full Mobile Drawer (< 1024px) */}
       <nav
         id="primary-navigation"
         aria-label="Primary Navigation"
-        class="hidden peer-open:block xl:block max-xl:fixed max-xl:inset-x-0 max-xl:top-[72px] max-xl:bottom-0 max-xl:overflow-y-auto max-xl:overscroll-contain max-xl:bg-white max-xl:px-4 max-xl:pt-4 max-xl:pb-24"
+        class="hidden peer-open:block lg:block max-lg:fixed max-lg:inset-x-0 max-lg:top-[72px] max-lg:bottom-0 max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:bg-[#FFFDF7] max-lg:px-4 max-lg:pt-4 max-lg:pb-24"
       >
-        <div class="max-xl:max-w-lg max-xl:mx-auto max-xl:divide-y max-xl:divide-[#20174d]/10 xl:flex xl:items-center xl:gap-1.5">
-          {sections.map((section) => (
-            <details name="primary-section" class="nav-section group relative max-xl:py-1">
+        <div class="max-lg:max-w-lg max-lg:mx-auto max-lg:divide-y max-lg:divide-[#1F1A17]/10 lg:flex lg:items-center lg:gap-0.5 xl:gap-1">
+          {sectionsBeforeBlog.map((section) => (
+            <details name="primary-section" class="nav-section group relative max-lg:py-1">
               <summary class:list={[
-                'flex items-center justify-between gap-1 px-3 py-2 rounded-lg cursor-pointer select-none font-semibold max-xl:min-h-12 xl:text-[0.9rem] transition-colors hover:bg-[#ebecff]/40 hover:text-[#5c31f6]',
-                section === currentSection ? 'text-[#5c31f6] bg-[#ebecff]/60' : 'text-[#20174d]',
+                'relative flex items-center justify-between gap-0.5 xl:gap-1 px-2.5 lg:px-1.5 xl:px-2.5 py-2 rounded-lg cursor-pointer select-none font-semibold whitespace-nowrap max-lg:min-h-12 lg:text-[0.8rem] xl:text-[0.875rem] transition-colors hover:bg-[#FEF3C7]/75 hover:text-[#B45309]',
+                section === currentSection ? 'text-[#92400E] bg-[#FEF3C7]' : 'text-[#1F1A17]',
               ]}>
-                {section.label}
-                <svg class="w-4 h-4 opacity-70 group-open:rotate-180 transition-transform" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <span class="inline-flex items-center gap-1.5">
+                  <span>{section.label}</span>
+                  {section.badge && (
+                    <span class="badge-new-gold px-1.5 py-0.5 rounded-full text-[0.58rem] leading-none uppercase lg:absolute lg:-top-1.5 lg:right-0.5 shadow-2xs">
+                      {section.badge}
+                    </span>
+                  )}
+                </span>
+                <svg class="w-3.5 h-3.5 opacity-70 group-open:rotate-180 transition-transform shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </summary>
               <div class:list={[
-                'pb-2 xl:absolute xl:top-full xl:pt-3',
-                section.label === 'Archetypes' ? 'xl:w-[680px]' : section.label === 'Horoscope' ? 'xl:w-[370px]' : 'xl:w-[300px]',
-                section.label === 'Learn' || section.label === 'Compatibility' ? 'xl:right-0' : 'xl:left-0',
+                'pb-2 lg:absolute lg:top-full lg:pt-3',
+                section.label === 'Archetypes'
+                  ? 'lg:w-[660px]'
+                  : section.label === 'Horoscope'
+                    ? 'lg:w-[370px]'
+                    : section.label === 'Year 2027'
+                      ? 'lg:w-[320px]'
+                      : 'lg:w-[296px]',
+                section.label === 'Compatibility' || section.label === 'Tarot' ? 'lg:right-0' : 'lg:left-0',
               ]}>
                 <div class:list={[
-                  'bg-white xl:max-h-[calc(100dvh-96px)] xl:overflow-y-auto xl:rounded-2xl xl:border xl:border-[#20174d]/10 xl:shadow-[0_18px_48px_rgba(8,26,68,0.16)]',
-                  section.label === 'Archetypes' ? 'grid gap-4 xl:grid-cols-2 xl:p-5' : 'xl:p-2.5',
+                  'bg-white lg:max-h-[calc(100dvh-96px)] lg:overflow-y-auto lg:rounded-2xl lg:border lg:border-[#1F1A17]/12 lg:shadow-[0_18px_48px_rgba(120,80,10,0.16)]',
+                  section.label === 'Archetypes' ? 'grid gap-4 lg:grid-cols-2 lg:p-5' : 'lg:p-2.5',
                 ]}>
-                  {section.links.map(({ label, href }) => (
+                  {section.label === 'Year 2027' && (
+                    <div class="hidden lg:flex items-center justify-between px-3 py-2 mb-1 border-b border-[#1F1A17]/8">
+                      <span class="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[#B45309]">
+                        2027 Forecast Hub
+                      </span>
+                      <span class="badge-new-gold px-2 py-0.5 rounded-full text-[0.6rem] uppercase">
+                        Updated
+                      </span>
+                    </div>
+                  )}
+                  {section.links.map(({ label, href, showArrow }) => (
                     <div>
-                      <a href={href} aria-current={href === currentPath ? 'page' : undefined} class:list={[
-                        'flex items-center min-h-11 xl:min-h-10 px-3 py-2 rounded-lg text-sm hover:bg-[#ebecff]/60 hover:text-[#5c31f6] aria-[current=page]:text-[#5c31f6]',
-                        section.label === 'Archetypes' ? 'font-bold text-[#5c31f6] bg-[#f5f3ff]' : 'font-medium text-[#20174d]',
-                      ]}>
-                        {label}
+                      <a
+                        href={href}
+                        aria-current={href === currentPath ? 'page' : undefined}
+                        class:list={[
+                          'flex items-center justify-between gap-2 min-h-11 lg:min-h-10 px-3 py-2 rounded-lg text-sm hover:bg-[#FEF3C7] hover:text-[#92400E] aria-[current=page]:text-[#B45309] transition-colors',
+                          section.label === 'Archetypes'
+                            ? 'font-bold text-[#92400E] bg-[#FFFBEB]'
+                            : 'font-medium text-[#1F1A17]',
+                        ]}
+                      >
+                        <span>{label}</span>
+                        {showArrow && (
+                          <span class="text-xs font-bold text-[#B45309] shrink-0" aria-hidden="true">→</span>
+                        )}
                       </a>
                       {section.label === 'Archetypes' && (
                         <div class="grid grid-cols-3 mt-2">
@@ -155,7 +220,7 @@ const currentSection = sections.find(({ links }) => links.some(({ href }) => cur
                             <a
                               href={`${href}${arch.slug}/`}
                               aria-label={href === '/daily-archetypes/' ? `Daily ${arch.name}` : arch.name}
-                              class="rounded-lg px-1 py-2.5 text-center text-[0.82rem] font-medium hover:text-[#5c31f6] hover:bg-[#ebecff]/50"
+                              class="tap rounded-lg px-1 py-2.5 text-center text-[0.82rem] font-medium text-[#524A42] hover:text-[#92400E] hover:bg-[#FEF3C7]/75"
                             >
                               {arch.name}
                             </a>
@@ -165,14 +230,14 @@ const currentSection = sections.find(({ links }) => links.some(({ href }) => cur
                     </div>
                   ))}
                   {section.label === 'Horoscope' && (
-                    <div class="mt-2 pt-2 border-t border-[#20174d]/10 grid grid-cols-2 sm:grid-cols-3">
+                    <div class="mt-2 pt-2 border-t border-[#1F1A17]/10 grid grid-cols-2 sm:grid-cols-3">
                       {zodiacSigns.map((sign) => (
                         <a
                           href={`/horoscope/${sign.slug}/`}
                           aria-label={`${sign.name} Daily Horoscope`}
-                          class="flex items-center gap-1.5 rounded-lg px-2 py-2.5 text-[0.82rem] font-medium hover:text-[#5c31f6] hover:bg-[#ebecff]/50"
+                          class="tap flex items-center gap-1.5 rounded-lg px-2 py-2.5 text-[0.82rem] font-medium text-[#1F1A17] hover:text-[#92400E] hover:bg-[#FEF3C7]/75"
                         >
-                          <span class="text-[#5c31f6] text-xs" aria-hidden="true">{sign.symbol}</span>
+                          <span class="text-[#B45309] text-xs" aria-hidden="true">{sign.symbol}</span>
                           {sign.name}
                         </a>
                       ))}
@@ -182,13 +247,53 @@ const currentSection = sections.find(({ links }) => links.some(({ href }) => cur
               </div>
             </details>
           ))}
+
+          {/* Direct Top-Level Blog Link */}
+          <div class="max-lg:py-1">
+            <a
+              href="/blog/"
+              aria-current={isBlogActive ? 'page' : undefined}
+              class:list={[
+                'flex items-center px-2.5 lg:px-1.5 xl:px-2.5 py-2 rounded-lg font-semibold whitespace-nowrap max-lg:min-h-12 lg:text-[0.8rem] xl:text-[0.875rem] transition-colors hover:bg-[#FEF3C7]/75 hover:text-[#B45309]',
+                isBlogActive ? 'text-[#92400E] bg-[#FEF3C7]' : 'text-[#1F1A17]',
+              ]}
+            >
+              Blog
+            </a>
+          </div>
+
+          {/* Learn Dropdown */}
+          <details name="primary-section" class="nav-section group relative max-lg:py-1">
+            <summary class:list={[
+              'flex items-center justify-between gap-0.5 xl:gap-1 px-2.5 lg:px-1.5 xl:px-2.5 py-2 rounded-lg cursor-pointer select-none font-semibold whitespace-nowrap max-lg:min-h-12 lg:text-[0.8rem] xl:text-[0.875rem] transition-colors hover:bg-[#FEF3C7]/75 hover:text-[#B45309]',
+              learnSection === currentSection ? 'text-[#92400E] bg-[#FEF3C7]' : 'text-[#1F1A17]',
+            ]}>
+              {learnSection.label}
+              <svg class="w-3.5 h-3.5 opacity-70 group-open:rotate-180 transition-transform shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <div class="pb-2 lg:absolute lg:top-full lg:pt-3 lg:w-[296px] lg:right-0">
+              <div class="bg-white lg:max-h-[calc(100dvh-96px)] lg:overflow-y-auto lg:rounded-2xl lg:border lg:border-[#1F1A17]/12 lg:shadow-[0_18px_48px_rgba(120,80,10,0.16)] lg:p-2.5">
+                {learnSection.links.map(({ label, href }) => (
+                  <a
+                    href={href}
+                    aria-current={href === currentPath ? 'page' : undefined}
+                    class="flex items-center min-h-11 lg:min-h-10 px-3 py-2 rounded-lg text-sm font-medium text-[#1F1A17] hover:bg-[#FEF3C7] hover:text-[#92400E] aria-[current=page]:text-[#B45309] transition-colors"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </details>
         </div>
       </nav>
 
+      {/* Warm Sunlit Gold Primary CTA (Dark Ink #1C1917 for WCAG AAA) */}
       <a
         href="/archetype-quiz/"
-        aria-label="Take the Free Archetype Quiz"
-        class="inline-flex items-center justify-center px-3 sm:px-5 py-2.5 text-sm btn-cta-gradient whitespace-nowrap max-xl:ml-auto"
+        class="inline-flex items-center justify-center px-3 lg:px-3.5 xl:px-4.5 py-2 xl:py-2.5 text-xs xl:text-sm btn-cta-gradient whitespace-nowrap shrink-0 max-lg:ml-auto"
       >
         <span class="hidden sm:inline">Discover Your Pattern</span>
         <span class="sm:hidden">Quiz</span>
@@ -197,9 +302,18 @@ const currentSection = sections.find(({ links }) => links.some(({ href }) => cur
   </div>
 </header>
 
+<style is:global>
+  /* The page behind the open mobile menu must not scroll. */
+  @media (width < 64rem) {
+    html:has(.nav-drawer[open]) {
+      overflow: hidden;
+    }
+  }
+</style>
+
 <style>
-  /* Click/keyboard disclosures work everywhere. Also allow pointer hover on wide screens. */
-  @media (width >= 80rem) and (hover: hover) {
+  /* Click/keyboard disclosures work everywhere. Also allow pointer hover on desktop (1024px+). */
+  @media (width >= 64rem) and (hover: hover) {
     .nav-section:hover::details-content {
       content-visibility: visible;
     }
@@ -208,3 +322,14 @@ const currentSection = sections.find(({ links }) => links.some(({ href }) => cur
     }
   }
 </style>
+
+<script is:inline>
+  /* Escape closes the open menu (innermost first) and returns focus to its button. */
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    var menu = document.querySelector('.nav-section[open]') || document.querySelector('.nav-drawer[open]');
+    if (!menu) return;
+    menu.removeAttribute('open');
+    menu.querySelector('summary').focus();
+  });
+</script>

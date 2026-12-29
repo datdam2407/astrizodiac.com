@@ -4,17 +4,17 @@ import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
 import NewsletterModal from '../components/NewsletterModal.astro';
 import { getPublishedSiloEntries } from '../utils/silos';
+import { latestDay, resolvePageDates } from '../config/pageDates.mjs';
 
 const [astroGuides, birthChartGuides] = await Promise.all([
   getPublishedSiloEntries('astrology-guides'),
   getPublishedSiloEntries('birth-chart'),
 ]);
 
-const allDates = [...astroGuides, ...birthChartGuides].map((e) =>
-  (e.data.updatedDate ?? e.data.pubDate).toISOString().slice(0, 10)
+const latestDate = latestDay(
+  resolvePageDates('/astrology-basics/').modified,
+  ...[...astroGuides, ...birthChartGuides].map((e) => (e.data.updatedDate ?? e.data.pubDate).toISOString())
 );
-const latestDate = allDates.sort().at(-1) ?? '2026-12-28';
-const publishedDate = '2026-12-28';
 
 const learningModules = [
   {
@@ -139,7 +139,6 @@ const faqs: FaqItem[] = [
   canonicalPath="/astrology-basics/"
   ogType="article"
   schemaType="Article"
-  publishedDate={publishedDate}
   modifiedDate={latestDate}
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -147,30 +146,30 @@ const faqs: FaqItem[] = [
   ]}
   faqs={faqs}
 >
-  <header class="bg-hero-lavender border-b border-[#20174d]/8">
+  <header class="bg-hero-lavender border-b border-[#1F1A17]/8">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
       <span class="eyebrow-label block mb-2">Start Here · Beginner Learning Path</span>
-      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         Astrology Basics for Beginners
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#524A42] mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         New to astrology? Follow this seven-step path to understand horoscopes, Sun–Moon–Rising signs, retrogrades, Chiron, and birth charts in plain English—with hands-on tools at every step.
       </p>
-      <ArticleDateBadge publishedDate={publishedDate} modifiedDate={latestDate} align="center" />
+      <ArticleDateBadge modifiedDate={latestDate} align="center" />
 
-      <!-- Quick Jump Table of Contents -->
+      {/* Quick Jump Table of Contents */}
       <nav aria-label="Astrology basics sections" class="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-semibold">
         {learningModules.map((m) => (
           <a
             href={`#${m.id}`}
-            class="px-3.5 py-1.5 rounded-full bg-white border border-[#20174d]/12 text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors"
+            class="tap px-3.5 py-1.5 rounded-full bg-white border border-[#1F1A17]/12 text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309] transition-colors"
           >
             {m.title.replace(/^What (Is|Does) /, '').replace(/\?.*$/, '')}
           </a>
         ))}
         <a
           href="#glossary"
-          class="px-3.5 py-1.5 rounded-full bg-[#5c31f6] text-white hover:bg-[#4b23db] transition-colors"
+          class="tap px-3.5 py-1.5 rounded-full bg-[#F5C542] text-[#1C1917] font-bold hover:bg-[#EAB308] transition-colors"
         >
           A–Z Glossary ↓
         </a>
@@ -179,14 +178,14 @@ const faqs: FaqItem[] = [
   </header>
 
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
-    <!-- 7-Step Beginner Learning Path -->
+    {/* 7-Step Beginner Learning Path */}
     <section aria-labelledby="learning-path-heading" class="space-y-6">
       <div class="max-w-3xl">
         <span class="eyebrow-label block mb-1.5">Seven Core Building Blocks</span>
-        <h2 id="learning-path-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 id="learning-path-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Your Step-by-Step Astrology Roadmap
         </h2>
-        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+        <p class="text-sm sm:text-base text-[#524A42] mt-2 leading-relaxed">
           Read in order for a complete foundation, or jump straight to the concept you want to demystify today.
         </p>
       </div>
@@ -196,13 +195,13 @@ const faqs: FaqItem[] = [
           <article id={mod.id} class="scroll-mt-24 surface-card p-6 sm:p-8">
             <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
               <div class="space-y-3 max-w-2xl">
-                <span class="inline-block px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] text-xs font-bold uppercase tracking-wider">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#FEF3C7] text-[#B45309] text-xs font-bold uppercase tracking-wider">
                   {mod.step}
                 </span>
-                <h3 class="font-editorial text-2xl font-bold text-[#20174d]">{mod.title}</h3>
-                <p class="text-sm sm:text-base text-[#51596b] leading-relaxed">{mod.summary}</p>
-                <div class="rounded-xl bg-[#f9f8ff] border-l-4 border-[#5c31f6] p-4 text-sm text-[#20174d] leading-relaxed">
-                  <strong class="text-[#5c31f6]">Real-world example:</strong> {mod.example}
+                <h3 class="font-editorial text-2xl font-bold text-[#1F1A17]">{mod.title}</h3>
+                <p class="text-sm sm:text-base text-[#524A42] leading-relaxed">{mod.summary}</p>
+                <div class="rounded-xl bg-[#FFFBEB] border-l-4 border-[#B45309] p-4 text-sm text-[#1F1A17] leading-relaxed">
+                  <strong class="text-[#B45309]">Real-world example:</strong> {mod.example}
                 </div>
               </div>
 
@@ -211,7 +210,7 @@ const faqs: FaqItem[] = [
                   href={mod.readHref}
                   data-track-related="astrology_basics_read"
                   data-track-label={mod.readLabel}
-                  class="px-4 py-2.5 rounded-full bg-[#f7f6ff] border border-[#20174d]/12 text-xs sm:text-sm font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] text-center transition-colors"
+                  class="tap px-4 py-2.5 rounded-full bg-[#FFFBEB] border border-[#1F1A17]/12 text-xs sm:text-sm font-bold text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309] text-center transition-colors"
                 >
                   {mod.readLabel} →
                 </a>
@@ -230,42 +229,42 @@ const faqs: FaqItem[] = [
       </div>
     </section>
 
-    <!-- Core Foundations Reference Strip -->
-    <section class="surface-card p-6 sm:p-8 bg-hero-lavender border-[#5c31f6]/15" aria-labelledby="foundations-strip-heading">
+    {/* Core Foundations Reference Strip */}
+    <section class="surface-card p-6 sm:p-8 bg-hero-lavender border-[#B45309]/15" aria-labelledby="foundations-strip-heading">
       <div class="max-w-3xl mb-5">
         <span class="eyebrow-label block mb-1">Core Reference Libraries</span>
-        <h2 id="foundations-strip-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 id="foundations-strip-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Explore the Four Pillars of Chart Reading
         </h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="/planets/" class="rounded-xl bg-white p-5 border border-[#20174d]/8 hover:border-[#5c31f6] transition-colors">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Planets →</h3>
-          <p class="text-xs text-[#51596b] mt-1">Sun through Pluto—the “what” driving each placement.</p>
+        <a href="/planets/" class="rounded-xl bg-white p-5 border border-[#1F1A17]/8 hover:border-[#B45309] transition-colors">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">Planets →</h3>
+          <p class="text-xs text-[#524A42] mt-1">Sun through Pluto—the “what” driving each placement.</p>
         </a>
-        <a href="/elements/" class="rounded-xl bg-white p-5 border border-[#20174d]/8 hover:border-[#5c31f6] transition-colors">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Elements →</h3>
-          <p class="text-xs text-[#51596b] mt-1">Fire, Earth, Air, and Water temperaments explained.</p>
+        <a href="/elements/" class="rounded-xl bg-white p-5 border border-[#1F1A17]/8 hover:border-[#B45309] transition-colors">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">Elements →</h3>
+          <p class="text-xs text-[#524A42] mt-1">Fire, Earth, Air, and Water temperaments explained.</p>
         </a>
-        <a href="/modalities/" class="rounded-xl bg-white p-5 border border-[#20174d]/8 hover:border-[#5c31f6] transition-colors">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d]">Modalities →</h3>
-          <p class="text-xs text-[#51596b] mt-1">Cardinal, Fixed, and Mutable styles of action.</p>
+        <a href="/modalities/" class="rounded-xl bg-white p-5 border border-[#1F1A17]/8 hover:border-[#B45309] transition-colors">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">Modalities →</h3>
+          <p class="text-xs text-[#524A42] mt-1">Cardinal, Fixed, and Mutable styles of action.</p>
         </a>
-        <a href="/houses/" class="rounded-xl bg-white p-5 border border-[#20174d]/8 hover:border-[#5c31f6] transition-colors">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d]">12 Houses →</h3>
-          <p class="text-xs text-[#51596b] mt-1">Where planets play out across love, work, and home.</p>
+        <a href="/houses/" class="rounded-xl bg-white p-5 border border-[#1F1A17]/8 hover:border-[#B45309] transition-colors">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">12 Houses →</h3>
+          <p class="text-xs text-[#524A42] mt-1">Where planets play out across love, work, and home.</p>
         </a>
       </div>
     </section>
 
-    <!-- Interactive Pure-HTML Glossary (#glossary — 0 KB JS) -->
+    {/* Interactive Pure-HTML Glossary (#glossary — 0 KB JS) */}
     <section id="glossary" class="scroll-mt-24 space-y-5" aria-labelledby="glossary-heading">
       <div class="max-w-3xl">
         <span class="eyebrow-label block mb-1.5">Interactive Reference · Zero Jargon</span>
-        <h2 id="glossary-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 id="glossary-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Astrology Glossary A–Z
         </h2>
-        <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
+        <p class="text-sm sm:text-base text-[#524A42] mt-2 leading-relaxed">
           Tap any term below to expand its plain-English definition while reading your daily horoscope, 2027 calendar, or birth chart.
         </p>
       </div>
@@ -273,26 +272,26 @@ const faqs: FaqItem[] = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {glossaryTerms.map((item, idx) => (
           <details class="surface-card p-4 sm:p-5 group" open={idx < 4}>
-            <summary class="flex items-center justify-between gap-3 cursor-pointer font-editorial text-lg font-bold text-[#20174d] group-open:text-[#5c31f6]">
+            <summary class="-my-2 py-2 flex items-center justify-between gap-3 cursor-pointer font-editorial text-lg font-bold text-[#1F1A17] group-open:text-[#B45309]">
               <span>{item.term}</span>
-              <span class="text-xs font-sans font-bold text-[#5c31f6] shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+              <span class="text-xs font-sans font-bold text-[#B45309] shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
             </summary>
-            <p class="text-sm text-[#51596b] mt-2.5 leading-relaxed">{item.def}</p>
+            <p class="text-sm text-[#524A42] mt-2.5 leading-relaxed">{item.def}</p>
           </details>
         ))}
       </div>
     </section>
 
-    <!-- Featured Beginner Guides from Content Collections -->
+    {/* Featured Beginner Guides from Content Collections */}
     <section class="space-y-5" aria-labelledby="starter-articles-heading">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span class="eyebrow-label block mb-1">Recommended Reading</span>
-          <h2 id="starter-articles-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+          <h2 id="starter-articles-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
             Essential Beginner Guides
           </h2>
         </div>
-        <a href="/astrology-guides/" class="text-sm font-bold text-[#5c31f6] hover:underline">
+        <a href="/astrology-guides/" class="text-sm font-bold text-[#B45309] hover:underline">
           View all Astrology Guides →
         </a>
       </div>
@@ -305,13 +304,13 @@ const faqs: FaqItem[] = [
             class="surface-card surface-card-hover p-6 flex flex-col justify-between group"
           >
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#5c31f6]">{entry.data.readTime}</span>
-              <h3 class="font-editorial text-xl font-bold text-[#20174d] group-hover:text-[#5c31f6] mt-1.5 leading-snug">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#B45309]">{entry.data.readTime}</span>
+              <h3 class="font-editorial text-xl font-bold text-[#1F1A17] group-hover:text-[#B45309] mt-1.5 leading-snug">
                 {entry.data.title}
               </h3>
-              <p class="text-sm text-[#51596b] mt-2 leading-relaxed">{entry.data.description}</p>
+              <p class="text-sm text-[#524A42] mt-2 leading-relaxed">{entry.data.description}</p>
             </div>
-            <span class="text-xs font-bold text-[#5c31f6] mt-4">Read full guide →</span>
+            <span class="text-xs font-bold text-[#B45309] mt-4">Read full guide →</span>
           </a>
         ))}
       </div>
@@ -322,8 +321,6 @@ const faqs: FaqItem[] = [
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
     <NewsletterModal
-      heading="Learn Astrology One Weekly Note at a Time"
-      description="Receive plain-English weekly sky briefings, lunar highlights, and beginner birth-chart lessons—free."
       signupLocation="astrology_basics"
     />
   </div>

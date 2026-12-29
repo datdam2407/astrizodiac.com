@@ -25,13 +25,17 @@ function walk(dir) {
 }
 walk(DIST_DIR);
 
-// Parse sitemap-0.xml URLs
+// Parse sitemap-0.xml URLs and their <lastmod> days
 const sitemapPath = path.join(DIST_DIR, 'sitemap-0.xml');
 const sitemapUrls = new Set();
+const sitemapDays = new Map();
 if (fs.existsSync(sitemapPath)) {
   const xml = fs.readFileSync(sitemapPath, 'utf8');
-  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    sitemapUrls.add(m[1]);
+  for (const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = m[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (!loc) continue;
+    sitemapUrls.add(loc);
+    sitemapDays.set(loc, m[1].match(/<lastmod>(\d{4}-\d{2}-\d{2})/)?.[1]);
   }
 }
 
@@ -53,6 +57,8 @@ let ogImagePages = 0;
 let hreflangPages = 0;
 let zeroJsPages = 0;
 let homeOrgSchemaComplete = false;
+let datedPages = 0;
+let thinnestPage = { route: '', words: Infinity };
 
 function decodeHtmlEntities(s) {
   return s
@@ -104,7 +110,59 @@ function countMainWords(html) {
   return text ? text.split(' ').length : 0;
 }
 
-const staticAssetExt = /\.(png|jpg|jpeg|webp|svg|ico|xml|txt|json|css|js|webmanifest)$/i;
+const staticAssetExt = /\.(png|jpg|jpeg|webp|svg|ico|xml|txt|json|css|js|webmanifest|woff2)$/i;
+
+// Legal, contact and error pages are short on purpose. Everything else must carry real content.
+const SHORT_BY_DESIGN = new Set(['/privacy-policy/', '/terms-and-conditions/', '/disclaimer/', '/contact/', '/404']);
+const MIN_PAGE_WORDS = 500;
+
+// Tools and hubs whose visitors arrive with questions: the FAQ must be on the page and in its JSON-LD.
+const FAQ_ROUTES = new Set([
+  '/archetype-quiz/',
+  '/daily-tarot/',
+  '/chiron-calculator/',
+  '/astrology-calendar-2027/',
+  '/archetype-guide/',
+  '/astrology-guides/',
+  '/birth-chart/',
+  '/compatibility/',
+  '/relationships/',
+]);
+
+// astrizodiac.com went live on this day, so no page can claim an earlier publish date.
+const LAUNCH_DATE = '2026-12-16';
+const TODAY_UTC = new Date().toISOString().slice(0, 10);
+
+/**
+ * The publish and edit dates of a page appear in four places: meta tags, JSON-LD, the visible badge and the sitemap.
+ * All four must agree, or Google sees a page that contradicts itself.
+ */
+function checkDates(route, html) {
+  const published = html.match(/property="article:published_time" content="(\d{4}-\d{2}-\d{2})/)?.[1];
+  const modified = html.match(/property="article:modified_time" content="(\d{4}-\d{2}-\d{2})/)?.[1];
+  if (!published || !modified) return;
+  datedPages++;
+
+  if (published < LAUNCH_DATE) issues.push(`[DATE] Published ${published} is before launch (${LAUNCH_DATE}) on ${route}`);
+  if (modified < published) issues.push(`[DATE] Modified ${modified} is before published ${published} on ${route}`);
+  if (modified > TODAY_UTC) issues.push(`[DATE] Modified ${modified} is in the future on ${route}`);
+
+  for (const m of html.matchAll(/"datePublished":"(\d{4}-\d{2}-\d{2})/g)) {
+    if (m[1] !== published) issues.push(`[DATE] JSON-LD datePublished ${m[1]} differs from ${published} on ${route}`);
+  }
+  for (const m of html.matchAll(/"dateModified":"(\d{4}-\d{2}-\d{2})/g)) {
+    if (m[1] !== modified) issues.push(`[DATE] JSON-LD dateModified ${m[1]} differs from ${modified} on ${route}`);
+  }
+  const sitemapDay = sitemapDays.get(`${SITE_URL}${route}`);
+  if (sitemapDay !== modified) {
+    issues.push(`[DATE] Sitemap lastmod ${sitemapDay} differs from modified date ${modified} on ${route}`);
+  }
+  const badge = html.match(/(Published|Updated)\s*<time datetime="(\d{4}-\d{2}-\d{2})/);
+  if (!badge) issues.push(`[DATE] No visible Published/Updated date on ${route}`);
+  else if (badge[2] !== modified) {
+    issues.push(`[DATE] Visible "${badge[1]} ${badge[2]}" differs from modified date ${modified} on ${route}`);
+  }
+}
 
 for (const file of htmlFiles) {
   const route = normalizeRoute(file);
@@ -118,6 +176,28 @@ for (const file of htmlFiles) {
       warnings.push(`[DEPTH] Foundation page ${route} has only ${wc} words in <main> (minimum ${MIN_FOUNDATION_WORDS})`);
     }
   }
+
+  if (!is404 && !SHORT_BY_DESIGN.has(route)) {
+    const words = countMainWords(html);
+    if (words < thinnestPage.words) thinnestPage = { route, words };
+    if (words < MIN_PAGE_WORDS) {
+      warnings.push(`[DEPTH] ${route} has only ${words} words in <main> (minimum ${MIN_PAGE_WORDS})`);
+    }
+  }
+
+  // 0. Indexability, page source hygiene and dates
+  if (!is404 && /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) {
+    issues.push(`[NOINDEX] Public page ${route} is marked noindex`);
+  }
+  if (/<!--(?!\[if)/.test(html)) issues.push(`[SOURCE] HTML comment shipped in the page source of ${route}`);
+  if (/fonts\.(?:googleapis|gstatic)\.com/.test(html)) issues.push(`[FONT] Third-party font request on ${route}`);
+  const markup = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<template[\s\S]*?<\/template>/gi, '');
+  const ids = new Set();
+  for (const m of markup.matchAll(/\sid="([^"]+)"/g)) {
+    if (ids.has(m[1])) issues.push(`[ID] Duplicate id "${m[1]}" on ${route}`);
+    ids.add(m[1]);
+  }
+  if (!is404) checkDates(route, html);
 
   // 1. Title check (decoded display length <= 60 chars + consistent '| AstriZodiac' suffix + no daily dates)
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
@@ -211,15 +291,18 @@ for (const file of htmlFiles) {
     } else {
       descriptions.set(desc, route);
     }
-    if (desc.length < 95 || desc.length > 165) {
+    if (desc.length < 120 || desc.length > 160) {
       warnings.push(`[META] Description length ${desc.length} chars on ${route}`);
     }
   }
 
-  // 3. Single H1 check
+  // 3. Single H1, and no heading without text (result panels ship default text before the tool runs)
   const h1Matches = [...html.matchAll(/<h1\b[^>]*>/gi)];
   if (h1Matches.length !== 1) {
     issues.push(`[H1] Expected exactly 1 <h1> on ${route}, found ${h1Matches.length}`);
+  }
+  for (const m of html.matchAll(/<(h[1-6])\b[^>]*>(?:\s|&nbsp;|<(?!\/?h[1-6]\b)[^>]*>)*<\/\1>/gi)) {
+    issues.push(`[HEADING] Empty <${m[1].toLowerCase()}> on ${route}: ${m[0].slice(0, 80)}`);
   }
 
   // 4. Canonical check + XML Sitemap parity (omit canonical on 404/noindex)
@@ -328,6 +411,8 @@ for (const file of htmlFiles) {
     if (validAll) schemaValidPages++;
   }
 
+  if (FAQ_ROUTES.has(route) && !pageHasFaq) issues.push(`[FAQ] Missing FAQPage JSON-LD on ${route}`);
+
   if (FLAGSHIP_TAROT_TOOLS.has(route)) {
     const wc = countMainWords(html);
     const decodedTitle = titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : '';
@@ -359,10 +444,10 @@ for (const file of htmlFiles) {
     }
   }
 
-  // 9. Explicit scan of ALL <a href> tags (relative or absolute internal) for forbidden query params
+  // 9. No internal link may carry a query string: each one is an extra URL for Google to crawl
   for (const am of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
     const aHref = am[1];
-    if ((aHref.startsWith('/') || aHref.startsWith(SITE_URL)) && /[?&](?:s1|s2|dob|card|q|mode)=/i.test(aHref)) {
+    if ((aHref.startsWith('/') || aHref.startsWith('?') || aHref.startsWith(SITE_URL)) && aHref.split('#')[0].includes('?')) {
       paramCompatLinks++;
       if (paramCompatLinks <= 15) {
         issues.push(`[PARAM] Parameterized internal <a href> "${aHref}" on ${route}`);
@@ -447,11 +532,29 @@ for (const rf of requiredFiles) {
   }
 }
 
+// 11b. Drafts must stay out of the site and the sitemap
+const contentDir = path.resolve('src/content');
+let draftCount = 0;
+for (const collection of fs.existsSync(contentDir) ? fs.readdirSync(contentDir) : []) {
+  const dir = path.join(contentDir, collection);
+  if (!fs.statSync(dir).isDirectory()) continue;
+  for (const file of fs.readdirSync(dir).filter((name) => /\.mdx?$/.test(name))) {
+    const frontmatter = fs.readFileSync(path.join(dir, file), 'utf8').split(/^---\s*$/m)[1] ?? '';
+    if (!/^draft:\s*true\b/m.test(frontmatter)) continue;
+    draftCount++;
+    const route = `/${collection}/${file.replace(/\.mdx?$/, '')}/`;
+    if (inboundCounts.has(route) || sitemapUrls.has(SITE_URL + route)) issues.push(`[DRAFT] Draft ${route} was published`);
+  }
+}
+
 const robotsFile = path.join(DIST_DIR, 'robots.txt');
 if (fs.existsSync(robotsFile)) {
   const robotsTxt = fs.readFileSync(robotsFile, 'utf8');
   if (/Disallow:\s*\/?\*\?s[12]=/i.test(robotsTxt)) {
     issues.push('[ROBOTS] dist/robots.txt still disallows ?s1= or ?s2= (blocks Googlebot from reading canonical)');
+  }
+  if (/Disallow:\s*\/404/i.test(robotsTxt)) {
+    issues.push('[ROBOTS] dist/robots.txt blocks /404, so Google cannot read its noindex tag');
   }
 }
 
@@ -505,6 +608,9 @@ console.log(`Valid JSON-LD Pages:        ${schemaValidPages}/${htmlFiles.length}
 console.log(`Home Organization Schema:   ${homeOrgSchemaComplete ? 'COMPLETE' : 'INCOMPLETE'}`);
 console.log(`Article Schema Pages:       ${articleSchemaPages}`);
 console.log(`ISO Machine-Date Pages:     ${machineDatePages}`);
+console.log(`Dates In Sync:              ${datedPages} pages (badge = JSON-LD = sitemap, none before ${LAUNCH_DATE})`);
+console.log(`Drafts Held Back:           ${draftCount}`);
+console.log(`Thinnest Content Page:      ${thinnestPage.route} (${thinnestPage.words}w, minimum ${MIN_PAGE_WORDS}w)`);
 console.log(`FAQPage Rich Result Pages:  ${faqPages}`);
 console.log(`Foundation Depth (>=550w):  ${foundationPassCount}/${FOUNDATION_ROUTES.size} (${foundationSummary})`);
 console.log(`Flagship Tarot Tools:       ${flagshipPassCount}/${FLAGSHIP_TAROT_TOOLS.size} (${flagshipSummary})`);

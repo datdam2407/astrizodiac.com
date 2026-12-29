@@ -7,6 +7,7 @@ import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
 import { getDailyHoroscope, getPeriodHoroscope } from '../../utils/dailyContent';
 import { getUtcDateParts } from '../../utils/dateUtc';
+import { planetInSentence } from '../../utils/planetInSentence';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
 
 export function getStaticPaths() {
@@ -64,7 +65,6 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
   canonicalPath={`/horoscope/${sign.slug}/`}
   ogType="article"
   schemaType="Article"
-  publishedDate="2026-01-15"
   modifiedDate={utcParts.isoUtcMidnight}
   inlineYmylHandled={true}
   breadcrumbs={[
@@ -73,8 +73,8 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
     { name: `${sign.name} Horoscope`, path: `/horoscope/${sign.slug}/` },
   ]}
 >
-  <!-- Compact Mobile 12-Sign Horizontal Switcher Strip -->
-  <div class="lg:hidden bg-[#f7f6ff] border-b border-[#e6e2ff] py-3 px-4 overflow-x-auto">
+  {/* Compact Mobile 12-Sign Horizontal Switcher Strip */}
+  <div class="lg:hidden bg-[#FFFBEB] border-b border-[#FDE68A] py-3 px-4 overflow-x-auto">
     <div class="flex items-center gap-2 min-w-max">
       {zodiacSigns.map((s) => {
         const isCurrent = s.slug === sign.slug;
@@ -82,10 +82,10 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
           <a
             href={`/horoscope/${s.slug}/`}
             class:list={[
-              'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors',
+              'tap gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors',
               isCurrent
-                ? 'bg-[#5c31f6] text-white shadow-xs'
-                : 'bg-white text-[#20174d] border border-[#e6e2ff] hover:border-[#5c31f6]',
+                ? 'bg-[#F5C542] text-[#1C1917] shadow-xs'
+                : 'bg-white text-[#1F1A17] border border-[#FDE68A] hover:border-[#B45309]',
             ]}
           >
             <ZodiacIcon sign={s.slug} colored={!isCurrent} class="w-4 h-4" />
@@ -96,50 +96,54 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
     </div>
   </div>
 
-  <!-- Main 2-Column Editorial Horoscope Layout -->
-  <section class="bg-linear-to-b from-[#f7f6ff] via-white to-white pt-10 sm:pt-14 pb-16">
+  {/* Main 2-Column Editorial Horoscope Layout */}
+  <section class="bg-linear-to-b from-[#FFFBEB] via-white to-white pt-10 sm:pt-14 pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-6 flex items-center gap-2">
-        <a href="/" class="hover:text-[#5c31f6]">Home</a>
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6E655B] mb-6 flex items-center gap-2">
+        <a href="/" class="hover:text-[#B45309]">Home</a>
         <span>/</span>
-        <a href="/horoscope/" class="hover:text-[#5c31f6]">Horoscope</a>
+        <a href="/horoscope/" class="hover:text-[#B45309]">Horoscope</a>
         <span>/</span>
-        <span class="text-[#20174d]">{sign.name}</span>
+        <span class="text-[#1F1A17]">{sign.name}</span>
       </nav>
 
-      <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 items-start">
-        <!-- LEFT MAIN READING COLUMN -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-10 items-start">
+        {/* LEFT MAIN READING COLUMN */}
         <div>
-          <!-- Hero Header -->
+          {/* Hero Header */}
           <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6">
-            <div class="w-18 h-18 rounded-full bg-white border border-[#e6e2ff] shadow-[0_8px_24px_rgba(92,49,246,0.1)] flex items-center justify-center shrink-0">
+            <div class="w-18 h-18 rounded-full bg-white border border-[#FDE68A] shadow-[0_8px_24px_rgba(180,83,9,0.1)] flex items-center justify-center shrink-0">
               <ZodiacIcon sign={sign.slug} colored={true} class="w-11 h-11" />
             </div>
             <div>
-              <h1 class="font-editorial text-3xl sm:text-[2.6rem] font-bold text-[#081a44] leading-tight">
+              <h1 class="font-editorial text-3xl sm:text-[2.6rem] font-bold text-[#1F1A17] leading-tight">
                 {sign.name} Daily Horoscope
               </h1>
-              <p class="text-sm sm:text-base font-semibold text-[#51596b] mt-1">
-                Updated <time datetime={utcParts.isoUtcMidnight} class="text-[#20174d]">{todayFormatted}</time> (UTC)
+              <p class="text-sm sm:text-base font-semibold text-[#524A42] mt-1">
+                Updated <time datetime={utcParts.isoUtcMidnight} class="text-[#1F1A17]">{todayFormatted}</time> (UTC)
+              </p>
+              <p class="text-xs text-[#6E655B] mt-1">
+                Daily, weekly, and monthly readings are{' '}
+                <a href="/about/#editorial-standards" class="underline underline-offset-2 hover:text-[#B45309]">written by AI</a>.
               </p>
               <div class="flex flex-wrap items-center gap-2 mt-2.5">
-                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#efedff] text-[#20174d]">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#FEF3C7] text-[#1F1A17]">
                   {sign.dateRange}
                 </span>
-                <a href="/elements/" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f7f6ff] border border-[#e6e2ff] text-[#5c31f6] hover:bg-[#efedff]">
+                <a href="/elements/" class="tap text-xs font-semibold px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] hover:bg-[#FEF3C7]">
                   {sign.element} Element
                 </a>
-                <a href="/modalities/" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f7f6ff] border border-[#e6e2ff] text-[#20174d] hover:border-[#5c31f6]">
+                <a href="/modalities/" class="tap text-xs font-semibold px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#1F1A17] hover:border-[#B45309]">
                   {sign.modality}
                 </a>
-                <a href="/planets/" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f7f6ff] border border-[#e6e2ff] text-[#20174d] hover:border-[#5c31f6]">
-                  Ruled by {sign.rulingPlanet}
+                <a href="/planets/" class="tap text-xs font-semibold px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#1F1A17] hover:border-[#B45309]">
+                  Ruled by {planetInSentence(sign.rulingPlanet)}
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Pure CSS Radio Tabs (0 KB JS — zero CLS, full SSR visibility) -->
+          {/* Pure CSS Radio Tabs (0 KB JS — zero CLS, full SSR visibility) */}
           <div class="horo-tabs-wrapper">
             <input type="radio" name="horo-tab" id="horo-radio-yesterday" class="horo-radio-input" />
             <input type="radio" name="horo-tab" id="horo-radio-today" class="horo-radio-input" checked />
@@ -149,151 +153,151 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
             <input type="radio" name="horo-tab" id="horo-radio-compatibility" class="horo-radio-input" />
 
             <div
-              class="horo-tab-bar flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 sm:gap-1.5 border-b border-[#20174d]/10 mb-7 -mx-1 px-1"
+              class="horo-tab-bar flex flex-nowrap overflow-x-auto no-scrollbar items-end gap-0.5 xl:gap-1.5 border-b border-[#1F1A17]/10 mb-7"
             >
               <label
                 for="horo-radio-yesterday"
-                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="horo-tab-label"
               >
                 Yesterday
               </label>
               <label
                 for="horo-radio-today"
-                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="horo-tab-label"
               >
                 Today
               </label>
               <label
                 for="horo-radio-weekly"
-                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="horo-tab-label"
               >
                 Weekly
               </label>
               <label
                 for="horo-radio-monthly"
-                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="horo-tab-label"
               >
                 Monthly
               </label>
               <a
                 href={`/horoscope/2027/${sign.slug}/`}
-                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center gap-1 text-sm sm:text-[0.95rem] font-bold text-[#5c31f6] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors whitespace-nowrap"
+                class="horo-tab-label"
               >
                 2027 <span aria-hidden="true">↗</span>
               </a>
-              <span class="h-4 w-px bg-[#20174d]/15 mx-1 shrink-0" aria-hidden="true"></span>
+              <span class="h-4 w-px bg-[#1F1A17]/15 mx-0.5 mb-3.5 shrink-0" aria-hidden="true"></span>
               <label
                 for="horo-radio-about"
-                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="horo-tab-label"
               >
                 About
               </label>
               <label
                 for="horo-radio-compatibility"
-                class="shrink-0 px-3 sm:px-3.5 py-3 min-h-[44px] inline-flex items-center text-sm sm:text-[0.95rem] font-semibold text-[#51596b] hover:text-[#20174d] border-b-2 border-transparent -mb-px transition-colors cursor-pointer whitespace-nowrap select-none"
+                class="horo-tab-label"
               >
                 Compatibility
               </label>
             </div>
 
-            <!-- TAB PANEL 1: TODAY (DEFAULT ACTIVE) -->
+            {/* TAB PANEL 1: TODAY (DEFAULT ACTIVE) */}
             <div id="tab-panel-today" class="horo-tab-panel space-y-7">
               <div id="today" class="scroll-mt-24 surface-card p-6 sm:p-8">
-                <!-- Daily Energy Metrics Strip -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8">
+                {/* Daily Energy Metrics Strip */}
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#1F1A17]/8">
                   <div>
-                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Cosmic Energy</span>
-                    <p class="font-editorial text-2xl font-bold text-[#5c31f6] mt-0.5">{todayForecast.cosmicEnergy}%</p>
+                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Cosmic Energy</span>
+                    <p class="font-editorial text-2xl font-bold text-[#B45309] mt-0.5">{todayForecast.cosmicEnergy}%</p>
                   </div>
                   <div>
-                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Daily Mood</span>
-                    <p class="font-semibold text-[#20174d] mt-1 text-sm">{todayForecast.dailyMood}</p>
+                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Daily Mood</span>
+                    <p class="font-semibold text-[#1F1A17] mt-1 text-sm">{todayForecast.dailyMood}</p>
                   </div>
                   <div>
-                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Lucky Hour</span>
-                    <p class="font-semibold text-[#20174d] mt-1 text-sm">{todayForecast.luckyHour}</p>
+                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Lucky Hour</span>
+                    <p class="font-semibold text-[#1F1A17] mt-1 text-sm">{todayForecast.luckyHour}</p>
                   </div>
                   <div>
-                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Power Color</span>
-                    <p class="font-semibold text-[#20174d] mt-1 text-sm">{todayForecast.powerColor}</p>
+                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Power Color</span>
+                    <p class="font-semibold text-[#1F1A17] mt-1 text-sm">{todayForecast.powerColor}</p>
                   </div>
                 </div>
 
                 <div class="mt-6 space-y-4">
                   <span class="eyebrow-label block">Today's Cosmic Overview · {todayFormatted}</span>
-                  <p class="text-lg font-semibold text-[#20174d] leading-relaxed">
+                  <p class="text-lg font-semibold text-[#1F1A17] leading-relaxed">
                     {todayForecast.headline}
                   </p>
-                  <p class="text-[#51596b] text-base leading-[1.8]">
+                  <p class="text-[#524A42] text-base leading-[1.8]">
                     {todayForecast.overview[0]}
                   </p>
-                  <p class="text-[#51596b] text-base leading-[1.8]">
+                  <p class="text-[#524A42] text-base leading-[1.8]">
                     {todayForecast.overview[1]}
                   </p>
                 </div>
               </div>
 
-              <!-- Structured 3 Daily Categories Underneath: Daily Love, Daily Career, Daily Dating -->
+              {/* Structured 3 Daily Categories Underneath: Daily Love, Daily Career, Daily Dating */}
               <div class="space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h2 class="font-editorial text-2xl font-bold text-[#081a44]">
+                  <h2 class="font-editorial text-2xl font-bold text-[#1F1A17]">
                     Today's {sign.name} Focus Areas
                   </h2>
                   <div class="flex items-center gap-2 text-xs font-bold">
-                    <a href="#daily-love" class="px-3 py-1 rounded-full bg-[#f7f6ff] text-[#5c31f6] hover:bg-[#efedff]">💖 Love</a>
-                    <a href="#daily-career" class="px-3 py-1 rounded-full bg-[#f7f6ff] text-[#5c31f6] hover:bg-[#efedff]">💼 Career</a>
-                    <a href="#daily-dating" class="px-3 py-1 rounded-full bg-[#f7f6ff] text-[#5c31f6] hover:bg-[#efedff]">✨ Dating</a>
+                    <a href="#daily-love" class="inline-flex items-center min-h-[44px] sm:min-h-8 px-4 sm:px-3 rounded-full bg-[#FFFBEB] text-[#B45309] hover:bg-[#FEF3C7]">💖 Love</a>
+                    <a href="#daily-career" class="inline-flex items-center min-h-[44px] sm:min-h-8 px-4 sm:px-3 rounded-full bg-[#FFFBEB] text-[#B45309] hover:bg-[#FEF3C7]">💼 Career</a>
+                    <a href="#daily-dating" class="inline-flex items-center min-h-[44px] sm:min-h-8 px-4 sm:px-3 rounded-full bg-[#FFFBEB] text-[#B45309] hover:bg-[#FEF3C7]">✨ Dating</a>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  <!-- Daily Love -->
+                  {/* Daily Love */}
                   <article
                     id="daily-love"
-                    class="scroll-mt-24 surface-card p-6 border-t-4 border-t-[#d83692]"
+                    class="scroll-mt-24 surface-card p-6 border-t-4 border-t-[#BE185D]"
                   >
                     <div class="flex items-center gap-2.5 mb-3">
                       <span class="w-9 h-9 rounded-xl bg-[#fdf2f8] text-lg flex items-center justify-center" aria-hidden="true">💖</span>
                       <div>
-                        <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#d83692] block">Daily Love</span>
-                        <h3 class="font-editorial text-lg font-bold text-[#081a44] leading-tight">Love &amp; Bonds</h3>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#BE185D] block">Daily Love</span>
+                        <h3 class="font-editorial text-lg font-bold text-[#1F1A17] leading-tight">Love &amp; Bonds</h3>
                       </div>
                     </div>
-                    <p class="text-sm text-[#51596b] leading-relaxed">
+                    <p class="text-sm text-[#524A42] leading-relaxed">
                       {todayForecast.love}
                     </p>
                   </article>
 
-                  <!-- Daily Career -->
+                  {/* Daily Career */}
                   <article
                     id="daily-career"
-                    class="scroll-mt-24 surface-card p-6 border-t-4 border-t-[#5c31f6]"
+                    class="scroll-mt-24 surface-card p-6 border-t-4 border-t-[#B45309]"
                   >
                     <div class="flex items-center gap-2.5 mb-3">
-                      <span class="w-9 h-9 rounded-xl bg-[#efedff] text-lg flex items-center justify-center" aria-hidden="true">💼</span>
+                      <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-lg flex items-center justify-center" aria-hidden="true">💼</span>
                       <div>
-                        <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#5c31f6] block">Daily Career</span>
-                        <h3 class="font-editorial text-lg font-bold text-[#081a44] leading-tight">Work &amp; Money</h3>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#B45309] block">Daily Career</span>
+                        <h3 class="font-editorial text-lg font-bold text-[#1F1A17] leading-tight">Work &amp; Money</h3>
                       </div>
                     </div>
-                    <p class="text-sm text-[#51596b] leading-relaxed">
+                    <p class="text-sm text-[#524A42] leading-relaxed">
                       {todayForecast.career}
                     </p>
                   </article>
 
-                  <!-- Daily Dating -->
+                  {/* Daily Dating */}
                   <article
                     id="daily-dating"
-                    class="scroll-mt-24 surface-card p-6 border-t-4 border-t-[#f4a124]"
+                    class="scroll-mt-24 surface-card p-6 border-t-4 border-t-[#A16207]"
                   >
                     <div class="flex items-center gap-2.5 mb-3">
                       <span class="w-9 h-9 rounded-xl bg-[#fffbeb] text-lg flex items-center justify-center" aria-hidden="true">✨</span>
                       <div>
-                        <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#c47d0e] block">Daily Dating</span>
-                        <h3 class="font-editorial text-lg font-bold text-[#081a44] leading-tight">Flirt &amp; Singles</h3>
+                        <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#A16207] block">Daily Dating</span>
+                        <h3 class="font-editorial text-lg font-bold text-[#1F1A17] leading-tight">Flirt &amp; Singles</h3>
                       </div>
                     </div>
-                    <p class="text-sm text-[#51596b] leading-relaxed">
+                    <p class="text-sm text-[#524A42] leading-relaxed">
                       {todayForecast.dating}
                     </p>
                   </article>
@@ -301,208 +305,208 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
               </div>
             </div>
 
-            <!-- TAB PANEL 2: YESTERDAY (UTC DAY - 1) -->
+            {/* TAB PANEL 2: YESTERDAY (UTC DAY - 1) */}
             <div id="tab-panel-yesterday" class="horo-tab-panel space-y-6">
               <div class="surface-card p-6 sm:p-8 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#20174d]/8">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#1F1A17]/8">
                   <div>
                     <span class="eyebrow-label block">Yesterday's Reading</span>
-                    <h2 class="font-editorial text-2xl font-bold text-[#081a44] mt-0.5">
+                    <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mt-0.5">
                       {sign.name} Horoscope for {yesterdayFormatted}
                     </h2>
                   </div>
-                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6]">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FEF3C7] text-[#B45309]">
                     Energy: {yesterdayForecast.cosmicEnergy}% · {yesterdayForecast.dailyMood}
                   </span>
                 </div>
 
-                <p class="text-lg font-semibold text-[#20174d] leading-relaxed">
+                <p class="text-lg font-semibold text-[#1F1A17] leading-relaxed">
                   {yesterdayForecast.headline}
                 </p>
-                <p class="text-[#51596b] text-base leading-[1.8]">
+                <p class="text-[#524A42] text-base leading-[1.8]">
                   {yesterdayForecast.overview[0]}
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                  <div class="rounded-xl bg-[#f7f6ff] p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Yesterday's Love</h3>
-                    <p class="text-sm text-[#51596b] leading-relaxed">{yesterdayForecast.love}</p>
+                  <div class="rounded-xl bg-[#FFFBEB] p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#B45309] mb-1.5">Yesterday's Love</h3>
+                    <p class="text-sm text-[#524A42] leading-relaxed">{yesterdayForecast.love}</p>
                   </div>
-                  <div class="rounded-xl bg-[#f7f6ff] p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Yesterday's Career</h3>
-                    <p class="text-sm text-[#51596b] leading-relaxed">{yesterdayForecast.career}</p>
+                  <div class="rounded-xl bg-[#FFFBEB] p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#B45309] mb-1.5">Yesterday's Career</h3>
+                    <p class="text-sm text-[#524A42] leading-relaxed">{yesterdayForecast.career}</p>
                   </div>
-                  <div class="rounded-xl bg-[#f7f6ff] p-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Yesterday's Dating</h3>
-                    <p class="text-sm text-[#51596b] leading-relaxed">{yesterdayForecast.dating}</p>
+                  <div class="rounded-xl bg-[#FFFBEB] p-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#B45309] mb-1.5">Yesterday's Dating</h3>
+                    <p class="text-sm text-[#524A42] leading-relaxed">{yesterdayForecast.dating}</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- TAB PANEL 3: WEEKLY FORECAST -->
+            {/* TAB PANEL 3: WEEKLY FORECAST */}
             <div id="tab-panel-weekly" class="horo-tab-panel space-y-6">
               <div class="surface-card p-6 sm:p-8 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#20174d]/8">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#1F1A17]/8">
                   <div>
                     <span class="eyebrow-label block">
                       {weeklyForecast ? `${weeklyForecast.status} Weekly Horoscope · ${weeklyRangeLabel}` : 'Weekly Horoscope'}
                     </span>
-                    <h2 class="font-editorial text-2xl font-bold text-[#081a44] mt-0.5">
+                    <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mt-0.5">
                       {sign.name} Weekly Forecast
                     </h2>
                   </div>
-                  <a href="/astrology-calendar-2027/" class="text-xs font-bold px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white transition-colors">
+                  <a href="/astrology-calendar-2027/" class="tap text-xs font-bold px-3 py-1 rounded-full bg-[#FEF3C7] text-[#B45309] hover:bg-[#F5C542] hover:text-[#1C1917] transition-colors">
                     2027 Astro Calendar →
                   </a>
                 </div>
 
                 {weeklyForecast ? (
                   <>
-                    <p class="text-lg font-semibold text-[#20174d] leading-relaxed">
+                    <p class="text-lg font-semibold text-[#1F1A17] leading-relaxed">
                       {weeklyForecast.reading.headline}
                     </p>
-                    <p class="text-[#51596b] text-base leading-[1.8]">
+                    <p class="text-[#524A42] text-base leading-[1.8]">
                       {weeklyForecast.reading.overview[0]}
                     </p>
-                    <p class="text-[#51596b] text-base leading-[1.8]">
+                    <p class="text-[#524A42] text-base leading-[1.8]">
                       {weeklyForecast.reading.overview[1]}
                     </p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                      <div class="rounded-xl bg-[#fdf2f8]/70 border border-[#d83692]/15 p-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#d83692] mb-1.5">Weekly Love &amp; Bonds</h3>
-                        <p class="text-sm text-[#51596b] leading-relaxed">{weeklyForecast.reading.love}</p>
+                      <div class="rounded-xl bg-[#fdf2f8]/70 border border-[#BE185D]/15 p-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#BE185D] mb-1.5">Weekly Love &amp; Bonds</h3>
+                        <p class="text-sm text-[#524A42] leading-relaxed">{weeklyForecast.reading.love}</p>
                       </div>
-                      <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/15 p-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Weekly Career &amp; Focus</h3>
-                        <p class="text-sm text-[#51596b] leading-relaxed">{weeklyForecast.reading.career}</p>
+                      <div class="rounded-xl bg-[#FFFBEB] border border-[#B45309]/15 p-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#B45309] mb-1.5">Weekly Career &amp; Focus</h3>
+                        <p class="text-sm text-[#524A42] leading-relaxed">{weeklyForecast.reading.career}</p>
                       </div>
                     </div>
-                    <div class="rounded-xl bg-[#20174d] text-white p-4 sm:p-5">
-                      <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1">Key Action This Week</span>
+                    <div class="rounded-xl bg-[#1F1A17] text-white p-4 sm:p-5">
+                      <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#F5C542] block mb-1">Key Action This Week</span>
                       <p class="text-sm sm:text-base text-slate-100 leading-relaxed">{weeklyForecast.reading.action}</p>
                     </div>
                   </>
                 ) : (
-                  <p class="text-sm text-[#51596b] leading-relaxed">
-                    This week's {sign.name} guidance updates every Monday UTC alongside live planetary transits. Check our <a href="/astrology-calendar-2027/" class="text-[#5c31f6] font-semibold hover:underline">2027 Astrology Calendar</a> or your full <a href={`/horoscope/2027/${sign.slug}/`} class="text-[#5c31f6] font-semibold hover:underline">{sign.name} 2027 Horoscope</a>.
+                  <p class="text-sm text-[#524A42] leading-relaxed">
+                    This week's {sign.name} guidance updates every Monday UTC alongside live planetary transits. Check our <a href="/astrology-calendar-2027/" class="text-[#B45309] font-semibold hover:underline">2027 Astrology Calendar</a> or your full <a href={`/horoscope/2027/${sign.slug}/`} class="text-[#B45309] font-semibold hover:underline">{sign.name} 2027 Horoscope</a>.
                   </p>
                 )}
               </div>
             </div>
 
-            <!-- TAB PANEL 4: MONTHLY FORECAST -->
+            {/* TAB PANEL 4: MONTHLY FORECAST */}
             <div id="tab-panel-monthly" class="horo-tab-panel space-y-6">
               <div class="surface-card p-6 sm:p-8 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#20174d]/8">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#1F1A17]/8">
                   <div>
                     <span class="eyebrow-label block">
                       {monthlyForecast ? `${monthlyForecast.status} Monthly Horoscope · ${monthlyLabel}` : 'Monthly Horoscope'}
                     </span>
-                    <h2 class="font-editorial text-2xl font-bold text-[#081a44] mt-0.5">
+                    <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mt-0.5">
                       {sign.name} {monthlyLabel} Horoscope
                     </h2>
                   </div>
-                  <a href={`/horoscope/2027/${sign.slug}/`} class="text-xs font-bold px-3 py-1 rounded-full bg-[#efedff] text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white transition-colors">
+                  <a href={`/horoscope/2027/${sign.slug}/`} class="tap text-xs font-bold px-3 py-1 rounded-full bg-[#FEF3C7] text-[#B45309] hover:bg-[#F5C542] hover:text-[#1C1917] transition-colors">
                     Full 2027 Forecast →
                   </a>
                 </div>
 
                 {monthlyForecast ? (
                   <>
-                    <p class="text-lg font-semibold text-[#20174d] leading-relaxed">
+                    <p class="text-lg font-semibold text-[#1F1A17] leading-relaxed">
                       {monthlyForecast.reading.headline}
                     </p>
-                    <p class="text-[#51596b] text-base leading-[1.8]">
+                    <p class="text-[#524A42] text-base leading-[1.8]">
                       {monthlyForecast.reading.overview[0]}
                     </p>
-                    <p class="text-[#51596b] text-base leading-[1.8]">
+                    <p class="text-[#524A42] text-base leading-[1.8]">
                       {monthlyForecast.reading.overview[1]}
                     </p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                      <div class="rounded-xl bg-[#fdf2f8]/70 border border-[#d83692]/15 p-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#d83692] mb-1.5">Monthly Love &amp; Relationships</h3>
-                        <p class="text-sm text-[#51596b] leading-relaxed">{monthlyForecast.reading.love}</p>
+                      <div class="rounded-xl bg-[#fdf2f8]/70 border border-[#BE185D]/15 p-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#BE185D] mb-1.5">Monthly Love &amp; Relationships</h3>
+                        <p class="text-sm text-[#524A42] leading-relaxed">{monthlyForecast.reading.love}</p>
                       </div>
-                      <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/15 p-4">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-1.5">Monthly Career &amp; Money</h3>
-                        <p class="text-sm text-[#51596b] leading-relaxed">{monthlyForecast.reading.career}</p>
+                      <div class="rounded-xl bg-[#FFFBEB] border border-[#B45309]/15 p-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#B45309] mb-1.5">Monthly Career &amp; Money</h3>
+                        <p class="text-sm text-[#524A42] leading-relaxed">{monthlyForecast.reading.career}</p>
                       </div>
                     </div>
-                    <div class="rounded-xl bg-[#20174d] text-white p-4 sm:p-5">
-                      <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1">Key Action for {monthlyLabel}</span>
+                    <div class="rounded-xl bg-[#1F1A17] text-white p-4 sm:p-5">
+                      <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#F5C542] block mb-1">Key Action for {monthlyLabel}</span>
                       <p class="text-sm sm:text-base text-slate-100 leading-relaxed">{monthlyForecast.reading.action}</p>
                     </div>
                   </>
                 ) : (
-                  <p class="text-sm text-[#51596b] leading-relaxed">
-                    Monthly {sign.name} forecasts refresh on the first of each month (UTC). Explore the full <a href={`/horoscope/2027/${sign.slug}/`} class="text-[#5c31f6] font-semibold hover:underline">{sign.name} 2027 Horoscope</a> in the meantime.
+                  <p class="text-sm text-[#524A42] leading-relaxed">
+                    Monthly {sign.name} forecasts refresh on the first of each month (UTC). Explore the full <a href={`/horoscope/2027/${sign.slug}/`} class="text-[#B45309] font-semibold hover:underline">{sign.name} 2027 Horoscope</a> in the meantime.
                   </p>
                 )}
               </div>
             </div>
 
-            <!-- TAB PANEL 5: ABOUT SIGN -->
+            {/* TAB PANEL 5: ABOUT SIGN */}
             <div id="tab-panel-about" class="horo-tab-panel space-y-6">
               <div class="surface-card p-6 sm:p-8 space-y-6">
                 <div>
                   <span class="eyebrow-label block mb-1">Zodiac Sign Profile</span>
-                  <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#081a44]">
+                  <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
                     About {sign.name} — {sign.tagline}
                   </h2>
-                  <p class="text-[#51596b] mt-3 leading-relaxed text-base">{sign.summary}</p>
+                  <p class="text-[#524A42] mt-3 leading-relaxed text-base">{sign.summary}</p>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-[#20174d]/8 text-sm">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-[#1F1A17]/8 text-sm">
                   <div>
-                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a] block">Element</span>
-                    <strong class="text-[#20174d]">{sign.element}</strong>
+                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B] block">Element</span>
+                    <strong class="text-[#1F1A17]">{sign.element}</strong>
                   </div>
                   <div>
-                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a] block">Ruling Planet</span>
-                    <strong class="text-[#20174d]">{sign.rulingPlanet}</strong>
+                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B] block">Ruling Planet</span>
+                    <strong class="text-[#1F1A17]">{sign.rulingPlanet}</strong>
                   </div>
                   <div>
-                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a] block">Lucky Color</span>
-                    <strong class="text-[#20174d]">{sign.luckyColor}</strong>
+                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B] block">Lucky Color</span>
+                    <strong class="text-[#1F1A17]">{sign.luckyColor}</strong>
                   </div>
                   <div>
-                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a] block">Lucky Numbers</span>
-                    <strong class="text-[#5c31f6]">{sign.luckyNumbers.join(', ')}</strong>
+                    <span class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B] block">Lucky Numbers</span>
+                    <strong class="text-[#B45309]">{sign.luckyNumbers.join(', ')}</strong>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
-                    <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">Core Strengths</h3>
-                    <ul class="space-y-2 text-sm text-[#20174d]">
+                  <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-5">
+                    <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#B45309] mb-3">Core Strengths</h3>
+                    <ul class="space-y-2 text-sm text-[#1F1A17]">
                       {sign.strengths.map((s) => (
-                        <li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>{s}</span></li>
+                        <li class="flex gap-2"><span class="text-[#B45309]">✦</span><span>{s}</span></li>
                       ))}
                     </ul>
                   </div>
-                  <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
-                    <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">Growth Challenges</h3>
-                    <ul class="space-y-2 text-sm text-[#51596b]">
+                  <div class="rounded-xl bg-[#FFF9E6]/75 border border-[#1F1A17]/8 p-5">
+                    <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-3">Growth Challenges</h3>
+                    <ul class="space-y-2 text-sm text-[#524A42]">
                       {sign.challenges.map((c) => (
-                        <li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>{c}</span></li>
+                        <li class="flex gap-2"><span class="text-[#6E655B]">•</span><span>{c}</span></li>
                       ))}
                     </ul>
                   </div>
                 </div>
 
-                <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h3 class="font-editorial text-lg font-bold text-[#081a44] mb-1">
+                    <h3 class="font-editorial text-lg font-bold text-[#1F1A17] mb-1">
                       Looking for {sign.name}'s Full Birth Chart Profile?
                     </h3>
-                    <p class="text-sm text-[#51596b] leading-relaxed">
+                    <p class="text-sm text-[#524A42] leading-relaxed">
                       This page focuses on today's rotating {sign.name} horoscope. For evergreen traits, all 3 decans, love style, career callings, and mythology, explore our dedicated sign encyclopedia.
                     </p>
                   </div>
                   <a
                     href={`/zodiac-sign/${sign.slug}/`}
-                    class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-white border border-[#5c31f6]/30 text-sm font-bold text-[#5c31f6] hover:bg-[#5c31f6] hover:text-white transition-colors"
+                    class="tap shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-white border border-[#B45309]/30 text-sm font-bold text-[#B45309] hover:bg-[#F5C542] hover:text-[#1C1917] transition-colors"
                   >
                     Full {sign.name} Sign Guide →
                   </a>
@@ -510,29 +514,29 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
               </div>
             </div>
 
-            <!-- TAB PANEL 4: COMPATIBILITY -->
+            {/* TAB PANEL 4: COMPATIBILITY */}
             <div id="tab-panel-compatibility" class="horo-tab-panel space-y-6">
               <div class="surface-card p-6 sm:p-8 space-y-6">
                 <div>
                   <span class="eyebrow-label block mb-1">Synastry &amp; Match Dynamics</span>
-                  <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#081a44]">
+                  <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
                     {sign.name} Compatibility Guide
                   </h2>
-                  <p class="text-sm sm:text-base text-[#51596b] mt-2 leading-relaxed">
-                    As a {sign.modality} {sign.element} sign ruled by {sign.rulingPlanet}, {sign.name} tends to bond fastest with fellow {sign.element} signs and complementary-polarity partners who match its {sign.polarity.toLowerCase()} pace. Pick any sign below to jump straight to a pair breakdown or explore our full <a href={`/zodiac-sign/${sign.slug}/#relationships`} class="font-semibold text-[#5c31f6] hover:underline">{sign.name} love &amp; relationship profile</a>.
+                  <p class="text-sm sm:text-base text-[#524A42] mt-2 leading-relaxed">
+                    As a {sign.modality} {sign.element} sign ruled by {planetInSentence(sign.rulingPlanet)}, {sign.name} tends to bond fastest with fellow {sign.element} signs and complementary-polarity partners who match its {sign.polarity.toLowerCase()} pace. Pick any sign below to jump straight to a pair breakdown or explore our full <a href={`/zodiac-sign/${sign.slug}/#relationships`} class="font-semibold text-[#B45309] hover:underline">{sign.name} love &amp; relationship profile</a>.
                   </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
-                    <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">
+                  <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-5">
+                    <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#B45309] mb-3">
                       Best Natural Matches
                     </h3>
                     <div class="flex flex-wrap gap-2">
                       {bestMatches.map((m) => (
                         <a
                           href={`/love-compatibility/${getCanonicalPairSlug(sign.slug, m.slug)}/`}
-                          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#dcd6ff] text-xs font-bold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors"
+                          class="tap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#FDE68A] text-xs font-bold text-[#1F1A17] hover:border-[#B45309] hover:text-[#B45309] transition-colors"
                         >
                           <ZodiacIcon sign={m.slug} colored={true} class="w-4 h-4" />
                           {m.name}
@@ -541,15 +545,15 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
                     </div>
                   </div>
 
-                  <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
-                    <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">
+                  <div class="rounded-xl bg-[#FFF9E6]/75 border border-[#1F1A17]/8 p-5">
+                    <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-3">
                       High-Growth / Challenging Matches
                     </h3>
                     <div class="flex flex-wrap gap-2">
                       {challengingMatches.map((m) => (
                         <a
                           href={`/love-compatibility/${getCanonicalPairSlug(sign.slug, m.slug)}/`}
-                          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#20174d]/10 text-xs font-bold text-[#51596b] hover:border-[#5c31f6] hover:text-[#5c31f6] transition-colors"
+                          class="tap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#1F1A17]/10 text-xs font-bold text-[#524A42] hover:border-[#B45309] hover:text-[#B45309] transition-colors"
                         >
                           <ZodiacIcon sign={m.slug} colored={true} class="w-4 h-4" />
                           {m.name}
@@ -559,11 +563,11 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
                   </div>
                 </div>
 
-                <!-- Static Canonical Pair Directory (0 KB JS, clean URLs) -->
-                <div class="rounded-2xl bg-[#20174d] text-white p-6 space-y-4">
+                {/* Static Canonical Pair Directory (0 KB JS, clean URLs) */}
+                <div class="rounded-2xl bg-[#1F1A17] text-white p-6 space-y-4">
                   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
-                      <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1">
+                      <span class="text-[0.68rem] font-bold uppercase tracking-widest text-[#F5C542] block mb-1">
                         Every Pair Breakdown
                       </span>
                       <h3 class="font-editorial text-xl font-bold text-white">
@@ -572,7 +576,7 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
                     </div>
                     <a
                       href="/work-compatibility/"
-                      class="text-xs font-bold text-[#d4b3ff] hover:text-white underline underline-offset-4 whitespace-nowrap"
+                      class="text-xs font-bold text-[#F5C542] hover:text-white underline underline-offset-4 whitespace-nowrap"
                     >
                       Explore Work Match →
                     </a>
@@ -582,7 +586,7 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
                     {otherSignsForGrid.map((other) => (
                       <a
                         href={`/love-compatibility/${getCanonicalPairSlug(sign.slug, other.slug)}/`}
-                        class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
+                        class="tap flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
                       >
                         <ZodiacIcon sign={other.slug} colored={true} class="w-4 h-4 shrink-0" />
                         <span class="truncate">{sign.name} + {other.name}</span>
@@ -597,10 +601,10 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
           <YmylDisclaimer context="general" class="mt-6" />
         </div>
 
-        <!-- RIGHT SIDEBAR: "Other Horoscopes" 4x3 Pastel-Lavender Sign Switcher (Matched to image_4.png) -->
+        {/* Right sidebar: switch to another sign */}
         <aside class="lg:sticky lg:top-24 space-y-5">
-          <div class="rounded-[18px] bg-[#efedff] border border-[#e3deff] p-5 sm:p-6">
-            <h2 class="font-editorial text-xl font-bold text-[#081a44] mb-4">
+          <div class="rounded-[18px] bg-[#FEF3C7] border border-[#FDE68A] p-5 sm:p-6">
+            <h2 class="font-editorial text-xl font-bold text-[#1F1A17] mb-4">
               Other Horoscopes
             </h2>
             <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5">
@@ -613,12 +617,12 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
                     class:list={[
                       'rounded-[12px] py-3 px-2 flex flex-col items-center justify-center text-center transition-all',
                       isActive
-                        ? 'bg-white shadow-[0_6px_18px_rgba(92,49,246,0.14)] ring-1 ring-[#5c31f6]/35'
+                        ? 'bg-white shadow-[0_6px_18px_rgba(180,83,9,0.14)] ring-1 ring-[#B45309]/35'
                         : 'bg-white/65 hover:bg-white hover:shadow-xs',
                     ]}
                   >
                     <ZodiacIcon sign={other.slug} colored={true} class="w-7 h-7 mb-1.5" />
-                    <span class:list={['text-[0.72rem] font-bold', isActive ? 'text-[#5c31f6]' : 'text-[#20174d]']}>
+                    <span class:list={['text-[0.72rem] font-bold', isActive ? 'text-[#B45309]' : 'text-[#1F1A17]']}>
                       {other.name}
                     </span>
                   </a>
@@ -627,24 +631,24 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
             </div>
           </div>
 
-          <div class="surface-card p-5 text-center bg-hero-lavender border-[#5c31f6]/20">
+          <div class="surface-card p-5 text-center bg-hero-lavender border-[#B45309]/20">
             <span class="eyebrow-label block mb-1">Annual Outlook</span>
-            <h3 class="font-editorial text-lg font-bold text-[#081a44]">{sign.name} 2027 Horoscope</h3>
-            <p class="text-xs text-[#51596b] mt-1.5 leading-relaxed">
+            <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">{sign.name} 2027 Horoscope</h3>
+            <p class="text-xs text-[#524A42] mt-1.5 leading-relaxed">
               See how Mars retrograde, Jupiter’s shift into Virgo, and 2027’s five eclipses reshape your year quarter by quarter.
             </p>
-            <a href={`/horoscope/2027/${sign.slug}/`} class="mt-4 inline-block btn-cta-gradient px-5 py-2.5 text-xs">
+            <a href={`/horoscope/2027/${sign.slug}/`} class="mt-4 btn-cta-gradient px-5 py-2.5 text-xs">
               Read {sign.name} 2027 Forecast →
             </a>
           </div>
 
           <div class="surface-card p-5 text-center">
             <span class="eyebrow-label block mb-1">Daily Companion</span>
-            <h3 class="font-editorial text-lg font-bold text-[#081a44]">Pair With Daily Tarot</h3>
-            <p class="text-xs text-[#51596b] mt-1.5 leading-relaxed">
+            <h3 class="font-editorial text-lg font-bold text-[#1F1A17]">Pair With Daily Tarot</h3>
+            <p class="text-xs text-[#524A42] mt-1.5 leading-relaxed">
               Pull a free 3-card spread to see how today's {sign.name} energy unfolds across Past, Present, and Future.
             </p>
-            <a href="/daily-tarot/" class="mt-4 inline-block btn-cta-gradient px-5 py-2.5 text-xs">
+            <a href="/daily-tarot/" class="mt-4 btn-cta-gradient px-5 py-2.5 text-xs">
               Draw 3 Tarot Cards →
             </a>
           </div>
@@ -653,11 +657,9 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
     </div>
   </section>
 
-  <!-- Reusable Discover Universe Section -->
+  {/* Reusable Discover Universe Section */}
   <DiscoverUniverse />
   <NewsletterModal
-    heading={`Get Daily ${sign.name} Horoscopes by Email`}
-    description={`Receive personalized ${sign.name} love, career, and weekly cosmic forecasts directly in your inbox—free.`}
     signupLocation="horoscope_sign"
     defaultSign={sign.slug}
   />

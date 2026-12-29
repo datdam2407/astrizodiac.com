@@ -7,7 +7,7 @@ const readings = skyPositions(snapshot);
 
 <section id="current-sky" class="surface-card scroll-mt-24 p-5 sm:p-6 bg-hero-lavender" aria-labelledby="sky-title">
   <div class="flex items-center gap-2">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="text-violet-mystic" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="text-[#B45309]" aria-hidden="true">
       <circle cx="12" cy="12" r="7.5" />
       <ellipse cx="12" cy="12" rx="12" ry="3.3" transform="rotate(-36 12 12)" />
     </svg>
@@ -20,7 +20,7 @@ const readings = skyPositions(snapshot);
   <dl class="mt-4 divide-y divide-indigo-deep/10 text-sm tabular-nums">
     {readings.map(({ body, longitude, retrograde }) => (
       <div class="flex justify-between gap-2 items-baseline py-2.5">
-        <dt class="font-bold text-indigo-deep">{body}</dt>
+        <dt class="font-bold text-[#1F1A17]">{body}</dt>
         <dd class="text-right">
           <span>{formatLongitude(longitude)}</span>
           <strong hidden={!retrograde} class="ml-1 text-rose-800" aria-label="Retrograde">R</strong>

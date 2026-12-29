@@ -11,9 +11,12 @@
     "preview": "astro preview",
     "astro": "astro",
     "seo:audit": "node scripts/seo-audit.mjs",
+    "verify:chart": "node scripts/verify-chart-engine.mjs",
+    "verify:daily": "node scripts/verify-daily-gate.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",

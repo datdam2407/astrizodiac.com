@@ -8,53 +8,37 @@
  *   and emits a GitHub Actions `::warning::` annotation so you are notified without downtime.
  * - Call 1: Generates all 12 Daily Horoscopes for todayUtc.
  * - Call 2: Generates all 12 Daily Archetypes for todayUtc.
- * - On Mondays and month starts only, independently generate missing weekly/monthly forecasts.
+ * - Weekly and monthly forecasts are due as soon as the stored one belongs to an earlier period. A run that fails on
+ *   Monday or on the 1st is therefore made up by the next daily run.
  * - Shifts previous `today` -> `yesterday` when entering a new UTC day.
- * - Validates strictly before writing; falls back gracefully on error/missing key so `npm run build` never fails.
+ * - Every batch must pass daily-content-gate.mjs. A rejected batch is written again with the reason attached; if it
+ *   still fails, the stored text stays, so `npm run build` never fails.
  * - NEVER logs or embeds secrets in URLs. Uses `x-goog-api-key` HTTP header.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { getUtcDateParts } from '../src/utils/dateUtc.ts';
-import { getHoroscopePeriods, isPeriodReading } from '../src/utils/horoscopePeriods.ts';
+import { getHoroscopePeriods } from '../src/utils/horoscopePeriods.ts';
+import {
+  ARCHETYPE_SLUGS,
+  ZODIAC_SLUGS,
+  validateAndNormalizeArchetypes,
+  validateAndNormalizeHoroscopes,
+  validatePeriodReadings,
+} from './daily-content-gate.mjs';
 
 const DATA_PATH = path.resolve('src/data/daily-live.json');
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const REQUEST_TIMEOUT_MS = 60_000;
 const MAX_RETRIES = 2;
+/** How often one batch is written before its stored text is kept. */
+const MAX_DRAFTS = 3;
 const FORCE = process.argv.includes('--force');
-
-const ZODIAC_SLUGS = [
-  'aries',
-  'taurus',
-  'gemini',
-  'cancer',
-  'leo',
-  'virgo',
-  'libra',
-  'scorpio',
-  'sagittarius',
-  'capricorn',
-  'aquarius',
-  'pisces',
-];
-
-const ARCHETYPE_SLUGS = [
-  'caregiver',
-  'creator',
-  'explorer',
-  'hero',
-  'innocent',
-  'jester',
-  'lover',
-  'magician',
-  'member',
-  'outlaw',
-  'ruler',
-  'sage',
-];
+/** Mirrors the checks in daily-content-gate.mjs, so most drafts pass the first time. */
+const WORDING_RULES =
+  'Never use the words "guarantee", "definitely", "certainly", "cure", "diagnose", "illness", or "medication", and never promise an outcome. US English only, UTC only, plain text without markdown. Do not reuse a headline or a paragraph.';
 
 function loadDotEnvIfPresent() {
   const envPath = path.resolve('.env');
@@ -94,21 +78,6 @@ function getSkyEvents({ startUtc, endUtc }) {
     }
   }
   return events.sort((a, b) => a.utc.localeCompare(b.utc));
-}
-
-function cleanTrailingDots(str) {
-  return String(str ?? '').trim().replace(/\.+$/, '');
-}
-
-function countWords(text) {
-  return String(text ?? '')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
-}
-
-function hasStrayPunctuation(str) {
-  return /\.\s*—|\.\)\s|\.\s+feeling|(?<!\.)\.\.(?!\.)/i.test(String(str ?? ''));
 }
 
 function readExistingStore() {
@@ -371,100 +340,24 @@ function buildArchetypeSchema() {
   };
 }
 
-function validateAndNormalizeHoroscopes(raw) {
-  if (!raw || !Array.isArray(raw.items)) {
-    throw new Error('Horoscopes payload missing items[]');
-  }
-  const map = {};
-  for (const item of raw.items) {
-    const slug = String(item.slug || '').trim().toLowerCase();
-    if (!ZODIAC_SLUGS.includes(slug)) continue;
-    const cosmicEnergy = Math.max(70, Math.min(98, Math.round(Number(item.cosmicEnergy) || 82)));
-    const dailyMood = cleanTrailingDots(item.dailyMood);
-    const luckyHour = cleanTrailingDots(item.luckyHour);
-    const powerColor = cleanTrailingDots(item.powerColor);
-    const headline = String(item.headline || '').trim();
-    const overview = Array.isArray(item.overview)
-      ? item.overview.map((p) => String(p || '').trim()).filter(Boolean).slice(0, 2)
-      : [];
-    const love = String(item.love || '').trim();
-    const career = String(item.career || '').trim();
-    const dating = String(item.dating || '').trim();
-
-    if (!dailyMood || !luckyHour || !powerColor || !headline || overview.length !== 2 || !love || !career || !dating) {
-      throw new Error(`Horoscope for "${slug}" has empty required field(s)`);
+/**
+ * Asks for a batch and checks it. A rejected draft goes back with the reason, because one bad sentence should not
+ * cost all twelve readings.
+ */
+async function generateValid({ validate, prompt, ...request }) {
+  let feedback = '';
+  let lastError;
+  for (let draft = 1; draft <= MAX_DRAFTS; draft++) {
+    const { parsed, usedModel } = await callGeminiStructured({ ...request, prompt: prompt + feedback });
+    try {
+      return { value: validate(parsed), usedModel };
+    } catch (err) {
+      lastError = err;
+      console.warn(`[DailyGen] ${request.label} draft ${draft}/${MAX_DRAFTS} rejected: ${err.message}`);
+      feedback = `\nYour previous draft was rejected: ${err.message}. Write the full set again without that problem.`;
     }
-    const totalWords = countWords([headline, ...overview, love, career, dating].join(' '));
-    if (totalWords < 120) {
-      throw new Error(`Horoscope for "${slug}" too short (${totalWords} words < 120 minimum)`);
-    }
-    map[slug] = { cosmicEnergy, dailyMood, luckyHour, powerColor, headline, overview, love, career, dating };
   }
-
-  const missing = ZODIAC_SLUGS.filter((s) => !map[s]);
-  if (missing.length > 0) {
-    throw new Error(`Horoscopes missing sign(s): ${missing.join(', ')}`);
-  }
-  return map;
-}
-
-function validateAndNormalizeArchetypes(raw) {
-  if (!raw || !Array.isArray(raw.items)) {
-    throw new Error('Archetypes payload missing items[]');
-  }
-  const map = {};
-  for (const item of raw.items) {
-    const slug = String(item.slug || '').trim().toLowerCase();
-    if (!ARCHETYPE_SLUGS.includes(slug)) continue;
-    const theme = cleanTrailingDots(item.theme);
-    const guidance = String(item.guidance || '').trim();
-    const focusNote = String(item.focusNote || '').trim();
-    const affirmation = String(item.affirmation || '').trim().replace(/^["“]|["”]$/g, '');
-    const shadowAlert = String(item.shadowAlert || '').trim();
-    const actionStep = String(item.actionStep || '').trim();
-    const relationalCue = String(item.relationalCue || '').trim();
-    const focusCue = String(item.focusCue || '').trim();
-    const journalPrompts = Array.isArray(item.journalPrompts)
-      ? item.journalPrompts.map((p) => String(p || '').trim()).filter(Boolean).slice(0, 3)
-      : [];
-
-    if (
-      !theme ||
-      !guidance ||
-      !focusNote ||
-      !affirmation ||
-      !shadowAlert ||
-      !actionStep ||
-      !relationalCue ||
-      !focusCue ||
-      journalPrompts.length !== 3
-    ) {
-      throw new Error(`Archetype "${slug}" has empty required field(s)`);
-    }
-
-    const joined = [theme, guidance, focusNote, affirmation, shadowAlert, actionStep, relationalCue, focusCue, ...journalPrompts].join(' ');
-    if (hasStrayPunctuation(joined)) {
-      throw new Error(`Archetype "${slug}" contains stray punctuation artifact`);
-    }
-
-    map[slug] = {
-      theme,
-      guidance,
-      focusNote,
-      affirmation,
-      shadowAlert,
-      actionStep,
-      relationalCue,
-      focusCue,
-      journalPrompts,
-    };
-  }
-
-  const missing = ARCHETYPE_SLUGS.filter((s) => !map[s]);
-  if (missing.length > 0) {
-    throw new Error(`Archetypes missing slug(s): ${missing.join(', ')}`);
-  }
-  return map;
+  throw lastError;
 }
 
 async function generatePeriod(client, cadence, period) {
@@ -480,6 +373,7 @@ async function generatePeriod(client, cadence, period) {
     `Each sign needs a short headline, two overview paragraphs totaling ${monthly ? '110–145' : '75–95'} words moving from early to late ${monthly ? 'month' : 'week'},`,
     'love and career paragraphs (25–35 words each) with concrete examples, and one achievable action. No clichés or repeated templates.',
     'Write warm, practical reflections, not certainties, medical, legal or investment advice. Plain text only, strictly JSON matching the schema.',
+    WORDING_RULES,
   ].join('\n');
   const fields = {
     slug: { type: 'STRING', enum: ZODIAC_SLUGS },
@@ -499,25 +393,9 @@ async function generatePeriod(client, cadence, period) {
       },
     },
   };
-  const { parsed, usedModel } = await callGeminiStructured({ ...client, prompt, responseSchema, label: `${cadence} horoscopes` });
-  if (!Array.isArray(parsed?.items) || parsed.items.length !== ZODIAC_SLUGS.length) {
-    throw new Error(`Expected exactly 12 ${cadence} readings`);
-  }
-  const horoscopes = {};
-  const headlines = new Set();
-  for (const item of parsed.items) {
-    const slug = item?.slug;
-    if (!ZODIAC_SLUGS.includes(slug) || horoscopes[slug] || !isPeriodReading(item)) {
-      throw new Error(`Invalid, duplicate or incomplete ${cadence} reading for ${slug}`);
-    }
-    const { headline, overview, love, career, action } = item;
-    const text = [headline, ...overview, love, career, action].join(' ');
-    if (countWords(text) < (monthly ? 135 : 105) || hasStrayPunctuation(text) || headlines.has(headline.trim())) {
-      throw new Error(`Short, malformed or repetitive ${cadence} reading for ${slug}`);
-    }
-    headlines.add(headline.trim());
-    horoscopes[slug] = { headline, overview, love, career, action };
-  }
+  const { value: horoscopes, usedModel } = await generateValid({
+    ...client, prompt, responseSchema, label: `${cadence} horoscopes`, validate: (parsed) => validatePeriodReadings(parsed, cadence),
+  });
   return { ...period, source: usedModel, generatedAt: new Date().toISOString(), horoscopes };
 }
 
@@ -537,7 +415,8 @@ async function generateDaily({ apiKey, preferredModel }, existing, { todayUtc, f
     `- love: 25-38 words tailored to Love & Bonds`,
     `- career: 25-38 words tailored to Work & Money`,
     `- dating: 25-38 words tailored to Flirt & Singles`,
-    `Do not include medical, legal, or guaranteed financial predictions. Return strictly JSON matching the schema.`,
+    `Do not include medical, legal, or financial predictions. Return strictly JSON matching the schema.`,
+    WORDING_RULES,
   ].join('\n');
 
   const archetypePrompt = [
@@ -553,23 +432,28 @@ async function generateDaily({ apiKey, preferredModel }, existing, { todayUtc, f
     `- relationalCue: 1-2 sentences applying today's theme to relationships and boundaries`,
     `- focusCue: 1-2 sentences applying today's theme to work and focus before noon`,
     `- journalPrompts: array of exactly 3 thoughtful evening reflection questions ending in "?"`,
-    `Frame all copy strictly as self-reflection and personal growth (not clinical therapy or medical diagnosis). Return strictly JSON matching the schema.`,
+    `Frame all copy strictly as self-reflection and personal growth, not as therapy. Return strictly JSON matching the schema.`,
+    WORDING_RULES,
   ].join('\n');
 
-  const horoscopeRes = await callGeminiStructured({
+  // Headlines readers can still see on the Today and Yesterday tabs.
+  const recentHeadlines = [existing.today, existing.yesterday].flatMap((day) =>
+    Object.values(day?.horoscopes ?? {}).map(({ headline }) => headline)
+  );
+  const { value: horoscopes, usedModel: horoscopeModel } = await generateValid({
     apiKey, preferredModel, prompt: horoscopePrompt, responseSchema: buildHoroscopeSchema(), label: 'Horoscopes',
+    validate: (parsed) => validateAndNormalizeHoroscopes(parsed, recentHeadlines),
   });
-  const horoscopes = validateAndNormalizeHoroscopes(horoscopeRes.parsed);
-  const archetypeRes = await callGeminiStructured({
+  const { value: archetypes, usedModel: archetypeModel } = await generateValid({
     apiKey, preferredModel, prompt: archetypePrompt, responseSchema: buildArchetypeSchema(), label: 'Archetypes',
+    validate: validateAndNormalizeArchetypes,
   });
-  const archetypes = validateAndNormalizeArchetypes(archetypeRes.parsed);
   const shouldShift = existing.dateUtc && existing.dateUtc !== todayUtc &&
     existing.today?.horoscopes && existing.today?.archetypes;
   return {
     dateUtc: todayUtc,
     yesterdayDateUtc: shouldShift ? existing.dateUtc : existing.yesterdayDateUtc || '',
-    source: archetypeRes.usedModel || horoscopeRes.usedModel || preferredModel,
+    source: archetypeModel || horoscopeModel || preferredModel,
     generatedAt: new Date().toISOString(),
     today: { horoscopes, archetypes },
     yesterday: shouldShift ? existing.today : existing.yesterday || null,
@@ -582,13 +466,13 @@ async function main() {
   const periods = getHoroscopePeriods(utc.todayDateObj);
   const existing = readExistingStore();
   const due = [];
-  // --force applies only to the daily pair. A repeat dispatch may still need a
-  // missing Monday or first-of-month batch even if today's content succeeded.
+  // --force applies only to the daily pair. Weekly and monthly text is due whenever the
+  // stored batch is from an earlier period, so any later run fills a gap.
   if (FORCE || existing.dateUtc !== utc.todayUtc || !existing.today?.horoscopes || !existing.today?.archetypes) {
     due.push('daily');
   }
-  if (periods.weekly.startUtc === utc.todayUtc && existing.weekly?.weekId !== periods.weekly.weekId) due.push('weekly');
-  if (periods.monthly.startUtc === utc.todayUtc && existing.monthly?.monthId !== periods.monthly.monthId) due.push('monthly');
+  if ((existing.weekly?.startUtc ?? '') < periods.weekly.startUtc) due.push('weekly');
+  if ((existing.monthly?.startUtc ?? '') < periods.monthly.startUtc) due.push('monthly');
   if (!due.length) {
     console.log(`[DailyGen] Already up to date for ${utc.todayUtc}. Skipping API calls.`);
     return;

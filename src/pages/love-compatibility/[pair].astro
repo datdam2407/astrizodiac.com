@@ -6,9 +6,9 @@ import SeoFaqSection from '../../components/SeoFaqSection.astro';
 import DiscoverUniverse from '../../components/DiscoverUniverse.astro';
 import YmylDisclaimer from '../../components/YmylDisclaimer.astro';
 import zodiacSigns from '../../data/zodiac-signs.json';
-import compatibilityData from '../../data/compatibility.json';
+import { pairReadings } from '../../data/pair-readings';
 import { getCanonicalPairSlug } from '../../utils/seoLinks';
-import { buildPairInsights } from '../../utils/compatibilityInsights';
+import { describePair } from '../../utils/pairLabels';
 import { computeCompatibility } from '../../utils/compatibilityScore';
 
 type SignData = (typeof zodiacSigns)[number];
@@ -27,6 +27,9 @@ export function getStaticPaths() {
       const s1 = zodiacSigns[i];
       const s2 = zodiacSigns[j];
       const pair = getCanonicalPairSlug(s1.slug, s2.slug);
+      if (!pairReadings[pair]) {
+        throw new Error(`love-compatibility/[pair]: no reading written for ${pair}`);
+      }
       paths.push({
         params: { pair },
         props: { s1, s2, pair },
@@ -43,24 +46,11 @@ interface Props {
 }
 
 const { s1, s2, pair } = Astro.props;
+const reading = pairReadings[pair];
+const pairTitle = `${s1.name} and ${s2.name}`;
 
-const {
-  lo,
-  hi,
-  steps,
-  elemProfile,
-  aspect,
-  curated,
-  loveScore,
-  friendScore,
-  workScore,
-} = computeCompatibility(s1.slug, s2.slug);
-
-const insights = buildPairInsights(s1, s2, steps, {
-  love: loveScore,
-  friendship: friendScore,
-  work: workScore,
-});
+const { lo, hi, steps, loveScore, friendScore, workScore } = computeCompatibility(s1.slug, s2.slug);
+const labels = describePair(s1, s2, steps);
 
 const subScores = [
   { label: 'Emotional Chemistry', val: clamp(loveScore + ((lo + hi) % 7) - 3, 60, 99) },
@@ -71,49 +61,59 @@ const subScores = [
   { label: 'Long-Term Potential', val: clamp(loveScore + ((lo * 2 + hi * 3) % 7) - 3, 62, 99) },
 ];
 
-const pairTitle = `${s1.name} and ${s2.name}`;
-const headline = curated ? curated.headline : `${insights.aspectName} Bond · ${insights.modalityPairLabel}`;
-
-const relatedPairs = zodiacSigns
-  .filter((other) => other.slug !== s2.slug)
-  .slice(0, 6)
-  .map((other) => ({
-    label: `${s1.name} & ${other.name}`,
-    slug: getCanonicalPairSlug(s1.slug, other.slug),
-  }));
+/** Whole sentences only, so the search snippet never stops in the middle of a thought. */
+function buildDescription(): string {
+  const [first, ...rest] = (reading.verdict.match(/[^.!?]+[.!?]+/g) ?? [reading.verdict]).map((s) => s.trim());
+  let text = `${pairTitle} compatibility: ${first}`;
+  for (const sentence of rest) {
+    if (`${text} ${sentence}`.length > 158) break;
+    text = `${text} ${sentence}`;
+  }
+  const ending = [
+    'See love, friendship, and work scores, plus advice.',
+    'Scores, conflict patterns, and advice.',
+    'Scores and advice.',
+  ].find((tail) => `${text} ${tail}`.length <= 158);
+  return text.length < 135 && ending ? `${text} ${ending}` : text;
+}
 
 const faqs = [
+  { question: reading.faq[0], answer: reading.faq[1] },
   {
-    question: `Are ${pairTitle} compatible in love?`,
-    answer: insights.loveFaqAnswer,
+    question: `What is the compatibility score for ${pairTitle}?`,
+    answer: `Our calculator gives ${pairTitle} ${loveScore}% for love, ${friendScore}% for friendship, and ${workScore}% for work, based on element, modality, and the ${labels.aspect.angle} ${labels.aspect.name.toLowerCase()} between the signs. Treat it as a starting point, not a verdict on two real people.`,
   },
-  {
-    question: `What astrological aspect do ${pairTitle} form?`,
-    answer: `${pairTitle} form a ${insights.aspectAngle} ${insights.aspectName} (${insights.modalityPairLabel}), pairing ${s1.rulingPlanet} with ${s2.rulingPlanet}. ${insights.aspectAnalysis}`,
-  },
-  {
-    question: `Do ${pairTitle} make good friends?`,
-    answer: insights.friendshipFaqAnswer,
-  },
-  {
-    question: `How well do ${pairTitle} work together professionally?`,
-    answer: insights.workFaqAnswer,
-  },
+];
+
+// The next few matches for each of the two signs, moving around the zodiac.
+const otherMatches = new Map<string, string>();
+for (const step of [1, 2, 3, 4, 5, 6, 7]) {
+  for (const [from, after] of [[s1, hi], [s2, lo]] as const) {
+    const other = zodiacSigns[(after + step) % 12];
+    const slug = getCanonicalPairSlug(from.slug, other.slug);
+    if (slug !== pair && otherMatches.size < 8) otherMatches.set(slug, `${from.name} & ${other.name}`);
+  }
+}
+
+const facts = [
+  { label: 'Ruling planet', href: '/planets/', a: s1.rulingPlanet, b: s2.rulingPlanet, both: labels.rulers },
+  { label: 'Element', href: '/elements/', a: s1.element, b: s2.element, both: labels.elements },
+  { label: 'Modality', href: '/modalities/', a: s1.modality, b: s2.modality, both: labels.modalities },
+  { label: 'Natural house', href: '/houses/', a: s1.house, b: s2.house, both: `${labels.aspect.angle} ${labels.aspect.name}` },
 ];
 ---
 
 <BaseLayout
   title={`${s1.name} & ${s2.name} Love Compatibility`}
-  description={`Explore ${pairTitle} compatibility (${loveScore}% love, ${friendScore}% friendship, ${workScore}% work): ${insights.aspectAngle} ${insights.aspectName}, ${insights.rulerPairLabel} planetary rulers & ${insights.modalityPairLabel} dynamics.`}
+  description={buildDescription()}
   canonicalPath={`/love-compatibility/${pair}/`}
   ogType="article"
   schemaType="Article"
-  modifiedDate="2026-12-21"
   inlineYmylHandled={true}
   keywords={[
     `${s1.name} and ${s2.name} compatibility`,
     `${s1.name} ${s2.name} love match`,
-    `${s1.name} ${s2.name} ${insights.aspectName.toLowerCase()}`,
+    `${s1.name} ${s2.name} ${labels.aspect.name.toLowerCase()}`,
     'zodiac compatibility',
   ]}
   faqs={faqs}
@@ -123,290 +123,189 @@ const faqs = [
     { name: pairTitle, path: `/love-compatibility/${pair}/` },
   ]}
 >
-  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#20174d]/6">
+  <section class="bg-hero-lavender py-14 sm:py-18 border-b border-[#1F1A17]/6">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6b748a] mb-5 flex items-center justify-center gap-2">
-        <a href="/" class="hover:text-[#5c31f6]">Home</a>
+      <nav aria-label="Breadcrumb" class="text-xs font-semibold text-[#6E655B] mb-5 flex flex-wrap items-center justify-center gap-2">
+        <a href="/" class="hover:text-[#B45309]">Home</a>
         <span>/</span>
-        <a href="/love-compatibility/" class="hover:text-[#5c31f6]">Compatibility</a>
+        <a href="/love-compatibility/" class="hover:text-[#B45309]">Compatibility</a>
         <span>/</span>
-        <span class="text-[#20174d]">{pairTitle}</span>
+        <span class="text-[#1F1A17]">{pairTitle}</span>
       </nav>
 
       <div class="flex items-center justify-center gap-4 mb-5">
-        <div class="w-16 h-16 rounded-2xl bg-white border border-[#e6e2ff] shadow-sm flex items-center justify-center">
+        <div class="w-16 h-16 rounded-2xl bg-white border border-[#FDE68A] shadow-sm flex items-center justify-center">
           <ZodiacIcon sign={s1.slug} colored={true} class="w-11 h-11" />
         </div>
-        <span class="w-9 h-9 rounded-full bg-[#efedff] text-[#5c31f6] font-bold flex items-center justify-center text-sm" aria-hidden="true">
+        <span class="w-9 h-9 rounded-full bg-[#FEF3C7] text-[#B45309] font-bold flex items-center justify-center text-sm" aria-hidden="true">
           ♥
         </span>
-        <div class="w-16 h-16 rounded-2xl bg-white border border-[#e6e2ff] shadow-sm flex items-center justify-center">
+        <div class="w-16 h-16 rounded-2xl bg-white border border-[#FDE68A] shadow-sm flex items-center justify-center">
           <ZodiacIcon sign={s2.slug} colored={true} class="w-11 h-11" />
         </div>
       </div>
 
-      <span class="eyebrow-label block mb-2">{s1.element} + {s2.element} · {insights.aspectBadge}</span>
-      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <span class="eyebrow-label block mb-2">{labels.elements} · {labels.aspect.angle} {labels.aspect.name}</span>
+      <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         {pairTitle} Compatibility
       </h1>
-      <p class="text-[#5c31f6] font-semibold mt-2 text-base sm:text-lg">{headline}</p>
-      <ArticleDateBadge publishedDate="2026-01-15" />
+      <p class="text-[#B45309] font-semibold mt-2 text-base sm:text-lg">{reading.headline}</p>
+      <ArticleDateBadge />
     </div>
   </section>
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16 space-y-7">
-    <!-- Featured Snippet Quick Summary & Astrological Geometry -->
+    {/* Scores and the short answer */}
     <div class="surface-card p-6 sm:p-9 space-y-6">
-      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-6 border-b border-[#20174d]/8 text-center sm:text-left">
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center sm:text-left">
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Love Score</dt>
-          <dd class="font-editorial text-3xl font-bold text-[#5c31f6] mt-0.5">{loveScore}%</dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Love Score</dt>
+          <dd class="font-editorial text-3xl font-bold text-[#B45309] mt-0.5">{loveScore}%</dd>
         </div>
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Friendship</dt>
-          <dd class="font-editorial text-3xl font-bold text-[#081a44] mt-0.5">{friendScore}%</dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Friendship</dt>
+          <dd class="font-editorial text-3xl font-bold text-[#1F1A17] mt-0.5">{friendScore}%</dd>
         </div>
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Work Synergy</dt>
-          <dd class="font-editorial text-3xl font-bold text-[#20174d] mt-0.5">{workScore}%</dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Work</dt>
+          <dd class="font-editorial text-3xl font-bold text-[#1F1A17] mt-0.5">{workScore}%</dd>
         </div>
         <div>
-          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6b748a]">Ptolemaic Aspect</dt>
-          <dd class="font-bold text-[#20174d] mt-1.5 text-xs sm:text-sm">{insights.aspectAngle} {insights.aspectName}</dd>
+          <dt class="text-[0.68rem] font-bold uppercase tracking-wider text-[#6E655B]">Aspect</dt>
+          <dd class="font-bold text-[#1F1A17] mt-1.5 text-sm">{labels.aspect.angle} {labels.aspect.name}</dd>
         </div>
       </dl>
 
-      <!-- Quick Answer & Key Takeaways (AEO) -->
-      <div class="rounded-2xl bg-[#f7f6ff] border border-[#dcd6ff] p-5 space-y-3">
-        <span class="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#5c31f6] block">
-          Quick Answer &amp; Key Takeaways
-        </span>
-        <p class="text-sm sm:text-base text-[#20174d] leading-relaxed font-medium">
-          {insights.loveFaqAnswer}
-        </p>
-        <ul class="space-y-1.5 text-xs sm:text-sm text-[#51596b] pt-1">
-          {insights.keyTakeaways.map((point) => (
-            <li class="flex gap-2"><span class="text-[#5c31f6] font-bold">✦</span><span>{point}</span></li>
-          ))}
-        </ul>
+      <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-5">
+        <h2 class="font-sans text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#B45309] mb-2">
+          Are {pairTitle} Compatible?
+        </h2>
+        <p class="text-base sm:text-lg text-[#1F1A17] leading-relaxed font-medium">{reading.verdict}</p>
       </div>
+    </div>
 
-      <!-- Astrological Blueprint At a Glance Table -->
-      <div class="overflow-x-auto rounded-xl border border-[#20174d]/10">
-        <table class="w-full text-left text-xs sm:text-sm border-collapse">
-          <thead class="bg-[#f9fafc] text-[#20174d] border-b border-[#20174d]/10">
+    {/* The reading */}
+    <div class="surface-card p-6 sm:p-9 space-y-8 text-base text-[#524A42] leading-[1.8]">
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2.5">What Draws {pairTitle} Together</h2>
+        <p>{reading.spark}</p>
+      </section>
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2.5">Where {pairTitle} Clash</h2>
+        <p>{reading.clash}</p>
+      </section>
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2.5">How to Talk It Through</h2>
+        <p>{reading.talk}</p>
+      </section>
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2.5">Three Things to Try</h2>
+        <ol class="space-y-3">
+          {reading.tips.map((tip, i) => (
+            <li class="flex gap-3">
+              <span class="shrink-0 w-7 h-7 rounded-full bg-[#FEF3C7] text-[#B45309] text-sm font-bold inline-flex items-center justify-center" aria-hidden="true">{i + 1}</span>
+              <span class="text-[#1F1A17]">{tip}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+
+    {/* The astrology behind it */}
+    <div class="surface-card p-6 sm:p-9 space-y-6">
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2.5">
+          The Astrology: {labels.aspect.angle} {labels.aspect.name}
+        </h2>
+        <p class="text-base text-[#524A42] leading-[1.8]">{reading.sky}</p>
+      </section>
+
+      <div class="overflow-x-auto rounded-xl border border-[#1F1A17]/10" tabindex="0" role="region" aria-label={`${pairTitle} at a glance`}>
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#FBF8F1] text-[#1F1A17] border-b border-[#1F1A17]/10">
             <tr>
-              <th class="px-4 py-3 font-bold">Synastry Layer</th>
-              <th class="px-4 py-3 font-bold">{s1.name}</th>
-              <th class="px-4 py-3 font-bold">{s2.name}</th>
-              <th class="px-4 py-3 font-bold">Combined Dynamic</th>
+              <th scope="col" class="px-4 py-3 font-bold">At a glance</th>
+              <th scope="col" class="px-4 py-3 font-bold">{s1.name}</th>
+              <th scope="col" class="px-4 py-3 font-bold">{s2.name}</th>
+              <th scope="col" class="px-4 py-3 font-bold">Together</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#20174d]/8 text-[#51596b]">
-            <tr>
-              <td class="px-4 py-3 font-semibold text-[#20174d]">Planetary Ruler</td>
-              <td class="px-4 py-3">{s1.rulingPlanet}</td>
-              <td class="px-4 py-3">{s2.rulingPlanet}</td>
-              <td class="px-4 py-3 font-medium text-[#20174d]">{insights.rulerPairLabel}</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-semibold text-[#20174d]">Modality</td>
-              <td class="px-4 py-3">{s1.modality}</td>
-              <td class="px-4 py-3">{s2.modality}</td>
-              <td class="px-4 py-3 font-medium text-[#20174d]">{insights.modalityPairLabel}</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-semibold text-[#20174d]">Element &amp; Polarity</td>
-              <td class="px-4 py-3">{s1.element} ({s1.polarity.split('/')[0].trim()})</td>
-              <td class="px-4 py-3">{s2.element} ({s2.polarity.split('/')[0].trim()})</td>
-              <td class="px-4 py-3 font-medium text-[#20174d]">{insights.aspectAngle} {insights.aspectName}</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 font-semibold text-[#20174d]">Natural House</td>
-              <td class="px-4 py-3">{s1.house}</td>
-              <td class="px-4 py-3">{s2.house}</td>
-              <td class="px-4 py-3 font-medium text-[#20174d]">{s1.element} + {s2.element}</td>
-            </tr>
+          <tbody class="divide-y divide-[#1F1A17]/8 text-[#524A42]">
+            {facts.map((fact) => (
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold">
+                  <a href={fact.href} class="block -mx-4 -my-3 px-4 py-3 text-[#B45309] hover:underline">{fact.label}</a>
+                </th>
+                <td class="px-4 py-3">{fact.a}</td>
+                <td class="px-4 py-3">{fact.b}</td>
+                <td class="px-4 py-3 font-medium text-[#1F1A17]">{fact.both}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
 
-      <!-- Differentiated 3-Pillar Synastry Breakdown -->
-      <div class="space-y-4">
-        <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
-          {pairTitle} Astrological Chemistry: Aspect, Rulers &amp; Modality
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="rounded-xl bg-[#fdfcff] border border-[#e6e2ff] p-5">
-            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">
-              {insights.aspectAngle} {insights.aspectName} Aspect
-            </h3>
-            <p class="text-sm text-[#51596b] leading-relaxed">{insights.aspectAnalysis}</p>
-          </div>
-          <div class="rounded-xl bg-[#fdfcff] border border-[#e6e2ff] p-5">
-            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">
-              Planetary Rulers ({insights.rulerPairLabel})
-            </h3>
-            <p class="text-sm text-[#51596b] leading-relaxed">{insights.planetaryDynamic}</p>
-          </div>
-          <div class="rounded-xl bg-[#fdfcff] border border-[#e6e2ff] p-5">
-            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">
-              Modality Tempo ({insights.modalityPairLabel})
-            </h3>
-            <p class="text-sm text-[#51596b] leading-relaxed">{insights.modalityDynamic}</p>
-          </div>
-        </div>
+      <div class="rounded-2xl bg-[#1F1A17] p-6">
+        <h2 class="font-editorial text-xl font-bold text-[#F5C542] mb-2">A Jungian View</h2>
+        <p class="text-base text-white/90 leading-relaxed">{reading.jung}</p>
       </div>
 
-      {curated && (
-        <div class="rounded-xl bg-[#efedff]/70 border border-[#5c31f6]/18 p-4 text-sm text-[#20174d] font-medium">
-          <strong class="text-[#5c31f6]">Signature Pairing Highlight:</strong> {curated.customNote}
-        </div>
-      )}
-
-      <!-- 6 Sub-Score Bars -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        {subScores.map((m) => (
-          <div class="rounded-xl border border-[#20174d]/8 p-4 bg-white">
-            <div class="flex items-center justify-between text-xs font-bold text-[#20174d] mb-2">
-              <span>{m.label}</span>
-              <span class="text-[#5c31f6]">{m.val}%</span>
+      <section>
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-3">Score Breakdown</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {subScores.map((m) => (
+            <div class="rounded-xl border border-[#1F1A17]/8 p-4 bg-white">
+              <div class="flex items-center justify-between text-xs font-bold text-[#1F1A17] mb-2">
+                <span>{m.label}</span>
+                <span class="text-[#B45309]">{m.val}%</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#FEF3C7] overflow-hidden">
+                <div class="h-full rounded-full bg-[#D97706]" style={`width: ${m.val}%`}></div>
+              </div>
             </div>
-            <div class="h-2 rounded-full bg-[#ebecff] overflow-hidden">
-              <div class="h-full rounded-full bg-[#5c31f6]" style={`width: ${m.val}%`}></div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    {/* Friendship and work */}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {[
+        { title: 'As Friends', score: friendScore, text: reading.friends, base: '/friendship-compatibility/', name: 'Friendship' },
+        { title: 'At Work', score: workScore, text: reading.work, base: '/work-compatibility/', name: 'Work' },
+      ].map((side) => (
+        <section class="surface-card p-6">
+          <h2 class="font-editorial text-xl font-bold text-[#1F1A17]">
+            {side.title} <span class="text-[#B45309]">{side.score}%</span>
+          </h2>
+          <p class="mt-2 text-base text-[#524A42] leading-relaxed">{side.text}</p>
+          <button
+            type="button"
+            data-compat-nav={side.base}
+            data-s1={s1.slug}
+            data-s2={s2.slug}
+            class="mt-2 inline-flex items-center min-h-[44px] text-sm font-bold text-[#B45309] hover:underline cursor-pointer"
+          >
+            Open {side.name} Calculator →
+          </button>
+        </section>
+      ))}
+    </div>
+
+    <div class="surface-card p-6 sm:p-9">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        {(s1.slug === s2.slug ? [s1] : [s1, s2]).map((sign) => (
+          <div class="rounded-xl border border-[#1F1A17]/10 p-4 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#6E655B] block">{sign.dateRange}</span>
+              <strong class="font-editorial text-lg text-[#1F1A17]">{sign.name} Guides</strong>
+            </div>
+            <div class="flex flex-col text-right text-sm font-bold gap-1.5">
+              <a href={`/horoscope/${sign.slug}/`} class="text-[#B45309] hover:underline">Daily Horoscope →</a>
+              <a href={`/zodiac-sign/${sign.slug}/`} class="text-[#1F1A17] hover:text-[#B45309]">Sign Traits</a>
             </div>
           </div>
         ))}
-      </div>
-
-      <!-- Communication & Conflict Dynamics (Pair-Specific) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/8 p-5">
-          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-2">Communication Style</h3>
-          <p class="text-sm text-[#51596b] leading-relaxed">{insights.communicationDeepDive}</p>
-        </div>
-        <div class="rounded-xl bg-[#f9fafc] border border-[#20174d]/8 p-5">
-          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-2">Conflict &amp; Repair Pattern</h3>
-          <p class="text-sm text-[#51596b] leading-relaxed">{insights.conflictRepairDeepDive}</p>
-        </div>
-      </div>
-
-      <!-- Strengths & Growth Edges -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="rounded-xl bg-[#f7f6ff] border border-[#e6e2ff] p-5">
-          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">
-            Relationship Strengths
-          </h3>
-          <ul class="space-y-2 text-sm text-[#20174d]">
-            {elemProfile.loveStrengths.map((item) => (
-              <li class="flex gap-2"><span class="text-[#5c31f6]">✦</span><span>{item}</span></li>
-            ))}
-          </ul>
-        </div>
-        <div class="rounded-xl bg-[#ebeff5]/75 border border-[#20174d]/8 p-5">
-          <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#20174d] mb-3">
-            Friction &amp; Growth Points
-          </h3>
-          <ul class="space-y-2 text-sm text-[#51596b]">
-            {elemProfile.loveFriction.map((item) => (
-              <li class="flex gap-2"><span class="text-[#6b748a]">•</span><span>{item}</span></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <!-- Ideal Dates -->
-      <div class="rounded-xl bg-[#fdfcff] border border-[#e6e2ff] p-5">
-        <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#5c31f6] mb-3">
-          Ideal Date Ideas for {pairTitle}
-        </h3>
-        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-[#20174d]">
-          {elemProfile.idealDateIdeas.map((idea, idx) => (
-            <li class="rounded-lg bg-[#f7f6ff] border border-[#e6e2ff] p-3 leading-snug">
-              <span class="text-[0.68rem] font-bold text-[#5c31f6] block mb-1">0{idx + 1}</span>
-              {idea}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Friendship Compatibility Section -->
-      <div class="pt-4 border-t border-[#20174d]/8 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
-            {pairTitle} Friendship Compatibility ({friendScore}%)
-          </h2>
-          <button
-            type="button"
-            data-compat-nav="/friendship-compatibility/"
-            data-s1={s1.slug}
-            data-s2={s2.slug}
-            aria-label={`Open Friendship Compatibility Calculator for ${pairTitle}`}
-            class="text-xs font-bold text-[#5c31f6] hover:underline cursor-pointer bg-transparent border-0 p-0"
-          >
-            Open Friendship Calculator →
-          </button>
-        </div>
-        <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{insights.friendshipCustomNote}</p>
-        <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
-          <strong>Best Friend Tip:</strong> {elemProfile.friendshipAdvice}
-        </p>
-      </div>
-
-      <!-- Work Compatibility Section -->
-      <div class="pt-4 border-t border-[#20174d]/8 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-editorial text-2xl font-bold text-[#20174d]">
-            {pairTitle} Work &amp; Collaboration ({workScore}%)
-          </h2>
-          <button
-            type="button"
-            data-compat-nav="/work-compatibility/"
-            data-s1={s1.slug}
-            data-s2={s2.slug}
-            aria-label={`Open Work Compatibility Calculator for ${pairTitle}`}
-            class="text-xs font-bold text-[#5c31f6] hover:underline cursor-pointer bg-transparent border-0 p-0"
-          >
-            Open Work Calculator →
-          </button>
-        </div>
-        <p class="text-[#51596b] leading-relaxed text-sm sm:text-base">{insights.workCustomNote}</p>
-        <p class="text-sm text-[#20174d] bg-[#f7f6ff] border border-[#e6e2ff] rounded-xl p-4">
-          <strong>Workplace Tip:</strong> {elemProfile.workAdvice}
-        </p>
-      </div>
-
-      <!-- Astrologer Advice -->
-      <div class="rounded-2xl bg-[#20174d] text-white p-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#bf8cfe] block mb-1.5">
-          Relationship Advice for {pairTitle}
-        </span>
-        <p class="text-sm sm:text-base text-white/90 leading-relaxed">{elemProfile.loveAdvice}</p>
-      </div>
-
-      <!-- Cross-Links to Both Signs -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-        <div class="rounded-xl border border-[#20174d]/10 p-4 flex items-center justify-between gap-3">
-          <div>
-            <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#6b748a] block">{s1.dateRange}</span>
-            <strong class="font-editorial text-lg text-[#20174d]">{s1.name} Guides</strong>
-          </div>
-          <div class="flex flex-col text-right text-xs font-bold gap-1">
-            <a href={`/horoscope/${s1.slug}/`} class="text-[#5c31f6] hover:underline">Daily Horoscope →</a>
-            <a href={`/zodiac-sign/${s1.slug}/`} class="text-[#20174d] hover:text-[#5c31f6]">Sign Traits</a>
-          </div>
-        </div>
-
-        <div class="rounded-xl border border-[#20174d]/10 p-4 flex items-center justify-between gap-3">
-          <div>
-            <span class="text-[0.65rem] font-bold uppercase tracking-wider text-[#6b748a] block">{s2.dateRange}</span>
-            <strong class="font-editorial text-lg text-[#20174d]">{s2.name} Guides</strong>
-          </div>
-          <div class="flex flex-col text-right text-xs font-bold gap-1">
-            <a href={`/horoscope/${s2.slug}/`} class="text-[#5c31f6] hover:underline">Daily Horoscope →</a>
-            <a href={`/zodiac-sign/${s2.slug}/`} class="text-[#20174d] hover:text-[#5c31f6]">Sign Traits</a>
-          </div>
-        </div>
       </div>
 
       <YmylDisclaimer context="psychology-relationships" />
@@ -414,21 +313,22 @@ const faqs = [
       <SeoFaqSection title={`${pairTitle} Compatibility FAQ`} faqs={faqs} compact={true} />
     </div>
 
-    <!-- Related Pairs -->
     <div class="surface-card p-6 sm:p-7">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="font-editorial text-xl font-bold text-[#20174d]">More {s1.name} Compatibility Guides</h2>
-        <a href="/love-compatibility/" class="text-xs font-bold text-[#5c31f6] hover:underline">
-          Interactive Calculator →
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="font-editorial text-xl font-bold text-[#1F1A17]">
+          {s1.slug === s2.slug ? `More ${s1.name} Matches` : `More ${s1.name} and ${s2.name} Matches`}
+        </h2>
+        <a href="/love-compatibility/" class="tap text-sm font-bold text-[#B45309] hover:underline">
+          Compare Any Two Signs →
         </a>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-        {relatedPairs.map((rp) => (
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        {[...otherMatches].map(([slug, label]) => (
           <a
-            href={`/love-compatibility/${rp.slug}/`}
-            class="px-3.5 py-2.5 rounded-xl bg-[#f7f6ff] hover:bg-[#efedff] text-xs font-bold text-[#20174d] hover:text-[#5c31f6] transition-colors"
+            href={`/love-compatibility/${slug}/`}
+            class="px-3.5 py-3 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] text-sm font-bold text-[#1F1A17] hover:text-[#B45309] transition-colors"
           >
-            {rp.label} →
+            {label} →
           </a>
         ))}
       </div>

@@ -1,15 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SEO_CONFIG } from '../config/seo';
+import { resolvePageDates } from '../config/pageDates.mjs';
+import { formatUtcDate } from '../utils/dateUtc';
 
 const contactEmail = SEO_CONFIG.contactEmail;
+const { modified } = resolvePageDates('/privacy-policy/');
 ---
 
 <BaseLayout
   title="Privacy Policy: How We Protect Your Data"
   description="Read AstriZodiac's plain-English Privacy Policy explaining how your readings stay private, how emails are handled, and how cookies, Google Analytics, and AdSense work."
   canonicalPath="/privacy-policy/"
-  modifiedDate="2026-12-21"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Privacy Policy', path: '/privacy-policy/' },
@@ -18,33 +20,39 @@ const contactEmail = SEO_CONFIG.contactEmail;
   <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Your Privacy Matters</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d]">Privacy Policy</h1>
-      <p class="text-sm text-[#6b748a] mt-3">Last Updated: December 21, 2026</p>
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17]">Privacy Policy</h1>
+      <p class="text-sm text-[#6E655B] mt-3">Last Updated: <time datetime={modified}>{formatUtcDate(modified)}</time></p>
     </div>
   </section>
 
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
-    <div class="surface-card p-6 sm:p-10 space-y-5 text-sm sm:text-base text-[#51596b] leading-[1.8]">
+    <div class="surface-card p-6 sm:p-10 space-y-5 text-sm sm:text-base text-[#524A42] leading-[1.8]">
       <p>
-        At <strong>AstriZodiac</strong> (<a href="https://astrizodiac.com/" class="text-[#5c31f6] underline">astrizodiac.com</a>), we believe privacy policies should be easy to understand—not buried in confusing fine print. Here is a clear, honest overview of how we respect your personal space when you visit our site.
+        At <strong>AstriZodiac</strong> (<a href="https://astrizodiac.com/" class="text-[#B45309] underline">astrizodiac.com</a>), we believe privacy policies should be easy to understand—not buried in confusing fine print. Here is a clear, honest overview of how we respect your personal space when you visit our site.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">1. Your Readings &amp; Quiz Stay Private by Default</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">1. Your Readings &amp; Birth Details Stay in Your Browser</h2>
       <p>
-        When you pull a Tarot card, type a Yes/No question, shake the Magic 8 Ball, check zodiac compatibility, or take the 12 Archetypes Quiz on AstriZodiac, the calculation runs directly in your browser. We do not save your personal tarot questions, compatibility searches, or quiz answers on our servers unless you voluntarily choose to submit an optional form below.
+        When you pull a Tarot card, type a Yes/No question, shake the Magic 8 Ball, compare two signs, take the 12 Archetypes Quiz, or cast a birth chart, the result is worked out inside your browser. The text of your questions, your quiz answers, and your birth date, time, and place are not sent to us and are not saved on our servers. The only exception is a form you choose to submit, described next.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">2. Information You Choose to Share With Us</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">2. Information You Choose to Share With Us</h2>
       <p>
-        We only receive personal information when you actively submit a form—for example, when you subscribe to our daily horoscope newsletter, optionally submit your email and quiz snapshot on the <a href="/archetype-quiz/" class="text-[#5c31f6] underline">Archetype Quiz</a> page to request an extended report, or write to us through our <a href="/contact/" class="text-[#5c31f6] underline">Contact page</a>.
+        We only receive personal information when you submit a form: when you join our email list, when you ask for an extended report on the <a href="/archetype-quiz/" class="text-[#B45309] underline">Archetype Quiz</a> page, or when you write to us through our <a href="/contact/" class="text-[#B45309] underline">Contact page</a>.
       </p>
       <p>
-        We use your email solely to reply to you or send the horoscopes and reports you asked for. We never sell, rent, or trade your email address to anyone, and you can unsubscribe or ask us to delete your email anytime.
+        These forms are delivered to our inbox by{' '}
+        <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" class="text-[#B45309] underline">FormSubmit</a>,
+        an outside service that turns a web form into an email. It handles what you type: your email address and, depending on the form, your name, zodiac sign, message, or quiz answers and scores. Like any web service, it can also see technical details such as your IP address.
+      </p>
+      <p>
+        We use your email only to reply to you, to send the report you asked for, or to add you to our email list. We never sell, rent, or trade your email address. To leave the list or have your details deleted, write to{' '}
+        <a href={`mailto:${contactEmail}`} class="text-[#B45309] underline">{contactEmail}</a>.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">3. Advertising &amp; Google AdSense Cookies</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">3. Advertising &amp; Google AdSense Cookies</h2>
       <p>
-        To keep all of our horoscopes, tarot guides, and quizzes completely free, AstriZodiac displays ads through <strong>Google AdSense</strong>.
+        To keep our horoscopes, tarot guides, and quizzes free, AstriZodiac uses <strong>Google AdSense</strong>. Its script loads on our content pages, including pages where you do not see an ad.
       </p>
       <ul class="list-disc pl-5 space-y-2">
         <li>
@@ -52,59 +60,79 @@ const contactEmail = SEO_CONFIG.contactEmail;
         </li>
         <li>
           You are always in control. You can turn off personalized ads anytime in your{' '}
-          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-[#B45309] underline">
             Google Ads Settings
           </a>{' '}
           or read how Google handles partner site data in{' '}
-          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-[#B45309] underline">
             Google’s Privacy &amp; Terms
           </a>.
         </li>
         <li>
           You can also manage or opt out of interest-based ads from participating ad networks at{' '}
-          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-[#B45309] underline">
             AboutAds.info
           </a>{' '}
           (US) or{' '}
-          <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+          <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer" class="text-[#B45309] underline">
             Your Online Choices
           </a>{' '}
           (Europe).
         </li>
       </ul>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">4. Analytics &amp; Tag Management (Google Analytics 4 &amp; Google Tag Manager)</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">4. Analytics &amp; Tag Management (Google Analytics 4 &amp; Google Tag Manager)</h2>
       <p>
-        We use <strong>Google Tag Manager (GTM-TDHGFP8H)</strong> to manage and load <strong>Google Analytics 4 (GA4)</strong> cleanly across the site. GA4 helps us see aggregated, anonymous trends—such as which zodiac signs, tarot cards, or interactive tools readers enjoy most—so we know what new guides to write next. Google Tag Manager itself manages measurement tags without collecting separate personal profiles, and GA4 does not identify you by name. If you prefer not to be included, you can install Google’s free{' '}
-        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-[#5c31f6] underline">
+        We use <strong>Google Analytics 4 (GA4)</strong> to learn which signs, cards, and tools readers enjoy, so we know what to write next. <strong>Google Tag Manager (GTM-TDHGFP8H)</strong> is the tool that loads it.
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>
+          GA4 sets cookies such as <code>_ga</code> that hold a random ID. The ID tells a returning browser from a new one. It does not contain your name.
+        </li>
+        <li>
+          GA4 records the pages you view, your approximate location, your type of device, how far you scroll, and clicks on related articles and social links.
+        </li>
+        <li>
+          It also records which tool you used and the option you picked, such as the two signs you compared or the month you opened in the calendar. Words you type into the search box on our <a href="/blog/" class="text-[#B45309] underline">Blog</a> page may be included.
+        </li>
+        <li>
+          We do not send Google Analytics your name, your email address, your birth date, time, or place, or the text of a question you ask a tool.
+        </li>
+      </ul>
+      <p>
+        If you prefer not to be counted, you can install Google’s free{' '}
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-[#B45309] underline">
           Analytics Opt-out Browser Add-on
         </a>{' '}
-        or disable cookies in your browser settings.
+        or block cookies in your browser settings. Every page and tool still works without them.
+      </p>
+      <p>
+        Our pages are hosted by <strong>Netlify</strong>, which processes standard request data such as your IP address and browser type to deliver the site and keep it secure.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">5. Your Privacy Rights (Europe, UK, Switzerland &amp; United States)</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">5. Your Privacy Rights (Europe, UK, Switzerland &amp; United States)</h2>
       <p>
         No matter where you live, we respect your right to control your information:
       </p>
       <ul class="list-disc pl-5 space-y-2">
         <li>
-          <strong>Visitors in Europe, the UK &amp; Switzerland (GDPR):</strong> When required, a clear consent message lets you choose whether you want personalized ads or prefer non-personalized ads before cookies are set.
+          <strong>Visitors in Europe, the UK &amp; Switzerland (GDPR):</strong> You can ask to see, correct, or delete the information you sent us, object to how we use it, or complain to your local data protection authority. If a Google consent message appears, your choice there decides whether cookies are used for personalized ads. You can also block or delete cookies in your browser at any time.
         </li>
         <li>
           <strong>Visitors in the United States (CCPA &amp; State Privacy Laws):</strong> You can ask us what information you have shared with us, ask us to delete it, or opt out of personalized advertising at any time.
         </li>
       </ul>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">6. Children’s Privacy</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">6. Children’s Privacy</h2>
       <p>
         AstriZodiac is created for a general audience aged 13 and older (or 16+ where local laws apply). We do not knowingly collect emails or personal details from children. If a parent or guardian believes a child has sent us information, please email us and we will remove it right away.
       </p>
 
-      <h2 class="font-editorial text-2xl font-bold text-[#20174d] pt-2">7. Questions or Data Requests</h2>
+      <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] pt-2">7. Questions or Data Requests</h2>
       <p>
-        If you ever have a question about your privacy, want to unsubscribe, or want us to delete a message you sent, simply email{' '}
-        <a href={`mailto:${contactEmail}`} class="text-[#5c31f6] font-semibold underline">{contactEmail}</a>{' '}
-        or reach out through our <a href="/contact/" class="text-[#5c31f6] font-semibold underline">Contact page</a>. We may update this page occasionally as AstriZodiac grows.
+        If you have a question about your privacy, want to leave our email list, or want us to delete a message you sent, email{' '}
+        <a href={`mailto:${contactEmail}`} class="text-[#B45309] font-semibold underline">{contactEmail}</a>{' '}
+        or reach out through our <a href="/contact/" class="text-[#B45309] font-semibold underline">Contact page</a>. We may update this page occasionally as AstriZodiac grows.
       </p>
     </div>
   </article>

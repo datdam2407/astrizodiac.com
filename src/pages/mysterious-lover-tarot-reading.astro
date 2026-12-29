@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
 import LoveTarotOracle from '../components/LoveTarotOracle.astro';
 import DiscoverUniverse from '../components/DiscoverUniverse.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
@@ -8,17 +9,17 @@ const faqs = [
   {
     question: 'What does a Mysterious Lover Tarot reading reveal?',
     answer:
-      'This Major Arcana draw highlights the personality archetype, unspoken feelings, and energetic timing of someone who secretly admires you or is entering your romantic orbit—helping you recognize subtle attraction cues in daily life.',
+      'The card describes a type of person, a mood, and a pace that could suit you in love. Use it as a mirror for what you hope to find and for the small signs of interest you may be missing in daily life. It cannot confirm that a particular person admires you.',
   },
   {
     question: 'Which Major Arcana cards point to a secret admirer already in my circle?',
     answer:
-      'Cards such as The High Priestess, The Moon, The Hermit, and Strength frequently describe someone quiet, observant, or hesitant to make the first move—often a friend, colleague, or familiar acquaintance watching from a respectful distance.',
+      'Readers often link The High Priestess, The Moon, The Hermit, and Strength with someone quiet or slow to make the first move, such as a friend or a coworker. Treat that as a reason to look around with fresh eyes, not as proof.',
   },
   {
     question: 'What if I draw a bold card like The Chariot or The Magician?',
     answer:
-      'Action-oriented Major Arcana cards indicate confident, magnetic energy—someone who is actively gathering the courage to initiate conversation, send an unexpected message, or create a clear reason to cross paths with you soon.',
+      'Cards like these stand for confident, active energy. They may describe someone direct, or they may be asking you to make the first move yourself. Think about which reading makes you a little nervous. That is usually the useful one.',
   },
   {
     question: 'How should I combine this reading with astrology?',
@@ -30,9 +31,8 @@ const faqs = [
 
 <BaseLayout
   title="Mysterious Lover Tarot Reading Online"
-  description="Reveal what a mysterious admirer feels about you with a free interactive Major Arcana tarot reading, personality archetypes, timing cues, and relationship advice."
+  description="Could someone be thinking of you? Draw a free Major Arcana tarot card to explore attraction, personality types, and how to welcome a new connection."
   canonicalPath="/mysterious-lover-tarot-reading/"
-  modifiedDate="2026-12-21"
   schemaType="WebApplication"
   includeArticleSchema={true}
   faqs={faqs}
@@ -44,60 +44,61 @@ const faqs = [
   <section class="bg-hero-lavender py-14 sm:py-18">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Free Love Tarot Reading</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         Mysterious Lover Tarot Reading
       </h1>
-      <p class="text-[#51596b] mt-4 text-base sm:text-lg leading-relaxed">
-        Someone is thinking of you — but who, and why? Select a Major Arcana card below to uncover the hidden feelings and romantic energy gravitating toward you.
+      <p class="text-[#524A42] mt-4 text-base sm:text-lg leading-relaxed">
+        Could someone be thinking of you? Choose a Major Arcana card below to explore what you hope for in love and the kind of person who might be drawn to you.
       </p>
+      <ArticleDateBadge />
     </div>
   </section>
 
   <LoveTarotOracle mode="mysterious-lover" />
 
-  <!-- Deep Editorial Reading Guide Below Interactive Oracle -->
+  {/* Deep Editorial Reading Guide Below Interactive Oracle */}
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
-    <div class="surface-card p-6 sm:p-10 space-y-6 text-[#51596b] leading-[1.8]">
+    <div class="surface-card p-6 sm:p-10 space-y-6 text-[#524A42] leading-[1.8]">
       <div>
         <span class="eyebrow-label block mb-1">Secret Admirer &amp; Romance Guide</span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#20174d]">
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1F1A17]">
           Decoding Your Mysterious Lover Tarot Card
         </h2>
         <p class="mt-3 text-sm sm:text-base">
-          Attraction often begins long before anyone speaks a word aloud—in lingering eye contact, thoughtful messages, or an unmistakable spark in shared spaces. Our <strong>Mysterious Lover Tarot Reading</strong> draws from the 22 Major Arcana of the 1909 Rider-Waite-Smith deck to profile the dominant personality energy of an admirer and show why they feel drawn to your aura right now.
+          Attraction often begins long before anyone speaks a word aloud—in lingering eye contact, thoughtful messages, or an unmistakable spark in shared spaces. Our <strong>Mysterious Lover Tarot Reading</strong> draws from the 22 Major Arcana of the 1909 Rider-Waite-Smith deck. The card describes a kind of person you may be drawn to and what that person might notice in you.
         </p>
         <p class="mt-3 text-sm sm:text-base">
-          Instead of treating tarot as rigid fortune-telling, read the card's symbolism as a lens for emotional receptivity. Every Major Arcana card spotlights a specific quality you are radiating—confidence, warmth, mystery, creative originality, or calm steadiness—and highlights the kind of romantic partner naturally magnetized by that version of you.
+          Instead of treating tarot as rigid fortune-telling, read the card's symbolism as a lens for emotional receptivity. Every Major Arcana card points to a quality you may be showing, such as confidence, warmth, mystery, originality, or calm, and to the kind of partner who tends to enjoy it. No card can tell you what another person feels. Only they can.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-        <div class="rounded-xl bg-[#f7f6ff] border border-[#5c31f6]/15 p-5">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1.5">Quiet &amp; Observant Admirers</h3>
+        <div class="rounded-xl bg-[#FFFBEB] border border-[#B45309]/15 p-5">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17] mb-1.5">Quiet &amp; Observant Admirers</h3>
           <p class="text-sm leading-relaxed">
-            <strong>The High Priestess</strong>, <strong>The Hermit</strong>, and <strong>The Moon</strong> suggest someone who studies you subtly and values emotional depth over loud flirting. A warm, inviting conversation starter helps lower their guard.
+            <strong>The High Priestess</strong>, <strong>The Hermit</strong>, and <strong>The Moon</strong> can describe someone who watches first and values emotional depth over loud flirting. A warm, easy question often helps a person like this open up.
           </p>
         </div>
         <div class="rounded-xl bg-[#fff5fa] border border-[#d83692]/18 p-5">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1.5">Bold &amp; Magnetic Sparks</h3>
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17] mb-1.5">Bold &amp; Magnetic Sparks</h3>
           <p class="text-sm leading-relaxed">
-            <strong>The Magician</strong>, <strong>The Chariot</strong>, <strong>The Sun</strong>, and <strong>The Emperor</strong> point to an expressive, decisive admirer who is ready to step forward visibly once they sense mutual openness.
+            <strong>The Magician</strong>, <strong>The Chariot</strong>, <strong>The Sun</strong>, and <strong>The Emperor</strong> can describe someone expressive and decisive, who is likely to speak up once they sense that you are open to it.
           </p>
         </div>
-        <div class="rounded-xl bg-[#f4f6fa] border border-[#20174d]/10 p-5">
-          <h3 class="font-editorial text-lg font-bold text-[#20174d] mb-1.5">Destined &amp; Unexpected Crossings</h3>
+        <div class="rounded-xl bg-[#f4f6fa] border border-[#1F1A17]/10 p-5">
+          <h3 class="font-editorial text-lg font-bold text-[#1F1A17] mb-1.5">Chance &amp; Unexpected Crossings</h3>
           <p class="text-sm leading-relaxed">
-            <strong>Wheel of Fortune</strong>, <strong>The Fool</strong>, <strong>The Star</strong>, and <strong>The Lovers</strong> often signal serendipitous timing—someone new entering through travel, creative events, or mutual friends.
+            <strong>Wheel of Fortune</strong>, <strong>The Fool</strong>, <strong>The Star</strong>, and <strong>The Lovers</strong> are often read as good timing: someone new you could meet through travel, a creative event, or mutual friends.
           </p>
         </div>
       </div>
 
       <div>
-        <h2 class="font-editorial text-2xl font-bold text-[#20174d] mb-2">
+        <h2 class="font-editorial text-2xl font-bold text-[#1F1A17] mb-2">
           How to Welcome Authentic Romance Into Real Life
         </h2>
         <p class="text-sm sm:text-base">
-          Pay attention to where you feel most relaxed, curious, and unguarded—that is when genuine chemistry unfolds naturally. If your reading resonates with someone specific, explore <a href="/love-compatibility/" class="text-[#5c31f6] font-semibold underline">Zodiac Love Compatibility</a> to decode how your signs communicate, or pull a <a href="/daily-tarot/" class="text-[#5c31f6] font-semibold underline">3-Card Daily Tarot Spread</a> for Past, Present, and Future clarity.
+          Pay attention to where you feel most relaxed, curious, and unguarded—that is when genuine chemistry unfolds naturally. If your reading resonates with someone specific, explore <a href="/love-compatibility/" class="text-[#B45309] font-semibold underline">Zodiac Love Compatibility</a> to decode how your signs communicate, or pull a <a href="/daily-tarot/" class="text-[#B45309] font-semibold underline">3-Card Daily Tarot Spread</a> for Past, Present, and Future clarity.
         </p>
       </div>
 

@@ -7,7 +7,6 @@ import transits from '../data/astro-calendar-2027.json';
 import { formatLongitude, skyPositions } from '../utils/sky';
 import { groups, inZone, months, motion, overview, type Transit } from '../utils/calendar2027';
 
-const published = '2026-12-28';
 const opening = skyPositions(new Date('2027-01-01T00:00:00Z'));
 const utc = inZone('UTC');
 const events = transits.map(event => utc<Transit>({ ...event, position: formatLongitude(event.longitude) }));
@@ -44,8 +43,6 @@ const faqs: FaqItem[] = [
   schemaType="WebApplication"
   webAppName="AstriZodiac Astrology Calendar 2027"
   includeArticleSchema={true}
-  publishedDate={published}
-  modifiedDate={published}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Astrology Calendar 2027', path: '/astrology-calendar-2027/' },
@@ -61,8 +58,8 @@ const faqs: FaqItem[] = [
           <p class="mt-3 leading-relaxed sm:text-lg">
             Find the next New Moon, follow Mercury’s retrogrades or plan around an eclipse. Check dates in your time zone and save the events you want.
           </p>
-          <ArticleDateBadge publishedDate={published} modifiedDate={published} align="left" />
-          <nav aria-label="Calendar sections" class="flex flex-wrap gap-x-5 mt-3 text-sm font-bold">
+          <ArticleDateBadge align="left" />
+          <nav aria-label="Calendar sections" class="flex flex-wrap gap-x-5 mt-2 text-sm font-bold [&>a]:inline-flex [&>a]:items-center [&>a]:min-h-11 lg:[&>a]:min-h-8">
             <a href="#events">Event list</a>
             <a href="#planet-motion">Planetary motion</a>
             <a href="#current-sky">Current sky</a>
@@ -72,25 +69,25 @@ const faqs: FaqItem[] = [
         <svg aria-hidden="true" class="hidden md:block w-60 lg:w-72 shrink-0" viewBox="0 0 300 230" fill="none">
           <defs>
             <radialGradient id="cal-lunar" cx="30%" cy="20%" r="85%">
-              <stop stop-color="#fff" /><stop offset=".52" stop-color="#e8e9ff" /><stop offset="1" stop-color="#aba6ef" />
+              <stop stop-color="#FFFDF7" /><stop offset=".52" stop-color="#FEF3C7" /><stop offset="1" stop-color="#F5C542" />
             </radialGradient>
             <linearGradient id="cal-shadow" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#6975d8" /><stop offset="1" stop-color="#20174d" />
+              <stop stop-color="#B45309" /><stop offset="1" stop-color="#1F1A17" />
             </linearGradient>
           </defs>
           <g transform="translate(150 115)">
-            <circle r="100" stroke="#a6a5d7" stroke-dasharray="1.3 4" />
-            <circle r="87" stroke="#ceccef" />
-            <circle r="72" stroke="#a6a5d7" stroke-dasharray="3 4" />
-            {Array.from({ length: 12 }, (_, i) => <path d="M0 -82V-92" transform={`rotate(${i * 30})`} stroke="#8682bf" />)}
-            <ellipse rx="147" ry="32" transform="rotate(-19)" stroke="#9794cc" />
+            <circle r="100" stroke="#D9B668" stroke-dasharray="1.3 4" />
+            <circle r="87" stroke="#E9D6A5" />
+            <circle r="72" stroke="#D9B668" stroke-dasharray="3 4" />
+            {Array.from({ length: 12 }, (_, i) => <path d="M0 -82V-92" transform={`rotate(${i * 30})`} stroke="#B45309" stroke-opacity="0.55" />)}
+            <ellipse rx="147" ry="32" transform="rotate(-19)" stroke="#C89B3C" stroke-opacity="0.65" />
             <circle r="55" fill="url(#cal-shadow)" />
             <path d="M-17 -52.3 A55 55 0 1 0 19 51.6 C-23 40 -42 -20 -17 -52.3Z" fill="url(#cal-lunar)" />
-            <path d="M139 0 A139 32 0 0 1 -139 0" transform="rotate(-19)" stroke="#b8b8ee" />
+            <path d="M139 0 A139 32 0 0 1 -139 0" transform="rotate(-19)" stroke="#EAB308" stroke-opacity="0.7" />
             <circle cx="83" cy="-67" r="15" fill="url(#cal-lunar)" />
-            <circle cx="-85" cy="52" r="7" fill="#6564c8" />
-            <path d="M12 -28Q13 -9 31 -8Q13 -7 12 12Q11 -7 -7 -8Q11 -9 12 -28Z" fill="#fff" />
-            <path d="M-109 -65V-45M-119 -55H-99M100 51V79M86 65H114" stroke="#7771bc" stroke-width="2" stroke-linecap="round" />
+            <circle cx="-85" cy="52" r="7" fill="#D97706" />
+            <path d="M12 -28Q13 -9 31 -8Q13 -7 12 12Q11 -7 -7 -8Q11 -9 12 -28Z" fill="#FFFDF7" />
+            <path d="M-109 -65V-45M-119 -55H-99M100 51V79M86 65H114" stroke="#B45309" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
           </g>
         </svg>
       </div>
@@ -108,8 +105,8 @@ const faqs: FaqItem[] = [
         </div>
         <div class="cal-controls cal-months" role="group" aria-label="Select a month or the full year">
           {months.map((name, index) => (
-            <button type="button" data-month={index + 1} aria-label={`${name} 2027`} aria-pressed={index === 0}>
-              <span class="hidden md:inline">{name}</span><span class="md:hidden">{name.slice(0, 3)}</span>
+            <button type="button" data-month={index + 1} aria-pressed={index === 0}>
+              <span class="hidden md:inline">{name}</span><span class="md:hidden">{name.slice(0, 3)}</span><span class="sr-only"> 2027</span>
             </button>
           ))}
           <button type="button" data-month="0" aria-pressed="false">
@@ -120,7 +117,7 @@ const faqs: FaqItem[] = [
           </button>
         </div>
         <noscript><p class="my-4">Open any month in the event list below. Turn on JavaScript for local time, live positions, filters and downloads.</p></noscript>
-        <div class="mt-5 border-t border-indigo-deep/10 pt-4">
+        <div class="mt-5 border-t border-[#1F1A17]/10 pt-4">
           <div class="flex items-center justify-between gap-x-3 gap-y-1 flex-wrap">
             <h3 class="font-bold text-xl" id="cal-heading">January 2027 · Monthly Quick Overview</h3>
             <button class="cal-controls cal-text-action" type="button" id="cal-copy">
@@ -133,7 +130,7 @@ const faqs: FaqItem[] = [
           <dl id="cal-overview" class="mt-3 text-sm space-y-2.5">
             {january.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
-          <p role="status" class="mt-2 text-sm font-semibold text-indigo-deep empty:hidden" id="cal-copy-status"></p>
+          <p role="status" class="mt-2 text-sm font-semibold text-[#1F1A17] empty:hidden" id="cal-copy-status"></p>
           <textarea hidden id="cal-copy-fallback" aria-label="Overview to copy manually" readonly rows="5" class="w-full bg-lavender-soft rounded-lg p-3 mt-2 text-sm"></textarea>
         </div>
       </section>
@@ -165,7 +162,7 @@ const faqs: FaqItem[] = [
               <p role="status" id="cal-count">{byMonth[0].length} events · UTC / GMT</p>
               <button type="button" class="cal-text-action" id="cal-reset">Clear filters</button>
             </div>
-            <p id="cal-notice" class="text-sm font-semibold text-indigo-deep empty:hidden" role="status"></p>
+            <p id="cal-notice" class="text-sm font-semibold text-[#1F1A17] empty:hidden" role="status"></p>
           </div>
           <div id="cal-list" role="region" tabindex="0" aria-label="Matching events in chronological order">
             {byMonth.map((list, index) => (
@@ -187,10 +184,10 @@ const faqs: FaqItem[] = [
             ))}
           </div>
           <div id="cal-empty" hidden class="px-5 py-10 text-center bg-hero-lavender">
-            <p class="text-lg font-bold text-indigo-deep">No events match this combination.</p>
+            <p class="text-lg font-bold text-[#1F1A17]">No events match this combination.</p>
             <p class="text-sm mt-1">Try another planet or clear the filters to see the entire period.</p>
           </div>
-          <p class="p-4 sm:px-6 text-sm leading-relaxed border-t border-indigo-deep/10">
+          <p class="p-4 sm:px-6 text-sm leading-relaxed border-t border-[#1F1A17]/10">
             This calendar covers the 2027 UTC year. Local dates near January 1 or December 31 may fall in the neighboring year. Times use a 24-hour clock.
           </p>
         </section>

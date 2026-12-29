@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleDateBadge from '../components/ArticleDateBadge.astro';
+import CompatibilitySwitcher from '../components/CompatibilitySwitcher.astro';
 import CompatibilityCalculator from '../components/CompatibilityCalculator.astro';
 import SeoFaqSection from '../components/SeoFaqSection.astro';
 import NewsletterModal from '../components/NewsletterModal.astro';
@@ -27,7 +29,6 @@ const faqs = [
   title="Zodiac Friendship Compatibility Calculator"
   description="Test zodiac friendship compatibility across all 78 unique sign pairs (144 ordered combinations) with trust, humor, communication style, and hangout ideas."
   canonicalPath="/friendship-compatibility/"
-  modifiedDate="2026-12-21"
   schemaType="WebApplication"
   includeArticleSchema={true}
   keywords={[
@@ -45,28 +46,15 @@ const faqs = [
   <section class="bg-hero-lavender py-12 sm:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="eyebrow-label block mb-2">Platonic &amp; Best Friend Synastry</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-[#20174d] leading-tight">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#1F1A17] leading-tight">
         Zodiac Friendship Compatibility
       </h1>
-      <p class="text-[#51596b] mt-3.5 text-base sm:text-lg leading-relaxed">
+      <p class="text-[#524A42] mt-3.5 text-base sm:text-lg leading-relaxed">
         Discover how two zodiac signs click as best friends—including trust, humor, emotional support, communication rhythm, and the best ways to hang out together.
       </p>
+      <ArticleDateBadge />
 
-      <!-- 4-Category Compatibility Switcher -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
-        <a href="/love-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
-          💖 Love
-        </a>
-        <span class="px-4 py-2 rounded-full bg-[#5c31f6] text-white text-xs sm:text-sm font-bold shadow-xs">
-          🤝 Friendship
-        </span>
-        <a href="/work-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
-          💼 Work
-        </a>
-        <a href="/pet-compatibility/" class="px-4 py-2 rounded-full bg-white border border-[#20174d]/12 text-xs sm:text-sm font-semibold text-[#20174d] hover:border-[#5c31f6] hover:text-[#5c31f6]">
-          🐾 Pet
-        </a>
-      </div>
+      <CompatibilitySwitcher current="friendship" />
     </div>
   </section>
 
@@ -76,8 +64,5 @@ const faqs = [
     <SeoFaqSection title="Friendship Compatibility FAQs" faqs={faqs} compact={true} />
   </div>
 
-  <NewsletterModal
-    heading="Join our Newsletter!"
-    description="Receive daily zodiac horoscopes, friendship & relationship synastry insights, and free tarot prompts."
-  />
+  <NewsletterModal />
 </BaseLayout>
