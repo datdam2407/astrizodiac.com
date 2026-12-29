@@ -24,7 +24,7 @@ const EVERGREEN_MODIFIED = '2026-12-21';
 /** @type {Record<string, Partial<PageDates>>} */
 const PAGES = {
   // Went live one day after launch.
-  '/disclaimer/': { published: '2026-12-17' },
+  '/disclaimer/': { published: '2026-12-17', modified: '2026-12-29' },
   '/magic-8-ball/': { published: '2026-12-17' },
   '/tarot-birth-card-calculator/': { published: '2026-12-17' },
 
@@ -49,6 +49,7 @@ const PAGES = {
   // 2027 release.
   '/astrology-basics/': { published: '2026-12-28', modified: '2026-12-29' },
   '/astrology-calendar-2027/': { published: '2026-12-28', modified: '2026-12-28' },
+  '/birth-chart-calculator/': { published: '2026-12-29', modified: '2026-12-29' },
   '/blog/': { published: '2026-12-29', modified: '2026-12-29' },
   '/chiron-calculator/': { published: '2026-12-28', modified: '2026-12-29' },
   '/horoscope/2027/': { published: '2026-12-28', modified: '2026-12-29' },

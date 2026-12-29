@@ -8,7 +8,7 @@ export interface Props {
   author?: string;
   /** `center-to-left` is centered on phones and left-aligned from the md breakpoint. */
   align?: 'center' | 'left' | 'center-to-left';
-  /** For pages whose text is written by AI and replaced every day: no author name and no publish date. */
+  /** For pages whose text is replaced every day: only the update date, with no author name. */
   updatedOnly?: boolean;
 }
 
@@ -48,16 +48,20 @@ const isUpdated = modDay > pubDay;
     align === 'left' ? 'justify-start' : align === 'center' ? 'justify-center' : 'justify-center md:justify-start',
   ]}
 >
-  <span>
-    {updatedOnly ? 'Daily note' : 'By'}{' '}
-    <a
-      href="/about/#editorial-standards"
-      class="link-tap text-[#1F1A17] font-semibold hover:text-[#B45309] underline decoration-[#1F1A17]/25 underline-offset-2 transition-colors"
-    >
-      {updatedOnly ? 'written by AI' : author}
-    </a>
-  </span>
-  <span aria-hidden="true">·</span>
+  {!updatedOnly && (
+    <>
+      <span>
+        By{' '}
+        <a
+          href="/about/#editorial-standards"
+          class="link-tap text-[#1F1A17] font-semibold hover:text-[#B45309] underline decoration-[#1F1A17]/25 underline-offset-2 transition-colors"
+        >
+          {author}
+        </a>
+      </span>
+      <span aria-hidden="true" class="hidden sm:inline">·</span>
+    </>
+  )}
   {updatedOnly ? (
     <span>
       Updated <time datetime={modIso} class="text-[#B45309] font-bold">{formatReadable(modifiedDate)}</time>

@@ -3,7 +3,8 @@
  * Automated Verification Script for AstriZodiac Natal Chart Engine
  * Cross-checks Sun, Moon, Mercury–Pluto, Lunar Nodes, Lilith, Chiron, ASC/DSC/MC/IC,
  * Houses, timezone offsets, DST flags, and spherical horizon alignment on benchmark charts.
- * Also checks what happens when the input is incomplete: shared city names ("Salem"),
+ * Also checks the birth chart reading (Vertex, Part of Fortune, sidereal time, chart shape, all 12 houses),
+ * and what happens when the input is incomplete: shared city names ("Salem"),
  * a blank birth time, polar latitudes, and years without Chiron data.
  *
  * Run via: node scripts/verify-chart-engine.mjs
@@ -16,10 +17,13 @@ import {
   calculateChartHouses,
   computeNatalChart,
   formatLongitudeParts,
+  meanNorthNode,
   resolveBirthInstants,
+  trueNorthNode,
   wrap,
 } from '../src/utils/natalChartEngine.ts';
 import { buildNatalView } from '../src/utils/natalReading.ts';
+import { buildNatalReport } from '../src/utils/natalReport.ts';
 
 const RAD = Math.PI / 180;
 
@@ -302,5 +306,121 @@ for (const birthDate of ['1875-07-26', '2050-01-01']) {
 }
 assert(throws(() => computeNatalChart({ ...newYork, birthDate: '1700-01-01', birthTime: '12:00' })), 'Years before 1800 must be rejected');
 console.log('1875 and 2050      -> chart without Chiron, announced on the page');
+
+// ---------------------------------------------------------------------------
+// Birth chart reading: reference positions from Swiss Ephemeris 2.10 for 1970-01-01 00:00 UTC at 0°, 0°
+// ---------------------------------------------------------------------------
+console.log('\n======================================================================');
+console.log('BIRTH CHART READING CHECKS');
+console.log('======================================================================');
+const SIGN_STARTS = { Ari: 0, Tau: 30, Gem: 60, Can: 90, Leo: 120, Vir: 150, Lib: 180, Sco: 210, Sag: 240, Cap: 270, Aqu: 300, Pis: 330 };
+const epochChart = computeNatalChart({
+  birthDate: '1970-01-01',
+  birthTime: '00:00',
+  locationName: 'Gulf of Guinea',
+  lat: 0,
+  lon: 0,
+  timeZone: 'UTC',
+  zodiacSystem: 'Tropical',
+  houseSystem: 'Placidus',
+  nodeMode: 'Mean',
+});
+const epochLongitude = (name) => {
+  if (name === 'ASC') return epochChart.houses.asc;
+  if (name === 'MC') return epochChart.houses.mc;
+  if (name.startsWith('Cusp ')) return epochChart.houses.cusps[Number(name.slice(5)) - 1];
+  return [...epochChart.bodies, ...epochChart.calculatedPoints].find((b) => b.body === name).longitude;
+};
+let widest = 0;
+for (const [name, degree, minute, sign] of [
+  ['Sun', 10, 9, 'Cap'],
+  ['Moon', 10, 41, 'Lib'],
+  ['Mercury', 29, 1, 'Cap'],
+  ['Venus', 4, 27, 'Cap'],
+  ['Mars', 12, 14, 'Pis'],
+  ['Jupiter', 2, 19, 'Sco'],
+  ['Saturn', 2, 3, 'Tau'],
+  ['Uranus', 8, 43, 'Lib'],
+  ['Neptune', 29, 53, 'Sco'],
+  ['Pluto', 27, 23, 'Vir'],
+  ['North Node', 15, 17, 'Pis'],
+  ['Lilith', 2, 45, 'Leo'],
+  ['Chiron', 2, 31, 'Ari'],
+  ['Part of Fortune', 10, 35, 'Cap'],
+  ['ASC', 11, 7, 'Lib'],
+  ['MC', 9, 24, 'Can'],
+  ['Cusp 2', 12, 40, 'Sco'],
+  ['Cusp 3', 11, 45, 'Sag'],
+  ['Cusp 5', 7, 49, 'Aqu'],
+  ['Cusp 6', 8, 36, 'Pis'],
+]) {
+  const expected = SIGN_STARTS[sign] + degree + minute / 60;
+  const difference = Math.abs(wrap(epochLongitude(name) - expected + 180) - 180) * 60;
+  widest = Math.max(widest, difference);
+  assert(difference < 2, `1970 reference chart: ${name} is ${difference.toFixed(1)}′ away from ${degree}°${minute}′ ${sign}`);
+}
+assert(epochChart.meta.localSiderealTime === '06:40:55', `Sidereal time should be 06:40:55 (got ${epochChart.meta.localSiderealTime})`);
+for (const body of ['Saturn', 'Pluto']) {
+  assert(epochChart.bodies.find((b) => b.body === body).retrograde, `${body} was retrograde on 1970-01-01`);
+}
+console.log(`1970 reference     -> 20 positions within ${widest.toFixed(1)}′ of Swiss Ephemeris, sidereal time exact`);
+
+const PLANETS = 'Sun Moon Mercury Venus Mars Jupiter Saturn Uranus Neptune Pluto'.split(' ');
+const seenShapes = new Set();
+const seenPatterns = new Set();
+let widestNodeGap = 0;
+for (let i = 0; i < 3000; i++) {
+  const date = new Date(Date.UTC(1920, 0, 1) + ((i * 7919) % 3000) * (120 * 365.25 * 86_400_000 / 3000) + i * 61_000);
+  const lat = ((i * 37) % 1200) / 10 - 60;
+  const lon = ((i * 53) % 3600) / 10 - 180;
+  const iso = date.toISOString();
+  const chart = computeNatalChart({
+    birthDate: iso.slice(0, 10),
+    birthTime: iso.slice(11, 16),
+    locationName: 'Test',
+    lat,
+    lon,
+    timeZone: 'UTC',
+    houseSystem: ['Placidus', 'Whole Sign', 'Equal House'][i % 3],
+  });
+  const label = `${chart.meta.utcIso} at ${lat}, ${lon}`;
+  const at = new Date(chart.meta.utcIso);
+
+  const vertex = geometricHorizon(at, lat, lon, chart.houses.vertex);
+  assert(Math.abs(vertex.azimuth - 270) < 0.02 || Math.abs(vertex.altitude) > 89.9, `${label}: the Vertex must be due west (got ${vertex.azimuth})`);
+
+  const body = (name) => chart.bodies.find((b) => b.body === name);
+  const { asc } = chart.houses;
+  const sun = body('Sun').longitude;
+  const isDay = wrap(sun - asc) > 180;
+  const fortune = isDay ? asc + body('Moon').longitude - sun : asc + sun - body('Moon').longitude;
+  const listed = chart.calculatedPoints.find((p) => p.body === 'Part of Fortune').longitude;
+  assert(Math.abs(wrap(listed - fortune + 180) - 180) < 1e-6, `${label}: Part of Fortune uses the wrong ${isDay ? 'day' : 'night'} formula`);
+
+  const { above, below, east, west } = chart.hemispheres;
+  assert(above + below === 10 && east + west === 10, `${label}: hemispheres must count ten planets`);
+  seenShapes.add(chart.shape.name);
+  chart.patterns.forEach((pattern) => seenPatterns.add(pattern.name));
+  widestNodeGap = Math.max(widestNodeGap, Math.abs(wrap(trueNorthNode(at) - meanNorthNode(at) + 180) - 180));
+
+  if (i % 10 === 0) {
+    for (const rulership of ['modern', 'traditional']) {
+      const { html, text } = buildNatalReport(chart, rulership);
+      const all = Object.values(html).join('') + Object.values(text).join('');
+      assert(!/undefined|NaN|null|\[object/.test(all), `${label}: the reading contains a missing value`);
+      assert((html.houseReadings.match(/<h4/g) ?? []).length === 12, `${label}: the reading must cover 12 houses`);
+      for (const planet of PLANETS) assert(html.planetReadings.includes(planet), `${label}: ${planet} has no reading`);
+      if (rulership === 'traditional') {
+        assert(!/(Uranus|Neptune|Pluto) rules this house/.test(html.houseReadings), `${label}: traditional rulers must stop at Saturn`);
+      }
+    }
+  }
+}
+assert(seenShapes.size === 7, `All seven chart shapes should occur (got ${[...seenShapes].join(', ')})`);
+assert(seenPatterns.size === 4, `All four aspect patterns should occur (got ${[...seenPatterns].join(', ')})`);
+assert(widestNodeGap > 1.8 && widestNodeGap < 2.1, `The page says the Nodes differ by up to about 2° (got ${widestNodeGap})`);
+console.log('Vertex and Fortune -> correct in 3,000 charts from 1920 to 2040');
+console.log('Readings           -> 300 charts, both rulership systems, no missing text');
+console.log(`Node types         -> true and mean Node differ by up to ${widestNodeGap.toFixed(2)}°`);
 
 console.log('\n✓ ALL CHART ENGINE VERIFICATION CHECKS PASSED');

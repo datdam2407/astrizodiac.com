@@ -12,7 +12,7 @@ keyTakeaways:
   - "This Full Moon stands opposite the Sun at 2°14′ Aquarius, just three days before the exact Sun–Pluto conjunction at 5°06′ Aquarius on January 25."
   - "Because Mars turned retrograde at 10°25′ Virgo on January 10, dramatic confrontations tend to backfire—channel Leo's warmth into editing, rehearsal, and quiet confidence."
   - "Fixed signs (Leo, Aquarius, Taurus, Scorpio) with natal placements between 0° and 5° feel the spotlight most vividly across work, love, and personal identity."
-  - "Use your Rising sign or AstriZodiac's Birth Chart & Chiron Calculator to pinpoint which house 2°14′ Leo illuminates."
+  - "Use your Rising sign or AstriZodiac's Birth Chart Calculator to pinpoint which house 2°14′ Leo illuminates."
 tags:
   - "Full Moon in Leo 2027"
   - "Wolf Supermoon January 2027"
@@ -64,7 +64,7 @@ If your natal chart holds the **Sun, Moon, Ascendant, Midheaven, or personal pla
 - **Taurus (0°–5°):** Highlights the balance between home foundations and career ambition. Protect rest even as public visibility rises.
 - **Scorpio (0°–5°):** Spotlights career milestones and long-term reputation. Show completed results calmly rather than negotiating from behind a curtain.
 
-Not sure whether you have planets near 0°–5° of a Fixed sign? Check your exact degrees in seconds with our [Birth Chart & Chiron Calculator](/chiron-calculator/), or follow our guide to [finding your 2027 Full Moon house](/astrology-guides/find-2027-full-moon-house-in-birth-chart/).
+Not sure whether you have planets near 0°–5° of a Fixed sign? Check your exact degrees in seconds with our [Birth Chart Calculator](/birth-chart-calculator/), or follow our guide to [finding your 2027 Full Moon house](/astrology-guides/find-2027-full-moon-house-in-birth-chart/).
 
 ## Carl Jung's Archetype Lens: The Creator's Shadow
 

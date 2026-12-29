@@ -13,7 +13,7 @@ keyTakeaways:
   - "Aug 17, 2027 (07:13 UTC / 3:13 AM EDT): Penumbral Lunar Eclipse at 24°04′ Aquarius (Full Moon exact at 07:29 UTC at 24°12′ Aquarius), completing the Aquarius chapter opened on Feb 6."
   - "Aug 31, 2027 (17:41 UTC / 1:41 PM EDT): Virgo Black Moon (second New Moon in August) at 8°06′ Virgo, harmonizing with Jupiter's fresh transit in Virgo (since July 26)."
   - "Between these eclipses, both Chiron (Aug 8 in Taurus) and Saturn (Aug 9 in Aries) station retrograde—reminding you to pace bold breakthroughs with grounded self-care."
-  - "Find which houses 9° Leo, 24° Aquarius, and 8° Virgo activate in your chart via AstriZodiac's free Birth Chart & Chiron Calculator."
+  - "Find which houses 9° Leo, 24° Aquarius, and 8° Virgo activate in your chart via AstriZodiac's free Birth Chart Calculator."
 tags:
   - "August 2 2027 Solar Eclipse"
   - "Leo Total Solar Eclipse 2027"
@@ -75,7 +75,7 @@ When all three work together, August feels thrilling *and* sane: *claim your aut
 
 ## 12 Rising Signs Guide for August 2027
 
-Read for your **Rising sign** (or verify exact house degrees via our [Birth Chart & Chiron Calculator](/chiron-calculator/), [birth chart guide](/birth-chart/how-to-read-your-birth-chart/), and [Full Moon house guide](/astrology-guides/find-2027-full-moon-house-in-birth-chart/)):
+Read for your **Rising sign** (or verify exact house degrees via our [Birth Chart Calculator](/birth-chart-calculator/), [birth chart guide](/birth-chart/how-to-read-your-birth-chart/), and [Full Moon house guide](/astrology-guides/find-2027-full-moon-house-in-birth-chart/)):
 
 - **Aries Rising (5th Leo · 11th Aquarius · 6th Virgo):** Bold creative or romantic reset (Aug 2), shifting group alliances (Aug 17), and an energizing upgrade to workday routines and wellness (Aug 31).
 - **Taurus Rising (4th · 10th · 5th):** Home and roots reset (Aug 2), a visible career culmination (Aug 17), and joyful creative momentum backed by Jupiter (Aug 31).

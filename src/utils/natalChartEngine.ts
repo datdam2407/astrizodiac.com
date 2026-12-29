@@ -67,7 +67,17 @@ export const ASPECT_DEFS = [
   { name: 'Opposition', symbol: '☍', angle: 180, orb: 8, color: '#ad3261', nature: 'Dynamic' },
 ] as const;
 
-export type AspectDef = (typeof ASPECT_DEFS)[number];
+/** Shown separately from the major aspects, with tighter orbs. */
+export const MINOR_ASPECT_DEFS = [
+  { name: 'Semi-sextile', symbol: '⚺', angle: 30, orb: 1.5, color: '#6E655B', nature: 'Minor' },
+  { name: 'Semi-square', symbol: '∠', angle: 45, orb: 1.5, color: '#6E655B', nature: 'Minor' },
+  { name: 'Quintile', symbol: 'Q', angle: 72, orb: 1.5, color: '#6E655B', nature: 'Minor' },
+  { name: 'Sesquiquadrate', symbol: '⚼', angle: 135, orb: 1.5, color: '#6E655B', nature: 'Minor' },
+  { name: 'Biquintile', symbol: 'bQ', angle: 144, orb: 1.5, color: '#6E655B', nature: 'Minor' },
+  { name: 'Quincunx', symbol: '⚻', angle: 150, orb: 2.5, color: '#6E655B', nature: 'Minor' },
+] as const;
+
+export type AspectDef = (typeof ASPECT_DEFS)[number] | (typeof MINOR_ASPECT_DEFS)[number];
 
 export interface ChartBody {
   body: string;
@@ -108,6 +118,8 @@ export interface ChartHouses {
   dsc: number;
   mc: number;
   ic: number;
+  vertex: number;
+  siderealTime: string;
   cusps: number[];
   angles: {
     asc: AnglePoint;
@@ -174,6 +186,41 @@ export interface ChartMetadata {
   chironIncluded: boolean;
   /** Filled only when the birth time is unknown. */
   signChanges: SignChange[];
+  /** Local apparent sidereal time as HH:MM:SS, or null when the birth time is unknown. */
+  localSiderealTime: string | null;
+}
+
+/** An aspect from a planet to the Ascendant or Midheaven. Angles move a degree every four minutes, so no applying flag. */
+export interface AngleAspect {
+  angle: 'ASC' | 'MC';
+  body: string;
+  type: AspectDef;
+  orbDeg: number;
+  orbFormatted: string;
+}
+
+export type ChartShapeName = 'Bundle' | 'Bowl' | 'Bucket' | 'Locomotive' | 'Seesaw' | 'Splash' | 'Splay';
+
+/** Which of Marc Edmund Jones's seven chart shapes the ten planets come closest to. */
+export interface ChartShape {
+  name: ChartShapeName;
+  /** The lone planet of a Bucket, or the leading planet of a Locomotive. */
+  keyPlanet: string | null;
+}
+
+export interface AspectPattern {
+  name: 'Grand Trine' | 'T-Square' | 'Grand Cross' | 'Yod';
+  bodies: string[];
+  /** The planet the pattern points at (T-Square and Yod). */
+  apex: string | null;
+}
+
+/** How many of the ten planets sit on each side of the horizon and the meridian. */
+export interface Hemispheres {
+  above: number;
+  below: number;
+  east: number;
+  west: number;
 }
 
 export interface NatalChartInput {
@@ -197,6 +244,13 @@ export interface NatalChartResult {
   points: ChartBody[];
   houses: ChartHouses | null;
   aspects: ChartAspect[];
+  minorAspects: ChartAspect[];
+  angleAspects: AngleAspect[];
+  patterns: AspectPattern[];
+  shape: ChartShape;
+  hemispheres: Hemispheres | null;
+  /** Part of Fortune and Vertex. Both need a birth time, so the list is empty without one. */
+  calculatedPoints: ChartBody[];
   balance: BalanceSummary;
   bigThree: {
     sun: ChartBody;
@@ -212,6 +266,7 @@ export interface NatalChartResult {
 }
 
 const RAD = Math.PI / 180;
+const MOON_ORBIT_TILT = 5.1454 * RAD;
 export const wrap = (degrees: number) => ((degrees % 360) + 360) % 360;
 const signedArc = (degrees: number) => wrap(degrees + 180) - 180;
 
@@ -289,7 +344,10 @@ export function trueNorthNode(date: Date): number {
   return wrap((Math.atan2(hx, -hy) * 180) / Math.PI);
 }
 
-/** Jean Meeus Ch. 47 Mean Lunar Apogee (Mean Black Moon Lilith, tropical degrees). */
+/**
+ * Jean Meeus Ch. 47 Mean Lunar Apogee (Mean Black Moon Lilith, tropical degrees). Meeus measures it along
+ * the Moon's tilted orbit, so it is projected onto the ecliptic here, a shift of up to 7 arcminutes.
+ */
 export function meanBlackMoonLilith(date: Date): number {
   const T = julianCenturies(date);
   const meanPerigee =
@@ -298,7 +356,9 @@ export function meanBlackMoonLilith(date: Date): number {
     0.01032 * T * T -
     (T ** 3) / 80053 +
     (T ** 4) / 18999000;
-  return wrap(meanPerigee + 180);
+  const node = meanNorthNode(date);
+  const alongOrbit = (meanPerigee + 180 - node) * RAD;
+  return wrap(node + Math.atan2(Math.sin(alongOrbit) * Math.cos(MOON_ORBIT_TILT), Math.cos(alongOrbit)) / RAD);
 }
 
 export interface ResolvedInstant {
@@ -465,6 +525,22 @@ export function calculateChartHouses(
   );
   if (Math.sin(theta - ascRightAscension) > 0) tropicalAsc = wrap(tropicalAsc + 180);
 
+  // Vertex: where the ecliptic crosses the prime vertical, always taken on the western side.
+  const coLatitude = (latitude >= 0 ? 90 - latitude : -90 - latitude) * RAD;
+  let tropicalVertex = wrap(
+    Math.atan2(-Math.cos(theta), Math.sin(theta) * Math.cos(obliquity) - Math.tan(coLatitude) * Math.sin(obliquity)) / RAD
+  );
+  const vertexRightAscension = Math.atan2(
+    Math.sin(tropicalVertex * RAD) * Math.cos(obliquity),
+    Math.cos(tropicalVertex * RAD)
+  );
+  if (Math.sin(theta - vertexRightAscension) < 0) tropicalVertex = wrap(tropicalVertex + 180);
+
+  const siderealSeconds = Math.floor((wrap(theta / RAD) / 15) * 3600);
+  const siderealTime = [siderealSeconds / 3600, (siderealSeconds / 60) % 60, siderealSeconds % 60]
+    .map((part) => String(Math.floor(part)).padStart(2, '0'))
+    .join(':');
+
   const ayanamsa = zodiacSystem === 'Sidereal-Lahiri' ? lahiriAyanamsa(date) : 0;
   const shift = (lon: number) => wrap(lon - ayanamsa);
 
@@ -525,6 +601,8 @@ export function calculateChartHouses(
     dsc,
     mc,
     ic,
+    vertex: shift(tropicalVertex),
+    siderealTime,
     cusps,
     angles: {
       asc: makeAnglePoint('ASC', 'Ascendant (ASC)', asc),
@@ -601,7 +679,8 @@ function computeAspects(
   bodies: ChartBody[],
   date: Date,
   zodiacSystem: ZodiacSystem,
-  nodeMode: NodeMode
+  nodeMode: NodeMode,
+  defs: readonly AspectDef[] = ASPECT_DEFS
 ): ChartAspect[] {
   const eligible = bodies.filter((b) => ASPECT_BODIES.has(b.body));
   const futureDate = new Date(date.getTime() + 1_800_000); // +30 minutes for applying/separating
@@ -613,7 +692,7 @@ function computeAspects(
     for (let j = i + 1; j < eligible.length; j++) {
       const b = eligible[j];
       const sepNow = Math.abs(signedArc(a.longitude - b.longitude));
-      const matched = ASPECT_DEFS.find((def) => Math.abs(sepNow - def.angle) <= def.orb);
+      const matched = defs.find((def) => Math.abs(sepNow - def.angle) <= def.orb);
       if (!matched) continue;
 
       const orbNow = Math.abs(sepNow - matched.angle);
@@ -635,6 +714,106 @@ function computeAspects(
     }
   }
   return aspects.sort((x, y) => x.orbDeg - y.orbDeg);
+}
+
+function computeAngleAspects(planets: ChartBody[], houses: ChartHouses): AngleAspect[] {
+  return (['ASC', 'MC'] as const).flatMap((angle) => {
+    const longitude = angle === 'ASC' ? houses.asc : houses.mc;
+    return planets
+      .flatMap((planet) => {
+        const separation = Math.abs(signedArc(planet.longitude - longitude));
+        const type = ASPECT_DEFS.find((def) => Math.abs(separation - def.angle) <= def.orb);
+        if (!type) return [];
+        const orbDeg = Math.abs(separation - type.angle);
+        return [{ angle, body: planet.body, type, orbDeg, orbFormatted: formatOrb(orbDeg) }];
+      })
+      .sort((a, b) => a.orbDeg - b.orbDeg);
+  });
+}
+
+/** Grand Trine, T-Square, Grand Cross and Yod among the ten planets, built from aspects already found. */
+export function findAspectPatterns(planets: string[], major: ChartAspect[], minor: ChartAspect[]): AspectPattern[] {
+  const linked = new Map<string, string>();
+  for (const { a, b, type } of [...major, ...minor]) {
+    linked.set(`${a}|${b}`, type.name);
+    linked.set(`${b}|${a}`, type.name);
+  }
+  const has = (a: string, b: string, name: string) => linked.get(`${a}|${b}`) === name;
+  const pairs = planets.flatMap((a, i) => planets.slice(i + 1).map((b) => [a, b] as const));
+  const oppositions = pairs.filter(([a, b]) => has(a, b, 'Opposition'));
+
+  const crosses = oppositions.flatMap(([a, b], i) =>
+    oppositions
+      .slice(i + 1)
+      .filter(([c, d]) => [a, b].every((x) => has(x, c, 'Square') && has(x, d, 'Square')))
+      .map(([c, d]): AspectPattern => ({ name: 'Grand Cross', bodies: [a, b, c, d], apex: null }))
+  );
+  const insideCross = (bodies: string[]) => crosses.some((cross) => bodies.every((body) => cross.bodies.includes(body)));
+  const tSquares = oppositions.flatMap(([a, b]) =>
+    planets
+      .filter((c) => has(a, c, 'Square') && has(b, c, 'Square') && !insideCross([a, b, c]))
+      .map((c): AspectPattern => ({ name: 'T-Square', bodies: [a, b, c], apex: c }))
+  );
+  const trines = pairs.flatMap(([a, b]) =>
+    has(a, b, 'Trine')
+      ? planets
+          .slice(planets.indexOf(b) + 1)
+          .filter((c) => has(a, c, 'Trine') && has(b, c, 'Trine'))
+          .map((c): AspectPattern => ({ name: 'Grand Trine', bodies: [a, b, c], apex: null }))
+      : []
+  );
+  const yods = pairs.flatMap(([a, b]) =>
+    has(a, b, 'Sextile')
+      ? planets
+          .filter((c) => has(a, c, 'Quincunx') && has(b, c, 'Quincunx'))
+          .map((c): AspectPattern => ({ name: 'Yod', bodies: [a, b, c], apex: c }))
+      : []
+  );
+  return [...crosses, ...tSquares, ...trines, ...yods];
+}
+
+/**
+ * Match the gaps between the planets to the seven Jones shapes, from the tightest to the loosest.
+ * Real charts rarely fit a shape perfectly, so this names the closest one.
+ */
+export function chartShape(planets: { body: string; longitude: number }[]): ChartShape {
+  const gapsAfter = (list: typeof planets) => {
+    const sorted = [...list].sort((a, b) => a.longitude - b.longitude);
+    return sorted.map((planet, i) => {
+      const next = sorted[(i + 1) % sorted.length];
+      return { next: next.body, size: wrap(next.longitude - planet.longitude) };
+    });
+  };
+  const gaps = gapsAfter(planets).sort((a, b) => b.size - a.size);
+  const [widest, second] = gaps;
+
+  if (widest.size >= 240) return { name: 'Bundle', keyPlanet: null };
+  if (widest.size >= 180) return { name: 'Bowl', keyPlanet: null };
+
+  // Bucket: without one planet, the other nine fit in half the circle, and that planet stands well apart.
+  for (const handle of planets) {
+    const others = planets.filter((planet) => planet !== handle);
+    const open = gapsAfter(others).sort((a, b) => b.size - a.size)[0];
+    const nearest = Math.min(...others.map((planet) => Math.abs(signedArc(planet.longitude - handle.longitude))));
+    if (open.size >= 180 && nearest >= 45) return { name: 'Bucket', keyPlanet: handle.body };
+  }
+
+  // The planet right after the gap rises first, so it leads the others across the sky.
+  if (widest.size >= 120) return { name: 'Locomotive', keyPlanet: widest.next };
+
+  if (widest.size >= 60 && second.size >= 60) {
+    const sorted = [...planets].sort((a, b) => a.longitude - b.longitude).map(({ body }) => body);
+    const groupSize = (sorted.indexOf(second.next) - sorted.indexOf(widest.next) + sorted.length) % sorted.length;
+    if (Math.min(groupSize, sorted.length - groupSize) >= 2) return { name: 'Seesaw', keyPlanet: null };
+  }
+  const signsUsed = new Set(planets.map(({ longitude }) => Math.floor(wrap(longitude) / 30))).size;
+  return { name: signsUsed >= 8 ? 'Splash' : 'Splay', keyPlanet: null };
+}
+
+function countHemispheres(planets: ChartBody[], houses: ChartHouses): Hemispheres {
+  const below = planets.filter(({ longitude }) => wrap(longitude - houses.asc) < 180).length;
+  const east = planets.filter(({ longitude }) => wrap(longitude - houses.mc) < 180).length;
+  return { above: planets.length - below, below, east, west: planets.length - east };
 }
 
 function computeBalance(planets: ChartBody[]): BalanceSummary {
@@ -708,6 +887,29 @@ function signChangesAround(noon: Date, zodiacSystem: ZodiacSystem, nodeMode: Nod
   });
 }
 
+/** Part of Fortune (day and night formulas) and Vertex, placed like any other body. */
+function computeCalculatedPoints(sun: ChartBody, moon: ChartBody, houses: ChartHouses): ChartBody[] {
+  const bornByDay = wrap(sun.longitude - houses.asc) >= 180;
+  const fortune = bornByDay
+    ? wrap(houses.asc + moon.longitude - sun.longitude)
+    : wrap(houses.asc + sun.longitude - moon.longitude);
+  const ayanamsa = wrap(sun.tropicalLongitude - sun.longitude);
+  return ([['Part of Fortune', fortune], ['Vertex', houses.vertex]] as const).map(([body, longitude]) => {
+    const parts = formatLongitudeParts(longitude);
+    return {
+      body,
+      category: 'point',
+      longitude,
+      tropicalLongitude: wrap(longitude + ayanamsa),
+      ...parts,
+      house: houseOfLongitude(longitude, houses.cusps),
+      retrograde: false,
+      element: SIGN_ELEMENTS[parts.signIndex],
+      modality: SIGN_MODALITIES[parts.signIndex],
+    };
+  });
+}
+
 export function computeNatalChart(input: NatalChartInput): NatalChartResult {
   const birthYear = Number(input.birthDate.slice(0, 4));
   if (birthYear < 1800 || birthYear > 2100) {
@@ -754,6 +956,9 @@ export function computeNatalChart(input: NatalChartInput): NatalChartResult {
   const planets = bodies.filter((b) => b.category === 'planet');
   const points = bodies.filter((b) => b.category === 'point');
   const aspects = computeAspects(bodies, date, zodiacSystem, nodeMode);
+  const minorAspects = computeAspects(planets, date, zodiacSystem, nodeMode, MINOR_ASPECT_DEFS);
+  const planetNames = planets.map(({ body }) => body);
+  const planetAspects = aspects.filter(({ a, b }) => planetNames.includes(a) && planetNames.includes(b));
   const balance = computeBalance(planets);
 
   const sun = bodies.find((b) => b.body === 'Sun')!;
@@ -801,12 +1006,19 @@ export function computeNatalChart(input: NatalChartInput): NatalChartResult {
       fallbackNote: houses?.fallbackNote ?? null,
       chironIncluded: rawMap.has('Chiron'),
       signChanges: unknownTime ? signChangesAround(date, zodiacSystem, nodeMode) : [],
+      localSiderealTime: houses?.siderealTime ?? null,
     },
     bodies,
     planets,
     points,
     houses,
     aspects,
+    minorAspects,
+    angleAspects: houses ? computeAngleAspects(planets, houses) : [],
+    patterns: findAspectPatterns(planetNames, planetAspects, minorAspects),
+    shape: chartShape(planets),
+    hemispheres: houses ? countHemispheres(planets, houses) : null,
+    calculatedPoints: houses ? computeCalculatedPoints(sun, moon, houses) : [],
     balance,
     bigThree: { sun, moon, rising },
     chartRuler,

@@ -32,7 +32,7 @@ export const SILO_HUB_COPY: Record<SiloKey, SiloHubCopy> = {
     readingOrder: [
       {
         title: 'Cast your free birth chart',
-        href: '/chiron-calculator/',
+        href: '/birth-chart-calculator/',
         why: 'Enter your birth date, time, and city to see your planets, houses, and aspects in one view. No birth time? The tool hides the houses instead of guessing them.',
       },
       {

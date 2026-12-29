@@ -74,6 +74,6 @@ Mars retrogrades about once every two years—and **2027 opens with Mars retrogr
 
 1. **Swap launching for refining.** Review existing commitments, tune up workflows, and reconnect with projects already in motion.
 2. **Confirm assumptions out loud.** Most “retrograde mishaps” come from assuming someone else read the same time zone, deadline, or expectation you did.
-3. **Check the house it activates.** Use our [Chiron & Birth Chart Calculator](/chiron-calculator/) to see which sign and house a transit falls in, then compare it with your [2027 Horoscope](/horoscope/2027/) and [Astrology Basics](/astrology-basics/) guide.
+3. **Check the house it activates.** Use our [Birth Chart Calculator](/birth-chart-calculator/) to see which sign and house a transit falls in, then compare it with your [2027 Horoscope](/horoscope/2027/) and [Astrology Basics](/astrology-basics/) guide.
 
 A retrograde is never a cosmic punishment. It is simply a built-in reminder to slow down enough for your preparation to catch up with your momentum.

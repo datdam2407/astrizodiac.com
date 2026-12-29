@@ -31,7 +31,7 @@ faqs:
   - question: "Should I set big 2027 goals on January 7 if Mars turns retrograde on January 10?"
     answer: "Yes—just design goals around sustainable systems rather than overnight sprints. A Capricorn New Moon favors modest, repeatable commitments you can test, edit, and refine throughout Mars retrograde (January 10 to April 1, 2027)."
   - question: "How do I find where 17°18′ Capricorn lands in my birth chart?"
-    answer: "Cast your chart with your birth date, exact time, and city in AstriZodiac's free Birth Chart & Chiron Calculator, then locate the house containing 17° Capricorn—or follow the Capricorn whole-sign house counted from your Rising sign."
+    answer: "Cast your chart with your birth date, exact time, and city in AstriZodiac's free Birth Chart Calculator, then locate the house containing 17° Capricorn—or follow the Capricorn whole-sign house counted from your Rising sign."
 ---
 
 Between the final week of December and the first full workweek of January, most people experience a sharp psychological gear shift. One moment you are wrapped in family dynamics, nostalgia, and year-end exhaustion; days later, calendars demand crisp resolutions and quarterly targets. In astrology, that threshold is mapped directly by the **Cancer–Capricorn lunar bridge**—connecting the late-December 2026 Full Moon in Cancer with the **January 7, 2027 New Moon in Capricorn**.
@@ -77,7 +77,7 @@ Viewed through Carl Jung's depth psychology, the transition from Cancer to Capri
 
 ## How to Set Intentions by Rising Sign (Whole-Sign Houses)
 
-Read for your **Rising sign (Ascendant)** first—or confirm your exact Capricorn house inside our free [Birth Chart & Chiron Calculator](/chiron-calculator/) (and review [how to read your birth chart](/birth-chart/how-to-read-your-birth-chart/) or our [2027 Full Moon house lookup guide](/astrology-guides/find-2027-full-moon-house-in-birth-chart/) if you are new to houses):
+Read for your **Rising sign (Ascendant)** first—or confirm your exact Capricorn house inside our free [Birth Chart Calculator](/birth-chart-calculator/) (and review [how to read your birth chart](/birth-chart/how-to-read-your-birth-chart/) or our [2027 Full Moon house lookup guide](/astrology-guides/find-2027-full-moon-house-in-birth-chart/) if you are new to houses):
 
 - **Aries Rising (10th House — Career & Reputation):** Narrow 2027 career ambitions to one flagship outcome and define what "enough" looks like each workday.
 - **Taurus Rising (9th House — Study, Publishing & Travel):** Commit to a concrete certification, book outline, or trip itinerary with real dates rather than vague wishes.

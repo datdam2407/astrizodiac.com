@@ -12,7 +12,7 @@ keyTakeaways:
   - "Two rare calendar anomalies occur in 2027: double Full Moons in Scorpio (April 20 at 0°37′ and May 20 at 29°13′) and two New Moons in August (the August 31 Black Moon at 8°06′ Virgo)."
   - "The February 6, 2027 Annular Solar Eclipse in Aquarius coincides with Chinese New Year 2027 (Year of the Fire Goat)."
   - "The August 2, 2027 Total Solar Eclipse at 9°55′ Leo reaches over 6 minutes of totality on land and sits alongside Jupiter's fresh shift into Virgo."
-  - "Use your Rising sign and our Birth Chart & Chiron Calculator to see exactly which of your 12 houses each 2027 lunation activates."
+  - "Use your Rising sign and our Birth Chart Calculator to see exactly which of your 12 houses each 2027 lunation activates."
 tags:
   - "2027 Moon Calendar"
   - "2027 Eclipses"
@@ -80,7 +80,7 @@ Bookmark this page as your year-round navigation hub. Start with our live Q1 and
 - **Year-End Bridge (Dec 2026 → Jan 7):** [Dec 2026 Full Moon to Jan 2027 New Moon Guide](/astrology-guides/december-2026-full-moon-to-january-2027-new-moon/) — turning Cancer rest into Capricorn structure across the 17°18′ Capricorn New Moon.
 - **January Highlight (Jan 22):** [Jan 2027 Wolf Supermoon in Leo: Full Guide](/astrology-guides/january-2027-wolf-supermoon-leo-astrology/) — navigating 2°14′ Leo alongside Mars retrograde in Virgo and Sun–Pluto in Aquarius.
 - **February Eclipse Season (Feb 6 & Feb 20):** [Feb 2027 Eclipses: Aquarius & Virgo Guide](/astrology-guides/february-2027-eclipses-aquarius-virgo-guide/) — connecting the Aquarius Annular Solar Eclipse (also [Chinese New Year 2027: Year of the Fire Goat](/astrology-guides/chinese-zodiac-2027-year-of-fire-goat/)) with the Virgo Penumbral Lunar Eclipse.
-- **Evergreen How-To:** [Find Your 2027 Full Moon House in Your Birth Chart](/astrology-guides/find-2027-full-moon-house-in-birth-chart/) — map any 2027 degree directly into your 12 houses using our [Birth Chart & Chiron Calculator](/chiron-calculator/).
+- **Evergreen How-To:** [Find Your 2027 Full Moon House in Your Birth Chart](/astrology-guides/find-2027-full-moon-house-in-birth-chart/) — map any 2027 degree directly into your 12 houses using our [Birth Chart Calculator](/birth-chart-calculator/).
 - **Upcoming Mid- & Late-2027 Chapters:** Watch for our upcoming dedicated deep dives on the **July 2027 Cancer–Capricorn check-in (Jul 4 & Jul 18)**, the **August 2027 Triple Lunar Month (Aug 2 Leo Total Solar Eclipse, Aug 17 Aquarius Eclipse & Aug 31 Virgo Black Moon)**, and the **December 13, 2027 Gemini Full Moon**. Until then, check your sign's full quarterly roadmap in our [2027 Horoscope Hub](/horoscope/2027/).
 
 ## The Three Defining Lunar Storylines of 2027
@@ -98,7 +98,7 @@ Astronomically, solar eclipses happen when the Moon passes directly between Eart
 
 To turn a calendar date into personal insight, skip generic one-liners and follow three steps:
 
-1. **Locate your Rising sign** (or full house cusps) inside our [Birth Chart & Chiron Calculator](/chiron-calculator/). If you are new to chart wheels, start with [How to Read Your Birth Chart](/birth-chart/how-to-read-your-birth-chart/).
+1. **Locate your Rising sign** (or full house cusps) inside our [Birth Chart Calculator](/birth-chart-calculator/). If you are new to chart wheels, start with [How to Read Your Birth Chart](/birth-chart/how-to-read-your-birth-chart/).
 2. **Match the lunation's sign and degree** (for example, `9°55′ Leo` on August 2) to the house containing that sign.
 3. **Read New Moons as planting windows** (starting habits, drafting proposals) and **Full Moons or Lunar Eclipses as harvest and editing moments** (completing projects, noticing what no longer fits).
 

@@ -23,9 +23,9 @@ tags:
   - "House Systems"
 readNext:
   eyebrow: "Interactive Tool"
-  title: "Cast Your Free Birth Chart & Chiron Wheel"
-  href: "/chiron-calculator/"
-  description: "Generate your Tropical or Sidereal natal wheel with Big Three, 14 planetary placements, aspect grid, elemental balance, and Jungian Chiron analysis."
+  title: "Cast Your Free Birth Chart"
+  href: "/birth-chart-calculator/"
+  description: "Draw your chart in seconds, then read what all 12 houses, your planets, and your closest aspects mean."
 faqs:
   - question: "Do I really need my exact birth time to read my birth chart?"
     answer: "You need an exact birth time to calculate your Rising sign (Ascendant), Midheaven, and all 12 house placements because the eastern horizon shifts roughly one degree every four minutes. Even a 15- to 30-minute error can change house cusps or move a fast-moving Moon into another sign. If your time is unknown, turn on Unknown Birth Time mode to read your Sun through Pluto, Lunar Nodes, and Chiron by sign and aspect cleanly without guessing houses."
@@ -52,7 +52,7 @@ Every birth chart—also called a **natal chart**—is a flat map of the sky see
 - **If you know a rough window** (for example, “between 2:00 p.m. and 4:00 p.m.”), cast two test charts at the earliest and latest boundary times. Note which placements stay identical (usually Sun, Mercury through Pluto, and Chiron) and treat any Rising sign or house that shifts as provisional until confirmed by a birth certificate or hospital record.
 - **If you have no birth time at all**, enable **Unknown birth time** rather than guessing noon and reading fake houses. You will still get an accurate read on your **Planet + Sign** placements and major aspects between slower planets (just check whether the Moon changed signs during that 24-hour day).
 
-> **Try it right now with AstriZodiac:** Cast your free chart directly in our **[Birth Chart & Chiron Calculator](/chiron-calculator/)** (100% browser-side, supporting Tropical & Sidereal-Lahiri, Placidus, Whole Sign, and Equal House). Look at the **Quick Formula Summary** next to your wheel—each line reads cleanly from left to right, such as **`Sun | 01°15′ | Aries | House 1`**, so you never have to decode glyphs by hand before you are ready.
+> **Try it right now with AstriZodiac:** Cast your free chart directly in our **[Birth Chart Calculator](/birth-chart-calculator/)** (100% browser-side, supporting Tropical & Sidereal-Lahiri, Placidus, Whole Sign, and Equal House). Look at the **Planet Positions** table next to your wheel—each line reads cleanly from left to right, such as **`Sun | 01°15′ Aries | House 1`**, so you never have to decode glyphs by hand before you are ready.
 
 ## Step 2: Master the "What, How, Where" Formula
 
@@ -94,7 +94,7 @@ Instead of memorizing twelve disconnected personality lists, learn just **seven 
 
 ### Checking Elemental Balance and Stelliums
 
-Once you list where your ten planets land, open the **Balance & Stelliums** tab in your chart calculation and look for two high-signal patterns:
+Once you list where your ten planets land, open the **Balance & Shape** tab under your chart and look for two high-signal patterns:
 
 - **Elemental Balance:** Count how many of your ten planets sit in Fire, Earth, Air, and Water. A dominant element highlights your default operating style (for example, strong Earth favors practical reliability, while strong Air prioritizes analysis and dialogue). A missing or low element is not a flaw—it simply marks a muscle you develop intentionally over time.
 - **Stellium (3+ Planets in One Sign or House):** When three or more of the ten planets cluster into the same zodiac sign or house, they form a **stellium**—putting a bold highlighter pen over that sign's style or that house's life arena as a central chapter of your story.
@@ -142,7 +142,7 @@ Once the Big Three, houses, and aspects feel familiar, four high-leverage chart 
 
 - **The Four Cardinal Angles (`ASC`, `DSC`, `MC`, `IC`):** These four structural axes frame your entire wheel. Your **Ascendant (ASC, 1st House)** marks how you meet the world; your **Descendant (DSC, 7th House)** reflects partnership patterns; your **Midheaven (MC, 10th House)** highlights public contribution and career direction; and your **Imum Coeli (IC, 4th House)** anchors family roots and inner sanctuary.
 - **Lunar Nodes (North Node ☊ & South Node ☋):** Mathematical intersection points of the Moon's orbit with the ecliptic—always positioned exactly 180° apart. In modern psychological astrology, the **South Node** reflects familiar habits and default comfort zones, while the **North Node** points toward unfamiliar growth territory that stretches your maturity.
-- **Chiron (⚷ — The Wounded Healer):** Orbiting between Saturn and Uranus, Chiron highlights a tender recurring sensitivity that often matures into your greatest capacity for empathy and mentorship. Explore our full [What Is Chiron in Astrology guide](/astrology-guides/what-is-chiron-in-astrology/) or check your exact Chiron sign and house in the [Birth Chart & Chiron Calculator](/chiron-calculator/).
+- **Chiron (⚷ — The Wounded Healer):** Orbiting between Saturn and Uranus, Chiron highlights a tender recurring sensitivity that often matures into your greatest capacity for empathy and mentorship. Explore our full [What Is Chiron in Astrology guide](/astrology-guides/what-is-chiron-in-astrology/) or check your exact Chiron sign and house in the [Chiron Calculator](/chiron-calculator/).
 - **Your Chart Ruler:** The traditional (and, where applicable, modern) ruling planet of your **Rising sign**. For instance, if you have **Pisces Rising**, **Jupiter** (traditional) and **Neptune** (modern) act as your Chart Rulers—making their sign, house, and aspects a compass for the entire chart.
 
 ## Step 8: House Systems & Zodiac Frameworks (Why Two Apps Can Differ)
@@ -171,9 +171,9 @@ Your natal chart is a still photograph of birth; timing astrology asks how the m
 
 You do not need to master everything in one weekend. Follow this calm four-week cadence to make your birth chart feel like second nature:
 
-1. **Week 1 — Anchor Your Big Three & Chart Ruler:** Cast your chart in the [Birth Chart & Chiron Calculator](/chiron-calculator/), save your chart image with metadata, and write one honest paragraph about how your Sun, Moon, Rising, and Chart Ruler show up in an ordinary week.
+1. **Week 1 — Anchor Your Big Three & Chart Ruler:** Cast your chart in the [Birth Chart Calculator](/birth-chart-calculator/), save your chart image with metadata, and write one honest paragraph about how your Sun, Moon, Rising, and Chart Ruler show up in an ordinary week.
 2. **Week 2 — Practice the Formula on Personal Planets:** Translate Mercury, Venus, and Mars using *Planet + Sign + House*. Notice where your elemental balance leans and whether you have any 3+ planet Stellium.
-3. **Week 3 — Map Your Tightest 3 Aspects & Chiron:** Open the **Aspect Grid & Orbs** tab, pick the three tightest aspects (smallest orb), and read your Jungian **Chiron Sign + House** reflection to spot recurring growth patterns.
+3. **Week 3 — Map Your Tightest 3 Aspects & Chiron:** Open the **Aspects** tab, pick the three tightest aspects (smallest orb), and read your **Chiron sign and house** in the [Chiron Calculator](/chiron-calculator/) to spot recurring growth patterns.
 4. **Week 4 — Pair Natal Placements With Live Sky Cycles:** Follow one real lunar cycle or retrograde in our [Daily Horoscopes](/horoscope/) and [2027 Astrology Calendar](/astrology-calendar-2027/), journaling briefly on which house each New or Full Moon activates.
 
 Keep curiosity ahead of certainty. Treat every placement as a reflective question rather than a fixed verdict, test interpretations against your lived experience, and keep what genuinely deepens your self-awareness.

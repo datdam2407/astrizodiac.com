@@ -12,7 +12,7 @@ keyTakeaways:
   - "Feb 6, 2027 is also the start of the Chinese Zodiac Year of the Fire Goat (Ding Wei), marking a rare calendar overlap between Eastern and Western new-cycle dates."
   - "Feb 20, 2027 (23:12 UTC / 6:12 PM EST): Penumbral Lunar Eclipse at 1°58′ Virgo (Full Moon exact at 23:24 UTC at 2°05′ Virgo), spotlighting burnout, workflows, and daily health habits."
   - "Both eclipses arrive while Mars is retrograde (Jan 10 – Apr 1) and Mercury turns retrograde in Pisces on February 9—making pruning and simplifying far wiser than piling on new commitments."
-  - "Find which two houses Aquarius and Virgo occupy in your birth chart using AstriZodiac's free Birth Chart & Chiron Calculator."
+  - "Find which two houses Aquarius and Virgo occupy in your birth chart using AstriZodiac's free Birth Chart Calculator."
 tags:
   - "February 2027 Eclipses"
   - "Aquarius Solar Eclipse 2027"
@@ -80,7 +80,7 @@ February's pairing creates a revealing psychological dialogue between **The Outl
 
 ## 12 Rising Signs Guide: Where February's Eclipses Land
 
-Check your **Rising sign** (or map exact degrees in our [Birth Chart & Chiron Calculator](/chiron-calculator/) using our [birth chart reading guide](/birth-chart/how-to-read-your-birth-chart/)):
+Check your **Rising sign** (or map exact degrees in our [Birth Chart Calculator](/birth-chart-calculator/) using our [birth chart reading guide](/birth-chart/how-to-read-your-birth-chart/)):
 
 - **Aries Rising (11th House Aquarius → 6th House Virgo):** Curate your peer circle and long-term goals (Feb 6), then prune overloaded workday tasks and protect sleep (Feb 20).
 - **Taurus Rising (10th → 5th):** Fresh direction in public leadership or career strategy (Feb 6) pairs with clearing perfectionism around romance, hobbies, or creative play (Feb 20).

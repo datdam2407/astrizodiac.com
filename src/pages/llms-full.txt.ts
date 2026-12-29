@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
     '',
     '---',
     '## Astrology Tools & Guides',
-    `- Astrology Basics (For Beginners): ${base}/astrology-basics/\n- Birth Chart & Chiron Calculator: ${base}/chiron-calculator/\n- 2027 Astro Calendar: ${base}/astrology-calendar-2027/\n- 2027 Horoscope (All 12 Signs): ${base}/horoscope/2027/`,
+    `- Astrology Basics (For Beginners): ${base}/astrology-basics/\n- Birth Chart Calculator: ${base}/birth-chart-calculator/\n- Chiron Calculator: ${base}/chiron-calculator/\n- 2027 Astro Calendar: ${base}/astrology-calendar-2027/\n- 2027 Horoscope (All 12 Signs): ${base}/horoscope/2027/`,
     '## 12 Zodiac Signs Quick Reference',
     ...zodiacSigns.map(
       (s) =>

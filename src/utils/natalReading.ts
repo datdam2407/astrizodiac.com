@@ -99,6 +99,8 @@ export interface NatalViewInput extends NatalChartInput {
   timeLeftBlank?: boolean;
   /** No birth city was given, so the date is read in UTC. */
   cityMissing?: boolean;
+  /** Page named at the end of copied results. */
+  sharePath?: string;
 }
 
 function escapeHtml(text: string): string {
@@ -371,7 +373,7 @@ export function buildNatalView(input: NatalViewInput) {
 
   // Copyable Plain-Text Export
   const copyLines = [
-    `AstriZodiac Birth Chart & Chiron Report`,
+    'AstriZodiac Birth Chart',
     metaLine,
     ...notices.map((notice) => `Note: ${notice.title}. ${notice.text}`),
     '',
@@ -386,7 +388,7 @@ export function buildNatalView(input: NatalViewInput) {
       : []),
     '',
     `PLANETS & POINTS`,
-    ...bodies.map(
+    ...[...bodies, ...chart.calculatedPoints].map(
       (b) => `- ${b.body}: ${b.formatted}${b.house ? ` · House ${b.house}` : ''} · ${b.retrograde ? 'Retrograde (R)' : 'Direct'}`
     ),
     ...(houses
@@ -414,7 +416,7 @@ export function buildNatalView(input: NatalViewInput) {
     ),
     '',
     `Moon Phase: ${moonPhase.name} (${moonPhase.illuminationPct}% illuminated)`,
-    'https://astrizodiac.com/chiron-calculator/',
+    `https://astrizodiac.com${input.sharePath ?? '/chiron-calculator/'}`,
   ];
 
   return {

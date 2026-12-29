@@ -1,0 +1,656 @@
+/**
+ * Written readings for /birth-chart-calculator/. The calculator picks the lines that match a chart;
+ * nothing here is generated at run time. Signs run Aries to Pisces and houses run 1 to 12.
+ */
+
+export const PLANET_ORDER = [
+  'Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto',
+] as const;
+export type PlanetName = (typeof PLANET_ORDER)[number];
+
+/** What each planet stands for, in a few words. */
+export const planetThemes: Record<PlanetName, string> = {
+  Sun: 'Your identity and sense of purpose',
+  Moon: 'Your feelings, habits, and needs',
+  Mercury: 'How you think, learn, and speak',
+  Venus: 'How you love and what you enjoy',
+  Mars: 'How you act, compete, and get angry',
+  Jupiter: 'Where you grow and find hope',
+  Saturn: 'Where you learn patience and responsibility',
+  Uranus: 'Where you break with habit',
+  Neptune: 'Where you dream, and where things blur',
+  Pluto: 'Where you change most deeply',
+};
+
+export const pointThemes: Record<string, string> = {
+  'North Node': 'A direction to grow toward. It can feel unfamiliar at first.',
+  'South Node': 'What already comes easily, and what you may lean on too much.',
+  Lilith: 'The part of you that won’t be tamed or talked out of itself.',
+  Chiron: 'An old sore spot that can teach you how to help others.',
+  'Part of Fortune': 'A point worked out from the Sun, Moon, and Ascendant. Tradition links it with ease and contentment.',
+  Vertex: 'A point in the west of the chart. Some astrologers link it with important meetings.',
+};
+
+export const planetInSign: Record<PlanetName, readonly string[]> = {
+  Sun: [
+    'You find out who you are by starting things. Waiting for approval drains you, and a fresh challenge wakes you up.',
+    'You like to build slowly and keep what you build. Comfort, good materials, and people who stay matter more to you than speed.',
+    'Curiosity runs the show. You feel most like yourself with two books open, a message half-written, and someone interesting to talk to.',
+    'You lead with care and a long memory. Once people are yours, you look after them, and you notice when they stop looking after you.',
+    'You want your work and your affection to be seen. Given a little warmth back, you become generous with both.',
+    'You show love and pride by making things work better. The gap between how something is and how it could be is hard for you to ignore.',
+    'You think best alongside another person. Fairness, good manners, and a pleasant room are not small things to you.',
+    'You would rather know the hard truth than a nice version of it. Loyalty runs deep, and so does your need for privacy.',
+    'You need a horizon. A trip, a question, or a belief worth testing keeps you going, and you say what you think along the way.',
+    'You take the long view. Respect you have earned means more to you than praise, and you are often harder on yourself than anyone else is.',
+    'You want room to think for yourself, even inside a group you love. Odd ideas and odd people rarely put you off.',
+    'You pick up moods the way others pick up sounds. Music, stories, and time alone help you tell your own feelings from everyone else’s.',
+  ],
+  Moon: [
+    'Feelings arrive fast and leave fast. You’d sooner have the argument now than carry it around until the weekend.',
+    'Familiar food, a soft chair, and a steady routine settle you. A sudden change of plan takes longer to get over than you admit.',
+    'Talking is how you find out what you feel. A restless mind at night usually means something has not been said yet.',
+    'Home is an emotional need here, not a backdrop. You remember how people made you feel long after the details have gone.',
+    'You need to feel chosen. A small sign of pride from someone close can carry you through a whole bad week.',
+    'When you are upset, you tidy, plan, or fix. Being useful calms you, though sometimes what you need is to be looked after.',
+    'You notice tension in a room before anyone speaks. Peace matters to you, and so does learning that a disagreement can end well.',
+    'You feel things at full depth and tell very few people. Trust comes slowly, and once given it is meant to last.',
+    'Open space, a joke, or a plan to go somewhere lifts your mood. Heavy talks go better for you while walking.',
+    'You keep calm by keeping control. Asking for comfort may feel like asking for a favor, so people miss how much you would like it.',
+    'You step back to look at a feeling before you have it. Friends who give you space tend to hear the most.',
+    'Other people’s feelings leak into yours. Quiet, water, music, and sleep help you find the edge again.',
+  ],
+  Mercury: [
+    'You decide quickly and speak directly. The first idea is often good, and the second is better if you wait for it.',
+    'You think at your own pace and remember what you learn with your hands. Changing your mind takes evidence.',
+    'Quick, funny, and hungry for detail, you can hold three conversations at once and finish each of them later.',
+    'You remember the tone of a talk better than the words. Stories and personal examples persuade you more than statistics.',
+    'You tell things well and like an audience. An idea becomes real to you once you’ve said it out loud.',
+    'You spot the typo, the missing step, and the weak argument. Lists are your friend, and so is knowing when to stop editing.',
+    'You see both sides, sometimes for too long. Talking it through with one fair-minded person helps you settle.',
+    'You listen for what is left out. Research, secrets, and awkward questions interest you more than small talk.',
+    'You see the big picture first and the small print last. Your honesty is refreshing, if not always well timed.',
+    'You speak when you have something useful to say. Plans, deadlines, and dry humor come naturally.',
+    'Your mind jumps ahead and comes back with something unexpected. You enjoy an argument about ideas and rarely take it personally.',
+    'You think in pictures and impressions. Writing things down, or setting them to music, turns a vague sense into something you can share.',
+  ],
+  Venus: [
+    'Attraction is quick and you show it. You enjoy the chase and a partner who can keep up with you.',
+    'You love through touch, food, and time spent together. Slow and dependable beats dramatic.',
+    'A good conversation is flirting to you. You stay interested in people who can still surprise you.',
+    'You show love by remembering, feeding, and checking in. You need to know that someone will be there tomorrow.',
+    'You love with style and loyalty. Grand gestures are fine, and a sincere compliment is even better.',
+    'You show affection in small practical ways, like the errand done before anyone asked. Praise can make you shy.',
+    'You have an eye for beauty and a gift for putting people at ease. Being alone for long is harder for you than you let on.',
+    'It is all or nothing here. You want honesty, closeness, and the feeling that the two of you have no audience.',
+    'You fall for people who teach you something or take you somewhere. Freedom within a relationship keeps you in it.',
+    'You take love seriously and show it by turning up. It may be a while before anyone sees how soft you are.',
+    'Friendship comes first, and often stays at the heart of it. You like people who are a little unusual and don’t crowd you.',
+    'You love generously and see the best in people. A clear boundary or two keeps the kindness from running out.',
+  ],
+  Mars: [
+    'You go straight for what you want. Anger flares and is gone by lunch.',
+    'You are slow to start and very hard to stop. You win by staying longer than everyone else.',
+    'You act with words and quick hands. Variety keeps your energy up, and boredom drains it.',
+    'You fight hardest for the people you love. Anger may come out as a mood before it comes out as a sentence.',
+    'You work best when your heart is in it and someone will see the result. Pride can start a quarrel or a masterpiece.',
+    'You put your energy into getting it right. Small, finished tasks keep you going better than one vague big push.',
+    'You’d sooner negotiate than fight. Standing up for someone else is easy, and standing up for yourself takes practice.',
+    'You move quietly and don’t give up. People may not see your effort until it is done.',
+    'You need a goal that excites you. With one you have energy to spare, and without one you wander.',
+    'You plan the climb and then you climb. Discipline comes easily, and resting may not.',
+    'You push hardest for a cause or an idea. Being told how to do it is the quickest way to slow you down.',
+    'Your energy comes in waves. You do more when you follow your imagination than when you force a schedule.',
+  ],
+  Jupiter: [
+    'Good things tend to follow when you go first. Courage is the habit that opens doors.',
+    'Growth comes through patience and things of real quality. You have a knack for making a little go a long way.',
+    'You grow by asking, reading, and knowing all kinds of people. One chance remark can change your plans.',
+    'You grow where you feel at home. Generosity to family, by blood or by choice, comes back to you.',
+    'Confidence grows when you share what you love. People warm to your enthusiasm.',
+    'You grow by learning a craft well. Small improvements add up to more than you expect.',
+    'Other people bring your opportunities. Partnerships, introductions, and fair deals widen your world.',
+    'You grow by going deep into one subject, one bond, or one honest look at yourself.',
+    'Travel, study, and big questions feed you. You recover your optimism faster than most.',
+    'You grow by taking on responsibility and seeing it through. Progress comes in stages, and you can wait for it.',
+    'New ideas and a wide circle of friends help you grow. You do well where people work toward something shared.',
+    'Compassion and imagination widen your life. Faith, in whatever form suits you, gets you through the uncertain parts.',
+  ],
+  Saturn: [
+    'Learning to trust your own first move takes time. You may hesitate where others rush, and the courage you earn is steady.',
+    'Security is a lesson you take seriously. You learn the difference between having enough and feeling that you do.',
+    'You choose words with care and may doubt your own cleverness. Practice and a good notebook make you a strong communicator.',
+    'You may have learned early to keep your needs to yourself. Making a home that feels safe is slow and worthwhile work.',
+    'Being seen can feel risky. Showing your work before it is perfect is the exercise that builds real confidence.',
+    'Your standards are high, and you know every flaw in your own work. Calling something finished is a skill you can learn too.',
+    'You take commitments seriously and think hard before making them. Fairness includes being fair to yourself.',
+    'Letting someone in can feel like losing control. Trust built one small step at a time suits you.',
+    'You test beliefs before you live by them. What you end up believing has been earned.',
+    'Responsibility feels natural, sometimes too natural. Setting your own definition of success lightens the load.',
+    'You want to belong without giving up your independence. You can give structure to a group that only had ideas.',
+    'You may try to put order around things that have none. Making time for rest and imagination is a discipline for you, not a luxury.',
+  ],
+  Uranus: [
+    'Your generation likes to start over from scratch. In your own life, change often begins with one bold refusal.',
+    'Your generation questions money, land, and what is worth owning. You may find your own way to feel secure.',
+    'Your generation changes how people talk and share news. You likely pick up new tools without reading the manual.',
+    'Your generation rewrites what a family looks like. Home may change shape more than once for you.',
+    'Your generation makes self-expression its own kind of protest. You create best when nobody tells you the rules.',
+    'Your generation reinvents work and daily habits. You may find a better method and wonder why nobody tried it.',
+    'Your generation rethinks marriage and equality. You want relationships with room to breathe.',
+    'Your generation talks about what used to be hidden. You can handle a sudden truth better than a slow secret.',
+    'Your generation breaks open beliefs and borders. You may change your mind about the big things, and say so.',
+    'Your generation challenges institutions from the inside. You like to know why a rule exists before you follow it.',
+    'Your generation is at ease with the new. Your sense of freedom is tied to friends, networks, and shared causes.',
+    'Your generation looks for meaning outside the usual places. Flashes of insight may reach you through art or dreams.',
+  ],
+  Neptune: [
+    'Your generation dreams of fresh starts and personal courage. Check that the cause you fight for is the one in front of you.',
+    'Your generation idealizes simplicity, nature, and lasting things. You may find something close to sacred in ordinary comforts.',
+    'Your generation is enchanted by words and ideas. Enjoy the story, and ask where it came from.',
+    'Your generation longs for home and belonging. Memory can be sweeter than the facts.',
+    'Your generation is drawn to glamour, romance, and the stage. Creative play puts you in touch with something larger.',
+    'Your generation finds meaning in service and care. It can be hard to say when you have done enough.',
+    'Your generation dreams of peace and ideal love. Real partners are kinder company than perfect ones.',
+    'Your generation is drawn to mystery and depth. Private feelings can turn into powerful art.',
+    'Your generation searches the world for meaning. Travel, faith, and philosophy can inspire you, and so can a healthy question.',
+    'Your generation mixes dreams with practicality. You may believe in an ideal and still want to see the plan.',
+    'Your generation imagines a more connected world. Online or off, you look for people who share the vision.',
+    'Your generation is deeply sensitive and imaginative. Art, music, and quiet give those impressions somewhere to go.',
+  ],
+  Pluto: [
+    'Your generation pushes for radical beginnings. Your strength grows when you start something for the right reasons.',
+    'Your generation is shaped by questions of ownership and survival. You learn what you can live without.',
+    'Your generation changes how information travels. Words have weight in your hands.',
+    'Your generation feels a deep loyalty to family and homeland. Letting go of the past can free up a great deal of strength.',
+    'Your generation takes self-expression seriously. Power comes from creating, more than from being admired.',
+    'Your generation overhauls the way people work and live day to day. You can take a broken system apart and put it back together.',
+    'Your generation transforms relationships. You learn that balance sometimes needs a hard conversation.',
+    'Your generation faces what others avoid. You come back from setbacks changed and clearer.',
+    'Your generation questions every official story. Your beliefs may be torn down once and rebuilt stronger.',
+    'Your generation grows up as old structures are remade. You notice who holds power and how they use it.',
+    'Your generation reshapes communities and technology. Shared knowledge becomes a form of strength.',
+    'Your generation dissolves old certainties. Compassion is where your deepest strength lies.',
+  ],
+};
+
+export const planetInHouse: Record<PlanetName, readonly string[]> = {
+  Sun: [
+    'You are hard to overlook, even when you are quiet. Much of your life is about becoming more fully yourself.',
+    'Earning your own way matters to your pride. You feel strongest when your time and talent are fairly valued.',
+    'You shine in conversation, teaching, and writing. A sibling, a neighborhood, or a daily commute may matter more than you’d guess.',
+    'Your private life is the center of it all. Family history shapes you, and so does the home you make for yourself.',
+    'You come alive when you make something, play, or fall for someone. Joy is not a side project for you.',
+    'You take pride in good daily work. A routine that suits you does more for you than one rare grand success.',
+    'You find yourself through other people. A partner, close friend, or rival often shows you who you are.',
+    'You are drawn to what lies below the surface. Times of change have a way of showing you what you’re made of.',
+    'A wider world calls you, whether through travel, study, faith, or a philosophy you can live by.',
+    'Your work is part of your identity, and people may know what you do before they know your name.',
+    'You light up in a group with a shared purpose. Friends and long-range hopes give your life its direction.',
+    'You do much of your best living out of sight. Time alone is how you recharge and find out what you think.',
+  ],
+  Moon: [
+    'Your feelings show on your face. People sense your mood, and you respond to theirs before you have thought about it.',
+    'Feeling secure depends on having something put aside. Spending may follow your mood more closely than your plan.',
+    'You need to talk, text, or write to feel settled. Siblings and neighbors may play a big part in your emotional life.',
+    'Home is your anchor. A move, a family visit, or a rearranged room can affect you more than you expect.',
+    'You feel most alive around play, children, art, or romance. Your mood lifts when you’re making something.',
+    'Small routines hold you together. When your days get messy, your feelings tend to follow.',
+    'Closeness steadies you, and you read a partner’s mood with ease. Keep a little room for your own.',
+    'You feel things to the root and rarely say so. Being trusted with a secret means a great deal to you.',
+    'New places and new ideas comfort you. You may feel at home far from where you were born.',
+    'You care how you are seen, and people sense your warmth. Work and family often pull at the same hour.',
+    'Friends are your second family. You look after the group, and you feel it when you are left out.',
+    'Your feelings run deep and quiet. Dreams, solitude, and private rituals help you hear them.',
+  ],
+  Mercury: [
+    'People notice your mind first. You talk your way into things, and occasionally out of them.',
+    'You think about value and what things are worth. Ideas, words, or skills may be part of how you earn.',
+    'This is busy territory: messages, errands, questions, and plans. You learn something from almost everyone.',
+    'You think best at home. Family talk, old stories, and a quiet desk all feed your mind.',
+    'You play with words. Games, jokes, and love letters are good uses of your wit.',
+    'You notice how work could run more smoothly. Checklists and good tools make your day.',
+    'You think out loud with other people. A partner who talks back is worth a lot to you.',
+    'You ask the questions others avoid. Research, psychology, and puzzles hold your attention.',
+    'You want to know how it all fits together. Languages, travel, and long books suit you.',
+    'Your voice is part of your reputation. Writing, speaking, or organizing may feature in your career.',
+    'You connect people and ideas. Group chats, clubs, and shared plans run on your energy.',
+    'You keep many thoughts to yourself. A journal can catch what you would never say in a meeting.',
+  ],
+  Venus: [
+    'You come across as pleasant and easy to like. Style, manners, or a good smile often does the work for you.',
+    'You enjoy beautiful, well-made things and may earn through taste or charm. In your view, comfort is worth paying for.',
+    'You have a friendly way with words. A kind message at the right moment is one of your talents.',
+    'You want a home that looks and feels good. Hosting, decorating, or cooking may be how you show love.',
+    'Romance and art come easily. You like the early, playful part of love and know how to keep it going.',
+    'You like a pleasant workplace and get on with co-workers. Small kindnesses fill your day.',
+    'Partnership matters to you, and you bring grace to it. You look for someone considerate and fair.',
+    'You love deeply and privately. Intimacy, for you, includes the truth about money, fears, and the past.',
+    'You’re drawn to people from other places or with other views. A trip or a class may bring someone new into your life.',
+    'Charm helps you at work, and so does good taste. People tend to think well of you.',
+    'Friendships are a source of real pleasure. Love sometimes starts as one.',
+    'You may love quietly or keep an affection to yourself for a while. Art and solitude refresh your heart.',
+  ],
+  Mars: [
+    'You act first and explain later. Energy, impatience, and courage all sit close to the surface.',
+    'You work hard for what you own and will defend it. Spending can be as quick as earning.',
+    'You speak with force and think on your feet. Debates wake you up, and traffic tests you.',
+    'Home is where you put your energy, and sometimes where you argue. A project with your hands helps.',
+    'You bring heat to romance, sport, and creative work. Competition makes it more fun.',
+    'You get through a mountain of work. The challenge is to pace yourself and let others do it their way.',
+    'You meet strong characters in your close relationships. A good argument, handled fairly, clears the air.',
+    'You don’t shy away from intensity. Shared money and trust are topics to discuss early and plainly.',
+    'You chase knowledge and far places, and you’ll stand up for what you believe.',
+    'You want to get somewhere, and people can tell. Ambition runs well when it has a clear target.',
+    'You get a group moving. Friends may count on you to say what everyone else is thinking.',
+    'Your drive works behind the scenes. Anger you don’t express can tire you out, so find it a safe outlet.',
+  ],
+  Jupiter: [
+    'You come across as open and good-humored. People often give you the benefit of the doubt.',
+    'You are generous with what you have. Confidence in your own worth grows as you use it.',
+    'You love to learn and talk. One good teacher, book, or neighbor can widen your whole world.',
+    'You want a home with room for guests. Family or roots may be a source of faith in life.',
+    'You play generously. Children, art, games, and romance bring out your best side.',
+    'You do well in work that helps people. Take care not to say yes to every task.',
+    'Other people tend to bring you opportunities. You look for a partner who makes life bigger.',
+    'You can find hope in hard moments. Deep trust may open up slowly and then all at once.',
+    'Jupiter is at home here. Travel, study, and belief are a lifelong appetite.',
+    'You aim high and people tend to back you. Generosity suits your reputation.',
+    'You know people everywhere. Friends and groups help your plans along.',
+    'You have a quiet faith that things work out. Time alone restores your optimism.',
+  ],
+  Saturn: [
+    'You may seem older or more serious than you feel. People learn that they can rely on you.',
+    'You are careful with money and slow to feel safe about it. Patience and a plan help you relax.',
+    'You weigh your words. School or siblings may have brought early responsibility, and clear thinking is the reward.',
+    'Home may have come with duties. You can build a foundation now that suits the adult you are.',
+    'Fun may need scheduling at first. Creative work you stick with becomes something you’re proud of.',
+    'You are dependable, sometimes to a fault. Choose a time to put the work down, and keep to it.',
+    'You take partnership seriously and may commit later than others. You look for someone steady.',
+    'Trust is earned here, one step at a time. You handle other people’s money and secrets with care.',
+    'You want beliefs that hold up. Study may come late or take effort, and it sticks.',
+    'You feel the weight of expectations, your own most of all. Slow, solid progress suits your career.',
+    'You prefer a few lasting friends to a crowd. Long-term goals steady you.',
+    'You may carry worries that nobody sees. Naming them to one trusted person makes them lighter.',
+  ],
+  Uranus: [
+    'There is something original about you, and you resist being labeled. Your look or direction may change suddenly.',
+    'Income may come in unusual ways or in bursts. Independence is worth more to you than a perfect plan.',
+    'Your mind takes shortcuts others don’t see. Sudden news and odd conversations keep life interesting.',
+    'Home life may have been unusual, or you may move more than most. You want freedom under your own roof.',
+    'You create and date on your own terms. The unexpected keeps your interest.',
+    'A standard schedule rarely fits you. You work best when you can choose how.',
+    'You’re drawn to independent, unusual partners. Space keeps a relationship healthy for you.',
+    'Big changes can arrive without warning, and you adapt faster than you think.',
+    'Your beliefs don’t follow the crowd. A trip or a class may change your outlook overnight.',
+    'Your career path may bend in surprising places. Work that allows invention suits you.',
+    'Uranus is at home here. Your friends are a mixed and lively group, and your hopes look to the future.',
+    'Insight comes in flashes, often when you stop trying. Keep a notebook nearby.',
+  ],
+  Neptune: [
+    'People see in you what they hope to see. You are gentle and hard to pin down.',
+    'Money can be a hazy subject. Clear records help, and so does knowing what you won’t sell.',
+    'You speak in images and hear what is between the lines. Double-check the details in writing.',
+    'You carry a dream of the perfect home. Family stories may hold gaps worth gently asking about.',
+    'You have a rich imagination and a romantic heart. Give both an outlet in art.',
+    'You want your work to mean something. Vague tasks tire you, so ask for clear ones.',
+    'You may see a partner’s potential before you see the person. Look at both.',
+    'You sense undercurrents in close relationships. Put shared money agreements in writing.',
+    'You’re drawn to faith, myth, and faraway places. Your beliefs may be more felt than argued.',
+    'Your calling may be creative, caring, or hard to explain at a party. Let it take shape over time.',
+    'You dream big for the world. Choose friends who support you as much as you support them.',
+    'Neptune is at home here. Dreams, music, and silence are close companions.',
+  ],
+  Pluto: [
+    'You have a strong presence, even when you say little. You may reinvent yourself more than once.',
+    'You feel strongly about money and self-reliance. Learning what is truly yours is a theme.',
+    'You think deeply and ask piercing questions. Your words can change a person’s mind, or their day.',
+    'Family ties run deep, and so may family silences. Understanding them gives you strength.',
+    'You create and love with intensity. Holding back takes more effort than letting go.',
+    'You can overhaul a messy workplace or a stubborn habit. All or nothing is not the only setting.',
+    'Close relationships change you. Look for a partner who shares power.',
+    'Pluto is at home here. You understand endings, and what can grow after them.',
+    'You dig for the truth behind a belief. What you find may reshape your life.',
+    'You want work with real influence. Handle power openly and people will trust you with more.',
+    'You have a strong effect on groups. Some friendships end so that truer ones can start.',
+    'Much of your strength is hidden, sometimes from you. Reflection brings it to light.',
+  ],
+};
+
+/** The Sun and Moon never turn retrograde. */
+export const retrogradeNotes: Partial<Record<PlanetName, string>> = {
+  Mercury: 'Retrograde: you may think things over several times before you speak.',
+  Venus: 'Retrograde: you may take longer to know what, or whom, you really like.',
+  Mars: 'Retrograde: you may hold your anger in, or plan twice before you act.',
+  Jupiter: 'Retrograde: your faith in life may come more from within than from good news.',
+  Saturn: 'Retrograde: you may set your own rules and judge yourself by them.',
+  Uranus: 'Retrograde: change may happen inside you before anyone sees it.',
+  Neptune: 'Retrograde: you may see through illusions that others enjoy.',
+  Pluto: 'Retrograde: you may work through deep changes in private.',
+};
+
+export const houseTopics: readonly { title: string; topic: string }[] = [
+  { title: 'Self and First Impressions', topic: 'How you enter a room, begin something new, and look to people who have just met you.' },
+  { title: 'Money and Self-Worth', topic: 'What you earn, own, and count on, and the value you place on your own time.' },
+  { title: 'Communication and Everyday Life', topic: 'Talking, writing, learning, short trips, and the siblings and neighbors around you.' },
+  { title: 'Home and Roots', topic: 'Family, the place you live, and the private life that few people see.' },
+  { title: 'Creativity, Romance, and Play', topic: 'What you make for the joy of it, dating, games, and children.' },
+  { title: 'Work and Daily Habits', topic: 'Tasks, routines, co-workers, and how you look after yourself from one day to the next.' },
+  { title: 'Partnership', topic: 'Marriage, close one-to-one ties, business partners, and open rivals.' },
+  { title: 'Trust and Shared Resources', topic: 'Money you share with others, intimacy, endings, and the experiences that change you.' },
+  { title: 'Travel, Study, and Belief', topic: 'Long journeys, higher learning, faith, and the ideas you live by.' },
+  { title: 'Career and Reputation', topic: 'Your calling, your public name, and how you stand with people in charge.' },
+  { title: 'Friends and Future Plans', topic: 'The groups you join, the friends you choose, and what you hope for.' },
+  { title: 'Rest and the Inner World', topic: 'Solitude, sleep, dreams, and the things you do where nobody is watching.' },
+];
+
+/** Used to describe where a house ruler sits: “…ties {area} to {place}”. */
+export const houseAreas: readonly string[] = [
+  'your sense of self', 'your feeling of security', 'the way you learn and speak', 'your idea of home',
+  'your creative and romantic life', 'your working day', 'your closest partnership', 'the trust you share with others',
+  'your search for meaning', 'your career', 'your circle of friends', 'your inner life',
+];
+export const housePlaces: readonly string[] = [
+  'your own initiative and the way you present yourself', 'what you earn, own, and value',
+  'conversations, learning, and the people nearby', 'family, home, and private time',
+  'play, romance, and the things you make', 'daily tasks and habits',
+  'one-to-one relationships', 'shared money, intimacy, and times of change',
+  'travel, study, and big questions', 'work that people can see',
+  'friends, groups, and long-range plans', 'solitude, rest, and what happens out of sight',
+];
+
+export const ascendantReadings: readonly string[] = [
+  'You meet the world head-on. People see someone quick, direct, and ready to start, sometimes before you feel ready yourself. New situations call up your courage.',
+  'You come across as calm and unhurried. People feel they can take their time around you, and you rarely move until you have a good reason.',
+  'You look alert and curious, with a question or a comment at the ready. First meetings are easy for you, and staying interested is the test.',
+  'You are gentle at the door and careful about who gets further in. People sense that you notice how they feel.',
+  'You bring warmth into a room, and people turn to look. You do best when you let yourself be seen without checking how it is going.',
+  'You seem modest, neat, and observant. You take in the details of a new place before you join in, and people come to you for practical help.',
+  'You’re easy to talk to and quick to find common ground. You may adapt so smoothly that people forget to ask what you want.',
+  'You give little away at first, and people feel it. Your attention is intense, and you see through a polite surface.',
+  'You arrive with good humor and a story. People see someone open, frank, and about to go somewhere.',
+  'You come across as composed and capable, serious when you are young and lighter as you age. People trust you with things that matter.',
+  'You seem friendly and a little apart. People remember you for something unusual, and you like it that way.',
+  'You have a soft, hard-to-place quality. You pick up the mood of a room and may reflect it back without meaning to.',
+];
+
+export const midheavenReadings: readonly string[] = [
+  'You do well where you can take the lead or work for yourself. A reputation for courage suits you better than one for patience.',
+  'You build a name slowly, through work that lasts. People know you for reliability and good taste.',
+  'Your career may hold several strands at once. Writing, teaching, trading, or connecting people can all fit.',
+  'You are known for looking after people, a home, or a tradition. Work feels right when it feels personal.',
+  'You want work you can sign your name to. Leading, performing, or creating can bring out your best.',
+  'You earn respect through skill. Work that improves something, edits it, or keeps it running suits you.',
+  'You’re known for fairness and style. Design, advice, or bringing two sides together can fit.',
+  'You’re drawn to work that goes deep, such as research, strategy, or helping people through change.',
+  'You want a career with room to grow and move. Teaching, publishing, travel, or law can appeal.',
+  'You take the long road up, and you mean to arrive. Responsibility and structure suit your ambitions.',
+  'You want work that moves things forward. Technology, communities, or an unusual specialty may be where you’re known.',
+  'Your calling may involve art, care, or imagination. A job title may never quite describe what you do.',
+];
+
+/** A sign on any other house cusp. Two versions, because one sign can sit on two neighboring cusps. */
+export const cuspReadings: readonly (readonly [string, string])[] = [
+  ['You handle this area head-on and don’t wait to be asked.', 'Action comes first here. You’d sooner try it and adjust than plan forever.'],
+  ['You take your time here and want something that lasts.', 'Steady effort and simple comforts suit this part of life.'],
+  ['Variety keeps this area alive. You like options, news, and someone to compare notes with.', 'You ask questions here and change your approach as you learn.'],
+  ['You protect this part of life and let few people near it.', 'Feelings lead here, along with memories of how things were done at home.'],
+  ['You want to do this with heart and a bit of style.', 'Pride matters here. You give more when your effort is noticed.'],
+  ['You like this area tidy and useful, and you notice what needs fixing.', 'Care shows up in the details here, and so can worry.'],
+  ['You look for balance here and prefer not to do it alone.', 'Fairness and good manners guide you in this area.'],
+  ['You take this seriously and keep the details private.', 'Half measures don’t interest you here. You go deep or you stay out.'],
+  ['You want room to explore here and get restless with limits.', 'Optimism carries you in this area, along with a habit of promising a lot.'],
+  ['You plan this part of life carefully and expect results to take time.', 'Duty and long-term goals shape your choices here.'],
+  ['You do this your own way, even if it puzzles people.', 'Independence and fresh ideas matter more to you here than tradition.'],
+  ['You go by feel here, and the edges can blur.', 'Imagination leads in this area, and a clear plan helps it along.'],
+];
+
+export interface PairReading {
+  /** Conjunction. */
+  blend: string;
+  /** Sextile and trine. */
+  flow?: string;
+  /** Square and opposition. */
+  friction?: string;
+}
+
+/**
+ * One entry per pair of planets, keyed in PLANET_ORDER. Mercury and Venus never move far enough from
+ * the Sun, or from each other, to form the aspects left out here.
+ */
+export const pairReadings: Record<string, PairReading> = {
+  'Sun|Moon': {
+    blend: 'What you want and what you need point the same way. You’re hard to split, and you may find it tricky to see yourself from outside.',
+    flow: 'Head and heart cooperate. You recover well because your will and your feelings are on speaking terms.',
+    friction: 'What you want and what you need pull apart at times. Much of your drive comes from trying to satisfy both.',
+  },
+  'Sun|Mercury': { blend: 'Your mind and your identity are closely joined. You think out loud, and criticism of your ideas can feel personal.' },
+  'Sun|Venus': { blend: 'Charm comes with the territory. You like to be liked, and you bring a sense of beauty to what you do.' },
+  'Sun|Mars': {
+    blend: 'You have drive to spare. Finding a worthy target matters more than finding motivation.',
+    flow: 'You act on your decisions without much fuss. Effort feels good to you.',
+    friction: 'You can be your own opponent. Competition sharpens you, and so does learning when to let it pass.',
+  },
+  'Sun|Jupiter': {
+    blend: 'You think big and expect good things. Others catch your confidence, though promises can outgrow the calendar.',
+    flow: 'Optimism comes naturally. You tend to see the opening where someone else sees a wall.',
+    friction: 'You reach for more than fits in a day. Enthusiasm is your gift, and pacing is your lesson.',
+  },
+  'Sun|Saturn': {
+    blend: 'You took life seriously from early on. Discipline is a strength, as long as you let yourself enjoy the results.',
+    flow: 'You keep your word and finish what you start. People lean on that.',
+    friction: 'You may feel tested or judged, often by yourself. Each test you meet gives your confidence firmer ground.',
+  },
+  'Sun|Uranus': {
+    blend: 'You need to be your own person, and you will upset a plan to stay one.',
+    flow: 'Change suits you. You find original answers without trying to shock anyone.',
+    friction: 'Freedom and stability take turns winning. Sudden exits get easier to avoid when you build in room to move.',
+  },
+  'Sun|Neptune': {
+    blend: 'You’re imaginative and impressionable. You may need reminding of where you end and others begin.',
+    flow: 'Intuition and creativity support you. You understand people without a long explanation.',
+    friction: 'It can be hard to see yourself clearly. Honest friends and creative work bring the picture into focus.',
+  },
+  'Sun|Pluto': {
+    blend: 'You have a powerful will and a talent for starting again. People rarely feel neutral about you.',
+    flow: 'You draw on deep reserves. A crisis can bring out your calm.',
+    friction: 'Power struggles may follow you until you know your own strength. You don’t have to win every one.',
+  },
+  'Moon|Mercury': {
+    blend: 'You put feelings into words easily. You may also think about a feeling until it becomes a story.',
+    flow: 'Your head and your feelings talk to each other. People find you easy to confide in.',
+    friction: 'Your words and your mood can disagree. Waiting an hour before you send the message often helps.',
+  },
+  'Moon|Venus': {
+    blend: 'You’re affectionate and quick to put people at ease. Comfort and beauty matter to your mood.',
+    flow: 'Kindness comes easily, and you accept it well too.',
+    friction: 'You may say yes to keep things pleasant, then feel uneasy later. Your own comfort counts.',
+  },
+  'Moon|Mars': {
+    blend: 'You feel it and act on it in the same breath. Passion is close to the surface, and so is temper.',
+    flow: 'You stand up for what you feel without making it a battle.',
+    friction: 'Small things can set you off when a need has gone unspoken. Movement and plain talk both help.',
+  },
+  'Moon|Jupiter': {
+    blend: 'Your feelings are large and generous. You look after people with food, jokes, and open doors.',
+    flow: 'You have a forgiving nature and bounce back quickly.',
+    friction: 'Moods and appetites can run big. You give a lot, so check that you have some left.',
+  },
+  'Moon|Saturn': {
+    blend: 'You keep your feelings in good order and may hide how much you carry. Steady affection suits you.',
+    flow: 'You’re calm in a crisis and loyal over the long run.',
+    friction: 'Asking for comfort may feel awkward. Letting one person help is good practice.',
+  },
+  'Moon|Uranus': {
+    blend: 'Your moods change like weather, and you need air. Unusual people feel like family.',
+    flow: 'You accept change more easily than most. You don’t need everyone to feel the way you do.',
+    friction: 'You want closeness and then you want out. Telling people you need a break keeps them from guessing.',
+  },
+  'Moon|Neptune': {
+    blend: 'You’re highly sensitive and imaginative. Quiet time sorts your feelings from other people’s.',
+    flow: 'You sense what someone needs. Music, stories, and dreams feed you.',
+    friction: 'You may idealize people or take on moods that aren’t yours. Checking the facts is a kindness to yourself.',
+  },
+  'Moon|Pluto': {
+    blend: 'You feel with great intensity and remember everything. Trust, once given, is total.',
+    flow: 'You aren’t scared of strong emotion, yours or anyone else’s.',
+    friction: 'Strong feelings can turn into a tug-of-war. Saying what you fear loosens the rope.',
+  },
+  'Mercury|Venus': {
+    blend: 'You have a pleasant way of putting things. Writing, singing, or diplomacy may come easily.',
+    flow: 'Tact and taste work together. You know how to say a hard thing kindly.',
+  },
+  'Mercury|Mars': {
+    blend: 'You have a quick wit and a quick tongue. You enjoy a debate and may win before the other person has sat down.',
+    flow: 'You think clearly under pressure and get to the point.',
+    friction: 'Words can come out sharper than you mean. The pause before the reply is where you shine.',
+  },
+  'Mercury|Jupiter': {
+    blend: 'You love big ideas and tell them well. Details may arrive later.',
+    flow: 'You learn fast and explain things so that others get it.',
+    friction: 'You can promise, guess, or talk too much. A quick fact check turns a good story into a great one.',
+  },
+  'Mercury|Saturn': {
+    blend: 'You think carefully and remember. People take your word seriously.',
+    flow: 'You plan well and can concentrate for a long time.',
+    friction: 'You may doubt your ideas or expect criticism. Write them down anyway, since they hold up better than you think.',
+  },
+  'Mercury|Uranus': {
+    blend: 'Ideas come in flashes. You get bored with slow explanations and jump to the end.',
+    flow: 'You solve problems from an odd angle, and it works.',
+    friction: 'Your mind races ahead and people lose the thread. Give them the steps in between.',
+  },
+  'Mercury|Neptune': {
+    blend: 'You think in images and pick up what isn’t said. Facts and feelings may mix.',
+    flow: 'You have a gift for stories, poetry, or reading between the lines.',
+    friction: 'Messages can get lost or misread. Confirm the plan, then enjoy your imagination.',
+  },
+  'Mercury|Pluto': {
+    blend: 'You want the whole truth and know how to dig for it.',
+    flow: 'You ask good questions and keep confidences.',
+    friction: 'You may fix on one thought or argue to win. Curiosity gets you further than pressure.',
+  },
+  'Venus|Mars': {
+    blend: 'Attraction is strong and you show it. You mix tenderness with drive.',
+    flow: 'Giving and going after what you want fit together well. People find that attractive.',
+    friction: 'What you like and how you chase it don’t always match. The tension can be lively when you name it.',
+  },
+  'Venus|Jupiter': {
+    blend: 'You’re warm, generous, and fond of the good things. Moderation is not your first instinct.',
+    flow: 'You enjoy people and they enjoy you. Social life comes easily.',
+    friction: 'You may overspend, overpromise, or overlook a flaw. Enjoy it, and keep the receipt.',
+  },
+  'Venus|Saturn': {
+    blend: 'You love seriously and for the long term. You may wait until you’re sure.',
+    flow: 'You’re loyal and know how to make love last through ordinary days.',
+    friction: 'You may expect to earn affection. Notice the people who give it freely.',
+  },
+  'Venus|Uranus': {
+    blend: 'You fall quickly, and for unusual people. Routine in love makes you restless.',
+    flow: 'You keep relationships fresh and give others room.',
+    friction: 'You want love and freedom at the same moment. Agreements you make together work better than rules.',
+  },
+  'Venus|Neptune': {
+    blend: 'You’re a romantic with an artist’s eye. You may love the idea before the person.',
+    flow: 'You love with tenderness and imagination.',
+    friction: 'Rose-colored glasses suit you, and they fog up. Ask one practical question early.',
+  },
+  'Venus|Pluto': {
+    blend: 'You love with great depth. Half-hearted bonds don’t hold you.',
+    flow: 'You bring out honesty in the people you love.',
+    friction: 'Jealousy or a wish for control can creep in. Trust grows when both people can say no.',
+  },
+  'Mars|Jupiter': {
+    blend: 'You have energy and nerve. You take the chance others talk about.',
+    flow: 'You act with confidence and tend to land on your feet.',
+    friction: 'You may take on too much or push too hard. Pick one big thing at a time.',
+  },
+  'Mars|Saturn': {
+    blend: 'You work with discipline and can outlast almost anyone. A plan eases the stop-start frustration.',
+    flow: 'You pace yourself well and get things finished.',
+    friction: 'It can feel like driving with the brake on. Clear steps turn the pressure into endurance.',
+  },
+  'Mars|Uranus': {
+    blend: 'You act on impulse and hate being held back. Your best moves are often unplanned.',
+    flow: 'You react fast and enjoy trying new methods.',
+    friction: 'Restlessness can lead to sudden moves. A physical outlet helps, and so does sleeping on a decision.',
+  },
+  'Mars|Neptune': {
+    blend: 'You act on inspiration more than on strategy. Art, water, or a cause can carry you.',
+    flow: 'You put quiet, steady effort behind your ideals.',
+    friction: 'Energy can drift when the goal is unclear. Write down the next step.',
+  },
+  'Mars|Pluto': {
+    blend: 'You have formidable willpower. Use it to build.',
+    flow: 'You can focus completely and bring a dying project back.',
+    friction: 'You push hard, and you push back hard. Choosing your battles protects your strength.',
+  },
+  'Jupiter|Saturn': {
+    blend: 'Hope and caution meet. You can turn a big idea into something that stands.',
+    flow: 'You know when to expand and when to hold.',
+    friction: 'You swing between too much and too careful. Steady growth lies in between.',
+  },
+  'Jupiter|Uranus': {
+    blend: 'You like a bold experiment, and your lucky breaks tend to arrive as surprises.',
+    flow: 'You spot openings early and enjoy progress.',
+    friction: 'You may leap before you look. Keep your freedom and check the landing.',
+  },
+  'Jupiter|Neptune': {
+    blend: 'You have big dreams and a generous faith in people.',
+    flow: 'Imagination and hope support each other. Giving makes you happy.',
+    friction: 'You can believe too much or give too much. Ask to see the details.',
+  },
+  'Jupiter|Pluto': {
+    blend: 'You want to do something that matters on a large scale.',
+    flow: 'You’re persuasive and resourceful when you believe in a goal.',
+    friction: 'Ambition can run ahead of wisdom. Ask who benefits.',
+  },
+  'Saturn|Uranus': {
+    blend: 'Old and new meet in you. You can change a system because you understand it.',
+    flow: 'You bring in new ideas at a pace people can accept.',
+    friction: 'Rules and rebellion argue in your head. You may end up building something better than either.',
+  },
+  'Saturn|Neptune': {
+    blend: 'You try to give your dreams a structure. It takes patience, and it can be done.',
+    flow: 'You make ideals practical.',
+    friction: 'Doubt can wear away at hope, or hope at realism. Small proofs help.',
+  },
+  'Saturn|Pluto': {
+    blend: 'You have staying power in hard times and little patience for anything shallow.',
+    flow: 'You work steadily toward deep change.',
+    friction: 'You may brace for the worst. Strength also includes letting go.',
+  },
+  'Uranus|Neptune': {
+    blend: 'You share this with everyone born around the same time. It links new ideas with ideals.',
+    flow: 'You share this with everyone born around the same time. Invention and imagination feed each other in your age group.',
+    friction: 'You share this with everyone born around the same time. Your age group questions the dreams it grew up with.',
+  },
+  'Uranus|Pluto': {
+    blend: 'This belongs to a whole generation. Your age group grows up with a strong urge to change how things work.',
+    flow: 'This belongs to a whole generation. Your age group finds steady ways to change how things work.',
+    friction: 'This belongs to a whole generation. Your age group grows up in years of upheaval and learns to adapt.',
+  },
+  'Neptune|Pluto': {
+    blend: 'A slow aspect that describes an era more than a person.',
+    flow: 'A slow aspect that lasts for decades. It describes the background of an era more than your own character.',
+    friction: 'A slow aspect that lasts for years. It describes the background of an era more than your own character.',
+  },
+};
+
+/** “{planet}” is replaced with the key planet of a Bucket or Locomotive. */
+export const shapeReadings: Record<string, string> = {
+  Bundle: 'All ten planets sit within about a third of the circle. Your interests are focused, and you can go very deep in a few areas.',
+  Bowl: 'Your planets fill one half of the chart. You may feel self-contained, with a clear sense of what you have and what you’re looking for.',
+  Bucket: 'Nine planets share one half of the chart and {planet} stands apart from them. It works like a handle: much of your energy passes through it.',
+  Locomotive: 'Your planets cover about two-thirds of the circle, with one wide gap. {planet} leads the group, and astrologers link it with your drive.',
+  Seesaw: 'Your planets form two groups facing each other. You tend to see both sides and may spend time finding the middle.',
+  Splash: 'Your planets are spread widely around the circle. You have many interests, and focus is something you choose.',
+  Splay: 'Your planets form several uneven clusters. You tend to do things in your own way and resist a standard mold.',
+};
+
+export const patternReadings: Record<string, string> = {
+  'Grand Trine': 'Three planets form an easy triangle. Talents here come naturally, so they may need a push to be used.',
+  'T-Square': 'Two planets oppose each other and both square {planet}. That is where the pressure collects, and where you get things done.',
+  'Grand Cross': 'Four planets pull in four directions. Balancing them takes effort, and it builds stamina.',
+  Yod: 'Two planets in sextile both point at {planet}. Astrologers read it as a call to keep adjusting until that planet finds its place.',
+};

@@ -23,6 +23,8 @@ const GLYPHS: Record<string, string> = {
   'South Node': 'M7 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M22 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M6.2 9C4.5 14.5 7 20 12 20s7.5-5.5 5.8-11',
   Lilith: 'M16 4a6.5 6.5 0 1 0 0 11.5A5.3 5.3 0 1 1 16 4Z M12 15.5V22 M8.5 19h7',
   Chiron: 'M16 17a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M12 13V3 M17.5 3.5L12 8.2l5.5 4.8',
+  'Part of Fortune': 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M5.7 5.7l12.6 12.6 M18.3 5.7L5.7 18.3',
+  Vertex: 'M3 5l4.5 13L12 5 M13.5 11l7.5 8 M21 11l-7.5 8',
   Aries: 'M12 21V10C12 0 1 1 3 9Q4 12 7 10 M12 10C12 0 23 1 21 9Q20 12 17 10',
   Taurus: 'M19 14a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M3 3Q12 12 21 3',
   Gemini: 'M4 3Q12 7 20 3 M4 21Q12 17 20 21 M8 4.5v15 M16 4.5v15',
@@ -235,11 +237,11 @@ export function natalWheel(
     12.8
   );
 
-  // Exact degree pointers from inner ring (r = 138) to each glyph token (r = 184)
+  // Exact degree pointers from inner ring (r = 138) to each glyph token (r = 188)
   bodies.forEach((b, i) => {
     const tone = BODY_TONES[b.body] ?? DEFAULT_TONE;
     const [x1, y1] = xy(b.longitude, 138);
-    const [x2, y2] = xy(spreadLons[i], 184);
+    const [x2, y2] = xy(spreadLons[i], 188);
     parts.push(
       `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${b.body === 'Chiron' ? '#D97706' : '#BBA98A'}" stroke-width="1.35"/>`,
       circlePt(b.longitude, 138, 3.2, tone.stroke)
@@ -250,15 +252,18 @@ export function natalWheel(
   bodies.forEach((b, i) => {
     const tone = BODY_TONES[b.body] ?? DEFAULT_TONE;
     const lon = spreadLons[i];
-    const [gx, gy] = xy(lon, 184);
+    const [gx, gy] = xy(lon, 188);
+    const [dx, dy] = xy(lon, 157);
     const ringWidth = b.body === 'Chiron' ? 2.1 : 1.45;
     parts.push(
       `<g><title>${escapeXml(b.body)}: ${escapeXml(b.formatted)}${b.house ? ` · House ${b.house}` : ''}${b.retrograde ? ' (Retrograde)' : ''}</title>`,
-      circlePt(lon, 184, 15.5, tone.bg, tone.ring, ringWidth),
-      glyph(b.body, lon, 184, tone.stroke, 1.08),
+      circlePt(lon, 188, 15.5, tone.bg, tone.ring, ringWidth),
+      glyph(b.body, lon, 188, tone.stroke, 1.08),
       b.retrograde
         ? `<text x="${r2(gx + 13.5)}" y="${r2(gy + 12.5)}" font-size="9.5" font-weight="800" fill="#BE123C">R</text>`
         : '',
+      // Whole degrees only: minutes would be too small to read here and are in the table beside the wheel.
+      `<text x="${dx}" y="${dy}" dy=".35em" font-size="12" font-weight="700" text-anchor="middle" fill="#524A42" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">${b.degree}°</text>`,
       '</g>'
     );
   });

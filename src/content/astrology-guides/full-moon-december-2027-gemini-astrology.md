@@ -13,7 +13,7 @@ keyTakeaways:
   - "December 2026's Cancer Full Moon centered on emotional memory and home (Cardinal Water); December 2027's Gemini Full Moon centers on dialogue, curiosity, and connecting dots (Mutable Air)."
   - "Both Neptune (Dec 15) and Saturn (Dec 24) station direct in Aries right after this Full Moon, turning mid-December conversations into solid 2028 foundations."
   - "Mutable signs (Gemini, Sagittarius, Virgo, Pisces) with natal placements between 18° and 25° feel the strongest mental clarity and year-end synthesis."
-  - "Use AstriZodiac's Birth Chart & Chiron Calculator to see which natal house 21°25′ Gemini illuminates."
+  - "Use AstriZodiac's Birth Chart Calculator to see which natal house 21°25′ Gemini illuminates."
 tags:
   - "Full Moon December 2027"
   - "Gemini Full Moon 2027"
@@ -73,7 +73,7 @@ Gemini speaks with Carl Jung's **Jester** (playful wit, reframing heavy stories 
 
 ## 12 Rising Signs Guide for the December 13 Gemini Full Moon
 
-Read for your **Rising sign** (or find exact house cusps in our [Birth Chart & Chiron Calculator](/chiron-calculator/), [birth chart guide](/birth-chart/how-to-read-your-birth-chart/), and [Full Moon house lookup guide](/astrology-guides/find-2027-full-moon-house-in-birth-chart/)):
+Read for your **Rising sign** (or find exact house cusps in our [Birth Chart Calculator](/birth-chart-calculator/), [birth chart guide](/birth-chart/how-to-read-your-birth-chart/), and [Full Moon house lookup guide](/astrology-guides/find-2027-full-moon-house-in-birth-chart/)):
 
 - **Aries Rising (3rd House):** A writing project, pitch, or long-postponed conversation clicks cleanly into place—finalize agreements before the holidays.
 - **Taurus Rising (2nd House):** Clarify year-end finances, freelance pricing, or gift budgets; practical conversations about value pay off quickly.

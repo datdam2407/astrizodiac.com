@@ -9,7 +9,7 @@ readTime: "7 min read"
 quickAnswer: "To find which house a 2027 Full Moon activates in your birth chart, cast your natal chart with your exact birth time and city, look up the Full Moon's zodiac sign and degree (such as 2°14′ Leo on January 22, 2027), and locate the house containing that exact degree. Whole Sign houses map one full sign per house from your Rising sign, while Placidus houses divide by exact degree cusps—meaning early- or late-degree moons can fall in adjacent houses depending on your setting."
 keyTakeaways:
   - "Every 2027 Full Moon, New Moon, and Eclipse sits at a specific zodiac sign and degree—for example, 2°14′ Leo (Jan 22), 9°55′ Leo (Aug 2), or 21°25′ Gemini (Dec 13)."
-  - "Step 1: Cast your natal chart in AstriZodiac's Birth Chart & Chiron Calculator using your birth date, exact local time, and city."
+  - "Step 1: Cast your natal chart in AstriZodiac's Birth Chart Calculator using your birth date, exact local time, and city."
   - "Step 2: Find the zodiac sign and degree of the lunation inside your 12 House Cusps table (or count forward from your Rising sign in Whole Sign)."
   - "Step 3: Check whether the Moon sits within 3°–5° of any natal planet or angle (ASC, DSC, MC, IC)—tight aspects make a lunation feel far more personal."
   - "Always compare Whole Sign vs. Placidus consciously; both are valid frameworks and shifting between them never means your chart is broken."
@@ -20,8 +20,8 @@ tags:
   - "2027 Moon Phases"
 readNext:
   eyebrow: "Interactive Tool"
-  title: "Open the Birth Chart & Chiron Calculator"
-  href: "/chiron-calculator/"
+  title: "Open the Birth Chart Calculator"
+  href: "/birth-chart-calculator/"
   description: "Cast your Tropical chart in Placidus or Whole Sign and view all 12 house cusps in seconds."
 faqs:
   - question: "Can I find which house a 2027 Full Moon falls in without my birth time?"
@@ -53,9 +53,9 @@ Pick one of these flagship 2027 lunations (or browse all 25 phases in our [2027 
 
 ## Step 1: Cast Your Birth Chart & Open Your 12 House Cusps
 
-Open our free [Birth Chart & Chiron Calculator](/chiron-calculator/) and enter your **birth date**, **exact local birth time**, and **birth city**. (New to natal charts? Keep our complete [How to Read Your Birth Chart guide](/birth-chart/how-to-read-your-birth-chart/) open beside you.)
+Open our free [Birth Chart Calculator](/birth-chart-calculator/) and enter your **birth date**, **exact local birth time**, and **birth city**. (New to natal charts? Keep our complete [How to Read Your Birth Chart guide](/birth-chart/how-to-read-your-birth-chart/) open beside you.)
 
-Under the **Planet Positions** tab, expand **All 12 House Cusps**. Each line tells you the exact zodiac sign and degree where a house begins—for example:
+Find **Angles and House Cusps** beside your wheel. Each line tells you the exact zodiac sign and degree where a house begins—for example:
 
 - `House 5: 17°50′ Cancer`
 - `House 6: 15°37′ Leo`

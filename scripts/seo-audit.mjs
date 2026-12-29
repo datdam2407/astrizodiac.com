@@ -120,6 +120,7 @@ const MIN_PAGE_WORDS = 500;
 const FAQ_ROUTES = new Set([
   '/archetype-quiz/',
   '/daily-tarot/',
+  '/birth-chart-calculator/',
   '/chiron-calculator/',
   '/astrology-calendar-2027/',
   '/archetype-guide/',

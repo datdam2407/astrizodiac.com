@@ -1,0 +1,182 @@
+---
+import { natalCities } from '../data/natalCities';
+import type { NatalChartInput } from '../utils/natalChartEngine';
+import type { ChartNotice } from '../utils/natalReading';
+
+/** Birth details form and notice box shared by the birth chart and Chiron calculators. Behavior: src/utils/natalControls.ts. */
+interface Props {
+  /** The example birth whose chart is already in the page. */
+  sample: NatalChartInput;
+  submitLabel: string;
+  notices: ChartNotice[];
+}
+
+const { sample, submitLabel, notices } = Astro.props;
+const cityCount = (Math.floor(natalCities.length / 100) * 100).toLocaleString('en-US');
+---
+
+<form id="natal-form" class="surface-card p-5 sm:p-7 mb-7" autocomplete="off" novalidate>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[#1F1A17]/8">
+    <div>
+      <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#1F1A17]">Enter Birth Details</h2>
+      <p class="text-xs sm:text-sm text-[#524A42] mt-0.5">
+        Your birth details stay in your browser. Daylight saving time is applied for your birth date.
+      </p>
+    </div>
+    <label class="inline-flex items-center gap-2 text-sm font-semibold text-[#1F1A17] cursor-pointer select-none min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFFBEB] border border-[#1F1A17]/50 hover:border-[#B45309]">
+      <input id="natal-unknown-time" type="checkbox" class="w-4 h-4 accent-[#B45309] rounded" />
+      <span>Unknown birth time</span>
+    </label>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <div class="natal-field">
+      <label for="natal-date" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        Birth Date
+      </label>
+      <input
+        id="natal-date"
+        name="date"
+        type="date"
+        min="1800-01-01"
+        max="2100-12-31"
+        value={sample.birthDate}
+        required
+        class="natal-input"
+      />
+    </div>
+
+    <div class="natal-field">
+      <label for="natal-time" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        Local Birth Time
+      </label>
+      <input
+        id="natal-time"
+        name="time"
+        type="time"
+        value={sample.birthTime}
+        class="natal-input"
+      />
+    </div>
+
+    <div class="natal-field">
+      <label for="natal-city" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        Birth City
+      </label>
+      <input
+        id="natal-city"
+        name="city"
+        type="text"
+        list="natal-cities-list"
+        value={sample.locationName}
+        placeholder={`Search ${cityCount}+ cities`}
+        autocomplete="off"
+        aria-describedby="natal-city-help"
+        class="natal-input"
+      />
+      <datalist id="natal-cities-list"></datalist>
+    </div>
+
+    <div class="natal-field">
+      <label for="natal-zodiac" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        Zodiac Framework
+      </label>
+      <select id="natal-zodiac" name="zodiac" class="natal-input">
+        <option value="Tropical" selected>Tropical (Western)</option>
+        <option value="Sidereal-Lahiri">Sidereal (Lahiri)</option>
+      </select>
+    </div>
+
+    <div class="natal-field">
+      <label for="natal-system" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        House System
+      </label>
+      <select id="natal-system" name="system" class="natal-input">
+        <option value="Placidus" selected>Placidus</option>
+        <option value="Whole Sign">Whole Sign</option>
+        <option value="Equal House">Equal House</option>
+      </select>
+    </div>
+  </div>
+
+  <p id="natal-city-help" role="status" class="mt-4 text-sm font-semibold text-[#1F1A17] empty:hidden"></p>
+  <div id="natal-city-choices" role="group" aria-labelledby="natal-city-help" hidden class="mt-2.5 flex flex-wrap gap-2"></div>
+
+  <div id="natal-dst-row" hidden class="mt-4 p-3.5 rounded-xl bg-[#FFFBEB] border border-[#B45309]/20">
+    <label for="natal-dst-choice" class="block text-sm font-semibold text-[#1F1A17] mb-1.5">
+      Clocks went back on this date, so your birth time happened twice. Which one was it?
+    </label>
+    <select id="natal-dst-choice" class="natal-input max-w-md"></select>
+  </div>
+
+  <div id="natal-manual-fields" hidden class="mt-4 pt-4 border-t border-[#1F1A17]/8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div>
+      <label for="natal-lat" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        Latitude (−89.9 to 89.9, N+)
+      </label>
+      <input id="natal-lat" type="number" step="0.0001" min="-89.9" max="89.9" value={sample.lat} class="natal-input" />
+    </div>
+    <div>
+      <label for="natal-lon" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        Longitude (−180 to 180, E+)
+      </label>
+      <input id="natal-lon" type="number" step="0.0001" min="-180" max="180" value={sample.lon} class="natal-input" />
+    </div>
+    <div>
+      <label for="natal-tz" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        IANA Time Zone or Offset
+      </label>
+      <input id="natal-tz" type="text" value={sample.timeZone} placeholder="America/New_York or -05:00" class="natal-input" />
+    </div>
+    <div>
+      <label for="natal-node-mode" class="block text-xs font-bold uppercase tracking-wider text-[#1F1A17] mb-1.5">
+        Lunar Nodes Mode
+      </label>
+      <select id="natal-node-mode" class="natal-input">
+        <option value="True" selected>True Node (Osculating)</option>
+        <option value="Mean">Mean Node</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+    <button
+      type="button"
+      id="natal-manual-toggle"
+      aria-expanded="false"
+      aria-controls="natal-manual-fields"
+      class="inline-flex items-center min-h-[44px] text-xs sm:text-sm font-semibold text-[#B45309] hover:text-[#1F1A17] underline underline-offset-4 cursor-pointer"
+    >
+      Enter coordinates manually / Node settings
+    </button>
+
+    <button type="submit" id="natal-submit" class="btn-cta-gradient px-7 py-3 text-sm sm:text-base cursor-pointer">
+      {submitLabel}
+    </button>
+  </div>
+
+  <p id="natal-error" role="alert" hidden class="mt-4 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm font-semibold text-rose-900"></p>
+  <p class="mt-4 pt-4 border-t border-[#1F1A17]/8 text-xs text-[#6E655B] leading-relaxed">
+    Charts cover births from 1800 to 2100, and Chiron from 1920 to 2040. Time zone records are complete from 1970; for an earlier birth, compare the UTC offset below with your birth record. City names and coordinates:
+    <a href="https://www.geonames.org/" rel="noopener" target="_blank" class="underline underline-offset-2 hover:text-[#1F1A17]">GeoNames</a> (CC BY 4.0).
+  </p>
+  <noscript>
+    <p class="mt-4 rounded-xl bg-[#FEF3C7] px-4 py-3 text-sm text-[#1F1A17]">
+      A sample chart is shown below. Turn on JavaScript to calculate your own.
+    </p>
+  </noscript>
+</form>
+
+{/* Every fallback is announced here: unknown time, polar latitude, no Chiron data */}
+<div role="status">
+  <div
+    id="natal-notice"
+    hidden={!notices.length}
+    class="mb-7 rounded-2xl border-2 border-[#B45309] bg-[#FFF7DA] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"
+  >
+    <ul id="natal-notice-list" class="flex-1 min-w-[16rem] space-y-2 text-sm text-[#1F1A17] leading-relaxed">
+      {notices.map((notice) => <li><strong>{notice.title}.</strong> {notice.text}</li>)}
+    </ul>
+    <button type="button" id="natal-add-time" class="natal-action-btn">Add my birth time</button>
+  </div>
+</div>

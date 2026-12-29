@@ -17,6 +17,12 @@ http://astrizodiac.netlify.app/* https://astrizodiac.com/:splat 301!
 /archetypes/ /12-archetypes/ 301
 /archetype /12-archetypes/ 301
 /archetype/ /12-archetypes/ 301
+/astrology-chart /birth-chart-calculator/ 301
+/astrology-chart/ /birth-chart-calculator/ 301
+/natal-chart /birth-chart-calculator/ 301
+/natal-chart/ /birth-chart-calculator/ 301
+/natal-chart-calculator /birth-chart-calculator/ 301
+/natal-chart-calculator/ /birth-chart-calculator/ 301
 /quiz /archetype-quiz/ 301
 /quiz/ /archetype-quiz/ 301
 /zodiac /zodiac-sign/ 301

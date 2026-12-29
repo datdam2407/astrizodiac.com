@@ -685,6 +685,8 @@
     color: #1F1A17;
   }
 
+  #natal-tab-houses:checked ~ #natal-panel-houses,
+  #natal-tab-planets:checked ~ #natal-panel-planets,
   #natal-tab-positions:checked ~ #natal-panel-positions,
   #natal-tab-aspects:checked ~ #natal-panel-aspects,
   #natal-tab-balance:checked ~ #natal-panel-balance,
@@ -692,6 +694,8 @@
     display: block;
   }
 
+  #natal-tab-houses:checked ~ .natal-tab-bar label[for="natal-tab-houses"],
+  #natal-tab-planets:checked ~ .natal-tab-bar label[for="natal-tab-planets"],
   #natal-tab-positions:checked ~ .natal-tab-bar label[for="natal-tab-positions"],
   #natal-tab-aspects:checked ~ .natal-tab-bar label[for="natal-tab-aspects"],
   #natal-tab-balance:checked ~ .natal-tab-bar label[for="natal-tab-balance"],
@@ -702,6 +706,8 @@
     font-weight: 700;
   }
 
+  #natal-tab-houses:focus-visible ~ .natal-tab-bar label[for="natal-tab-houses"],
+  #natal-tab-planets:focus-visible ~ .natal-tab-bar label[for="natal-tab-planets"],
   #natal-tab-positions:focus-visible ~ .natal-tab-bar label[for="natal-tab-positions"],
   #natal-tab-aspects:focus-visible ~ .natal-tab-bar label[for="natal-tab-aspects"],
   #natal-tab-balance:focus-visible ~ .natal-tab-bar label[for="natal-tab-balance"],
@@ -709,6 +715,418 @@
     outline: 2px solid #B45309;
     outline-offset: -2px;
     border-radius: 6px 6px 0 0;
+  }
+
+  /* Birth chart report: positions, house readings, planets and aspects */
+  .az-natal .chart-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.9rem 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(31, 26, 23, 0.08);
+  }
+
+  .az-natal .chart-details dt {
+    font-size: 0.75rem;
+    color: #6E655B;
+  }
+
+  .az-natal .chart-details dd {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #1F1A17;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .az-natal .chart-legend,
+  .az-natal .chart-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    font-size: 0.8rem;
+    color: #524A42;
+  }
+
+  .az-natal .chart-legend {
+    justify-content: center;
+    padding-top: 0.75rem;
+  }
+
+  .az-natal .chart-legend li,
+  .az-natal .chart-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .az-natal .chart-legend i {
+    width: 1.1rem;
+    height: 0.2rem;
+    border-radius: 9999px;
+  }
+
+  .az-natal .chart-chips li {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(31, 26, 23, 0.12);
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+  }
+
+  .az-natal .chart-positions {
+    width: 100%;
+    font-size: 0.875rem;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .az-natal .chart-positions thead th {
+    padding-bottom: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6E655B;
+  }
+
+  .az-natal .chart-positions tbody tr {
+    border-top: 1px solid rgba(31, 26, 23, 0.07);
+  }
+
+  .az-natal .chart-positions tbody th,
+  .az-natal .chart-positions td {
+    padding: 0.4rem 0.35rem 0.4rem 0;
+  }
+
+  .az-natal .chart-positions th:last-child,
+  .az-natal .chart-positions td:last-child {
+    padding-right: 0;
+    text-align: right;
+  }
+
+  .az-natal .chart-positions tbody th > span,
+  .az-natal .chart-place {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .az-natal .chart-positions tbody th {
+    font-weight: 600;
+    color: #1F1A17;
+  }
+
+  .az-natal .chart-positions svg {
+    flex-shrink: 0;
+  }
+
+  .az-natal .chart-positions .chart-place {
+    white-space: nowrap;
+  }
+
+  .az-natal .chart-positions abbr {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #BE123C;
+    text-decoration: none;
+  }
+
+  .az-natal .chart-cusps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .az-natal .chart-cusps li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.36rem 0;
+    border-top: 1px solid rgba(31, 26, 23, 0.07);
+  }
+
+  .az-natal .chart-cusps b {
+    color: #1F1A17;
+  }
+
+  .az-natal .chart-angles {
+    margin-bottom: 0.85rem;
+    padding: 0.1rem 0.75rem;
+    border-radius: 0.75rem;
+    background-color: #FFF7DA;
+  }
+
+  .az-natal .chart-angles li:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .az-natal .chart-house {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgba(31, 26, 23, 0.1);
+  }
+
+  .az-natal .chart-house:first-child {
+    border-top: 0;
+    padding-top: 0.25rem;
+  }
+
+  .az-natal .chart-house-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background-color: #FEF3C7;
+    color: #92400E;
+    font-family: var(--font-editorial, 'Lora', Georgia, serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .az-natal .chart-house-text {
+    display: grid;
+    gap: 0.7rem;
+    max-width: 46rem;
+    color: #524A42;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .az-natal .chart-house h4,
+  .az-natal .chart-card h4,
+  .az-natal .chart-subhead {
+    font-family: var(--font-editorial, 'Lora', Georgia, serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1F1A17;
+  }
+
+  .az-natal .chart-subhead {
+    margin: 1.75rem 0 0.75rem;
+  }
+
+  .az-natal .chart-house strong,
+  .az-natal .chart-card strong,
+  .az-natal .chart-planet-list strong,
+  .az-natal .chart-aspects strong,
+  .az-natal .chart-symbols strong,
+  .az-natal .chart-signs strong {
+    color: #1F1A17;
+  }
+
+  .az-natal .chart-topic {
+    margin-top: -0.45rem;
+    color: #6E655B;
+  }
+
+  .az-natal .chart-quiet {
+    font-size: 0.85rem;
+    color: #6E655B;
+  }
+
+  .az-natal .chart-note {
+    padding: 1rem 1.15rem;
+    border-radius: 0.9rem;
+    background-color: #FFF7DA;
+    color: #1F1A17;
+    font-size: 0.95rem;
+  }
+
+  .az-natal .chart-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1F1A17;
+  }
+
+  .az-natal .chart-glyph {
+    flex-shrink: 0;
+    color: #B45309;
+  }
+
+  .az-natal .chart-glyph svg {
+    display: block;
+  }
+
+  .az-natal .chart-planet-list,
+  .az-natal .chart-aspects {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #524A42;
+  }
+
+  .az-natal .chart-planet-list li {
+    display: flex;
+    gap: 0.65rem;
+  }
+
+  .az-natal .chart-planet-list .chart-glyph {
+    margin-top: 0.22rem;
+  }
+
+  .az-natal .chart-cards {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .az-natal .chart-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid rgba(31, 26, 23, 0.1);
+    border-radius: 0.9rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #524A42;
+  }
+
+  .az-natal .chart-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .az-natal .chart-theme {
+    font-weight: 600;
+    color: #92400E;
+  }
+
+  .az-natal .chart-aspects li {
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(31, 26, 23, 0.08);
+  }
+
+  .az-natal .chart-aspects li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .az-natal .chart-aspect-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.5rem;
+    color: #1F1A17;
+  }
+
+  .az-natal .chart-aspect-head small {
+    font-size: 0.8rem;
+    color: #6E655B;
+  }
+
+  .az-natal .chart-halves + .chart-halves {
+    margin-top: 0.6rem;
+  }
+
+  .az-natal .chart-halves-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+
+  .az-natal .chart-halves-bar {
+    height: 0.5rem;
+    margin: 0.3rem 0 0.35rem;
+    border-radius: 9999px;
+    background-color: #E9DFC9;
+    overflow: hidden;
+  }
+
+  .az-natal .chart-halves-bar i {
+    display: block;
+    height: 100%;
+    background-color: #D97706;
+  }
+
+  .az-natal .chart-symbols,
+  .az-natal .chart-signs {
+    display: grid;
+    gap: 0.6rem 1.75rem;
+    font-size: 0.92rem;
+  }
+
+  .az-natal .chart-symbols li,
+  .az-natal .chart-signs a {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  .az-natal .chart-signs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .az-natal .chart-signs a {
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .az-natal .chart-signs a:hover strong {
+    color: #B45309;
+  }
+
+  .az-natal .chart-settings {
+    width: 100%;
+    font-size: 0.85rem;
+    text-align: left;
+  }
+
+  .az-natal .chart-settings th,
+  .az-natal .chart-settings td {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    vertical-align: top;
+    border-top: 1px solid rgba(31, 26, 23, 0.1);
+  }
+
+  .az-natal .chart-settings thead th {
+    border-top: 0;
+  }
+
+  .az-natal .chart-settings th {
+    font-weight: 700;
+    color: #1F1A17;
+  }
+
+  .az-natal .chart-next li {
+    padding: 0.35rem 0;
+  }
+
+  .az-natal .chart-next a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    color: #B45309;
+  }
+
+  .az-natal .chart-next a:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 640px) {
+    .az-natal .chart-cards,
+    .az-natal .chart-symbols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .az-natal .chart-signs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .az-natal .chart-settings {
+      font-size: 0.9rem;
+    }
+
+    .az-natal .chart-next a {
+      display: inline-flex;
+      margin-right: 0.4rem;
+    }
   }
 
   /* Upper-Triangular Aspect Grid Matrix */

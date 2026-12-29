@@ -21,7 +21,7 @@ faqs:
   - question: "Is Chiron a planet or an asteroid?"
     answer: "Chiron is classified astronomically as a centaur—a minor solar system body that displays both asteroid-like and comet-like behavior. It orbits between Saturn and Uranus roughly every 50 years."
   - question: "How do I find my Chiron sign and house?"
-    answer: "Use our free Birth Chart & Chiron Calculator with your birth date to find your exact Chiron sign and degree. Adding your birth time and birthplace also reveals your Chiron house."
+    answer: "Use our free Chiron Calculator with your birth date to find your exact Chiron sign and degree. Adding your birth time and birthplace also reveals your Chiron house."
   - question: "When does Chiron change signs in 2027?"
     answer: "In UTC, Chiron stations direct at 26°15′ Aries on January 6, 2027, enters Taurus on April 14, 2027, and stations retrograde at 4°40′ Taurus on August 8, 2027."
   - question: "Does a Chiron placement mean a wound can never heal?"
@@ -40,7 +40,7 @@ Because Chiron's orbit is notably elliptical, it spends anywhere from **about 1.
 
 ## How to Read Chiron in Your Birth Chart
 
-You can locate your exact tropical placement—complete with degree, retrograde status, and interactive chart wheel—in the [Chiron & Birth Chart Calculator](/chiron-calculator/). Once you see it, read two layers together:
+You can locate your exact tropical placement—complete with degree, retrograde status, and interactive chart wheel—in the [Chiron Calculator](/chiron-calculator/). Once you see it, read two layers together:
 
 | Chart Layer | What It Reveals | Everyday Example |
 | --- | --- | --- |
@@ -71,4 +71,4 @@ Because Chiron completes one full orbit around the Sun in roughly **50 years**, 
 
 Rather than a crisis, astrologers view the Chiron Return as a graduation into wise adulthood. Old sensitivities may briefly resurface—not to set you back, but so you can meet them with fifty years of lived resilience, drop borrowed expectations, and mentor others from real experience.
 
-Ready to discover your own placement? Open the [Chiron & Birth Chart Calculator](/chiron-calculator/), track Chiron's 2027 stations in the [2027 Astrology Calendar](/astrology-calendar-2027/), or explore more core concepts in [Astrology Basics](/astrology-basics/).
+Ready to discover your own placement? Open the [Chiron Calculator](/chiron-calculator/), track Chiron's 2027 stations in the [2027 Astrology Calendar](/astrology-calendar-2027/), or explore more core concepts in [Astrology Basics](/astrology-basics/).

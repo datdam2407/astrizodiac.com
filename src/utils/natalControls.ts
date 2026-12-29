@@ -17,12 +17,22 @@ interface Place {
 }
 
 type Engine = typeof import('./natalReading');
+type Report = typeof import('./natalReport');
 type NatalView = ReturnType<Engine['buildNatalView']>;
+type Action = 'calculate_chart' | 'change_setting' | 'move_time';
 
-const TOOL_NAME = 'chiron_birth_chart_calculator';
+export interface NatalToolOptions {
+  /** Sent to analytics as `tool_name`. */
+  toolName: string;
+  /** Path printed at the end of copied results. */
+  sharePath: string;
+  /** Adds the long written report. Its parts go to the elements marked `data-report`. */
+  loadReport?: () => Promise<Report>;
+}
+
 const MAX_CHOICES = 8;
 
-// Which element shows which part of the chart view.
+// Which element shows which part of the chart view. A page leaves out the elements it does not need.
 const TEXT_SLOTS: Partial<Record<keyof NatalView['text'], string>> = {
   metaLine: 'natal-meta-line',
   placement: 'natal-chiron-placement',
@@ -68,10 +78,6 @@ const HTML_SLOTS: Record<keyof NatalView['html'], string> = {
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
-function track(eventName: 'tool_interaction' | 'result_share_copy', actionType: string, actionDetail?: string) {
-  window.astriTrack?.(eventName, { tool_name: TOOL_NAME, action_type: actionType, action_detail: actionDetail });
-}
-
 function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -110,9 +116,41 @@ const loadCities = lazy(async () => {
   return createCityFinder(natalCities);
 });
 
-function initChironCalculator() {
+/** Shift a wall-clock date and time. A month step keeps the day, or uses the last day of a shorter month. */
+function shiftClock(day: string, time: string, unit: string, amount: number): { day: string; time: string } {
+  const clock = new Date(`${day}T${time}:00Z`);
+  if (unit === 'months') {
+    const dayOfMonth = clock.getUTCDate();
+    clock.setUTCDate(1);
+    clock.setUTCMonth(clock.getUTCMonth() + amount);
+    const lastDay = new Date(Date.UTC(clock.getUTCFullYear(), clock.getUTCMonth() + 1, 0)).getUTCDate();
+    clock.setUTCDate(Math.min(dayOfMonth, lastDay));
+  } else {
+    clock.setTime(clock.getTime() + amount * 60_000);
+  }
+  const iso = clock.toISOString();
+  return { day: iso.slice(0, 10), time: iso.slice(11, 16) };
+}
+
+/** “2 hours 10 minutes later”, or an empty string when nothing moved. */
+function describeShift(from: { day: string; time: string }, to: { day: string; time: string }): string {
+  const minutes = (Date.parse(`${to.day}T${to.time}:00Z`) - Date.parse(`${from.day}T${from.time}:00Z`)) / 60_000;
+  const size = Math.abs(minutes);
+  const parts = ([[Math.floor(size / 1440), 'day'], [Math.floor((size % 1440) / 60), 'hour'], [size % 60, 'minute']] as const)
+    .filter(([count]) => count)
+    .map(([count, unit]) => `${count.toLocaleString('en-US')} ${unit}${count === 1 ? '' : 's'}`);
+  return parts.length ? `${parts.join(' ')} ${minutes > 0 ? 'later' : 'earlier'}` : '';
+}
+
+export function initNatalTool(options: NatalToolOptions) {
   const form = document.getElementById('natal-form') as HTMLFormElement | null;
   if (!form) return;
+
+  const loadReport = options.loadReport && lazy(options.loadReport);
+
+  function track(eventName: 'tool_interaction' | 'result_share_copy', actionType: string, actionDetail?: string) {
+    window.astriTrack?.(eventName, { tool_name: options.toolName, action_type: actionType, action_detail: actionDetail });
+  }
 
   const submitButton = byId<HTMLButtonElement>('natal-submit');
   const dateInput = byId<HTMLInputElement>('natal-date');
@@ -139,6 +177,10 @@ function initChironCalculator() {
   const exportStatus = byId('natal-copy-status');
   const copyFallback = byId<HTMLTextAreaElement>('natal-copy-fallback');
 
+  // Only on the full birth chart page.
+  const rulershipSelect = document.getElementById('natal-rulership') as HTMLSelectElement | null;
+  const stepFields = document.getElementById('natal-step') as HTMLFieldSetElement | null;
+
   // The page is rendered with a sample chart, so the default field values describe a known place.
   let place: Place | null = {
     label: cityInput.defaultValue,
@@ -151,6 +193,9 @@ function initChironCalculator() {
   let timeLeftBlank = false;
   let calculateAfterChoice = false;
   let latestRun = 0;
+  // The birth time the visitor entered, so moving the time can always be undone.
+  let origin = { day: dateInput.defaultValue, time: timeInput.defaultValue };
+  let moveTracked = false;
 
   let copyText = copyButton.dataset.initialSummary || '';
   let wheelSvg = byId('natal-wheel-wrap').innerHTML;
@@ -264,6 +309,7 @@ function initChironCalculator() {
       input.closest('.natal-field')?.classList.toggle('opacity-55', unknown);
     }
     if (unknown) dstRow.hidden = true;
+    if (stepFields) stepFields.disabled = unknown;
   }
 
   function enterBirthTime() {
@@ -307,16 +353,35 @@ function initChironCalculator() {
     );
   }
 
-  function render(view: NatalView) {
-    for (const [key, id] of Object.entries(TEXT_SLOTS)) byId(id).textContent = view.text[key as keyof NatalView['text']];
-    for (const [key, id] of Object.entries(HTML_SLOTS)) byId(id).innerHTML = view.html[key as keyof NatalView['html']];
+  function render(view: NatalView, report?: Report) {
+    const show = (id: string, visible: boolean) => {
+      const element = document.getElementById(id);
+      if (element) element.hidden = !visible;
+    };
+    for (const [key, id] of Object.entries(TEXT_SLOTS)) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = view.text[key as keyof NatalView['text']];
+    }
+    for (const [key, id] of Object.entries(HTML_SLOTS)) {
+      const element = document.getElementById(id);
+      if (element) element.innerHTML = view.html[key as keyof NatalView['html']];
+    }
+    if (report) {
+      const { text, html } = report.buildNatalReport(view.chart, rulershipSelect?.value as 'modern' | 'traditional' | undefined);
+      for (const element of document.querySelectorAll<HTMLElement>('[data-report]')) {
+        const key = element.dataset.report!;
+        if (key in html) element.innerHTML = html[key as keyof typeof html];
+        else element.textContent = text[key as keyof typeof text];
+      }
+    }
 
-    byId('natal-notes').hidden = !view.text.notes;
-    for (const id of ['natal-th-house', 'natal-angles-card', 'natal-cusps-details']) byId(id).hidden = !view.hasHouses;
-    byId('chiron-sign-card').hidden = !view.hasChiron;
-    byId('chiron-house-card').hidden = !view.hasChiron || !view.hasHouses;
-    byId('chiron-missing').hidden = view.hasChiron;
+    show('natal-notes', Boolean(view.text.notes));
+    for (const id of ['natal-th-house', 'natal-angles-card', 'natal-cusps-details', 'natal-houses-card']) show(id, view.hasHouses);
+    show('chiron-sign-card', view.hasChiron);
+    show('chiron-house-card', view.hasChiron && view.hasHouses);
+    show('chiron-missing', !view.hasChiron);
     renderNotices(view.notices, view.chart.meta.unknownTime);
+    renderShift();
 
     wheelSvg = view.html.wheel;
     copyText = view.copyText;
@@ -325,14 +390,58 @@ function initChironCalculator() {
     copyFallback.hidden = true;
   }
 
-  async function calculate(action?: 'calculate_chart' | 'change_setting') {
+  function renderShift() {
+    if (!stepFields) return;
+    const shift = describeShift(origin, { day: dateInput.value, time: timeInput.value });
+    byId('natal-step-status').textContent = shift && !unknownToggle.checked ? `This chart is ${shift} than the birth time.` : '';
+    byId('natal-step-reset').hidden = !shift || unknownToggle.checked;
+  }
+
+  /** Move the chart one step. Clock times that a daylight saving change skipped are stepped over. */
+  async function moveTime(direction: 1 | -1) {
+    const [unit, size] = byId<HTMLSelectElement>('natal-step-size').value.split(':');
+    let engine: Engine;
+    try {
+      engine = await loadEngine();
+    } catch {
+      setError('The calculator did not load. Check your connection and try again.');
+      return;
+    }
+    if (!dateInput.value || !timeInput.value) return;
+    const zone = coordinatesByHand ? zoneInput.value : place?.zone ?? 'UTC';
+    let next = { day: dateInput.value, time: timeInput.value };
+    // 1,441 one-minute steps cross the longest gap there is: the day Samoa skipped in 2011.
+    for (let tries = 0; tries < 1441; tries++) {
+      next = shiftClock(next.day, next.time, unit, direction * Number(size));
+      if (next.day < dateInput.min || next.day > dateInput.max) {
+        byId('natal-step-status').textContent = 'Charts cover births from 1800 to 2100, so this is as far as it goes.';
+        return;
+      }
+      try {
+        engine.resolveBirthInstants(next.day, next.time, zone);
+        break;
+      } catch {
+        // This clock time never happened. Take another step.
+      }
+    }
+    setClock(next);
+    await calculate(moveTracked ? undefined : 'move_time');
+    moveTracked = true;
+  }
+
+  function setClock({ day, time }: { day: string; time: string }) {
+    dateInput.value = day;
+    timeInput.value = time;
+  }
+
+  async function calculate(action?: Action) {
     const run = ++latestRun;
     submitButton.classList.add('is-busy');
     await updateChart(run, action);
     if (run === latestRun) submitButton.classList.remove('is-busy');
   }
 
-  async function updateChart(run: number, action?: string) {
+  async function updateChart(run: number, action?: Action) {
     setError('');
     calculateAfterChoice = false;
 
@@ -370,8 +479,9 @@ function initChironCalculator() {
     }
 
     let engine: Engine;
+    let report: Report | undefined;
     try {
-      engine = await loadEngine();
+      [engine, report] = await Promise.all([loadEngine(), loadReport?.()]);
     } catch {
       if (run === latestRun) setError('The calculator did not load. Check your connection and try again.');
       return;
@@ -395,8 +505,9 @@ function initChironCalculator() {
         zodiacSystem,
         houseSystem: systemSelect.value as HouseSystem,
         nodeMode: nodeSelect.value as NodeMode,
+        sharePath: options.sharePath,
       });
-      render(view);
+      render(view, report);
       if (action) {
         track('tool_interaction', action, `${zodiacSystem} | ${view.chart.meta.houseSystem ?? 'unknown birth time'}`);
       }
@@ -405,8 +516,13 @@ function initChironCalculator() {
     }
   }
 
+  const setOrigin = () => {
+    origin = { day: dateInput.value, time: timeInput.value };
+  };
+  for (const input of [dateInput, timeInput]) input.addEventListener('input', setOrigin);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    setOrigin();
     void calculate('calculate_chart');
   });
   // Pressing the button must not end the edit in the city field first: the choices that would
@@ -416,8 +532,21 @@ function initChironCalculator() {
     select.addEventListener('change', () => void calculate('change_setting'));
   }
   dstSelect.addEventListener('change', () => void calculate());
+  rulershipSelect?.addEventListener('change', () => void calculate('change_setting'));
+  if (stepFields) {
+    byId('natal-step-back').addEventListener('click', () => void moveTime(-1));
+    byId('natal-step-forward').addEventListener('click', () => void moveTime(1));
+    byId('natal-step-reset').addEventListener('click', () => {
+      setClock(origin);
+      void calculate();
+      byId('natal-step-forward').focus();
+    });
+  }
 
-  form.addEventListener('focusin', () => void loadEngine().catch(() => {}), { once: true });
+  form.addEventListener('focusin', () => {
+    void loadEngine().catch(() => {});
+    void loadReport?.().catch(() => {});
+  }, { once: true });
   cityInput.addEventListener('focus', () => void loadCities().catch(() => {}), { once: true });
   cityInput.addEventListener('change', () => void syncCity());
   for (const input of [latInput, lonInput, zoneInput]) {
@@ -497,5 +626,3 @@ function initChironCalculator() {
 
   syncTimeFields();
 }
-
-initChironCalculator();

@@ -13,7 +13,7 @@ keyTakeaways:
   - "July 18, 2027 (16:02 UTC / 12:02 PM EDT): Penumbral Lunar Eclipse at 25°57′ Capricorn (Full Moon exact at 15:45 UTC at 25°49′ Capricorn), opening 2027's summer eclipse corridor."
   - "This lunation pair completes the six-month feedback loop that started with the Dec 2026 Cancer Full Moon and Jan 7, 2027 Capricorn New Moon."
   - "Cardinal signs (Cancer, Capricorn, Aries, Libra) with placements near 10°–28° feel the strongest call to rebalance private rest and public responsibility."
-  - "Map both degrees to your exact natal houses using AstriZodiac's free Birth Chart & Chiron Calculator."
+  - "Map both degrees to your exact natal houses using AstriZodiac's free Birth Chart Calculator."
 tags:
   - "July 2027 New Moon Cancer"
   - "July 2027 Capricorn Lunar Eclipse"
@@ -65,7 +65,7 @@ Across the Cancer–Capricorn polarity, Jung's **Caregiver** and **Ruler** arche
 
 ## 12 Rising Signs Guide for July 2027
 
-Read for your **Rising sign**—or verify exact houses in our [Birth Chart & Chiron Calculator](/chiron-calculator/) using our [birth chart guide](/birth-chart/how-to-read-your-birth-chart/) and [Full Moon house guide](/astrology-guides/find-2027-full-moon-house-in-birth-chart/):
+Read for your **Rising sign**—or verify exact houses in our [Birth Chart Calculator](/birth-chart-calculator/) using our [birth chart guide](/birth-chart/how-to-read-your-birth-chart/) and [Full Moon house guide](/astrology-guides/find-2027-full-moon-house-in-birth-chart/):
 
 - **Aries Rising (4th House Cancer → 10th House Capricorn):** Refresh home comfort and family communication (Jul 3/4), then harvest a visible career milestone or redefine leadership boundaries (Jul 18).
 - **Taurus Rising (3rd → 9th):** Clear inbox clutter and local logistics early in the month before finalizing a travel, study, or publishing decision mid-July.

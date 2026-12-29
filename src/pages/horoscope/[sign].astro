@@ -65,6 +65,7 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
   canonicalPath={`/horoscope/${sign.slug}/`}
   ogType="article"
   schemaType="Article"
+  authorName="AstriZodiac"
   modifiedDate={utcParts.isoUtcMidnight}
   inlineYmylHandled={true}
   breadcrumbs={[
@@ -121,10 +122,6 @@ const otherSignsForGrid = zodiacSigns.filter((s) => s.slug !== sign.slug);
               </h1>
               <p class="text-sm sm:text-base font-semibold text-[#524A42] mt-1">
                 Updated <time datetime={utcParts.isoUtcMidnight} class="text-[#1F1A17]">{todayFormatted}</time> (UTC)
-              </p>
-              <p class="text-xs text-[#6E655B] mt-1">
-                Daily, weekly, and monthly readings are{' '}
-                <a href="/about/#editorial-standards" class="underline underline-offset-2 hover:text-[#B45309]">written by AI</a>.
               </p>
               <div class="flex flex-wrap items-center gap-2 mt-2.5">
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#FEF3C7] text-[#1F1A17]">
