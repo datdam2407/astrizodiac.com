@@ -1,9 +1,363 @@
 {
-  "dateUtc": "2026-12-31",
-  "yesterdayDateUtc": "2026-12-30",
+  "dateUtc": "2027-01-01",
+  "yesterdayDateUtc": "2026-12-31",
   "source": "gemini-3.5-flash-lite",
-  "generatedAt": "2026-12-31T00:06:09.933Z",
+  "generatedAt": "2027-01-01T00:06:15.195Z",
   "today": {
+    "horoscopes": {
+      "aries": {
+        "cosmicEnergy": 88,
+        "dailyMood": "Bold & Focused",
+        "luckyHour": "10:00 AM UTC",
+        "powerColor": "Crimson Fire",
+        "headline": "Step into the new year with quiet determination, laying solid foundations for ambitious long-term personal projects.",
+        "overview": [
+          "The dawning of January brings a crisp clarity to your personal ambitions, Aries. Rather than rushing blindly into the fray, take a mindful moment to assess what truly matters to your long-term growth. This is a time of deliberate planning rather than explosive action, allowing you to channel your natural fire into sustainable routines that support your evolving identity.",
+          "As you navigate the opening days of the year, gentle patience becomes your greatest asset. Notice where you might be forcing outcomes and choose instead to align with the natural rhythm of your surroundings. By honoring quiet reflection alongside your usual drive, you build an unshakeable foundation for the months ahead."
+        ],
+        "love": "Share your quieter aspirations with your partner to deepen intimacy. Vulnerability bridges gaps that pure enthusiasm cannot reach, creating a safe space for genuine emotional connection and mutual understanding.",
+        "career": "Strategic patience pays off in your professional life right now. Focus on organizing your workspace and refining your daily systems rather than pushing for immediate visible recognition from superiors.",
+        "dating": "Singles might find intrigue in someone who appreciates calm conversation over high-energy outings. Look for authenticity and steady listening when meeting new potential romantic connections."
+      },
+      "taurus": {
+        "cosmicEnergy": 82,
+        "dailyMood": "Grounded & Calm",
+        "luckyHour": "2:00 PM UTC",
+        "powerColor": "Sage Green",
+        "headline": "Embrace comforting rituals today, anchoring your spirit firmly in the quiet beauty of the present moment.",
+        "overview": [
+          "Comfort and stability take center stage as you welcome the new year, Taurus. Your innate desire for security is best served by cultivating inner peace rather than accumulating external validation. Surround yourself with familiar textures, soothing sounds, and nourishing foods that ground your physical body and quiet any lingering mental chatter about the future.",
+          "Allow yourself to linger in the quiet spaces of this day without feeling pressured to produce or achieve. True wealth often lies in the luxury of unhurried time and simple pleasures. By anchoring yourself in the now, you naturally restore your energetic reserves and invite a profound sense of well-being into your daily life."
+        ],
+        "love": "Sensory experiences shared with a loved one deepen your bond today. Prepare a favorite meal together or take a slow walk outdoors, letting quiet companionship speak volumes without needing words.",
+        "career": "Financial mindfulness serves you well as you map out the coming months. Review your material priorities with a calm, practical eye, ensuring your resources align closely with your core values.",
+        "dating": "A grounded approach to romance attracts sincere matches. Do not rush to impress anyone; simply show up as your authentic, calm self and let organic chemistry take its gentle course."
+      },
+      "gemini": {
+        "cosmicEnergy": 91,
+        "dailyMood": "Curious & Bright",
+        "luckyHour": "11:00 AM UTC",
+        "powerColor": "Electric Indigo",
+        "headline": "Direct your active mental energy toward a single inspiring creative pursuit to avoid scattered attention.",
+        "overview": [
+          "Your mind is buzzing with fresh possibilities as the year begins, Gemini. While your natural curiosity wants to explore every available avenue, the key to fulfillment today lies in conscious selection. Pick one compelling thread and follow it deeply rather than skimming the surface of twenty different topics. Your adaptability is a superpower when paired with intentional focus.",
+          "Engaging in thoughtful dialogue with trusted friends can spark unexpected insights that help clarify your personal path. Listen as much as you speak, allowing other perspectives to enrich your worldview. By balancing your inherent need for mental stimulation with moments of stillness, you create a harmonious rhythm for the days ahead."
+        ],
+        "love": "Playful banter keeps romance light and engaging. Share a fascinating article or an amusing observation with your partner to spark a lively conversation that brings you closer together.",
+        "career": "Your ability to synthesize diverse information proves invaluable in your professional sphere. Cut through mental clutter by prioritizing tasks that require your quick wit and creative problem-solving skills.",
+        "dating": "Intellectual rapport is your primary magnet right now. A stimulating conversation over coffee could easily turn into something more meaningful if you remain truly present during the chat."
+      },
+      "cancer": {
+        "cosmicEnergy": 85,
+        "dailyMood": "Tender & Reflective",
+        "luckyHour": "8:00 PM UTC",
+        "powerColor": "Soft Pearl",
+        "headline": "Honor your emotional depths today, creating a sanctuary of peace within your personal living space.",
+        "overview": [
+          "The gentle energy of the new year invites you to turn inward, Cancer, tending to your inner emotional landscape with utmost care. Your home is your sanctuary, and spending time tidying or blessing your living space helps clear out residual stress from the past cycle. Trust your intuition as it whispers subtle guidance about what you need to feel safe and nurtured.",
+          "Allow yourself to feel whatever arises without judgment. Emotional processing is hard, necessary work that clears the path for future joy. Lean on your support network if you need comfort, but also cherish the profound wisdom found in solitude. By honoring your sensitivity, you transform it into a wellspring of inner strength."
+        ],
+        "love": "Deep emotional honesty heals old friction between you and your partner. Share your feelings without assigning blame, and watch how easily compassion mends any temporary misunderstandings.",
+        "career": "Trust your gut instincts when evaluating workplace dynamics today. While logic has its place, your intuitive reading of people and situations gives you a distinct advantage in navigating team projects.",
+        "dating": "Sensitivity is a gift in dating, not a weakness. Seek out individuals who respect your tender heart and offer genuine emotional safety from the very first warm conversation."
+      },
+      "leo": {
+        "cosmicEnergy": 94,
+        "dailyMood": "Warm & Radiant",
+        "luckyHour": "4:00 PM UTC",
+        "powerColor": "Amber Gold",
+        "headline": "Shine your natural warmth upon those around you, leading by generous example as the year begins.",
+        "overview": [
+          "Your natural charisma lights up the room as January unfolds, Leo. Yet, the most profound expression of your leadership today involves uplifting others rather than seeking the spotlight for yourself. Use your considerable warmth to encourage teammates, friends, or loved ones who might be feeling hesitant about starting fresh. Generosity of spirit is your ultimate calling card.",
+          "Creative expression brings immense joy and helps process your grandest visions for the future. Whether through art, music, or enthusiastic storytelling, let your heart speak without filters. Remember that true confidence comes from inner authenticity, not applause. Stand tall in who you are and welcome the new cycle with open arms."
+        ],
+        "love": "Express your affection through grand, thoughtful gestures or heartfelt compliments. Your partner delights in your warmth, so let your generous heart take the lead in creating romantic magic.",
+        "career": "Your creative vision inspires your colleagues to think bigger and bolder. Pitch your ideas with confidence, but remain open to collaborative feedback that refines your brilliant initial concepts.",
+        "dating": "Your magnetic presence naturally draws admirers today. Enjoy the flattering attention, but look beyond surface charm to find someone who matches your capacity for deep, loyal affection."
+      },
+      "virgo": {
+        "cosmicEnergy": 79,
+        "dailyMood": "Precise & Balanced",
+        "luckyHour": "9:00 AM UTC",
+        "powerColor": "Slate Grey",
+        "headline": "Refine your daily habits with gentle precision, setting realistic intentions for sustainable personal growth.",
+        "overview": [
+          "As the calendar turns, your analytical mind immediately turns to organization and self-improvement, Virgo. While your desire for order is commendable, remember to temper your inner critic with radical self-compassion. Choose one or two manageable habits to cultivate rather than overhauling your entire routine overnight. Sustainable progress is built through small, consistent, and kind adjustments.",
+          "Pay attention to the physical connection between your mind and body. Simple acts like drinking a glass of water mindfully, stretching, or taking a short walk can ground your nervous system. By treating yourself with the same care you offer others, you create a peaceful internal climate that supports all your upcoming endeavors."
+        ],
+        "love": "Acts of service speak volumes in your relationships right now. Help your partner with a small, tedious task to show your love through practical, thoughtful devotion without needing grand words.",
+        "career": "Your meticulous attention to detail prevents costly oversights. Streamline your workflow by tackling minor administrative tasks first, clearing your desk for deeper, more complex work later.",
+        "dating": "Look for someone who appreciates your thoughtfulness and reliability. Consistency is attractive, so value potential partners who show up on time and follow through on their simple promises."
+      },
+      "libra": {
+        "cosmicEnergy": 86,
+        "dailyMood": "Harmonious & Graceful",
+        "luckyHour": "5:00 PM UTC",
+        "powerColor": "Rose Quartz",
+        "headline": "Seek graceful balance in your personal interactions, fostering beauty and mutual understanding all around.",
+        "overview": [
+          "The new year begins with a strong focus on partnerships and relational harmony for you, Libra. You possess a unique knack for seeing multiple sides of any situation, making you an exceptional mediator within your social circles. Today, direct that diplomatic energy inward to resolve any internal conflicts regarding your own personal boundaries and desires.",
+          "Surround yourself with art, pleasant aromas, and balanced aesthetics to soothe your spirit. Striving for perfection in social settings can be exhausting, so grant yourself permission to simply be imperfect and accepted. When you honor your own needs just as much as you cater to others, true peace follows naturally into your daily life."
+        ],
+        "love": "Create a romantic atmosphere at home with soft lighting and gentle music. Aesthetic details help set the mood for honest, loving dialogue with your significant other tonight.",
+        "career": "Collaboration is your superpower today. Work closely with colleagues to bridge differing viewpoints, helping the team reach a harmonious and productive consensus on complex projects.",
+        "dating": "Charm comes effortlessly to you right now. Use your refined social graces to make a wonderful first impression, but ensure the conversation moves past small talk into meaningful territory."
+      },
+      "scorpio": {
+        "cosmicEnergy": 89,
+        "dailyMood": "Deep & Transformative",
+        "luckyHour": "7:00 PM UTC",
+        "powerColor": "Midnight Obsidian",
+        "headline": "Embrace quiet personal transformation, releasing old habits to make space for authentic renewal.",
+        "overview": [
+          "January invites you into deep, restorative introspection, Scorpio. You have never been one for superficial resolutions, preferring instead to undergo profound inner shifts. Use this quiet energy to release emotional baggage or outdated patterns that no longer serve your evolution. Shedding the old skin is liberating, even when it requires temporary solitude and courage.",
+          "Trust the mysterious process of your own inner metamorphosis. By sitting with your complex emotions rather than deflecting them, you unlock profound personal wisdom. This is a powerful time for setting silent, fierce intentions that honor your authentic desires and prepare you for the transformative year ahead."
+        ],
+        "love": "Intensity in love requires moments of quiet trust. Share a hidden fear or a deep aspiration with your partner to forge an unbreakable bond of mutual emotional intimacy.",
+        "career": "Focus on behind-the-scenes research or investigative tasks today. Your ability to uncover hidden details or solve complex underlying problems makes you an indispensable asset at work.",
+        "dating": "Mysterious and magnetic, you easily attract intrigue. Seek out deep conversations that bypass small talk, looking for someone whose soul is as eager for substance as yours."
+      },
+      "sagittarius": {
+        "cosmicEnergy": 95,
+        "dailyMood": "Optimistic & Expansive",
+        "luckyHour": "3:00 PM UTC",
+        "powerColor": "Sunset Orange",
+        "headline": "Look toward the horizon with boundless optimism, sketching out grand adventures for the new cycle.",
+        "overview": [
+          "Your spirit is restless for exploration and expansion as the year kicks off, Sagittarius. Even if you are staying close to home, your mind travels far and wide, dreaming up new learning opportunities, travel plans, or philosophical pursuits. Embrace this expansive mood, but remember to anchor your grand visions with a few practical steps.",
+          "Curiosity is your compass. Read a book on a completely unfamiliar topic, or strike up a conversation with someone from a different background. By keeping your mind open to the vast possibilities of the universe, you invite inspiring synchronicities into your life that fuel your natural enthusiasm for existence."
+        ],
+        "love": "Plan a spontaneous outdoor excursion or a fun adventure with your partner. Breaking routine revitalizes your connection and injects a dose of pure joy into your shared life.",
+        "career": "Big-picture thinking helps you identify exciting new directions for professional growth. Share your visionary ideas with colleagues, but be sure to partner with detail-oriented peers to execute them.",
+        "dating": "Your infectious enthusiasm makes you irresistible in social settings. Look for an adventurous spirit who is ready to explore new ideas and experiences right alongside you."
+      },
+      "capricorn": {
+        "cosmicEnergy": 87,
+        "dailyMood": "Ambitious & Steady",
+        "luckyHour": "1:00 PM UTC",
+        "powerColor": "Charcoal Black",
+        "headline": "Set clear, pragmatic milestones for the year ahead, trusting slow and steady progress above all.",
+        "overview": [
+          "As a sign intimately connected with the passage of time and seasonal cycles, the new year is your natural domain, Capricorn. Rather than getting overwhelmed by lofty resolutions, break your grand goals down into manageable, structured milestones. Your trademark discipline and patience are your greatest allies in building a secure and fulfilling future.",
+          "Allow yourself moments of rest amidst your planning. Working endlessly without replenishment leads to burnout, so schedule deliberate downtime just as you would schedule an important meeting. By respecting your limits and honoring your steady pace, you ensure that your achievements are built to last for the long haul."
+        ],
+        "love": "Reliability is your love language today. Show up for your partner through steady support and practical help, demonstrating your enduring commitment without needing grand, theatrical displays.",
+        "career": "Your professional reputation for dependability shines brightly right now. Take charge of long-term planning or organizational restructuring, knowing your pragmatic approach inspires trust in leadership.",
+        "dating": "Maturity and stability are qualities you value most in romance. Seek out individuals who have their lives in order and appreciate the beauty of building something real and lasting."
+      },
+      "aquarius": {
+        "cosmicEnergy": 90,
+        "dailyMood": "Visionary & Free",
+        "luckyHour": "6:00 PM UTC",
+        "powerColor": "Aquamarine Blue",
+        "headline": "Brainstorm innovative solutions for community betterment, honoring your unique perspective on the future.",
+        "overview": [
+          "The winds of change whisper innovative ideas to you as the year begins, Aquarius. Your forward-thinking mindset is uniquely tuned to envisioning alternative ways of living and collaborating. Use this day to brainstorm concepts that benefit your broader community or social circles, letting your unconventional creativity flow freely without worrying about traditional constraints.",
+          "While your mind is focused on collective futures, do not forget to tend to your immediate, personal friendships. A stimulating conversation with a like-minded peer can validate your eccentric ideas and remind you that you are not alone in your vision. Embrace your individuality as a vital gift to the world."
+        ],
+        "love": "Friendship forms the bedrock of your romantic happiness today. Connect over shared ideals, social causes, or quirky mutual interests that highlight your intellectual compatibility.",
+        "career": "Your out-of-the-box ideas catch the eye of forward-thinking peers. Do not hesitate to voice unconventional solutions during team meetings; your unique perspective is precisely what is needed.",
+        "dating": "You are drawn to unusual personalities who challenge conventional norms. Look for someone who respects your need for personal freedom while offering genuine intellectual stimulation."
+      },
+      "pisces": {
+        "cosmicEnergy": 84,
+        "dailyMood": "Dreamy & Intuitive",
+        "luckyHour": "10:00 PM UTC",
+        "powerColor": "Ethereal Lavender",
+        "headline": "Immerse yourself in gentle creative expression, allowing your rich imagination to guide your spirit.",
+        "overview": [
+          "The opening of the year finds you wrapped in a comforting, dreamy fog of imagination, Pisces. Your intuition is exceptionally sharp, picking up subtle emotional currents in your environment. Channel this sensitivity into artistic pursuits, journaling, or quiet meditation. Art and music serve as sacred bridges connecting your inner spiritual world with physical reality.",
+          "Protect your energetic boundaries against external chaos today. It is easy for empathetic souls to absorb the stress of others, so carve out ample time for peaceful solitude. By resting your spirit and honoring your creative impulses, you restore your gentle magic and step gracefully into the unfolding year."
+        ],
+        "love": "Romance feels poetic and tender today. Express your feelings through art, music, or a heartfelt handwritten note that captures the depth of your devotion to your partner.",
+        "career": "Your imaginative approach unlocks creative blocks that have frustrated your team. Trust your artistic instincts when tackling projects that require empathy, vision, and out-of-the-box thinking.",
+        "dating": "A gentle, soulful connection feels much more appealing than casual flirting. Seek out someone who shares your appreciation for art, empathy, and quiet, magical moments of shared silence."
+      }
+    },
+    "archetypes": {
+      "caregiver": {
+        "theme": "Sacred Boundary Setting",
+        "guidance": "Today invites you to examine where your support ends and self-abandonment begins. Nurturing others requires a full cup and clear personal limits.",
+        "focusNote": "Your healthy strategy of practical empathy allows you to sustain community without depleting your own vital energy. The gift of genuine compassion shines brightest when you offer care freely from abundance rather than from quiet obligation.",
+        "affirmation": "I honor my own needs with the same devotion I offer to others.",
+        "shadowAlert": "Watch for a tendency to harbor silent resentment when your efforts go unrecognized or unreciprocated.",
+        "actionStep": "Decline one minor non-essential request today to protect your personal recovery time.",
+        "relationalCue": "Communicate your capacity openly to loved ones before you feel overwhelmed. Clear boundaries protect the warmth of your connections.",
+        "focusCue": "Prioritize your personal morning routine before answering external requests. Protect your initial hours for high-value focus.",
+        "journalPrompts": [
+          "Where did I overextend my energy yesterday?",
+          "What does true reciprocity look like in my key relationships?",
+          "How can I practice gentleness toward my own limitations today?"
+        ]
+      },
+      "creator": {
+        "theme": "Raw Expression First",
+        "guidance": "Direct your creative fire toward unpolished experimentation rather than immediate perfection. Allow your raw ideas to exist before evaluating their market value.",
+        "focusNote": "Your healthy strategy of iterative design helps you bridge the gap between imagination and physical reality. The gift of original vision emerges when you silence internal criticism and trust the messy initial drafting phase.",
+        "affirmation": "My imagination is a valid workshop that deserves unhurried exploration.",
+        "shadowAlert": "Beware of getting trapped in endless planning loops out of fear that your final output will fall short.",
+        "actionStep": "Spend twenty minutes sketching a rough draft of a project without editing a single word.",
+        "relationalCue": "Share an unfinished concept with a trusted peer to invite collaborative feedback early. Vulnerability strengthens creative bonds.",
+        "focusCue": "Tackle your most ambiguous creative problem during your peak morning mental window. Do not wait for complete clarity to begin.",
+        "journalPrompts": [
+          "What creation am I holding back due to perfectionism?",
+          "How does freedom feel when I drop outcome expectations?",
+          "What story am I longing to tell through my work?"
+        ]
+      },
+      "explorer": {
+        "theme": "Uncharted Inner Terrain",
+        "guidance": "Step away from familiar routines and venture into unfamiliar psychological territory today. Curiosity serves as your most reliable compass.",
+        "focusNote": "Your healthy strategy of relentless inquiry uncovers hidden perspectives that others routinely overlook. The gift of authentic discovery rewards your willingness to tolerate uncertainty and question long-standing assumptions.",
+        "affirmation": "I embrace the unknown as a rich space for personal evolution.",
+        "shadowAlert": "Notice if you are using perpetual movement as an escape from dealing with stillness and routine responsibilities.",
+        "actionStep": "Take a completely new route to a familiar destination and observe three unexpected details.",
+        "relationalCue": "Ask a colleague or friend about a topic you know nothing about and listen without interrupting. Genuine curiosity deepens mutual respect.",
+        "focusCue": "Dedicate your morning hours to researching an unrelated interest that challenges your current mental framework.",
+        "journalPrompts": [
+          "What familiar belief am I ready to outgrow?",
+          "Where is my curiosity trying to lead me this week?",
+          "How do I respond when plans shift unexpectedly?"
+        ]
+      },
+      "hero": {
+        "theme": "Mindful Courage Rising",
+        "guidance": "Face a lingering challenge with calm determination instead of forcing a dramatic breakthrough. True strength lies in steady, calculated perseverance.",
+        "focusNote": "Your healthy strategy of disciplined action helps you navigate obstacles with resilience and honor. The gift of quiet valor inspires those around you while safeguarding your inner equilibrium from burnout.",
+        "affirmation": "I possess the inner stamina to meet today's hurdles with grace.",
+        "shadowAlert": "Watch for the impulse to turn minor daily friction into unnecessary battles to prove your worth.",
+        "actionStep": "Identify the hardest task on your list and complete it during your morning focus window.",
+        "relationalCue": "Stand firm in your values during a discussion without escalating the emotional tone. Calm assertion builds lasting trust.",
+        "focusCue": "Confront your most difficult administrative or creative bottleneck before noon arrives. Clearing the major hurdle early sets a powerful tone.",
+        "journalPrompts": [
+          "What fear am I ready to address directly?",
+          "How do I define personal victory outside of competitive metrics?",
+          "Where can I apply gentleness instead of force today?"
+        ]
+      },
+      "innocent": {
+        "theme": "Simple Present Awareness",
+        "guidance": "Return to a state of unburdened simplicity and trust in the basic goodness of daily life. Let go of complex cynicism.",
+        "focusNote": "Your healthy strategy of open optimism allows you to approach situations with a clean slate. The gift of pure presence helps you find wonder in ordinary moments that complex analysis often misses.",
+        "affirmation": "I greet today with an open heart and a quiet mind.",
+        "shadowAlert": "Be mindful of ignoring real warning signs or practical risks in favor of wishful thinking.",
+        "actionStep": "Pause for five minutes to experience a sensory detail in your environment without labeling it.",
+        "relationalCue": "Approach conversations without preconceived notions about how the other person will react. Fresh eyes heal stale dynamics.",
+        "focusCue": "Begin your workday by focusing on a single foundational task before checking notifications. Simplicity breeds clarity.",
+        "journalPrompts": [
+          "Where has cynicism replaced my natural wonder?",
+          "What simple pleasure can I savor fully today?",
+          "How can I bring more ease into my current routine?"
+        ]
+      },
+      "jester": {
+        "theme": "Playful Perspective Shift",
+        "guidance": "Use lighthearted humor to dissolve tension and reframe an overly serious situation today. Laughter lightens heavy psychological loads.",
+        "focusNote": "Your healthy strategy of witty observation cuts through pretense and reveals absurdities in stagnation. The gift of playful joy disarms stress and reminds everyone that adaptation can be an enjoyable game.",
+        "affirmation": "I use humor to bridge divides and release unnecessary pressure.",
+        "shadowAlert": "Notice if you are deploying sarcasm as a defense mechanism to deflect genuine emotional intimacy.",
+        "actionStep": "Find one genuine reason to laugh out loud during a routine task today.",
+        "relationalCue": "Use a gentle joke to diffuse a tense exchange with someone in your immediate circle. Shared levity restores connection.",
+        "focusCue": "Inject a creative or playful element into your early work tasks to prevent mental fatigue. Joy fuels productivity.",
+        "journalPrompts": [
+          "What situation am I taking far too seriously right now?",
+          "How can I invite more play into my working hours?",
+          "Where has humor helped me navigate a difficult chapter?"
+        ]
+      },
+      "lover": {
+        "theme": "Deep Appreciation Practice",
+        "guidance": "Cultivate profound gratitude for the people and passions that anchor your life today. Let your affections be known through intentional attention.",
+        "focusNote": "Your healthy strategy of heartfelt devotion nurtures deep bonds and personal fulfillment. The gift of authentic appreciation transforms ordinary interactions into meaningful relational milestones.",
+        "affirmation": "I cherish my connections and express my devotion with sincerity.",
+        "shadowAlert": "Watch for clinging too tightly to external validation when your internal sense of worth dips.",
+        "actionStep": "Send a sincere message of appreciation to someone who has positively impacted your journey.",
+        "relationalCue": "Listen deeply to a partner or close friend without planning your response in advance. Undivided attention is a profound gift.",
+        "focusCue": "Align your morning tasks with projects that genuinely excite your passions. Emotional investment drives quality work.",
+        "journalPrompts": [
+          "How do I express love to myself during stressful weeks?",
+          "What relationship needs more intentional presence right now?",
+          "Where can I bring more beauty into my physical workspace?"
+        ]
+      },
+      "magician": {
+        "theme": "Transformative Inner Shifts",
+        "guidance": "Observe how your internal mindset directly shapes your external reality today. Conscious awareness serves as the catalyst for lasting change.",
+        "focusNote": "Your healthy strategy of systemic transformation allows you to turn obstacles into developmental milestones. The gift of profound insight helps you alter outdated personal narratives with deliberate intention.",
+        "affirmation": "I have the power to transform my perspective and renew my focus.",
+        "shadowAlert": "Beware of slipping into manipulation or trying to force outcomes that require natural time to unfold.",
+        "actionStep": "Reframing a recurring frustration as a lesson in personal growth.",
+        "relationalCue": "Acknowledge how your energy influences the mood of the room during shared discussions. Self-awareness shifts collective dynamics.",
+        "focusCue": "Use your early morning clarity to visualize the successful completion of a complex project. Mental rehearsal prepares the ground for execution.",
+        "journalPrompts": [
+          "What old habit am I ready to transmute into a strength?",
+          "How does my internal dialogue shape my daily experiences?",
+          "What hidden pattern am I bringing into the light today?"
+        ]
+      },
+      "member": {
+        "theme": "Belonging Through Contribution",
+        "guidance": "Find your strength in community participation and shared communal goals today. Your unique presence anchors the collective.",
+        "focusNote": "Your healthy strategy of collaborative loyalty builds resilient social fabrics and mutual support systems. The gift of steady companionship ensures that no one has to navigate challenges in absolute isolation.",
+        "affirmation": "My contributions add meaningful value to my community.",
+        "shadowAlert": "Watch for conforming blindly to group norms at the expense of your authentic personal voice.",
+        "actionStep": "Offer practical assistance to a neighbor or teammate without expecting anything in return.",
+        "relationalCue": "Reach out to someone in your network who might be feeling isolated. Simple inclusion heals division.",
+        "focusCue": "Collaborate on a team priority during your morning hours to leverage collective momentum. Shared effort builds strong foundations.",
+        "journalPrompts": [
+          "How do I balance my individuality with group harmony?",
+          "Which community groups enrich my life the most?",
+          "What role do I naturally play in collaborative settings?"
+        ]
+      },
+      "outlaw": {
+        "theme": "Radical Authentic Rupture",
+        "guidance": "Break away from obsolete expectations that no longer serve your personal growth. True liberation demands respectful defiance of dead traditions.",
+        "focusNote": "Your healthy strategy of necessary disruption clears away systems that stifle individual truth. The gift of revolutionary honesty paves the way for authentic innovation and personal freedom.",
+        "affirmation": "I release expectations that require me to betray my inner truth.",
+        "shadowAlert": "Notice if you are rebelling purely for the sake of friction rather than pursuing a meaningful principle.",
+        "actionStep": "Abandon one outdated rule or habit that was only maintained to please others.",
+        "relationalCue": "Establish a firm boundary against peer pressure by voicing your independent stance clearly. Integrity invites respect.",
+        "focusCue": "Challenge a stagnant workflow procedure during your morning review. Innovation requires questioning standard protocols.",
+        "journalPrompts": [
+          "What outdated rule am I finally ready to break?",
+          "Where am I suppressing my authentic voice to keep peace?",
+          "What does true personal freedom mean to me today?"
+        ]
+      },
+      "ruler": {
+        "theme": "Centered Sovereign Leadership",
+        "guidance": "Take full responsibility for the direction of your life and immediate environment today. Order and purpose stem from grounded self-mastery.",
+        "focusNote": "Your healthy strategy of responsible stewardship creates environments where others can thrive safely. The gift of wise leadership brings clarity, fairness, and calm structure to chaotic situations.",
+        "affirmation": "I govern my choices with wisdom, accountability, and calm authority.",
+        "shadowAlert": "Guard against falling into rigid micro-management when things do not go according to your exact plan.",
+        "actionStep": "Organize your physical desk and digital files to establish a clean foundation for the week.",
+        "relationalCue": "Lead by example in handling conflict with emotional maturity and poise. Calm leadership guides the entire group.",
+        "focusCue": "Establish your top three strategic priorities before tackling minor operational tasks. Structure directs your power.",
+        "journalPrompts": [
+          "Where do I need to exercise better self-governance?",
+          "How do I handle responsibility when stress levels rise?",
+          "What does a well-ordered life look like for me right now?"
+        ]
+      },
+      "sage": {
+        "theme": "Objective Truth Seeking",
+        "guidance": "Step back from emotional turbulence and observe the bigger picture with detached clarity. Wisdom requires quiet contemplation.",
+        "focusNote": "Your healthy strategy of objective analysis cuts through illusion to reveal fundamental truths. The gift of profound discernment helps you make aligned decisions grounded in long-term perspective.",
+        "affirmation": "I trust my capacity for quiet discernment and clear reflection.",
+        "shadowAlert": "Be mindful of intellectualizing your feelings instead of allowing yourself to experience them fully.",
+        "actionStep": "Spend ten minutes reading a challenging text or reflecting in absolute silence.",
+        "relationalCue": "Offer a listening ear without offering unsolicited advice unless explicitly requested. Sometimes presence is the highest wisdom.",
+        "focusCue": "Analyze a complex problem during your morning mental peak before taking concrete action. Reflection prevents costly errors.",
+        "journalPrompts": [
+          "What underlying truth am I avoiding looking at?",
+          "How can I cultivate more stillness in my daily life?",
+          "What knowledge am I ready to integrate into wisdom?"
+        ]
+      }
+    }
+  },
+  "yesterday": {
     "horoscopes": {
       "aries": {
         "cosmicEnergy": 88,
@@ -353,360 +707,6 @@
           "What truth became clearer to me today?",
           "Where do I need to apply more objective discernment?",
           "What lesson is this year trying to teach me?"
-        ]
-      }
-    }
-  },
-  "yesterday": {
-    "horoscopes": {
-      "aries": {
-        "cosmicEnergy": 88,
-        "dailyMood": "Focused & Driven",
-        "luckyHour": "10:00 AM UTC",
-        "powerColor": "Fiery Crimson",
-        "headline": "Channel your innate fire into structured planning today to achieve lasting momentum before tomorrow arrives.",
-        "overview": [
-          "As the year winds down, your natural impulse is to leap toward the next big horizon. Today invites you to pause and refine the blueprint of your ambitions rather than rushing headlong into new territory. By anchoring your enthusiasm in practical steps, you create a sturdy foundation that prevents burnout and ensures your efforts yield meaningful results over the coming months.",
-          "Reflect quietly on what truly matters to your personal growth. Conversations with trusted peers might spark unexpected clarity regarding your long-term trajectory. Take time to appreciate how far your resilience has carried you through recent challenges, honoring the quiet strength you often overlook in your constant pursuit of progress."
-        ],
-        "love": "Partnership thrives when you listen as actively as you speak. Share your inner hopes for the future without demanding immediate answers, allowing mutual trust to deepen effortlessly.",
-        "career": "Strategic patience serves your professional ambitions far better than impulsive moves right now. Organize your workspace and clear minor backlogs to welcome fresh opportunities with absolute clarity.",
-        "dating": "Singles will find magnetic appeal in intellectual curiosity. Striking up a conversation about shared philosophies could reveal a surprising and delightful connection."
-      },
-      "taurus": {
-        "cosmicEnergy": 82,
-        "dailyMood": "Grounded & Serene",
-        "luckyHour": "2:00 PM UTC",
-        "powerColor": "Forest Green",
-        "headline": "Embrace comforting rituals today to restore your inner balance and appreciate the simple beauty around you.",
-        "overview": [
-          "The rhythm of the day encourages you to slow down and savor sensory details that often slip past unnoticed. Whether through preparing a nourishing meal or spending quiet moments outdoors, your nervous system will thank you for choosing peace over rushing. Let go of any lingering stubbornness about how things ought to be, and accept the gentle flow of the present moment.",
-          "Your capacity for steadfast loyalty is a great gift, but remember to offer that same gentle grace to yourself. Assessing your personal boundaries helps you protect your energy as you transition into a new cycle. Cherish the quiet spaces where your authentic self can breathe and recharge without external expectations."
-        ],
-        "love": "Comfort and vulnerability create a powerful sanctuary in your primary relationship. Express your appreciation through thoughtful gestures that speak louder than grand proclamations.",
-        "career": "Steady persistence wins the day in financial and professional matters. Avoid risky shortcuts and stick to proven methods that honor your high standards for quality.",
-        "dating": "Single hearts find resonance in authentic, unpretentious environments. A casual encounter at a local bookstore or cafe might develop into something genuinely heartwarming."
-      },
-      "gemini": {
-        "cosmicEnergy": 91,
-        "dailyMood": "Curious & Agile",
-        "luckyHour": "11:00 AM UTC",
-        "powerColor": "Electric Yellow",
-        "headline": "Your quick wit and open mind open doors to fascinating perspectives that inspire fresh creative directions.",
-        "overview": [
-          "Mental agility is your superpower today, making it an ideal time to explore diverse ideas and exchange insights with interesting people. However, scattered attention can leave you feeling drained if you chase every single rabbit hole. Practice gentle discernment by selecting a few key topics that genuinely excite your intellect and pursue them with intention.",
-          "Writing down your thoughts can help synthesize the whirlwind of information passing through your mind. Allow yourself the luxury of changing your perspective when presented with new evidence. Flexibility is not a sign of inconsistency, but rather a mark of deep intelligence and adaptability."
-        ],
-        "love": "Playful dialogue breathes fresh air into your romantic life. Share a lighthearted joke or an unusual observation to remind your partner of your enduring curiosity.",
-        "career": "Collaborative brainstorming sessions yield brilliant solutions today. Stay open to unexpected feedback from colleagues, as their unique vantage points complement your rapid analytical skills.",
-        "dating": "Flirting comes naturally when you let your witty, spontaneous side shine. A lively exchange of ideas online or in person could spark genuine romantic interest."
-      },
-      "cancer": {
-        "cosmicEnergy": 79,
-        "dailyMood": "Intuitive & Tender",
-        "luckyHour": "9:00 PM UTC",
-        "powerColor": "Silver Gray",
-        "headline": "Nurture your inner emotional landscape with kindness, honoring your deep intuition as a wise guide.",
-        "overview": [
-          "Your empathetic radar is finely tuned today, allowing you to sense the unspoken moods of those in your immediate circle. While caring for others comes naturally to you, make sure you are not absorbing emotional burdens that belong to someone else. Create a safe, comforting sanctuary at home where you can decompress and process your own feelings away from outside noise.",
-          "Reflecting on personal memories can provide profound insights into your current emotional patterns. Give yourself permission to release old grievances that no longer serve your happiness. Healing is a quiet, ongoing journey of self-compassion, and every small step toward emotional liberation lightens your daily experience."
-        ],
-        "love": "Deep emotional honesty deepens intimacy with your partner. Share your vulnerabilities without fear, knowing that true love embraces your tenderest moments with absolute care.",
-        "career": "Trust your inner gut feelings regarding workplace dynamics. While logic is important, your intuitive understanding of people helps you navigate complex interpersonal situations gracefully.",
-        "dating": "Singles should look for emotional depth rather than superficial charm. A sincere conversation about shared values reveals whether a potential match is truly compatible."
-      },
-      "leo": {
-        "cosmicEnergy": 94,
-        "dailyMood": "Radiant & Bold",
-        "luckyHour": "4:00 PM UTC",
-        "powerColor": "Golden Amber",
-        "headline": "Let your authentic warmth shine brightly, inspiring those around you through generous leadership and creativity.",
-        "overview": [
-          "Your natural charisma is on full display, drawing appreciation and positive attention from peers and friends alike. Use this vibrant energy to champion creative projects that reflect your true passions. True leadership is not about seeking applause, but about empowering others to discover their own inner confidence through your encouraging example.",
-          "Balance your outward expression with moments of quiet self-reflection to ensure your ego remains aligned with your heart's truest intentions. Celebrate your unique journey and acknowledge the courage it took to overcome recent hurdles. Your generous spirit is a beacon of light during this reflective season."
-        ],
-        "love": "Romance flourishes when you plan a special gesture that highlights your partner's unique qualities. Generosity of spirit creates an unforgettable bond of affection.",
-        "career": "Take charge of collaborative projects with confidence and enthusiasm. Your ability to motivate a team makes you an invaluable asset in steering toward successful outcomes.",
-        "dating": "Your magnetic presence naturally turns heads today. Approach new romantic prospects with genuine warmth and playful curiosity to see who matches your vibrant wavelength."
-      },
-      "virgo": {
-        "cosmicEnergy": 85,
-        "dailyMood": "Mindful & Precise",
-        "luckyHour": "8:00 AM UTC",
-        "powerColor": "Sage Green",
-        "headline": "Refine your daily habits with gentle precision, creating orderly routines that support your overall well-being.",
-        "overview": [
-          "An eye for detail allows you to catch minor oversights that others might easily miss, making today ideal for organizing and decluttering your physical and mental space. However, guard against perfectionism that leads to unnecessary self-criticism. Appreciate the progress you have made rather than focusing solely on what remains unfinished on your list.",
-          "Mindfulness practices help ground your racing thoughts into the serene reality of the present moment. Take a deliberate pause to breathe deeply and release tension held in the body. Cultivating daily habits that honor your health ensures you step into the future feeling refreshed, capable, and balanced."
-        ],
-        "love": "Acts of practical service show your devotion clearly. Helping your partner with a minor task relieves their stress and demonstrates your enduring commitment.",
-        "career": "Analytical prowess shines as you untangle complex logistical challenges. Your methodical approach saves time and impresses decision-makers looking for dependable execution.",
-        "dating": "Singles appreciate intelligence and reliability. Look for someone whose actions consistently match their words, building a solid foundation of mutual respect from the start."
-      },
-      "libra": {
-        "cosmicEnergy": 87,
-        "dailyMood": "Balanced & Graceful",
-        "luckyHour": "5:00 PM UTC",
-        "powerColor": "Soft Rose",
-        "headline": "Seek aesthetic harmony and peaceful resolutions in your relationships, restoring balance to your surroundings.",
-        "overview": [
-          "Your natural diplomatic skills are in high demand as you help mediate differing opinions among friends or colleagues. Striving for fairness is admirable, but remember that you cannot please everyone all the time. Prioritize your own inner peace and honor your personal boundaries when social demands begin to feel overwhelming.",
-          "Surround yourself with beauty, art, or soothing music to elevate your mood and center your thoughts. Reflect on how well your current lifestyle aligns with your core values of equilibrium and cooperation. Making small adjustments toward aesthetic and relational harmony brings a deep sense of satisfaction."
-        ],
-        "love": "Romance thrives in an atmosphere of mutual compromise and gentle affection. Plan a peaceful evening dedicated solely to appreciating each other's company.",
-        "career": "Cooperation is your greatest asset in professional settings. By bridging gaps between opposing viewpoints, you facilitate smooth progress and earn widespread admiration.",
-        "dating": "Charm comes naturally to you, making social outings delightful. Keep an open mind when meeting someone new through mutual acquaintances or artistic events."
-      },
-      "scorpio": {
-        "cosmicEnergy": 90,
-        "dailyMood": "Intense & Transformative",
-        "luckyHour": "10:00 PM UTC",
-        "powerColor": "Deep Maroon",
-        "headline": "Dive beneath surface appearances to uncover profound truths and embrace necessary personal transformation.",
-        "overview": [
-          "Your penetrating insight cuts straight through pretense, giving you an uncanny ability to understand complex emotional dynamics. This is a powerful moment for inner reflection, shedding old habits or beliefs that no longer support your personal evolution. Embrace vulnerability as a form of immense strength rather than a weakness.",
-          "Allow yourself to sit quietly with deep thoughts rather than seeking immediate distraction. Privacy and introspection nourish your spirit, helping you recharge your inner reserves. Trust that letting go of past hurts creates sacred space for authentic empowerment and renewed clarity."
-        ],
-        "love": "Intimacy deepens through honest, soul-baring conversations. Sharing your innermost thoughts with your partner builds an unbreakable emotional connection based on absolute trust.",
-        "career": "Laser-like focus allows you to solve difficult problems that have stymied others. Trust your instincts when navigating strategic decisions behind the scenes.",
-        "dating": "Magnetic and mysterious, you easily draw admirers. Seek out someone who can match your depth and appreciate your desire for authentic, meaningful dialogue."
-      },
-      "sagittarius": {
-        "cosmicEnergy": 92,
-        "dailyMood": "Expansive & Optimistic",
-        "luckyHour": "3:00 PM UTC",
-        "powerColor": "Royal Purple",
-        "headline": "Expand your horizons through philosophical inquiry and an adventurous mindset that welcomes new possibilities.",
-        "overview": [
-          "A thirst for knowledge and adventure pulls your gaze toward distant horizons, inspiring you to dream bigger about your future path. Whether through reading, studying a new subject, or planning future travels, feed your boundless curiosity. Optimism is your natural state, helping you see obstacles as mere stepping stones toward wisdom.",
-          "Balance your grand visions with an appreciation for the immediate environment around you. Share your enthusiastic outlook with friends who might need a reminder of life's brighter side. Embracing continuous learning keeps your spirit vibrant and ready for whatever exciting chapters lie ahead."
-        ],
-        "love": "Adventure shared with a partner creates lasting, joyful memories. Plan an impromptu outing or discuss grand future dreams to keep the romantic spark lively.",
-        "career": "Big-picture thinking helps you identify innovative solutions at work. Share your visionary ideas with colleagues who can help ground them into workable plans.",
-        "dating": "Singles find excitement in spontaneous social settings. An adventurous spirit attracts someone who loves exploring new ideas and experiences just as much as you do."
-      },
-      "capricorn": {
-        "cosmicEnergy": 86,
-        "dailyMood": "Resilient & Pragmatic",
-        "luckyHour": "1:00 PM UTC",
-        "powerColor": "Charcoal Black",
-        "headline": "Honor your dedication and hard work by setting realistic goals for the rewarding journey ahead.",
-        "overview": [
-          "Your disciplined work ethic and sense of responsibility are second to none, giving you the stamina to accomplish remarkable feats. As the year draws to a close, take stock of your achievements and acknowledge the sheer resilience required to reach this point. Avoid taking on extra burdens that belong to others.",
-          "Reflect on your long-term aspirations with a cool, pragmatic eye. Adjust your timelines if necessary, remembering that sustainable success is built brick by brick rather than overnight. Allow yourself moments of well-deserved rest to replenish your physical and mental energy for future endeavors."
-        ],
-        "love": "Reliability and quiet devotion form the cornerstone of your relationships. Show your affection through consistent support and shared practical goals for the future.",
-        "career": "Your professional reputation for excellence precedes you. Focus on finalizing key responsibilities with precision to clear your slate for upcoming ventures.",
-        "dating": "Singles are drawn to stability and maturity. A mutual respect for ambition and hard work could spark a promising connection with someone grounded."
-      },
-      "aquarius": {
-        "cosmicEnergy": 89,
-        "dailyMood": "Innovative & Free",
-        "luckyHour": "6:00 PM UTC",
-        "powerColor": "Aquamarine",
-        "headline": "Embrace your unique perspective to envision progressive solutions that benefit your community and friends.",
-        "overview": [
-          "Original ideas flow freely through your mind today, offering unconventional solutions to persistent dilemmas. Your visionary outlook allows you to see beyond current limitations, inspiring those around you to think outside the box. Honor your need for personal independence while maintaining warm connections with your favorite groups.",
-          "Take time to disconnect from digital noise and connect with your inner ideals. Reflecting on humanitarian goals or future aspirations reminds you of your role in the wider world. Authenticity is your guiding star, so never hesitate to march to the beat of your own drum."
-        ],
-        "love": "Intellectual rapport is the key to your heart. Engage your partner in stimulating discussions about future dreams and unconventional ideas to foster deep closeness.",
-        "career": "Your innovative approach to problem-solving captures the attention of forward-thinking colleagues. Propose your creative ideas without hesitation, as they offer fresh value.",
-        "dating": "Singles connect best in environments celebrating individuality and shared causes. Meeting someone through community groups or creative clubs could spark immediate intrigue."
-      },
-      "pisces": {
-        "cosmicEnergy": 84,
-        "dailyMood": "Dreamy & Compassionate",
-        "luckyHour": "7:00 PM UTC",
-        "powerColor": "Seafoam Blue",
-        "headline": "Immerse yourself in creative expression and gentle introspection, trusting the whispers of your intuition.",
-        "overview": [
-          "Your imagination is exceptionally rich today, making it a wonderful time for artistic pursuits, music, or quiet daydreaming. Boundaries between your inner world and outer reality may feel porous, so protect your energy from overwhelming environments. Solitude acts as a healing balm, restoring your natural spiritual alignment.",
-          "Listen closely to the subtle messages your dreams and intuition are communicating. Compassion for yourself and others dissolves unnecessary walls, creating space for profound emotional healing. Trust that you are exactly where you need to be as you gracefully navigate the tides of change."
-        ],
-        "love": "Romantic idealism finds a welcoming home in your relationship. Share your poetic thoughts and tender feelings to create a deeply magical, soulful bond.",
-        "career": "Creative intuition guides your tasks more effectively than rigid logic today. Trust your artistic or empathetic instincts to resolve workplace nuances smoothly.",
-        "dating": "Kindness and gentle energy draw kindred spirits toward you. An artistic workshop, music event, or quiet seaside walk could introduce you to someone truly special."
-      }
-    },
-    "archetypes": {
-      "caregiver": {
-        "theme": "Nurturing Quiet Boundaries",
-        "guidance": "Offer gentle support today without losing your own energetic equilibrium in the process. True empathy honors personal limits just as much as it tends to the needs of others.",
-        "focusNote": "Your healthy strategy involves providing reliable comfort while preserving your vital inner resources. The gift of genuine warmth shines brightest when you remember to sustain your own spirit first.",
-        "affirmation": "I give from my overflow while honoring my own energetic boundaries.",
-        "shadowAlert": "Watch for a tendency to overextend yourself out of a hidden fear of disappointing others.",
-        "actionStep": "Set aside fifteen minutes this morning for uninterrupted personal quiet.",
-        "relationalCue": "Check in with someone you love, but clearly state what you can and cannot manage today.",
-        "focusCue": "Tackle your morning tasks with steady compassion rather than rushing through every item.",
-        "journalPrompts": [
-          "Where did I stretch my energy too thin today?",
-          "What does true generosity look like when I include myself?",
-          "How can I better protect my personal peace tomorrow?"
-        ]
-      },
-      "creator": {
-        "theme": "Shaping Honest Expression",
-        "guidance": "Channel your imagination into concrete forms that reflect your authentic inner reality today. Creative integrity requires letting go of perfectionism to let the raw work emerge.",
-        "focusNote": "Your healthy strategy involves turning abstract visions into tangible expressions of human experience. The gift of original insight comes alive when you trust the messy beginning phases of a project.",
-        "affirmation": "I translate my inner vision into honest creative output.",
-        "shadowAlert": "Beware of stalling important progress because your work does not match an impossible ideal.",
-        "actionStep": "Spend twenty minutes drafting or sketching without editing your raw ideas.",
-        "relationalCue": "Share a piece of your creative process with a trusted friend to deepen connection.",
-        "focusCue": "Dedicate your sharpest morning hours to your most imaginative task.",
-        "journalPrompts": [
-          "What creative risk am I hesitant to take right now?",
-          "How does perfectionism block my authentic self-expression?",
-          "What image or idea wants to be born through me?"
-        ]
-      },
-      "explorer": {
-        "theme": "Mapping Uncharted Territory",
-        "guidance": "Step beyond familiar routines today to discover fresh perspectives in your daily environment. Curiosity acts as a reliable compass when you allow yourself to wander without an agenda.",
-        "focusNote": "Your healthy strategy involves seeking out new experiences to expand your understanding of life. The gift of adaptability flourishes when you release the need to control every single outcome.",
-        "affirmation": "I welcome new perspectives with an open and curious mind.",
-        "shadowAlert": "Notice if you are running away from important inner stillness by constantly seeking novelty.",
-        "actionStep": "Take an entirely different route during your morning walk or commute.",
-        "relationalCue": "Ask a companion an unexpected question to discover something new about them.",
-        "focusCue": "Approach your morning workload as a fascinating puzzle rather than a chore.",
-        "journalPrompts": [
-          "What familiar routine am I ready to question today?",
-          "What am I hoping to find as I venture into the unknown?",
-          "How does physical movement shift my mental landscape?"
-        ]
-      },
-      "hero": {
-        "theme": "Courageous Inner Stance",
-        "guidance": "Stand firm in your personal convictions when faced with daily friction or resistance. True strength reveals itself in quiet perseverance rather than loud confrontation.",
-        "focusNote": "Your healthy strategy involves confronting obstacles with deliberate courage and steady focus. The gift of resilience empowers you to champion your core values without burning bridges.",
-        "affirmation": "I meet today's challenges with steady and grounded courage.",
-        "shadowAlert": "Watch for an urge to turn minor disagreements into unnecessary battles.",
-        "actionStep": "Identify one difficult conversation you have delayed and prepare to address it calmly.",
-        "relationalCue": "Defend your personal boundaries respectfully if someone tries to cross them today.",
-        "focusCue": "Tackle the most demanding item on your to-do list before noon.",
-        "journalPrompts": [
-          "What fear am I being called to confront this week?",
-          "How do I define personal strength during quiet moments?",
-          "Where can I apply more patience instead of force?"
-        ]
-      },
-      "innocent": {
-        "theme": "Trusting Simple Truths",
-        "guidance": "Approach your day with a sense of wonder and uncomplicated honesty. Simplicity allows you to cut through complex mental noise and find peace.",
-        "focusNote": "Your healthy strategy involves maintaining an optimistic outlook anchored in practical reality. The gift of pure trust helps you navigate uncertainty with an unburdened spirit.",
-        "affirmation": "I embrace today with simplicity, clarity, and open-hearted trust.",
-        "shadowAlert": "Avoid ignoring realistic warning signs because you prefer a rosy interpretation of events.",
-        "actionStep": "Take a few moments to notice small, everyday beauties without analyzing them.",
-        "relationalCue": "Offer unconditional listening to someone who needs a safe space to speak.",
-        "focusCue": "Clear away mental clutter by focusing on one simple objective at a time.",
-        "journalPrompts": [
-          "What simple pleasure did I overlook today?",
-          "Where do I need to release cynicism and choose trust?",
-          "How can I bring more lightness into my daily responsibilities?"
-        ]
-      },
-      "jester": {
-        "theme": "Lighthearted Perspective Shift",
-        "guidance": "Use playful humor to dissolve tension and bring ease to complicated moments. Laughter serves as a bridge back to perspective when stress runs high.",
-        "focusNote": "Your healthy strategy involves using wit to disarm rigidity and invite shared joy. The gift of levity helps you and others remember not to take every passing friction so seriously.",
-        "affirmation": "I use humor and joy to soften the edges of daily stress.",
-        "shadowAlert": "Be mindful that your jokes do not mask underlying frustrations that need direct attention.",
-        "actionStep": "Find one genuine reason to laugh out loud during your morning routine.",
-        "relationalCue": "Share a lighthearted joke with someone to break an awkward or tense dynamic.",
-        "focusCue": "Take a playful approach to a tedious morning chore to lift your energy.",
-        "journalPrompts": [
-          "What situation am I taking far too seriously right now?",
-          "How does humor help me process difficult emotions?",
-          "When was the last time I allowed myself to play without guilt?"
-        ]
-      },
-      "lover": {
-        "theme": "Honoring Deep Connection",
-        "guidance": "Cultivate appreciation for the people, places, and pursuits that stir your passions. True intimacy requires showing up with your whole heart and honoring mutual devotion.",
-        "focusNote": "Your healthy strategy involves fostering deep emotional bonds and aesthetic appreciation. The gift of profound connection deepens when you cherish both yourself and others equally.",
-        "affirmation": "I open my heart to authentic appreciation and meaningful connection.",
-        "shadowAlert": "Watch for tendencies to lose your personal identity in the desires of someone else.",
-        "actionStep": "Send a thoughtful note of appreciation to someone who enriches your life.",
-        "relationalCue": "Express your feelings clearly and listen deeply to what your partner or friend shares.",
-        "focusCue": "Infuse your morning workspace with beauty, such as fresh flowers or calming music.",
-        "journalPrompts": [
-          "What am I truly passionate about cultivating in my life?",
-          "How well do I balance loving others with loving myself?",
-          "Where can I show more appreciation in my daily interactions?"
-        ]
-      },
-      "magician": {
-        "theme": "Transformative Inner Shift",
-        "guidance": "Recognize your capacity to alter your internal state and transform how you experience reality. Lasting change begins when you take responsibility for your energetic influence.",
-        "focusNote": "Your healthy strategy involves aligning your intentions with mindful actions to create positive shifts. The gift of insight allows you to see beneath surface appearances to the root cause.",
-        "affirmation": "I harness my inner awareness to foster positive personal transformation.",
-        "shadowAlert": "Beware of trying to manipulate outcomes instead of focusing on personal integrity.",
-        "actionStep": "Spend five minutes consciously shifting your mindset from scarcity to abundance.",
-        "relationalCue": "Notice the subtle energy you bring into interactions and adjust it toward openness.",
-        "focusCue": "Identify the core priority for your morning and channel your focus entirely toward it.",
-        "journalPrompts": [
-          "What old habit am I ready to transform today?",
-          "How do my thoughts shape the reality I experience?",
-          "What hidden pattern is finally coming to light for me?"
-        ]
-      },
-      "member": {
-        "theme": "Belonging Through Contribution",
-        "guidance": "Find strength in your local community and shared collective values today. True belonging grows when you contribute your unique skills to the common good.",
-        "focusNote": "Your healthy strategy involves building reliable cooperative networks and supporting peers. The gift of solidarity reminds you that you do not have to carry every burden alone.",
-        "affirmation": "I find strength and purpose through my connection to community.",
-        "shadowAlert": "Watch for pressure to conform blindly to group expectations at the expense of your truth.",
-        "actionStep": "Reach out to a colleague or neighbor to offer practical assistance.",
-        "relationalCue": "Validate someone's contribution to a shared project to reinforce mutual trust.",
-        "focusCue": "Collaborate on a team priority during your morning hours to build collective momentum.",
-        "journalPrompts": [
-          "How do I balance my individuality with my need for community?",
-          "What group effort am I most proud of supporting?",
-          "Where can I offer more cooperation in my daily spaces?"
-        ]
-      },
-      "outlaw": {
-        "theme": "Revising Outdated Rules",
-        "guidance": "Question established norms that no longer serve your growth or personal integrity. Healthy rebellion clears away obsolete structures to make room for authentic living.",
-        "focusNote": "Your healthy strategy involves dismantling oppressive patterns to forge an authentic path. The gift of radical honesty helps you break free from social conditioning that constricts you.",
-        "affirmation": "I release outdated expectations to honor my authentic path.",
-        "shadowAlert": "Notice if you are breaking rules simply for the thrill of opposition rather than purpose.",
-        "actionStep": "Identify one rigid habit or expectation you are ready to discard today.",
-        "relationalCue": "Establish a firm boundary against expectations that drain your authentic energy.",
-        "focusCue": "Discard an inefficient morning routine and try a method that suits you better.",
-        "journalPrompts": [
-          "Which rule am I following simply because I am used to it?",
-          "What authentic desire am I hiding behind compliance?",
-          "How can I channel my rebellious spirit into constructive change?"
-        ]
-      },
-      "ruler": {
-        "theme": "Stewarding Ordered Calm",
-        "guidance": "Take charge of your immediate environment by establishing clear priorities and structure. True leadership begins with mastering your own impulses and organizing your domain.",
-        "focusNote": "Your healthy strategy involves creating stability and guiding others with fairness and vision. The gift of effective stewardship ensures that your energy is directed toward sustainable goals.",
-        "affirmation": "I create order and stability through mindful and compassionate leadership.",
-        "shadowAlert": "Guard against falling into rigid micro-management when things feel uncertain.",
-        "actionStep": "Organize your physical workspace before beginning your main tasks.",
-        "relationalCue": "Take responsibility for your part in a shared dynamic without blaming others.",
-        "focusCue": "Map out your morning schedule with clear milestones and dedicated time blocks.",
-        "journalPrompts": [
-          "Where do I need to exercise better self-governance?",
-          "What does responsible leadership look like in my current role?",
-          "How can I bring more order to my daily chaos?"
-        ]
-      },
-      "sage": {
-        "theme": "Seeking Quiet Truth",
-        "guidance": "Step back from immediate reactions to observe the deeper truths unfolding around you. Wisdom requires patience and a willingness to listen before forming conclusions.",
-        "focusNote": "Your healthy strategy involves pursuing objective understanding through contemplation and study. The gift of clarity allows you to perceive patterns that others might easily miss.",
-        "affirmation": "I cultivate inner wisdom through quiet observation and reflection.",
-        "shadowAlert": "Avoid retreating so far into intellectual analysis that you become detached from life.",
-        "actionStep": "Spend ten minutes in silent reflection before checking your messages.",
-        "relationalCue": "Listen fully to another person's viewpoint without rushing to offer advice.",
-        "focusCue": "Study a complex problem during your morning hours to uncover its underlying logic.",
-        "journalPrompts": [
-          "What deeper truth is asking for my attention today?",
-          "How can I balance active engagement with quiet observation?",
-          "What assumption am I ready to let go of in pursuit of clarity?"
         ]
       }
     }
